@@ -1,8 +1,8 @@
 {
-  "name": "montana_gambling_quarter_analysis",
+  "name": "farcounty_character_manager",
   "version": "1.0.0",
   "type": "module",
-  "description": "A template repository containing comprehensive guidelines and prompts for building modern React/TypeScript web applications with Memex AI assistant.",
+  "description": "Manage a stable of Far County characters in the browser.",
   "main": "index.js",
   "scripts": {
     "dev": "vite",
@@ -14,14 +14,9 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@tanstack/react-query": "^5.80.7",
-    "framer-motion": "^12.18.1",
     "lucide-react": "^0.517.0",
-    "pdf-parse": "^1.1.1",
-    "pdfjs-dist": "^5.3.31",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "recharts": "^2.15.3"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@types/react": "^18.3.23",

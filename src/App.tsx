@@ -1,22 +1,52 @@
-import Navigation from './components/Navigation'
-import Hero from './components/Hero'
-import ReportUploader, { DataProvider } from './components/ReportUploader'
-import DataVisualization from './components/DataVisualization'
-import About from './components/About'
+import { useEffect, useState } from 'react'
+import CharacterList from './components/CharacterList'
+import CharacterSheet from './components/CharacterSheet'
+import CreateCharacter from './components/CreateCharacter'
+import { Character } from './types'
+import { loadCharacters, saveCharacters } from './utils/storage'
 
 function App() {
-  console.log('App component rendered')
-  
+  const [characters, setCharacters] = useState<Character[]>([])
+  const [activeId, setActiveId] = useState<string | null>(null)
+
+  useEffect(() => {
+    const chars = loadCharacters()
+    setCharacters(chars)
+    if (chars.length > 0) setActiveId(chars[0].id)
+  }, [])
+
+  useEffect(() => {
+    saveCharacters(characters)
+  }, [characters])
+
+  const addCharacter = (c: Character) => {
+    setCharacters(prev => [...prev, c])
+    setActiveId(c.id)
+  }
+
+  const updateCharacter = (c: Character) => {
+    setCharacters(prev => prev.map(ch => ch.id === c.id ? c : ch))
+  }
+
+  const active = characters.find(c => c.id === activeId) || null
+
   return (
-    <DataProvider>
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800">
-        <Navigation />
-        <Hero />
-        <ReportUploader />
-        <DataVisualization />
-        <About />
+    <div className="min-h-screen p-4 bg-slate-800">
+      <div className="grid md:grid-cols-3 gap-4">
+        <div className="md:col-span-1">
+          <CreateCharacter onCreate={addCharacter} />
+          <h2 className="text-xl text-white font-bold mt-6 mb-2">Characters</h2>
+          <CharacterList characters={characters} activeId={activeId} onSelect={setActiveId} />
+        </div>
+        <div className="md:col-span-2">
+          {active ? (
+            <CharacterSheet character={active} onUpdate={updateCharacter} />
+          ) : (
+            <p className="text-white">No character selected.</p>
+          )}
+        </div>
       </div>
-    </DataProvider>
+    </div>
   )
 }
 
