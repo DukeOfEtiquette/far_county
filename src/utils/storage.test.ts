@@ -30,11 +30,13 @@ describe('storage utilities', () => {
       skillBonuses: {},
       abilities: [],
       inventory: [],
-      spells: []
+      spells: [],
+      lore: []
     })
     expect(result[0].abilities).toEqual([])
     expect(result[0].inventory).toEqual([])
     expect(result[0].spells).toEqual([])
+    expect(result[0].lore).toEqual([])
   })
 
   it('throws on malformed JSON', () => {

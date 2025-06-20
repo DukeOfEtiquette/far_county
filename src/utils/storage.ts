@@ -11,14 +11,15 @@ export const loadCharacters = (): Character[] => {
     return (parsed as Partial<Character>[]).map(c => {
       const cls =
         typeof c.class === 'string'
-          ? { name: c.class, skillBonuses: {}, abilities: [], inventory: [], spells: [] }
-          : c.class ?? { name: '', skillBonuses: {}, abilities: [], inventory: [], spells: [] }
+          ? { name: c.class, skillBonuses: {}, abilities: [], inventory: [], spells: [], lore: [] }
+          : c.class ?? { name: '', skillBonuses: {}, abilities: [], inventory: [], spells: [], lore: [] }
       return {
         ...c,
         class: cls,
         abilities: c.abilities ?? [...(cls.abilities || [])],
         inventory: c.inventory ?? [...(cls.inventory || [])],
-        spells: c.spells ?? [...(cls.spells || [])]
+        spells: c.spells ?? [...(cls.spells || [])],
+        lore: c.lore ?? [...(cls.lore || [])]
       } as Character
     })
   } catch (err) {

@@ -6,7 +6,8 @@ const roll = (s: number) => Math.floor(Math.random() * s) + 1
 export const generateCharacter = (
   name: string,
   clsName: string,
-  chosen: Record<string, number>
+  chosen: Record<string, number>,
+  lore: string[]
 ): Character | null => {
   if (!name) return null
   const skills: Skill[] = baseSkills.map(s => ({
@@ -33,6 +34,7 @@ export const generateCharacter = (
     abilities: cls.abilities.map(a => ({ ...a })),
     inventory: [...cls.inventory],
     spells: [...cls.spells],
+    lore: [...cls.lore, ...lore],
     hp: 8 + Math.floor(grit / 10),
     guard: Math.floor(brawling / 10),
     dodge: Math.floor(agility / 10)
