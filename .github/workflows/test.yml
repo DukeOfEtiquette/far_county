@@ -13,6 +13,12 @@ jobs:
         with:
           node-version: '18'
           cache: 'npm'
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run test
+      - run: npm ci --prefix frontend
+      - run: npm run lint --prefix frontend
+      - run: npm run test --prefix frontend
+      - run: yarn install --frozen-lockfile
+        working-directory: backend
+      - run: yarn lint
+        working-directory: backend
+      - run: yarn test
+        working-directory: backend

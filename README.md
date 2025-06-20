@@ -11,6 +11,8 @@ This project provides a small React/TypeScript web application for creating and 
 
 ## Development
 
+From the `frontend/` directory run:
+
 ```bash
 npm install
 npm run dev
@@ -28,18 +30,16 @@ npm test
 
 ## Docker Setup
 
-When running the project inside a Docker container you can use the provided
-`setup.sh` script. The script installs Node.js when needed, installs all npm
-dependencies, runs the test suite, and builds the production bundle.
+When running the project inside a Docker container you can use the provided `frontend/setup.sh` script. The script installs Node.js when needed, installs all npm dependencies, runs the test suite, and builds the production bundle.
 
 ```bash
-./setup.sh
+./frontend/setup.sh
 ```
 
-You can also build a Docker image using the included `Dockerfile`:
+You can also build a Docker image using the included `frontend/Dockerfile`:
 
 ```bash
-docker build -t farcounty .
+docker build -t farcounty frontend
 docker run -p 4173:4173 farcounty
 ```
 
@@ -47,7 +47,7 @@ After the container starts, visit `http://localhost:4173` to view the app.
 
 ## Rules
 
-The `public/pdfs` directory holds several PDFs for Far County. A viewer page is available at `/rules` which embeds each document for quick viewing.
+The `frontend/public/pdfs` directory holds several PDFs for Far County. A viewer page is available at `/rules` which embeds each document for quick viewing.
 
 ## Continuous Integration
 
@@ -55,9 +55,4 @@ All pull requests run the test suite via GitHub Actions. Tests must pass before 
 
 ## Netlify Deployment
 
-Deployments are handled by Netlify. A GitHub Actions workflow builds and deploys
-the project whenever changes are pushed to the `master` branch. To enable
-deployment you must add the `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID` secrets to
-the repository. Netlify runs `npm run build` and serves the contents of the
-`dist` directory.
-
+Deployments are handled by Netlify. A GitHub Actions workflow builds and deploys the project whenever changes are pushed to the `master` branch. The workflow calls the config in `frontend/netlify.toml` and deploys the `frontend/dist` directory.

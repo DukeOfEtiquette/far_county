@@ -4,28 +4,28 @@ This document provides guidelines for developing and maintaining the **Far Count
 
 ## File Structure
 
-- `/src` – main application source
-  - `/components` – React components
-  - `/types` – TypeScript type definitions
-  - `/utils` – helper functions for local storage
-- `/public` – static assets and reference PDFs
-- `/index.html` – entry HTML page
-- `tailwind.config.js`, `postcss.config.js` – styling configuration
-- `tsconfig.json`, `tsconfig.node.json` – TypeScript configuration
-- `vite.config.ts` – Vite build setup
+- `frontend/src` – main application source
+  - `components` – React components
+  - `types` – TypeScript type definitions
+  - `utils` – helper functions for local storage
+- `frontend/public` – static assets and reference PDFs
+- `frontend/index.html` – entry HTML page
+- `frontend/tailwind.config.js`, `frontend/postcss.config.js` – styling configuration
+- `frontend/tsconfig.json`, `frontend/tsconfig.node.json` – TypeScript configuration
+- `frontend/vite.config.ts` – Vite build setup
 
 ## Coding Conventions
 
-Refer to `.memex/rules.md` for coding conventions, pull request guidelines, and other repository rules.
+Refer to `frontend/.memex/rules.md` for coding conventions, pull request guidelines, and other repository rules.
 
 ## Versioning
 
 The application version appears in several files:
 
-- `package.json` and `package-lock.json`
+- `frontend/package.json` and `frontend/package-lock.json`
 - `README.md` header
-- `src/constants/version.ts`
-- `public/version.js`
+- `frontend/src/constants/version.ts`
+- `frontend/public/version.js`
 
 Always keep these version strings identical. Validate that the version displayed on the site matches the package version and README.
 

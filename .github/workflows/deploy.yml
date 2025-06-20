@@ -13,13 +13,12 @@ jobs:
         with:
           node-version: '18'
           cache: 'npm'
-      - run: npm ci
-      - run: npm run build
+      - run: npm ci --prefix frontend
+      - run: npm run build --prefix frontend
       - name: Deploy
         uses: netlify/actions/cli@master
         with:
-          args: deploy --prod --dir=dist
+          args: deploy --prod --dir=frontend/dist --config frontend/netlify.toml
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-
