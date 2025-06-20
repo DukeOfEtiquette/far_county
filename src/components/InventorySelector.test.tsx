@@ -17,5 +17,17 @@ test('adds a sundry item', () => {
   fireEvent.change(screen.getByTestId('mode-select'), { target: { value: 'sundry' } })
   fireEvent.change(screen.getByTestId('sundry-input'), { target: { value: 'Rope' } })
   fireEvent.click(screen.getByText('Add'))
-  expect(onChange).toHaveBeenCalledWith(['Rope'])
+  expect(onChange).toHaveBeenCalledWith([{ name: 'Rope', low: false }])
+})
+
+test('toggles low status for sundry item', () => {
+  const onChange = jest.fn()
+  render(
+    <InventorySelector
+      items={[{ name: 'Torch', low: false }]}
+      onChange={onChange}
+    />
+  )
+  fireEvent.click(screen.getByText('Full'))
+  expect(onChange).toHaveBeenCalledWith([{ name: 'Torch', low: true }])
 })

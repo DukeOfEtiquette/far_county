@@ -1,4 +1,4 @@
-import { Character, Skill } from '../types'
+import { Character, Skill, InventoryItem } from '../types'
 import { baseSkills, classes } from '../constants/defaultData'
 
 const roll = (s: number) => Math.floor(Math.random() * s) + 1
@@ -8,7 +8,7 @@ export const generateCharacter = (
   clsName: string,
   chosen: Record<string, number>,
   lore: string[],
-  inventory: string[]
+  inventory: InventoryItem[]
 ): Character | null => {
   if (!name) return null
   const skills: Skill[] = baseSkills.map(s => ({

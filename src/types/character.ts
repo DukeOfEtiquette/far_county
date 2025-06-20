@@ -5,11 +5,18 @@ export interface Skill {
   failure: boolean
 }
 
+export interface SundryItem {
+  name: string
+  low: boolean
+}
+
+export type InventoryItem = string | SundryItem
+
 export interface CharacterClass {
   name: string
   skillBonuses: Record<string, number>
   abilities: Ability[]
-  inventory: string[]
+  inventory: InventoryItem[]
   spells: string[]
   lore: string[]
 }
@@ -23,7 +30,7 @@ export interface Character {
   sessions: number
   skills: Skill[]
   abilities: Ability[]
-  inventory: string[]
+  inventory: InventoryItem[]
   spells: string[]
   lore: string[]
   hp: number
