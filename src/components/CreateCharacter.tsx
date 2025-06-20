@@ -5,6 +5,7 @@ import { generateCharacter } from '../utils/generateCharacter'
 import NameInput from './NameInput'
 import ClassPicker from './ClassPicker'
 import SkillSelector from './SkillSelector'
+import InventorySelector from './InventorySelector'
 
 interface Props {
   onCreate: (c: Character) => void
@@ -16,6 +17,7 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
   const [chosen, setChosen] = useState<Record<string, number>>({})
   const [loreInput, setLoreInput] = useState('')
   const [lore, setLore] = useState<string[]>([])
+  const [inventory, setInventory] = useState<string[]>([])
 
   const toggle = (skill: string, val: number) =>
     setChosen(p => ({ ...p, [skill]: p[skill] === val ? 20 : val }))
@@ -27,13 +29,14 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
   }
 
   const handleCreate = () => {
-    const char = generateCharacter(name, clsName, chosen, lore)
+    const char = generateCharacter(name, clsName, chosen, lore, inventory)
     if (!char) return
 
     onCreate(char)
     setName('')
     setChosen({})
     setLore([])
+    setInventory([])
   }
 
   return (
@@ -43,6 +46,7 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
       <ClassPicker value={clsName} classes={classes} onChange={setClsName} />
       <p className="text-white">Pick 2 skills at 60, 2 at 50, 2 at 40</p>
       <SkillSelector skills={baseSkills} selected={chosen} onToggle={toggle} />
+      <InventorySelector items={inventory} onChange={setInventory} />
       <div className="space-y-2">
         <h3 className="text-white font-bold">Lore</h3>
         <div className="flex space-x-2">
