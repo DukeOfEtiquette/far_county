@@ -21,6 +21,7 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
   const handleCreate = () => {
     const char = generateCharacter(name, clsName, chosen)
     if (!char) return
+
     onCreate(char)
     setName('')
     setChosen({})
