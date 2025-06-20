@@ -22,7 +22,6 @@ export const generateCharacter = (
     if (existing) existing.rating += bonus
     else skills.push({ name: skill, rating: 20 + roll(10) + bonus, success: false, failure: false })
   })
-  const grit = skills.find(s => s.name === 'Grit')!.rating
   const brawling = skills.find(s => s.name === 'Brawling')!.rating
   const agility = skills.find(s => s.name === 'Agility')!.rating
   return {
@@ -36,7 +35,8 @@ export const generateCharacter = (
     inventory: [...cls.inventory],
     spells: [...cls.spells],
     lore: [...cls.lore, ...lore],
-    hp: 8 + Math.floor(grit / 10),
+    hp: 8,
+    wounds: 0,
     guard: Math.floor(brawling / 10),
     dodge: Math.floor(agility / 10)
   }

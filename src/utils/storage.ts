@@ -17,6 +17,7 @@ export const loadCharacters = (): Character[] => {
         ...c,
         class: cls,
         sessions: typeof c.sessions === 'number' ? c.sessions : 0,
+        wounds: typeof c.wounds === 'number' ? c.wounds : 0,
         abilities: c.abilities ?? [...(cls.abilities || [])],
         inventory: c.inventory ?? [...(cls.inventory || [])],
         spells: c.spells ?? [...(cls.spells || [])],

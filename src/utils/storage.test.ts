@@ -18,6 +18,7 @@ describe('storage utilities', () => {
         level: 1,
         skills: [],
         hp: 10,
+        wounds: 1,
         dodge: 2,
         guard: 1
       }
@@ -38,6 +39,7 @@ describe('storage utilities', () => {
     expect(result[0].spells).toEqual([])
     expect(result[0].lore).toEqual([])
     expect(result[0].sessions).toBe(0)
+    expect(result[0].wounds).toBe(1)
   })
 
   it('throws on malformed JSON', () => {

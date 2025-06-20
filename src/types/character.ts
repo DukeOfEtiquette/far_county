@@ -27,6 +27,8 @@ export interface Character {
   spells: string[]
   lore: string[]
   hp: number
+  /** total number of wounds the character has taken */
+  wounds: number
   dodge: number
   guard: number
 }

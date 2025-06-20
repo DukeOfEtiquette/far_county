@@ -20,6 +20,7 @@ const characters: Character[] = [
     spells: [],
     lore: [],
     hp: 10,
+    wounds: 0,
     dodge: 2,
     guard: 1
   },
@@ -35,6 +36,7 @@ const characters: Character[] = [
     spells: [],
     lore: [],
     hp: 8,
+    wounds: 0,
     dodge: 1,
     guard: 2
   }
