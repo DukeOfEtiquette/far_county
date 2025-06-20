@@ -1,5 +1,5 @@
 import { Character, Skill, InventoryItem } from '../types'
-import { baseSkills, classes } from '../constants/defaultData'
+import { skillDefinitions, classes } from '../constants/defaultData'
 
 const roll = (s: number) => Math.floor(Math.random() * s) + 1
 
@@ -11,9 +11,10 @@ export const generateCharacter = (
   inventory: InventoryItem[]
 ): Character | null => {
   if (!name) return null
-  const skills: Skill[] = baseSkills.map(s => ({
-    name: s,
-    rating: (chosen[s] ?? 20) + roll(10),
+  const skills: Skill[] = skillDefinitions.map(def => ({
+    name: def.name,
+    type: def.type,
+    rating: (chosen[def.name] ?? 20) + roll(10),
     success: false,
     failure: false
   }))
@@ -21,7 +22,15 @@ export const generateCharacter = (
   Object.entries(cls.skillBonuses).forEach(([skill, bonus]) => {
     const existing = skills.find(s => s.name === skill)
     if (existing) existing.rating += bonus
-    else skills.push({ name: skill, rating: 20 + roll(10) + bonus, success: false, failure: false })
+    else
+      skills.push({
+        name: skill,
+        type:
+          skillDefinitions.find(def => def.name === skill)?.type || 'Saves',
+        rating: 20 + roll(10) + bonus,
+        success: false,
+        failure: false,
+      })
   })
   const brawling = skills.find(s => s.name === 'Brawling')!.rating
   const agility = skills.find(s => s.name === 'Agility')!.rating

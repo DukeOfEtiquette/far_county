@@ -1,5 +1,9 @@
+export type SkillType = 'Saves' | 'Adventuring' | 'Combat'
+
 export interface Skill {
   name: string
+  /** category of the skill */
+  type: SkillType
   rating: number
   success: boolean
   failure: boolean

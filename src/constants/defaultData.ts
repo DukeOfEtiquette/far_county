@@ -1,14 +1,4 @@
-export const baseSkills = [
-  'Grit',
-  'Might',
-  'Agility',
-  'Discipline',
-  'Brawling',
-  'Dodge',
-  'Lore',
-  'Spellcasting',
-  'Luck'
-]
+export { baseSkills, skillDefinitions } from './skills'
 
 import type { CharacterClass } from '../types'
 
