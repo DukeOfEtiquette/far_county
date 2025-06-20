@@ -11,12 +11,13 @@ const characters: Character[] = [
   {
     id: '1',
     name: 'Hero',
-    class: { name: 'Adventurer', skillBonuses: {}, abilities: [], inventory: [], spells: [] },
+    class: { name: 'Adventurer', skillBonuses: {}, abilities: [], inventory: [], spells: [], lore: [] },
     level: 1,
     skills: [],
     abilities: [],
     inventory: [],
     spells: [],
+    lore: [],
     hp: 10,
     dodge: 2,
     guard: 1
@@ -24,12 +25,13 @@ const characters: Character[] = [
   {
     id: '2',
     name: 'Mage',
-    class: { name: 'Mage', skillBonuses: {}, abilities: [], inventory: [], spells: [] },
+    class: { name: 'Mage', skillBonuses: {}, abilities: [], inventory: [], spells: [], lore: [] },
     level: 2,
     skills: [],
     abilities: [],
     inventory: [],
     spells: [],
+    lore: [],
     hp: 8,
     dodge: 1,
     guard: 2

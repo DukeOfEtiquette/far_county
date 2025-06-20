@@ -1,0 +1,18 @@
+import { generateCharacter } from './generateCharacter';
+import { classes } from '../constants/defaultData';
+
+describe('generateCharacter', () => {
+  beforeEach(() => {
+    jest.spyOn(Math, 'random').mockReturnValue(0.5);
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it('includes custom lore items', () => {
+    const lore = ['secret past'];
+    const char = generateCharacter('Hero', classes[0].name, {}, lore);
+    expect(char?.lore).toContain('secret past');
+  });
+});
