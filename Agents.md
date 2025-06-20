@@ -16,28 +16,4 @@ This document provides guidelines for developing and maintaining the **Far Count
 
 ## Coding Conventions
 
-- Use **TypeScript** for all code.
-- Prefer functional React components and hooks.
-- Keep components small and focused.
-- Style with **Tailwind CSS** utility classes.
-- Provide clear variable and function names and add comments for complex logic.
-
-## Pull Request Guidelines
-
-When opening a PR:
-
-1. Describe the purpose of the change.
-2. Reference any related issues if applicable.
-3. Ensure `npm run lint` and `npm run build` succeed.
-4. Keep the PR focused on a single concern.
-
-## Programmatic Checks
-
-Run the following commands before submitting changes:
-
-```bash
-npm run lint
-npm run build
-```
-
-Both commands must pass before merging.
+Refer to `.memex/rules.md` for coding conventions, pull request guidelines, and other repository rules.
