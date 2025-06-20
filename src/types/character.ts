@@ -5,11 +5,18 @@ export interface Skill {
   failure: boolean
 }
 
+export interface InventoryItem {
+  /** item name */
+  name: string
+  /** whether the item is running low (sundry items only) */
+  low?: boolean
+}
+
 export interface CharacterClass {
   name: string
   skillBonuses: Record<string, number>
   abilities: Ability[]
-  inventory: string[]
+  inventory: InventoryItem[]
   spells: string[]
   lore: string[]
 }
@@ -23,7 +30,7 @@ export interface Character {
   sessions: number
   skills: Skill[]
   abilities: Ability[]
-  inventory: string[]
+  inventory: InventoryItem[]
   spells: string[]
   lore: string[]
   hp: number

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Character } from '../types'
+import { Character, InventoryItem } from '../types'
 import { baseSkills, classes } from '../constants/defaultData'
 import { generateCharacter } from '../utils/generateCharacter'
 import NameInput from './NameInput'
@@ -17,7 +17,7 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
   const [chosen, setChosen] = useState<Record<string, number>>({})
   const [loreInput, setLoreInput] = useState('')
   const [lore, setLore] = useState<string[]>([])
-  const [inventory, setInventory] = useState<string[]>([])
+  const [inventory, setInventory] = useState<InventoryItem[]>([])
 
   const toggle = (skill: string, val: number) =>
     setChosen(p => ({ ...p, [skill]: p[skill] === val ? 20 : val }))

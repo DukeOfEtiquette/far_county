@@ -1,7 +1,8 @@
 import React from 'react'
+import { InventoryItem } from '../types'
 
 interface Props {
-  items: string[]
+  items: InventoryItem[]
 }
 
 const InventoryList: React.FC<Props> = ({ items }) => (
@@ -10,7 +11,7 @@ const InventoryList: React.FC<Props> = ({ items }) => (
     {items.length > 0 ? (
       <ul className="list-disc list-inside text-white">
         {items.map(i => (
-          <li key={i}>{i}</li>
+          <li key={i.name}>{i.name}{i.low && ' (Low)'} </li>
         ))}
       </ul>
     ) : (

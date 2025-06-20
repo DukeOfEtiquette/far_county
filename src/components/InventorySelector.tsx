@@ -1,17 +1,35 @@
 import React, { useState } from 'react'
 import { COMBAT_TOOLS } from '../constants/combatTools'
+import { InventoryItem } from '../types'
 
-interface Props { items: string[]; onChange: (items: string[]) => void }
+interface Props {
+  items: InventoryItem[]
+  onChange: (items: InventoryItem[]) => void
+}
 
 const InventorySelector: React.FC<Props> = ({ items, onChange }) => {
   const [mode, setMode] = useState<'combat' | 'sundry'>('combat')
   const [tool, setTool] = useState(COMBAT_TOOLS[0])
   const [text, setText] = useState('')
+
   const add = () => {
-    const item = mode === 'combat' ? tool : text.trim()
-    if (!item || items.length >= 10) return
-    onChange([...items, item])
-    setText('')
+    if (items.length >= 10) return
+    if (mode === 'combat') {
+      onChange([...items, { name: tool }])
+    } else {
+      const trimmed = text.trim()
+      if (!trimmed) return
+      onChange([...items, { name: trimmed, low: false }])
+      setText('')
+    }
+  }
+
+  const toggleLow = (idx: number) => {
+    const item = items[idx]
+    if (!item || item.low === undefined) return
+    const updated = [...items]
+    updated[idx] = { ...item, low: !item.low }
+    onChange(updated)
   }
   return (
     <div className="space-y-2">
@@ -19,7 +37,24 @@ const InventorySelector: React.FC<Props> = ({ items, onChange }) => {
       {items.length > 0 && (
         <ul className="list-disc list-inside text-white">
           {items.map((it, i) => (
-            <li key={i}>{it} <button onClick={() => onChange(items.filter((_, idx) => idx !== i))} className="ml-1 text-red-500">x</button></li>
+            <li key={i}>
+              {it.name}
+              {it.low && ' (Low)'}
+              {it.low !== undefined && (
+                <button
+                  onClick={() => toggleLow(i)}
+                  className="ml-1 text-xs text-blue-400"
+                >
+                  Toggle Low
+                </button>
+              )}
+              <button
+                onClick={() => onChange(items.filter((_, idx) => idx !== i))}
+                className="ml-1 text-red-500"
+              >
+                x
+              </button>
+            </li>
           ))}
         </ul>
       )}

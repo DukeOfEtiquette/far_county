@@ -20,7 +20,11 @@ export const loadCharacters = (): Character[] => {
         wounds: typeof c.wounds === 'number' ? c.wounds : 0,
         damage: typeof c.damage === 'number' ? c.damage : 0,
         abilities: c.abilities ?? [...(cls.abilities || [])],
-        inventory: c.inventory ?? [...(cls.inventory || [])],
+        inventory: Array.isArray(c.inventory)
+          ? c.inventory.map(it =>
+              typeof it === 'string' ? { name: it } : { name: it.name, low: it.low }
+            )
+          : [...(cls.inventory || [])],
         spells: c.spells ?? [...(cls.spells || [])],
         lore: c.lore ?? [...(cls.lore || [])]
       } as Character
