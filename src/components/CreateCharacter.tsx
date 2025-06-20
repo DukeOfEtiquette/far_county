@@ -1,8 +1,29 @@
 import React, { useState } from 'react'
-import { Character, Skill } from '../types'
+import { Character, Skill, CharacterClass } from '../types'
 
-const baseSkills = ['Grit', 'Might', 'Agility', 'Discipline', 'Brawling', 'Dodge', 'Lore', 'Spellcasting']
-const classes = ['Adventurer', 'Mage', 'Rogue']
+const baseSkills = [
+  'Grit',
+  'Might',
+  'Agility',
+  'Discipline',
+  'Brawling',
+  'Dodge',
+  'Lore',
+  'Spellcasting',
+  'Luck'
+]
+
+const classes: CharacterClass[] = [
+  {
+    name: 'Adventurer',
+    skillBonuses: { Luck: 10 },
+    abilities: ['Cheat Death'],
+    inventory: [],
+    spells: []
+  },
+  { name: 'Mage', skillBonuses: {}, abilities: [], inventory: [], spells: [] },
+  { name: 'Rogue', skillBonuses: {}, abilities: [], inventory: [], spells: [] }
+]
 
 const roll = (sides: number) => Math.floor(Math.random() * sides) + 1
 
@@ -12,7 +33,7 @@ interface Props {
 
 const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
   const [name, setName] = useState('')
-  const [cls, setCls] = useState(classes[0])
+  const [clsName, setClsName] = useState(classes[0].name)
   const [chosen, setChosen] = useState<{[k:string]: number}>({})
 
   const toggle = (skill: string, value: number) => {
@@ -25,15 +46,27 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
       const rating = chosen[s] ?? 20
       return { name: s, rating: rating + roll(10), success: false, failure: false }
     })
+    const charClass = classes.find(c => c.name === clsName)!
+    Object.entries(charClass.skillBonuses).forEach(([skill, bonus]) => {
+      const existing = skills.find(s => s.name === skill)
+      if (existing) {
+        existing.rating += bonus
+      } else {
+        skills.push({ name: skill, rating: 20 + roll(10) + bonus, success: false, failure: false })
+      }
+    })
     const grit = skills.find(s => s.name === 'Grit')!.rating
     const brawling = skills.find(s => s.name === 'Brawling')!.rating
     const agility = skills.find(s => s.name === 'Agility')!.rating
     const char: Character = {
       id: Math.random().toString(36).slice(2),
       name,
-      class: cls,
+      class: charClass,
       level: 1,
       skills,
+      abilities: [...charClass.abilities],
+      inventory: [...charClass.inventory],
+      spells: [...charClass.spells],
       hp: 8 + Math.floor(grit / 10),
       guard: Math.floor(brawling / 10),
       dodge: Math.floor(agility / 10)
@@ -54,8 +87,14 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
         value={name}
         onChange={e => setName(e.target.value)}
       />
-      <select className="w-full p-2 rounded bg-slate-700 text-white" value={cls} onChange={e=>setCls(e.target.value)}>
-        {classes.map(c => <option key={c}>{c}</option>)}
+      <select
+        className="w-full p-2 rounded bg-slate-700 text-white"
+        value={clsName}
+        onChange={e => setClsName(e.target.value)}
+      >
+        {classes.map(c => (
+          <option key={c.name}>{c.name}</option>
+        ))}
       </select>
       <p className="text-white">Pick 2 skills at 60, 2 at 50, 2 at 40</p>
       <div className="grid grid-cols-2 gap-2">
