@@ -28,6 +28,15 @@ dependencies, runs the test suite, and builds the production bundle.
 ./setup.sh
 ```
 
+You can also build a Docker image using the included `Dockerfile`:
+
+```bash
+docker build -t farcounty .
+docker run -p 4173:4173 farcounty
+```
+
+After the container starts, visit `http://localhost:4173` to view the app.
+
 ## Reference PDFs
 
 The `public/pdfs` directory holds several PDFs for Far County. A simple viewer page is available at `pdfs.html` which embeds each document for quick viewing.
