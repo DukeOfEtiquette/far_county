@@ -12,8 +12,9 @@ export const generateCharacter = (
 ): Character | null => {
   if (!name) return null
   const skills: Skill[] = baseSkills.map(s => ({
-    name: s,
-    rating: (chosen[s] ?? 20) + roll(10),
+    name: s.name,
+    type: s.type,
+    rating: (chosen[s.name] ?? 20) + roll(10),
     success: false,
     failure: false
   }))
@@ -21,7 +22,14 @@ export const generateCharacter = (
   Object.entries(cls.skillBonuses).forEach(([skill, bonus]) => {
     const existing = skills.find(s => s.name === skill)
     if (existing) existing.rating += bonus
-    else skills.push({ name: skill, rating: 20 + roll(10) + bonus, success: false, failure: false })
+    else
+      skills.push({
+        name: skill,
+        type: baseSkills.find(b => b.name === skill)?.type ?? 'save',
+        rating: 20 + roll(10) + bonus,
+        success: false,
+        failure: false
+      })
   })
   const brawling = skills.find(s => s.name === 'Brawling')!.rating
   const agility = skills.find(s => s.name === 'Agility')!.rating

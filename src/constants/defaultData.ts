@@ -1,13 +1,18 @@
-export const baseSkills = [
-  'Grit',
-  'Might',
-  'Agility',
-  'Discipline',
-  'Brawling',
-  'Dodge',
-  'Lore',
-  'Spellcasting',
-  'Luck'
+import type { SkillDefinition } from '../types'
+
+export const baseSkills: SkillDefinition[] = [
+  { name: 'Grit', type: 'save' },
+  { name: 'Might', type: 'save' },
+  { name: 'Agility', type: 'save' },
+  { name: 'Discipline', type: 'save' },
+  { name: 'Vigilance', type: 'save' },
+  { name: 'Luck', type: 'save' },
+  { name: 'Bushcraft', type: 'adventuring' },
+  { name: 'Stealth', type: 'adventuring' },
+  { name: 'Medicine', type: 'adventuring' },
+  { name: 'Tinkering', type: 'adventuring' },
+  { name: 'Brawling', type: 'combat' },
+  { name: 'Marksmanship', type: 'combat' }
 ]
 
 import type { CharacterClass } from '../types'

@@ -21,6 +21,8 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
   const [lore, setLore] = useState<string[]>([])
   const [inventory, setInventory] = useState<InventoryItem[]>([])
 
+  const skillNames = baseSkills.map(s => s.name)
+
   const shuffle = <T,>(arr: T[]): T[] =>
     [...arr].sort(() => Math.random() - 0.5)
 
@@ -28,7 +30,7 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
     setName(
       RANDOM_NAMES[Math.floor(Math.random() * RANDOM_NAMES.length)]
     )
-    const skills = shuffle(baseSkills)
+    const skills = shuffle(skillNames)
     const picks: Record<string, number> = {}
     skills.slice(0, 2).forEach(s => (picks[s] = 60))
     skills.slice(2, 4).forEach(s => (picks[s] = 50))
@@ -68,7 +70,7 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
       <NameInput value={name} onChange={setName} />
       <ClassPicker value={clsName} classes={classes} onChange={setClsName} />
       <p className="text-white">Pick 2 skills at 60, 2 at 50, 2 at 40</p>
-      <SkillSelector skills={baseSkills} selected={chosen} onToggle={toggle} />
+      <SkillSelector skills={skillNames} selected={chosen} onToggle={toggle} />
       <InventorySelector items={inventory} onChange={setInventory} />
       <div className="space-y-2">
         <h3 className="text-white font-bold">Lore</h3>

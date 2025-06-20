@@ -20,4 +20,10 @@ describe('generateCharacter', () => {
     expect(char?.wounds).toBe(0);
     expect(char?.damage).toBe(0);
   });
+
+  it('assigns skill types', () => {
+    const char = generateCharacter('Hero', classes[0].name, {}, [], []);
+    const grit = char?.skills.find(s => s.name === 'Grit');
+    expect(grit?.type).toBe('save');
+  });
 });
