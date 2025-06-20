@@ -17,3 +17,14 @@ This document provides guidelines for developing and maintaining the **Far Count
 ## Coding Conventions
 
 Refer to `.memex/rules.md` for coding conventions, pull request guidelines, and other repository rules.
+
+## Versioning
+
+The application version appears in several files:
+
+- `package.json` and `package-lock.json`
+- `README.md` header
+- `src/constants/version.ts`
+- `public/version.js`
+
+Always keep these version strings identical. Validate that the version displayed on the site matches the package version and README.

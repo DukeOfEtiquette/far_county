@@ -4,7 +4,7 @@ import react from 'eslint-plugin-react'
 
 export default [
   {
-    ignores: ['public/**']
+    ignores: ['public/**', 'dist/**', 'node_modules/**', '**/*.min.*']
   },
   js.configs.recommended,
   ...tseslint.configs['flat/recommended'],
