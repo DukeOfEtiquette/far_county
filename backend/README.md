@@ -54,6 +54,7 @@ docker-compose up --build
 - Define routes and schemas in `src/routes` and `src/openapi.yaml`
 
 ## Linting
+
 ```bash
 # Check code style
 yarn lint
