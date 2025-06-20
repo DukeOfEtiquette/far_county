@@ -59,7 +59,7 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
     const brawling = skills.find(s => s.name === 'Brawling')!.rating
     const agility = skills.find(s => s.name === 'Agility')!.rating
     const char: Character = {
-      id: Math.random().toString(36).slice(2),
+      id: crypto.randomUUID(),
       name,
       class: charClass,
       level: 1,
