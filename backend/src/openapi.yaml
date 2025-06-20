@@ -1,0 +1,73 @@
+openapi: 3.0.0
+info:
+  title: API Server
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+  /items:
+    get:
+      summary: Get all items
+      responses:
+        '200':
+          description: Success
+    post:
+      summary: Create item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+      responses:
+        '201':
+          description: Created
+  /items/{id}:
+    get:
+      summary: Get item by ID
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Success
+        '404':
+          description: Not found
+    put:
+      summary: Update item
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+      responses:
+        '200':
+          description: Success
+    delete:
+      summary: Delete item
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: No Content

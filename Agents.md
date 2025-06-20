@@ -16,7 +16,7 @@ This document provides guidelines for developing and maintaining the **Far Count
 
 ## Coding Conventions
 
-Refer to `.memex/rules.md` for coding conventions, pull request guidelines, and other repository rules.
+Refer to `frontend/.memex/rules.md` for coding conventions, pull request guidelines, and other repository rules.
 
 ## Versioning
 

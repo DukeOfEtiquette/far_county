@@ -1,0 +1,31 @@
+import express from 'express';
+import dotenv from 'dotenv';
+import swaggerUi from 'swagger-ui-express';
+import YAML from 'yamljs';
+import itemsRouter from './routes/items.js';
+import { domainWhitelist } from './middleware/domainWhitelist.js';
+
+dotenv.config();
+export const app = express();
+const PORT = process.env.PORT || 4000;
+const allowed = (process.env.WHITELISTED_DOMAINS || '').split(',').filter(Boolean);
+
+app.use(express.json());
+if (allowed.length) {
+  app.use(domainWhitelist(allowed));
+}
+
+const openapiDocument = YAML.load('src/openapi.yaml');
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(openapiDocument));
+
+app.get('/health', (_req, res) => {
+  res.json({ status: 'ok' });
+});
+
+app.use('/items', itemsRouter);
+
+if (process.env.NODE_ENV !== 'test') {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
