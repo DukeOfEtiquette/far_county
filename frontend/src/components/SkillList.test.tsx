@@ -74,3 +74,35 @@ test('improveSkill updates rating based on mocked rolls', () => {
     ]
   })
 })
+
+test('editing a rating saves the new value on enter', () => {
+  const onUpdate = jest.fn()
+  render(<SkillList character={baseCharacter} onUpdate={onUpdate} />)
+  fireEvent.click(screen.getByText('30%'))
+  const input = screen.getByDisplayValue('30')
+  fireEvent.change(input, { target: { value: '55' } })
+  fireEvent.keyDown(input, { key: 'Enter', code: 'Enter' })
+  expect(onUpdate).toHaveBeenCalledWith({
+    ...baseCharacter,
+    skills: [
+      { ...baseCharacter.skills[0], rating: 55 },
+      baseCharacter.skills[1],
+    ],
+  })
+})
+
+test('blank rating keeps original value', () => {
+  const onUpdate = jest.fn()
+  render(<SkillList character={baseCharacter} onUpdate={onUpdate} />)
+  fireEvent.click(screen.getByText('30%'))
+  const input = screen.getByDisplayValue('30')
+  fireEvent.change(input, { target: { value: '' } })
+  fireEvent.keyDown(input, { key: 'Enter', code: 'Enter' })
+  expect(onUpdate).toHaveBeenCalledWith({
+    ...baseCharacter,
+    skills: [
+      { ...baseCharacter.skills[0], rating: 30 },
+      baseCharacter.skills[1],
+    ],
+  })
+})
