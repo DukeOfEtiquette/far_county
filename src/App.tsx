@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import ScrollToTop from './components/ScrollToTop'
 import CharactersPage from './components/CharactersPage'
 import CreatePage from './components/CreatePage'
 import Navbar from './components/Navbar'
@@ -37,6 +38,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <div className="min-h-screen p-4 bg-slate-800">
         <header className="text-white font-bold text-2xl mb-4">
           Far County Character Manager v{APP_VERSION}
