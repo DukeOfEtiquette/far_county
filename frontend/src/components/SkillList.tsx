@@ -25,7 +25,7 @@ const SkillList: React.FC<Props> = ({ character, onUpdate }) => {
   }
   const updateSkill = (name: string, field: 'success' | 'failure') => {
     const skills = character.skills.map(s =>
-      s.name === name ? { ...s, [field]: true } : s
+      s.name === name ? { ...s, [field]: !s[field] } : s
     )
     onUpdate({ ...character, skills })
   }
