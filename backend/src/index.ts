@@ -8,7 +8,9 @@ import { domainWhitelist } from './middleware/domainWhitelist';
 dotenv.config();
 export const app = express();
 const PORT = process.env.PORT || 4000;
-const allowed = (process.env.WHITELISTED_DOMAINS || '').split(',').filter(Boolean);
+const allowed = (process.env.WHITELISTED_DOMAINS || '')
+  .split(',')
+  .filter(Boolean);
 
 app.use(express.json());
 if (allowed.length) {
