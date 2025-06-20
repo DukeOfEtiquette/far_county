@@ -17,5 +17,6 @@ describe('generateCharacter', () => {
     expect(char?.sessions).toBe(0);
     expect(char?.hp).toBe(8);
     expect(char?.wounds).toBe(0);
+    expect(char?.damage).toBe(0);
   });
 });

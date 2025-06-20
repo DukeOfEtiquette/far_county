@@ -24,17 +24,25 @@ const CharacterSheet: React.FC<Props> = ({ character, onUpdate }) => {
   const healWound = () =>
     onUpdate({ ...character, wounds: Math.max(0, character.wounds - 1) })
 
+  const addDamage = () =>
+    onUpdate({ ...character, damage: character.damage + 1 })
+
+  const healDamage = () =>
+    onUpdate({ ...character, damage: Math.max(0, character.damage - 1) })
+
   return (
     <div className="space-y-4">
       <h2 className="text-2xl text-white font-bold">
         {character.name} – Level {character.level} {character.class.name}
       </h2>
       <p className="text-white">
-        HP: {character.hp - character.wounds}/{character.hp} | Wounds: {character.wounds} | Dodge: {character.dodge} | Guard: {character.guard}
+        HP: {character.hp - character.wounds - character.damage}/{character.hp} | Wounds: {character.wounds} | Damage: {character.damage} | Dodge: {character.dodge} | Guard: {character.guard}
       </p>
       <div className="flex items-center space-x-2">
         <button onClick={healWound} className="px-2 py-1 bg-slate-600 rounded text-white">-1 Wound</button>
         <button onClick={addWound} className="px-2 py-1 bg-slate-600 rounded text-white">+1 Wound</button>
+        <button onClick={healDamage} className="px-2 py-1 bg-slate-600 rounded text-white">-1 Damage</button>
+        <button onClick={addDamage} className="px-2 py-1 bg-slate-600 rounded text-white">+1 Damage</button>
       </div>
       <div className="flex items-center space-x-2">
         <span className="text-white">Sessions: {character.sessions}</span>

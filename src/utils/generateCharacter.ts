@@ -37,6 +37,7 @@ export const generateCharacter = (
     lore: [...cls.lore, ...lore],
     hp: 8,
     wounds: 0,
+    damage: 0,
     guard: Math.floor(brawling / 10),
     dodge: Math.floor(agility / 10)
   }

@@ -19,6 +19,7 @@ const character: Character = {
   lore: [],
   hp: 8,
   wounds: 0,
+  damage: 0,
   dodge: 2,
   guard: 1
 }
@@ -35,4 +36,11 @@ test('adds a wound', () => {
   render(<CharacterSheet character={character} onUpdate={onUpdate} />)
   fireEvent.click(screen.getByText('+1 Wound'))
   expect(onUpdate).toHaveBeenCalledWith({ ...character, wounds: 1 })
+})
+
+test('adds damage', () => {
+  const onUpdate = jest.fn()
+  render(<CharacterSheet character={character} onUpdate={onUpdate} />)
+  fireEvent.click(screen.getByText('+1 Damage'))
+  expect(onUpdate).toHaveBeenCalledWith({ ...character, damage: 1 })
 })
