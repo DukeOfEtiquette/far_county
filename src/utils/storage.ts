@@ -6,12 +6,13 @@ export const loadCharacters = (): Character[] => {
   try {
     const raw = localStorage.getItem(KEY)
     if (!raw) return []
-    const parsed = JSON.parse(raw) as any[]
-    return parsed.map(c => {
+    const parsed = JSON.parse(raw) as unknown
+    if (!Array.isArray(parsed)) return []
+    return (parsed as Partial<Character>[]).map(c => {
       const cls =
         typeof c.class === 'string'
           ? { name: c.class, skillBonuses: {}, abilities: [], inventory: [], spells: [] }
-          : c.class
+          : c.class ?? { name: '', skillBonuses: {}, abilities: [], inventory: [], spells: [] }
       return {
         ...c,
         class: cls,

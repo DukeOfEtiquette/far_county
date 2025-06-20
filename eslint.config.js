@@ -1,16 +1,22 @@
-import tsPlugin from '@typescript-eslint/eslint-plugin'
-import tsParser from '@typescript-eslint/parser'
+import js from '@eslint/js'
+import tseslint from '@typescript-eslint/eslint-plugin'
+import react from 'eslint-plugin-react'
 
 export default [
   {
-    files: ['**/*.{ts,tsx}'],
-    languageOptions: {
-      parser: tsParser,
-      parserOptions: { sourceType: 'module', ecmaVersion: 2020 }
+    ignores: ['public/**', 'dist/**']
+  },
+  js.configs.recommended,
+  ...tseslint.configs['flat/recommended'],
+  {
+    files: ['**/*.tsx'],
+    plugins: { react },
+    rules: {
+      ...react.configs.flat.recommended.rules,
+      'react/react-in-jsx-scope': 'off'
     },
-    plugins: {
-      '@typescript-eslint': tsPlugin
-    },
-    rules: {}
+    settings: {
+      react: { version: 'detect' }
+    }
   }
 ]
