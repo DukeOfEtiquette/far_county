@@ -2,8 +2,8 @@ import express from 'express';
 import dotenv from 'dotenv';
 import swaggerUi from 'swagger-ui-express';
 import YAML from 'yamljs';
-import itemsRouter from './routes/items.js';
-import { domainWhitelist } from './middleware/domainWhitelist.js';
+import itemsRouter from './routes/items';
+import { domainWhitelist } from './middleware/domainWhitelist';
 
 dotenv.config();
 export const app = express();
