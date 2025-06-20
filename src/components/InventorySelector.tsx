@@ -1,17 +1,34 @@
 import React, { useState } from 'react'
 import { COMBAT_TOOLS } from '../constants/combatTools'
+import { InventoryItem } from '../types'
 
-interface Props { items: string[]; onChange: (items: string[]) => void }
+interface Props { items: InventoryItem[]; onChange: (items: InventoryItem[]) => void }
 
 const InventorySelector: React.FC<Props> = ({ items, onChange }) => {
   const [mode, setMode] = useState<'combat' | 'sundry'>('combat')
   const [tool, setTool] = useState(COMBAT_TOOLS[0])
   const [text, setText] = useState('')
+
   const add = () => {
-    const item = mode === 'combat' ? tool : text.trim()
-    if (!item || items.length >= 10) return
-    onChange([...items, item])
-    setText('')
+    if (items.length >= 10) return
+    if (mode === 'combat') {
+      onChange([...items, tool])
+    } else {
+      const name = text.trim()
+      if (!name) return
+      onChange([...items, { name, low: false }])
+      setText('')
+    }
+  }
+
+  const remove = (idx: number) => onChange(items.filter((_, i) => i !== idx))
+
+  const toggleLow = (idx: number) => {
+    const item = items[idx]
+    if (typeof item === 'string') return
+    const updated = [...items]
+    updated[idx] = { ...item, low: !item.low }
+    onChange(updated)
   }
   return (
     <div className="space-y-2">
@@ -19,7 +36,37 @@ const InventorySelector: React.FC<Props> = ({ items, onChange }) => {
       {items.length > 0 && (
         <ul className="list-disc list-inside text-white">
           {items.map((it, i) => (
-            <li key={i}>{it} <button onClick={() => onChange(items.filter((_, idx) => idx !== i))} className="ml-1 text-red-500">x</button></li>
+            <li key={i}>
+              {typeof it === 'string' ? (
+                <>
+                  {it}
+                  {' '}
+                  <button
+                    onClick={() => remove(i)}
+                    className="ml-1 text-red-500"
+                  >
+                    x
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    onClick={() => toggleLow(i)}
+                    className="mr-1 px-1 rounded bg-slate-600 text-xs"
+                  >
+                    {it.low ? 'Low' : 'Full'}
+                  </button>
+                  {it.name}
+                  {' '}
+                  <button
+                    onClick={() => remove(i)}
+                    className="ml-1 text-red-500"
+                  >
+                    x
+                  </button>
+                </>
+              )}
+            </li>
           ))}
         </ul>
       )}
