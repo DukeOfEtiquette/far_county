@@ -33,12 +33,15 @@ const CharacterSheet: React.FC<Props> = ({ character, onUpdate }) => {
   return (
     <div className="space-y-4">
       <h2 className="text-2xl text-white font-bold">
-        {character.name} – Level {character.level} {character.class}
+        {character.name} – Level {character.level} {character.class.name}
       </h2>
       <p className="text-white">HP: {character.hp} | Dodge: {character.dodge} | Guard: {character.guard}</p>
       <div className="space-y-2">
         {character.skills.map(skill => (
-          <div key={skill.name} className="flex items-center justify-between bg-slate-700 p-2 rounded-lg">
+          <div
+            key={skill.name}
+            className="flex items-center justify-between bg-slate-700 p-2 rounded-lg"
+          >
             <span className="text-white w-32">{skill.name}</span>
             <span className="text-gold-400 w-12 text-center">{skill.rating}%</span>
             <button
@@ -55,6 +58,45 @@ const CharacterSheet: React.FC<Props> = ({ character, onUpdate }) => {
             >Improve</button>
           </div>
         ))}
+      </div>
+
+      <div>
+        <h3 className="text-lg text-white font-bold mt-4">Abilities</h3>
+        {character.abilities.length > 0 ? (
+          <ul className="list-disc list-inside text-white">
+            {character.abilities.map(a => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-white">None</p>
+        )}
+      </div>
+
+      <div>
+        <h3 className="text-lg text-white font-bold mt-4">Inventory</h3>
+        {character.inventory.length > 0 ? (
+          <ul className="list-disc list-inside text-white">
+            {character.inventory.map(i => (
+              <li key={i}>{i}</li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-white">None</p>
+        )}
+      </div>
+
+      <div>
+        <h3 className="text-lg text-white font-bold mt-4">Spells</h3>
+        {character.spells.length > 0 ? (
+          <ul className="list-disc list-inside text-white">
+            {character.spells.map(s => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-white">None</p>
+        )}
       </div>
     </div>
   )

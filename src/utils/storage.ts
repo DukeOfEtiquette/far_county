@@ -5,7 +5,21 @@ const KEY = 'farcounty-characters'
 export const loadCharacters = (): Character[] => {
   try {
     const raw = localStorage.getItem(KEY)
-    return raw ? (JSON.parse(raw) as Character[]) : []
+    if (!raw) return []
+    const parsed = JSON.parse(raw) as any[]
+    return parsed.map(c => {
+      const cls =
+        typeof c.class === 'string'
+          ? { name: c.class, skillBonuses: {}, abilities: [], inventory: [], spells: [] }
+          : c.class
+      return {
+        ...c,
+        class: cls,
+        abilities: c.abilities ?? [...(cls.abilities || [])],
+        inventory: c.inventory ?? [...(cls.inventory || [])],
+        spells: c.spells ?? [...(cls.spells || [])]
+      } as Character
+    })
   } catch {
     return []
   }
