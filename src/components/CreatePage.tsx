@@ -11,7 +11,6 @@ const CreatePage: React.FC<Props> = ({ onCreate }) => {
   const navigate = useNavigate()
 
   const handleCreate = (c: Character) => {
-    console.log('Created character', c)
     onCreate(c)
     navigate('/')
   }
