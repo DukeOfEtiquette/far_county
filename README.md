@@ -39,7 +39,7 @@ After the container starts, visit `http://localhost:4173` to view the app.
 
 ## Rules
 
-The `public/pdfs` directory holds several PDFs for Far County. A simple viewer page is available at `rules.html` which embeds each document for quick viewing.
+The `public/pdfs` directory holds several PDFs for Far County. A viewer page is available at `/rules` which embeds each document for quick viewing.
 
 ## Continuous Integration
 
