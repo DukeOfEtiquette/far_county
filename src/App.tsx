@@ -4,6 +4,7 @@ import CharacterSheet from './components/CharacterSheet'
 import CreateCharacter from './components/CreateCharacter'
 import { Character } from './types'
 import { loadCharacters, saveCharacters } from './utils/storage'
+import { APP_VERSION } from './constants/version'
 
 function App() {
   const [characters, setCharacters] = useState<Character[]>([])
@@ -36,6 +37,9 @@ function App() {
 
   return (
     <div className="min-h-screen p-4 bg-slate-800">
+      <header className="text-white font-bold text-2xl mb-4">
+        Far County Character Manager v{APP_VERSION}
+      </header>
       <div className="grid md:grid-cols-3 gap-4">
         <div className="md:col-span-1">
           <CreateCharacter onCreate={addCharacter} />
