@@ -7,6 +7,7 @@ import { generateCharacter } from '../utils/generateCharacter'
 import {
   loadCreateFormState,
   saveCreateFormState,
+  clearCreateFormState,
 } from '../utils/createFormStorage'
 import NameInput from './NameInput'
 import ClassPicker from './ClassPicker'
@@ -72,6 +73,7 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
     if (!char) return
 
     onCreate(char)
+    clearCreateFormState()
     setName('')
     setClsName(classes[0].name)
     setChosen({})
