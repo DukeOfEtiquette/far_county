@@ -45,3 +45,11 @@ The `public/pdfs` directory holds several PDFs for Far County. A simple viewer p
 
 All pull requests run the test suite via GitHub Actions. Tests must pass before changes can be merged.
 
+## Netlify Deployment
+
+Deployments are handled by Netlify. A GitHub Actions workflow builds and deploys
+the project whenever changes are pushed to the `master` branch. To enable
+deployment you must add the `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID` secrets to
+the repository. Netlify runs `npm run build` and serves the contents of the
+`dist` directory.
+
