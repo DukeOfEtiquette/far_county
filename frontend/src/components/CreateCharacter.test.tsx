@@ -38,3 +38,17 @@ test('form clears after create', () => {
   expect(onCreate).toHaveBeenCalled()
   expect(screen.getByPlaceholderText('Name')).toHaveValue('')
 })
+
+test('local storage cleared after create', () => {
+  const onCreate = jest.fn()
+  const { unmount } = render(<CreateCharacter onCreate={onCreate} />)
+  fireEvent.change(screen.getByPlaceholderText('Name'), {
+    target: { value: 'Hero' },
+  })
+  fireEvent.click(screen.getByText('Create'))
+  unmount()
+  expect(onCreate).toHaveBeenCalled()
+  expect(localStorage.getItem('farcounty-create-form')).toBe(
+    '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"inventory":[]}'
+  )
+})
