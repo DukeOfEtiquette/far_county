@@ -18,6 +18,14 @@ npm run dev
 
 The site will be available at `http://localhost:5173`.
 
+## Testing
+
+Run the Jest test suite with:
+
+```bash
+npm test
+```
+
 ## Docker Setup
 
 When running the project inside a Docker container you can use the provided

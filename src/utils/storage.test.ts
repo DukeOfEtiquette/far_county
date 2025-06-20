@@ -1,5 +1,4 @@
 import { loadCharacters } from './storage'
-import { describe, it, expect, beforeEach } from 'vitest'
 
 describe('storage utilities', () => {
   beforeEach(() => {
