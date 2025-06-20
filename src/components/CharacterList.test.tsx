@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react'
 import CharacterList from './CharacterList'
 import type { Character } from '../types'
-import { describe, it, expect, vi, afterEach } from 'vitest'
+
 
 afterEach(() => {
   cleanup()
@@ -38,7 +38,7 @@ const characters: Character[] = [
 
 describe('CharacterList', () => {
   it('renders characters and highlights active', () => {
-    const onSelect = vi.fn()
+    const onSelect = jest.fn()
     render(<CharacterList characters={characters} activeId="1" onSelect={onSelect} />)
 
     const first = screen.getByText('Hero (Lvl 1 Adventurer)')
@@ -49,7 +49,7 @@ describe('CharacterList', () => {
   })
 
   it('calls onSelect when clicked', () => {
-    const onSelect = vi.fn()
+    const onSelect = jest.fn()
     render(<CharacterList characters={characters} activeId={null} onSelect={onSelect} />)
     fireEvent.click(screen.getByText('Mage (Lvl 2 Mage)'))
     expect(onSelect).toHaveBeenCalledWith('2')
