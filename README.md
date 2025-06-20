@@ -17,3 +17,7 @@ npm run dev
 ```
 
 The site will be available at `http://localhost:5173`.
+
+## Reference PDFs
+
+The `public/pdfs` directory holds several PDFs for Far County. A simple viewer page is available at `pdfs.html` which embeds each document for quick viewing.
