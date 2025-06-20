@@ -4,6 +4,7 @@ import swaggerUi from 'swagger-ui-express';
 import YAML from 'yamljs';
 import itemsRouter from './routes/items';
 import { domainWhitelist } from './middleware/domainWhitelist';
+import { initDb } from './initDb';
 
 dotenv.config();
 export const app = express();
@@ -27,7 +28,11 @@ app.get('/health', (_req, res) => {
 app.use('/items', itemsRouter);
 
 if (process.env.NODE_ENV !== 'test') {
-  app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-  });
+  initDb()
+    .catch((err) => console.error('DB init failed', err))
+    .finally(() => {
+      app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+      });
+    });
 }
