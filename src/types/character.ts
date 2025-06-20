@@ -8,7 +8,7 @@ export interface Skill {
 export interface CharacterClass {
   name: string
   skillBonuses: Record<string, number>
-  abilities: string[]
+  abilities: Ability[]
   inventory: string[]
   spells: string[]
 }
@@ -19,10 +19,15 @@ export interface Character {
   class: CharacterClass
   level: number
   skills: Skill[]
-  abilities: string[]
+  abilities: Ability[]
   inventory: string[]
   spells: string[]
   hp: number
   dodge: number
   guard: number
+}
+
+export interface Ability {
+  name: string
+  description: string
 }
