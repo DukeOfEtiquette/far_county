@@ -38,8 +38,8 @@ describe('storage utilities', () => {
     expect(result[0].spells).toEqual([])
   })
 
-  it('returns empty array on malformed JSON', () => {
+  it('throws on malformed JSON', () => {
     localStorage.setItem('farcounty-characters', 'not json')
-    expect(loadCharacters()).toEqual([])
+    expect(() => loadCharacters()).toThrow()
   })
 })
