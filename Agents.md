@@ -28,3 +28,7 @@ The application version appears in several files:
 - `public/version.js`
 
 Always keep these version strings identical. Validate that the version displayed on the site matches the package version and README.
+
+## Validation
+
+Always work with a Test-driven development (TDD) cycle of Red-Green-Refactor. Always meet testing coverage requirements.
