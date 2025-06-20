@@ -3,9 +3,9 @@ import { Character } from '../types'
 const KEY = 'farcounty-characters'
 
 export const loadCharacters = (): Character[] => {
+  const raw = localStorage.getItem(KEY)
+  if (!raw) return []
   try {
-    const raw = localStorage.getItem(KEY)
-    if (!raw) return []
     const parsed = JSON.parse(raw) as unknown
     if (!Array.isArray(parsed)) return []
     return (parsed as Partial<Character>[]).map(c => {
@@ -21,8 +21,9 @@ export const loadCharacters = (): Character[] => {
         spells: c.spells ?? [...(cls.spells || [])]
       } as Character
     })
-  } catch {
-    return []
+  } catch (err) {
+    console.error('Failed to parse characters from localStorage:', err)
+    throw err
   }
 }
 
