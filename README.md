@@ -40,3 +40,8 @@ After the container starts, visit `http://localhost:4173` to view the app.
 ## Reference PDFs
 
 The `public/pdfs` directory holds several PDFs for Far County. A simple viewer page is available at `pdfs.html` which embeds each document for quick viewing.
+
+## Continuous Integration
+
+All pull requests run the test suite via GitHub Actions. Tests must pass before changes can be merged.
+
