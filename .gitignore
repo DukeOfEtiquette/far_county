@@ -34,6 +34,7 @@ dist-ssr
 # Build outputs
 build/
 dist/
+coverage/
 
 # Python
 __pycache__/

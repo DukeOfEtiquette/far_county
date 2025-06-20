@@ -17,14 +17,30 @@ const character: Character = {
   inventory: [],
   spells: [],
   lore: [],
-  hp: 10,
+  hp: 8,
+  wounds: 0,
+  damage: 0,
   dodge: 2,
   guard: 1
 }
 
-test('increments sessions count', () => {
+test('increments sessions count and hp', () => {
   const onUpdate = jest.fn()
   render(<CharacterSheet character={character} onUpdate={onUpdate} />)
   fireEvent.click(screen.getByText('+1'))
-  expect(onUpdate).toHaveBeenCalledWith({ ...character, sessions: 1 })
+  expect(onUpdate).toHaveBeenCalledWith({ ...character, sessions: 1, hp: 9 })
+})
+
+test('adds a wound', () => {
+  const onUpdate = jest.fn()
+  render(<CharacterSheet character={character} onUpdate={onUpdate} />)
+  fireEvent.click(screen.getByText('+1 Wound'))
+  expect(onUpdate).toHaveBeenCalledWith({ ...character, wounds: 1 })
+})
+
+test('adds damage', () => {
+  const onUpdate = jest.fn()
+  render(<CharacterSheet character={character} onUpdate={onUpdate} />)
+  fireEvent.click(screen.getByText('+1 Damage'))
+  expect(onUpdate).toHaveBeenCalledWith({ ...character, damage: 1 })
 })

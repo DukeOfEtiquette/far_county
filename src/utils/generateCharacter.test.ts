@@ -15,5 +15,8 @@ describe('generateCharacter', () => {
     const char = generateCharacter('Hero', classes[0].name, {}, lore);
     expect(char?.lore).toContain('secret past');
     expect(char?.sessions).toBe(0);
+    expect(char?.hp).toBe(8);
+    expect(char?.wounds).toBe(0);
+    expect(char?.damage).toBe(0);
   });
 });
