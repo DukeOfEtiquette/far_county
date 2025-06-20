@@ -19,6 +19,9 @@ A containerizable Node.js & TypeScript API server exposing a PostgreSQL database
 ## Configuration
 Create a `.env` file in project root:
 ```env
+POSTGRES_USER=user
+POSTGRES_PASSWORD=password
+POSTGRES_DB=mydb
 DATABASE_URL="postgresql://user:password@db:5432/mydb?schema=public"
 PORT=4000
 WHITELISTED_DOMAINS="example.com,api.myapp.com"
@@ -44,7 +47,7 @@ docker-compose up --build
 ```
 - **db**: PostgreSQL
 - **app**: API server on `$PORT`
-- **.env** is mounted into the `app` service
+- **env_file**: both services load variables from `.env`
 
 ## Documentation
 - Serve OpenAPI docs at `GET /docs`
@@ -66,6 +69,41 @@ yarn test
 yarn test:watch
 ```
 
+## Example API Usage
+Use `curl` to check the server and exercise the CRUD routes. When using the
+provided `docker-compose` setup, add the `Host` header because
+`WHITELISTED_DOMAINS` defaults to `example.com`.
+
+```bash
+# Health check
+curl -v http://localhost:4000/health -H "Host: example.com"
+
+# List all items
+curl -v http://localhost:4000/items -H "Host: example.com"
+
+# Create an item
+curl -v -X POST http://localhost:4000/items \
+  -H "Content-Type: application/json" \
+  -H "Host: example.com" \
+  -d '{"name": "Example Item"}'
+
+# Retrieve a single item by id
+curl -v http://localhost:4000/items/<id> -H "Host: example.com"
+
+# Update an item
+curl -v -X PUT http://localhost:4000/items/<id> \
+  -H "Content-Type: application/json" \
+  -H "Host: example.com" \
+  -d '{"name": "Updated Name"}'
+
+# Delete an item
+curl -v -X DELETE http://localhost:4000/items/<id> -H "Host: example.com"
+```
+
+If running via `docker-compose`, the default `WHITELISTED_DOMAINS` is
+`example.com`. Include `-H "Host: example.com"` in the commands above or add
+`localhost` to the whitelist.
+
 ## Whitelist Middleware
 Requests are allowed only if `req.hostname` matches one of the `WHITELISTED_DOMAINS`. Implement in `src/middleware/domainWhitelist.ts`.
 
@@ -77,5 +115,3 @@ Requests are allowed only if `req.hostname` matches one of the `WHITELISTED_DOMA
 ## Deployment on Render
 
 This project is deployed on [Render](https://render.com). Render is configured to automatically build and deploy the Docker containers whenever new commits are pushed to the `master` branch. Ensure your Dockerfile and environment variables (`DATABASE_URL`, `PORT`, `WHITELISTED_DOMAINS`) are up to date in the repository for seamless deployments.
-
-```
