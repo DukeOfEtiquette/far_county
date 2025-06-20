@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import type { Character } from '../types'
 
 interface Props {
@@ -9,6 +9,20 @@ interface Props {
 const roll = (s: number) => Math.floor(Math.random() * s) + 1
 
 const SkillList: React.FC<Props> = ({ character, onUpdate }) => {
+  const [editing, setEditing] = useState<{ name: string; value: string } | null>(
+    null
+  )
+
+  const saveRating = (name: string, original: number) => {
+    if (!editing) return
+    const trimmed = editing.value.trim()
+    const rating = trimmed === '' ? original : parseInt(trimmed, 10)
+    const skills = character.skills.map(s =>
+      s.name === name ? { ...s, rating } : s
+    )
+    onUpdate({ ...character, skills })
+    setEditing(null)
+  }
   const updateSkill = (name: string, field: 'success' | 'failure') => {
     const skills = character.skills.map(s =>
       s.name === name ? { ...s, [field]: true } : s
@@ -32,12 +46,58 @@ const SkillList: React.FC<Props> = ({ character, onUpdate }) => {
   return (
     <div className="space-y-2">
       {character.skills.map(skill => (
-        <div key={skill.name} className="flex items-center justify-between bg-slate-700 p-2 rounded-lg">
+        <div
+          key={skill.name}
+          className="flex items-center justify-between bg-slate-700 p-2 rounded-lg"
+        >
           <span className="text-white w-32">{skill.name}</span>
-          <span className="text-gold-400 w-12 text-center">{skill.rating}%</span>
-          <button onClick={() => updateSkill(skill.name, 'success')} className={`px-2 py-1 rounded ${skill.success ? 'bg-green-600' : 'bg-slate-600'}`}>S</button>
-          <button onClick={() => updateSkill(skill.name, 'failure')} className={`px-2 py-1 rounded ${skill.failure ? 'bg-red-600' : 'bg-slate-600'}`}>F</button>
-          <button onClick={() => improveSkill(skill.name)} className="px-2 py-1 bg-slate-500 rounded">Improve</button>
+          {editing && editing.name === skill.name ? (
+            <input
+              className="w-12 text-center rounded"
+              value={editing.value}
+              autoFocus
+              onChange={e =>
+                setEditing({ name: skill.name, value: e.target.value })
+              }
+              onKeyDown={e => {
+                if (e.key === 'Enter') {
+                  ;(e.target as HTMLInputElement).blur()
+                }
+              }}
+              onBlur={() => saveRating(skill.name, skill.rating)}
+            />
+          ) : (
+            <span
+              className="text-gold-400 w-12 text-center cursor-pointer"
+              onClick={() =>
+                setEditing({ name: skill.name, value: String(skill.rating) })
+              }
+            >
+              {skill.rating}%
+            </span>
+          )}
+          <button
+            onClick={() => updateSkill(skill.name, 'success')}
+            className={`px-2 py-1 rounded ${
+              skill.success ? 'bg-green-600' : 'bg-slate-600'
+            }`}
+          >
+            S
+          </button>
+          <button
+            onClick={() => updateSkill(skill.name, 'failure')}
+            className={`px-2 py-1 rounded ${
+              skill.failure ? 'bg-red-600' : 'bg-slate-600'
+            }`}
+          >
+            F
+          </button>
+          <button
+            onClick={() => improveSkill(skill.name)}
+            className="px-2 py-1 bg-slate-500 rounded"
+          >
+            Improve
+          </button>
         </div>
       ))}
     </div>
