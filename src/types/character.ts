@@ -19,6 +19,8 @@ export interface Character {
   name: string
   class: CharacterClass
   level: number
+  /** number of sessions played with this character */
+  sessions: number
   skills: Skill[]
   abilities: Ability[]
   inventory: string[]

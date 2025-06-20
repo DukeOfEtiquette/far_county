@@ -18,7 +18,7 @@ const CharacterList: React.FC<Props> = ({ characters, activeId, onSelect, onDele
             activeId === c.id ? 'bg-gold-500 text-slate-900' : 'bg-slate-700 text-white'
           }`}
         >
-          {c.name} (Lvl {c.level} {c.class.name})
+          {c.name} (Lvl {c.level} {c.class.name} – Sessions {c.sessions})
         </button>
         <button
           onClick={() => onDelete(c.id)}

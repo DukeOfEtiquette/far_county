@@ -13,6 +13,7 @@ const characters: Character[] = [
     name: 'Hero',
     class: { name: 'Adventurer', skillBonuses: {}, abilities: [], inventory: [], spells: [], lore: [] },
     level: 1,
+    sessions: 0,
     skills: [],
     abilities: [],
     inventory: [],
@@ -27,6 +28,7 @@ const characters: Character[] = [
     name: 'Mage',
     class: { name: 'Mage', skillBonuses: {}, abilities: [], inventory: [], spells: [], lore: [] },
     level: 2,
+    sessions: 0,
     skills: [],
     abilities: [],
     inventory: [],
@@ -50,8 +52,8 @@ describe('CharacterList', () => {
       />
     )
 
-    const first = screen.getByText('Hero (Lvl 1 Adventurer)')
-    const second = screen.getByText('Mage (Lvl 2 Mage)')
+    const first = screen.getByText('Hero (Lvl 1 Adventurer – Sessions 0)')
+    const second = screen.getByText('Mage (Lvl 2 Mage – Sessions 0)')
 
     expect(first.className).toContain('bg-gold-500')
     expect(second.className).toContain('bg-slate-700')
@@ -67,7 +69,7 @@ describe('CharacterList', () => {
         onDelete={() => {}}
       />
     )
-    fireEvent.click(screen.getByText('Mage (Lvl 2 Mage)'))
+    fireEvent.click(screen.getByText('Mage (Lvl 2 Mage – Sessions 0)'))
     expect(onSelect).toHaveBeenCalledWith('2')
   })
 
