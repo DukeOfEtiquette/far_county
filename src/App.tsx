@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import CharactersPage from './components/CharactersPage'
 import CreatePage from './components/CreatePage'
 import Navbar from './components/Navbar'
+import RulesPage from './components/RulesPage'
 import { Character } from './types'
 import { loadCharacters, saveCharacters } from './utils/storage'
 import { APP_VERSION } from './constants/version'
@@ -57,6 +58,7 @@ function App() {
             path="/create"
             element={<CreatePage onCreate={addCharacter} />}
           />
+          <Route path="/rules" element={<RulesPage />} />
         </Routes>
       </div>
     </BrowserRouter>
