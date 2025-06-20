@@ -35,6 +35,14 @@ function App() {
     setCharacters(prev => prev.map(ch => ch.id === c.id ? c : ch))
   }
 
+  const deleteCharacter = (id: string) => {
+    setCharacters(prev => {
+      const filtered = prev.filter(c => c.id !== id)
+      if (activeId === id) setActiveId(filtered[0]?.id ?? null)
+      return filtered
+    })
+  }
+
   return (
     <BrowserRouter>
       <div className="min-h-screen p-4 bg-slate-800">
@@ -51,6 +59,7 @@ function App() {
                 activeId={activeId}
                 onSelect={setActiveId}
                 onUpdate={updateCharacter}
+                onDelete={deleteCharacter}
               />
             }
           />
