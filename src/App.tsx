@@ -8,16 +8,20 @@ import { loadCharacters, saveCharacters } from './utils/storage'
 function App() {
   const [characters, setCharacters] = useState<Character[]>([])
   const [activeId, setActiveId] = useState<string | null>(null)
+  const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
     const chars = loadCharacters()
     setCharacters(chars)
     if (chars.length > 0) setActiveId(chars[0].id)
+    setLoaded(true)
   }, [])
 
   useEffect(() => {
-    saveCharacters(characters)
-  }, [characters])
+    if (loaded) {
+      saveCharacters(characters)
+    }
+  }, [characters, loaded])
 
   const addCharacter = (c: Character) => {
     setCharacters(prev => [...prev, c])
