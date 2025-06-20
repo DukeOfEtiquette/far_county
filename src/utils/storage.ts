@@ -1,4 +1,5 @@
 import { Character } from '../types'
+import { SKILLS } from '../constants/skills'
 
 const KEY = 'farcounty-characters'
 
@@ -19,6 +20,10 @@ export const loadCharacters = (): Character[] => {
         sessions: typeof c.sessions === 'number' ? c.sessions : 0,
         wounds: typeof c.wounds === 'number' ? c.wounds : 0,
         damage: typeof c.damage === 'number' ? c.damage : 0,
+        skills: (c.skills || []).map(s => ({
+          ...s,
+          type: s.type ?? SKILLS.find(d => d.name === s.name)?.type ?? 'Saves'
+        })),
         abilities: c.abilities ?? [...(cls.abilities || [])],
         inventory: c.inventory ?? [...(cls.inventory || [])],
         spells: c.spells ?? [...(cls.spells || [])],

@@ -1,5 +1,8 @@
+import type { SkillType } from '../constants/skills'
+
 export interface Skill {
   name: string
+  type: SkillType
   rating: number
   success: boolean
   failure: boolean
