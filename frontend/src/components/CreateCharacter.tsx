@@ -1,9 +1,15 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Character, InventoryItem } from '../types'
 import { baseSkills, classes } from '../constants/defaultData'
 import { COMBAT_TOOLS } from '../constants/combatTools'
 import { RANDOM_NAMES, SUNDRY_OPTIONS } from '../constants/randomData'
 import { generateCharacter } from '../utils/generateCharacter'
+import {
+  loadCreateForm,
+  saveCreateForm,
+  defaultCreateFormState,
+  CreateFormState
+} from '../utils/createFormStorage'
 import NameInput from './NameInput'
 import ClassPicker from './ClassPicker'
 import SkillSelector from './SkillSelector'
@@ -14,12 +20,17 @@ interface Props {
 }
 
 const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
-  const [name, setName] = useState('')
-  const [clsName, setClsName] = useState(classes[0].name)
-  const [chosen, setChosen] = useState<Record<string, number>>({})
-  const [loreInput, setLoreInput] = useState('')
-  const [lore, setLore] = useState<string[]>([])
-  const [inventory, setInventory] = useState<InventoryItem[]>([])
+  const initial: CreateFormState = loadCreateForm(classes)
+  const [name, setName] = useState(initial.name)
+  const [clsName, setClsName] = useState(initial.clsName)
+  const [chosen, setChosen] = useState<Record<string, number>>(initial.chosen)
+  const [loreInput, setLoreInput] = useState(initial.loreInput)
+  const [lore, setLore] = useState<string[]>(initial.lore)
+  const [inventory, setInventory] = useState<InventoryItem[]>(initial.inventory)
+
+  useEffect(() => {
+    saveCreateForm({ name, clsName, chosen, loreInput, lore, inventory })
+  }, [name, clsName, chosen, loreInput, lore, inventory])
 
   const shuffle = <T,>(arr: T[]): T[] =>
     [...arr].sort(() => Math.random() - 0.5)
@@ -60,6 +71,14 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
     setChosen({})
     setLore([])
     setInventory([])
+    saveCreateForm({
+      name: '',
+      clsName,
+      chosen: {},
+      loreInput: '',
+      lore: [],
+      inventory: []
+    })
   }
 
   return (
