@@ -5,20 +5,28 @@ interface Props {
   characters: Character[]
   activeId: string | null
   onSelect: (id: string) => void
+  onDelete: (id: string) => void
 }
 
-const CharacterList: React.FC<Props> = ({ characters, activeId, onSelect }) => (
+const CharacterList: React.FC<Props> = ({ characters, activeId, onSelect, onDelete }) => (
   <div className="space-y-2">
     {characters.map(c => (
-      <button
-        key={c.id}
-        onClick={() => onSelect(c.id)}
-        className={`block w-full text-left p-2 rounded-lg ${
-          activeId === c.id ? 'bg-gold-500 text-slate-900' : 'bg-slate-700 text-white'
-        }`}
-      >
-        {c.name} (Lvl {c.level} {c.class.name})
-      </button>
+      <div key={c.id} className="flex">
+        <button
+          onClick={() => onSelect(c.id)}
+          className={`flex-1 text-left p-2 rounded-l-lg ${
+            activeId === c.id ? 'bg-gold-500 text-slate-900' : 'bg-slate-700 text-white'
+          }`}
+        >
+          {c.name} (Lvl {c.level} {c.class.name})
+        </button>
+        <button
+          onClick={() => onDelete(c.id)}
+          className="px-2 bg-red-600 text-white rounded-r-lg"
+        >
+          Delete
+        </button>
+      </div>
     ))}
   </div>
 )

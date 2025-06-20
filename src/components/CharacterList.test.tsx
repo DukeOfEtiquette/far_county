@@ -41,7 +41,14 @@ const characters: Character[] = [
 describe('CharacterList', () => {
   it('renders characters and highlights active', () => {
     const onSelect = jest.fn()
-    render(<CharacterList characters={characters} activeId="1" onSelect={onSelect} />)
+    render(
+      <CharacterList
+        characters={characters}
+        activeId="1"
+        onSelect={onSelect}
+        onDelete={() => {}}
+      />
+    )
 
     const first = screen.getByText('Hero (Lvl 1 Adventurer)')
     const second = screen.getByText('Mage (Lvl 2 Mage)')
@@ -52,8 +59,29 @@ describe('CharacterList', () => {
 
   it('calls onSelect when clicked', () => {
     const onSelect = jest.fn()
-    render(<CharacterList characters={characters} activeId={null} onSelect={onSelect} />)
+    render(
+      <CharacterList
+        characters={characters}
+        activeId={null}
+        onSelect={onSelect}
+        onDelete={() => {}}
+      />
+    )
     fireEvent.click(screen.getByText('Mage (Lvl 2 Mage)'))
     expect(onSelect).toHaveBeenCalledWith('2')
+  })
+
+  it('calls onDelete when Delete clicked', () => {
+    const onDelete = jest.fn()
+    render(
+      <CharacterList
+        characters={characters}
+        activeId={null}
+        onSelect={() => {}}
+        onDelete={onDelete}
+      />
+    )
+    fireEvent.click(screen.getAllByText('Delete')[0])
+    expect(onDelete).toHaveBeenCalledWith('1')
   })
 })

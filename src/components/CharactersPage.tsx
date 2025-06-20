@@ -8,16 +8,22 @@ interface Props {
   activeId: string | null
   onSelect: (id: string) => void
   onUpdate: (c: Character) => void
+  onDelete: (id: string) => void
 }
 
-const CharactersPage: React.FC<Props> = ({ characters, activeId, onSelect, onUpdate }) => {
+const CharactersPage: React.FC<Props> = ({ characters, activeId, onSelect, onUpdate, onDelete }) => {
   const active = characters.find(c => c.id === activeId) || null
 
   return (
     <div className="grid md:grid-cols-3 gap-4">
       <div className="md:col-span-1 space-y-4">
         <h2 className="text-xl text-white font-bold">Characters</h2>
-        <CharacterList characters={characters} activeId={activeId} onSelect={onSelect} />
+        <CharacterList
+          characters={characters}
+          activeId={activeId}
+          onSelect={onSelect}
+          onDelete={onDelete}
+        />
       </div>
       <div className="md:col-span-2">
         {active ? (
