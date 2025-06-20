@@ -11,6 +11,7 @@ export interface CharacterClass {
   abilities: Ability[]
   inventory: string[]
   spells: string[]
+  lore: string[]
 }
 
 export interface Character {
@@ -22,6 +23,7 @@ export interface Character {
   abilities: Ability[]
   inventory: string[]
   spells: string[]
+  lore: string[]
   hp: number
   dodge: number
   guard: number

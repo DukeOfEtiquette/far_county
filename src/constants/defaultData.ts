@@ -23,8 +23,23 @@ export const classes: CharacterClass[] = [
       }
     ],
     inventory: [],
-    spells: []
+    spells: [],
+    lore: []
   },
-  { name: 'Mage', skillBonuses: {}, abilities: [], inventory: [], spells: [] },
-  { name: 'Rogue', skillBonuses: {}, abilities: [], inventory: [], spells: [] }
+  {
+    name: 'Mage',
+    skillBonuses: {},
+    abilities: [],
+    inventory: [],
+    spells: [],
+    lore: []
+  },
+  {
+    name: 'Rogue',
+    skillBonuses: {},
+    abilities: [],
+    inventory: [],
+    spells: [],
+    lore: []
+  }
 ]
