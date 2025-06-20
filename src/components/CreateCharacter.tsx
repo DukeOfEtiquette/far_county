@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import { Character, InventoryItem } from '../types'
 import { baseSkills, classes } from '../constants/defaultData'
+import { COMBAT_TOOLS } from '../constants/combatTools'
+import { RANDOM_NAMES, SUNDRY_OPTIONS } from '../constants/randomData'
 import { generateCharacter } from '../utils/generateCharacter'
 import NameInput from './NameInput'
 import ClassPicker from './ClassPicker'
@@ -18,6 +20,27 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
   const [loreInput, setLoreInput] = useState('')
   const [lore, setLore] = useState<string[]>([])
   const [inventory, setInventory] = useState<InventoryItem[]>([])
+
+  const shuffle = <T,>(arr: T[]): T[] =>
+    [...arr].sort(() => Math.random() - 0.5)
+
+  const randomize = () => {
+    setName(
+      RANDOM_NAMES[Math.floor(Math.random() * RANDOM_NAMES.length)]
+    )
+    const skills = shuffle(baseSkills)
+    const picks: Record<string, number> = {}
+    skills.slice(0, 2).forEach(s => (picks[s] = 60))
+    skills.slice(2, 4).forEach(s => (picks[s] = 50))
+    skills.slice(4, 6).forEach(s => (picks[s] = 40))
+    setChosen(picks)
+    const tool = COMBAT_TOOLS[Math.floor(Math.random() * COMBAT_TOOLS.length)]
+    const count = Math.floor(Math.random() * 6)
+    const sundries = shuffle(SUNDRY_OPTIONS)
+      .slice(0, count)
+      .map(name => ({ name, low: false }))
+    setInventory([tool, ...sundries])
+  }
 
   const toggle = (skill: string, val: number) =>
     setChosen(p => ({ ...p, [skill]: p[skill] === val ? 20 : val }))
@@ -71,7 +94,20 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
           </ul>
         )}
       </div>
-      <button onClick={handleCreate} className="px-4 py-2 bg-gold-500 rounded text-slate-900 font-bold">Create</button>
+      <div className="flex space-x-2">
+        <button
+          onClick={randomize}
+          className="px-4 py-2 bg-slate-600 rounded text-white"
+        >
+          Random
+        </button>
+        <button
+          onClick={handleCreate}
+          className="px-4 py-2 bg-gold-500 rounded text-slate-900 font-bold"
+        >
+          Create
+        </button>
+      </div>
     </div>
   )
 }
