@@ -44,3 +44,35 @@ test('adds damage', () => {
   fireEvent.click(screen.getByText('+1 Damage'))
   expect(onUpdate).toHaveBeenCalledWith({ ...character, damage: 1 })
 })
+
+test('adds inventory item', () => {
+  const onUpdate = jest.fn()
+  render(<CharacterSheet character={character} onUpdate={onUpdate} />)
+  fireEvent.click(screen.getByText('Add'))
+  expect(onUpdate).toHaveBeenCalledWith({
+    ...character,
+    inventory: ['Hand Weapon'],
+  })
+})
+
+test('removes inventory item', () => {
+  const char: Character = { ...character, inventory: ['Bow'] }
+  const onUpdate = jest.fn()
+  render(<CharacterSheet character={char} onUpdate={onUpdate} />)
+  fireEvent.click(screen.getByText('x'))
+  expect(onUpdate).toHaveBeenCalledWith({ ...char, inventory: [] })
+})
+
+test('toggles low status for item', () => {
+  const char: Character = {
+    ...character,
+    inventory: [{ name: 'Torch', low: false }],
+  }
+  const onUpdate = jest.fn()
+  render(<CharacterSheet character={char} onUpdate={onUpdate} />)
+  fireEvent.click(screen.getByText('Full'))
+  expect(onUpdate).toHaveBeenCalledWith({
+    ...char,
+    inventory: [{ name: 'Torch', low: true }],
+  })
+})

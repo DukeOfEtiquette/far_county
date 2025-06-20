@@ -2,7 +2,7 @@ import React from 'react'
 import { Character } from '../types'
 import SkillList from './SkillList'
 import AbilityList from './AbilityList'
-import InventoryList from './InventoryList'
+import InventorySelector from './InventorySelector'
 import SpellList from './SpellList'
 import LoreList from './LoreList'
 
@@ -55,7 +55,10 @@ const CharacterSheet: React.FC<Props> = ({ character, onUpdate }) => {
       </div>
       <SkillList character={character} onUpdate={onUpdate} />
       <AbilityList abilities={character.abilities} />
-      <InventoryList items={character.inventory} />
+      <InventorySelector
+        items={character.inventory}
+        onChange={inv => onUpdate({ ...character, inventory: inv })}
+      />
       <SpellList spells={character.spells} />
       <LoreList lore={character.lore} />
     </div>
