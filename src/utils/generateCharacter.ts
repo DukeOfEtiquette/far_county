@@ -30,6 +30,7 @@ export const generateCharacter = (
     name,
     class: cls,
     level: 1,
+    sessions: 0,
     skills,
     abilities: cls.abilities.map(a => ({ ...a })),
     inventory: [...cls.inventory],
