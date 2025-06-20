@@ -18,6 +18,16 @@ npm run dev
 
 The site will be available at `http://localhost:5173`.
 
+## Docker Setup
+
+When running the project inside a Docker container you can use the provided
+`setup.sh` script. The script installs Node.js when needed, installs all npm
+dependencies, runs the test suite, and builds the production bundle.
+
+```bash
+./setup.sh
+```
+
 ## Reference PDFs
 
 The `public/pdfs` directory holds several PDFs for Far County. A simple viewer page is available at `pdfs.html` which embeds each document for quick viewing.
