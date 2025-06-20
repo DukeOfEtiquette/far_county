@@ -30,7 +30,7 @@ export const generateCharacter = (
     class: cls,
     level: 1,
     skills,
-    abilities: [...cls.abilities],
+    abilities: cls.abilities.map(a => ({ ...a })),
     inventory: [...cls.inventory],
     spells: [...cls.spells],
     hp: 8 + Math.floor(grit / 10),

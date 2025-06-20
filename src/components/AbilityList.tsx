@@ -1,7 +1,8 @@
 import React from 'react'
+import type { Ability } from '../types'
 
 interface Props {
-  abilities: string[]
+  abilities: Ability[]
 }
 
 const AbilityList: React.FC<Props> = ({ abilities }) => (
@@ -10,7 +11,9 @@ const AbilityList: React.FC<Props> = ({ abilities }) => (
     {abilities.length > 0 ? (
       <ul className="list-disc list-inside text-white">
         {abilities.map(a => (
-          <li key={a}>{a}</li>
+          <li key={a.name} className="mb-1">
+            <span className="font-semibold">{a.name}</span>: {a.description}
+          </li>
         ))}
       </ul>
     ) : (
