@@ -1,0 +1,33 @@
+import React from 'react'
+import CharacterList from './CharacterList'
+import CharacterSheet from './CharacterSheet'
+import { Character } from '../types'
+
+interface Props {
+  characters: Character[]
+  activeId: string | null
+  onSelect: (id: string) => void
+  onUpdate: (c: Character) => void
+}
+
+const CharactersPage: React.FC<Props> = ({ characters, activeId, onSelect, onUpdate }) => {
+  const active = characters.find(c => c.id === activeId) || null
+
+  return (
+    <div className="grid md:grid-cols-3 gap-4">
+      <div className="md:col-span-1 space-y-4">
+        <h2 className="text-xl text-white font-bold">Characters</h2>
+        <CharacterList characters={characters} activeId={activeId} onSelect={onSelect} />
+      </div>
+      <div className="md:col-span-2">
+        {active ? (
+          <CharacterSheet character={active} onUpdate={onUpdate} />
+        ) : (
+          <p className="text-white">No character selected.</p>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export default CharactersPage
