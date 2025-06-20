@@ -1,7 +1,10 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react'
 import CreateCharacter from './CreateCharacter'
 
-afterEach(() => cleanup())
+afterEach(() => {
+  cleanup()
+  localStorage.clear()
+})
 
 test('random button generates a character', () => {
   const onCreate = jest.fn()
@@ -13,4 +16,25 @@ test('random button generates a character', () => {
   expect(char.name).not.toBe('')
   expect(char.inventory.length).toBeGreaterThanOrEqual(1)
   expect(char.inventory.length).toBeLessThanOrEqual(6)
+})
+
+test('form state persists between mounts', () => {
+  const { unmount } = render(<CreateCharacter onCreate={() => {}} />)
+  fireEvent.change(screen.getByPlaceholderText('Name'), {
+    target: { value: 'Persist' },
+  })
+  unmount()
+  render(<CreateCharacter onCreate={() => {}} />)
+  expect(screen.getByPlaceholderText('Name')).toHaveValue('Persist')
+})
+
+test('form clears after create', () => {
+  const onCreate = jest.fn()
+  render(<CreateCharacter onCreate={onCreate} />)
+  fireEvent.change(screen.getByPlaceholderText('Name'), {
+    target: { value: 'Hero' },
+  })
+  fireEvent.click(screen.getByText('Create'))
+  expect(onCreate).toHaveBeenCalled()
+  expect(screen.getByPlaceholderText('Name')).toHaveValue('')
 })
