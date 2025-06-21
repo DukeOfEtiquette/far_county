@@ -106,7 +106,7 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
           />
           <button
             onClick={addLore}
-            className="px-3 py-2 bg-slate-600 rounded text-white"
+            className="px-3 py-2 bg-county-700 hover:bg-county-600 rounded text-white transition-colors"
           >
             Add
           </button>
@@ -122,7 +122,7 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
       <div className="flex space-x-2">
         <button
           onClick={randomize}
-          className="px-4 py-2 bg-slate-600 rounded text-white"
+          className="px-4 py-2 bg-county-700 hover:bg-county-600 rounded text-white transition-colors"
         >
           Random
         </button>

@@ -39,16 +39,16 @@ const CharacterSheet: React.FC<Props> = ({ character, onUpdate }) => {
         HP: {character.hp - character.wounds - character.damage}/{character.hp} | Wounds: {character.wounds} | Damage: {character.damage} | Dodge: {character.dodge} | Guard: {character.guard}
       </p>
       <div className="flex items-center space-x-2">
-        <button onClick={healWound} className="px-2 py-1 bg-slate-600 rounded text-white">-1 Wound</button>
-        <button onClick={addWound} className="px-2 py-1 bg-slate-600 rounded text-white">+1 Wound</button>
-        <button onClick={healDamage} className="px-2 py-1 bg-slate-600 rounded text-white">-1 Damage</button>
-        <button onClick={addDamage} className="px-2 py-1 bg-slate-600 rounded text-white">+1 Damage</button>
+        <button onClick={healWound} className="px-2 py-1 bg-county-700 hover:bg-county-600 rounded text-white transition-colors">-1 Wound</button>
+        <button onClick={addWound} className="px-2 py-1 bg-county-700 hover:bg-county-600 rounded text-white transition-colors">+1 Wound</button>
+        <button onClick={healDamage} className="px-2 py-1 bg-county-700 hover:bg-county-600 rounded text-white transition-colors">-1 Damage</button>
+        <button onClick={addDamage} className="px-2 py-1 bg-county-700 hover:bg-county-600 rounded text-white transition-colors">+1 Damage</button>
       </div>
       <div className="flex items-center space-x-2">
         <span className="text-white">Sessions: {character.sessions}</span>
         <button
           onClick={increment}
-          className="px-2 py-1 bg-slate-600 rounded text-white"
+          className="px-2 py-1 bg-county-700 hover:bg-county-600 rounded text-white transition-colors"
         >
           +1
         </button>
