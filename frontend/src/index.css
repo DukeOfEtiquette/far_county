@@ -32,6 +32,12 @@ html.weird body {
   color: #fef9c3;
 }
 
+html.frontier body {
+  /* Inspired by the golden tones of the favicon */
+  background: linear-gradient(135deg, #c08c3e 0%, #9a3412 50%, #1c1917 100%);
+  color: #fffbeb;
+}
+
 .section-padding {
   padding: 4rem 1.5rem;
 }
