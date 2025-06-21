@@ -35,6 +35,8 @@ yarn install
 # Generate Prisma client & run migrations
 npx prisma generate
 npx prisma migrate dev --name init
+# Populate the database with seed data
+npx prisma db seed
 
 # Start dev server
 yarn dev
