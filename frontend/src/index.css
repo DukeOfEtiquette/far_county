@@ -32,6 +32,12 @@ html.weird body {
   color: #fef9c3;
 }
 
+html.frontier body {
+  /* Warm desert sunset with rugged shadows */
+  background: linear-gradient(135deg, #713f12 0%, #854d0e 50%, #451a03 100%);
+  color: #fff7ed;
+}
+
 .section-padding {
   padding: 4rem 1.5rem;
 }
