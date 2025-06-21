@@ -21,6 +21,7 @@ export default {
           900: '#831843',
         },
         gold: {
+          DEFAULT: '#b8860b',
           50: '#ecfeff',
           100: '#cffafe',
           200: '#a5f3fc',
@@ -31,7 +32,18 @@ export default {
           700: '#0e7490',
           800: '#155e75',
           900: '#164e63',
-        }
+        },
+        bronze: '#5c4328',
+        ember: '#c04000',
+        charred: '#1e1409',
+        amberlite: '#f5deb3'
+      },
+      fontFamily: {
+        serif: ['"Spectral SC"', 'serif'],
+        display: ['"Cinzel Decorative"', 'cursive'],
+      },
+      boxShadow: {
+        occult: '0 0 10px #c04000',
       },
       animation: {
         'pulse-glow': 'pulse-glow 2s ease-in-out infinite alternate',
