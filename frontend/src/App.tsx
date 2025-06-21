@@ -7,7 +7,7 @@ import RulesPage from './components/RulesPage'
 import ClassesPage from './components/ClassesPage'
 import { Character } from './types'
 import { loadCharacters, saveCharacters } from './utils/storage'
-import { APP_VERSION } from './constants/version'
+import Header from './components/Header'
 import useTheme from './hooks/useTheme'
 
 function App() {
@@ -48,16 +48,8 @@ function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen p-4 bg-charred text-amberlite">
-        <header
-          onClick={cycle}
-          className="flex items-center mb-4 cursor-pointer bg-charred text-gold border-2 border-bronze p-2 rounded-md shadow-occult"
-        >
-          <img src="/logo.png" alt="Far County Logo" className="h-8 w-8 mr-2" />
-          <h1 className="font-display text-2xl tracking-widest">
-            Far County Character Manager v{APP_VERSION}
-          </h1>
-        </header>
+      <div className="min-h-screen p-4">
+        <Header onClick={cycle} />
         <Navbar />
         <Routes>
           <Route
