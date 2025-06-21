@@ -1,0 +1,24 @@
+import express from 'express';
+import request from 'supertest';
+import { domainWhitelist } from './domainWhitelist';
+
+describe('domainWhitelist middleware', () => {
+  const createApp = () => {
+    const app = express();
+    app.use(domainWhitelist(['allowed.com']));
+    app.get('/', (_req, res) => res.send('ok'));
+    return app;
+  };
+
+  it('allows whitelisted host', async () => {
+    const app = createApp();
+    const res = await request(app).get('/').set('Host', 'allowed.com');
+    expect(res.status).toBe(200);
+  });
+
+  it('rejects non-whitelisted host', async () => {
+    const app = createApp();
+    const res = await request(app).get('/').set('Host', 'bad.com');
+    expect(res.status).toBe(403);
+  });
+});
