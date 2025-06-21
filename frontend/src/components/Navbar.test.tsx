@@ -14,6 +14,7 @@ describe('Navbar', () => {
     )
     expect(screen.getByText('Characters')).toBeInTheDocument()
     expect(screen.getByText('Create')).toBeInTheDocument()
+    expect(screen.getByText('Classes')).toBeInTheDocument()
     expect(screen.getByText('Rules')).toBeInTheDocument()
   })
 
@@ -25,6 +26,7 @@ describe('Navbar', () => {
     )
     expect(screen.getByText('Characters').className).toContain('text-gold-500')
     expect(screen.getByText('Create').className).toContain('text-white')
+    expect(screen.getByText('Classes').className).toContain('text-white')
   })
 
   it('highlights Create on /create', () => {
@@ -35,5 +37,6 @@ describe('Navbar', () => {
     )
     expect(screen.getByText('Create').className).toContain('text-gold-500')
     expect(screen.getByText('Characters').className).toContain('text-white')
+    expect(screen.getByText('Classes').className).toContain('text-white')
   })
 })
