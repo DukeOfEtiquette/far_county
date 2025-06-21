@@ -48,7 +48,7 @@ test('adds damage', () => {
 test('adds inventory item', () => {
   const onUpdate = jest.fn()
   render(<CharacterSheet character={character} onUpdate={onUpdate} />)
-  fireEvent.click(screen.getByText('Add'))
+  fireEvent.click(screen.getAllByText('Add')[0])
   expect(onUpdate).toHaveBeenCalledWith({
     ...character,
     inventory: ['Hand Weapon'],
@@ -74,5 +74,15 @@ test('toggles low status for item', () => {
   expect(onUpdate).toHaveBeenCalledWith({
     ...char,
     inventory: [{ name: 'Torch', low: true }],
+  })
+})
+
+test('adds a spell', () => {
+  const onUpdate = jest.fn()
+  render(<CharacterSheet character={character} onUpdate={onUpdate} />)
+  fireEvent.click(screen.getAllByText('Add')[1])
+  expect(onUpdate).toHaveBeenCalledWith({
+    ...character,
+    spells: [expect.objectContaining({ name: 'Acid Spray' })],
   })
 })

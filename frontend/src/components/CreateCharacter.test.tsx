@@ -49,6 +49,6 @@ test('local storage cleared after create', () => {
   unmount()
   expect(onCreate).toHaveBeenCalled()
   expect(localStorage.getItem('farcounty-create-form')).toBe(
-    '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"inventory":[]}'
+    '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"inventory":[],"spells":[]}'
   )
 })

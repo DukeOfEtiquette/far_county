@@ -1,4 +1,4 @@
-import { Character, Skill, InventoryItem } from '../types'
+import { Character, Skill, InventoryItem, Spell } from '../types'
 import { classes } from '../constants/defaultData'
 import { SKILLS } from '../constants/skills'
 
@@ -9,7 +9,8 @@ export const generateCharacter = (
   clsName: string,
   chosen: Record<string, number>,
   lore: string[],
-  inventory: InventoryItem[]
+  inventory: InventoryItem[],
+  spells: Spell[]
 ): Character | null => {
   if (!name) return null
   const skills: Skill[] = SKILLS.map(info => ({
@@ -46,7 +47,7 @@ export const generateCharacter = (
     skills,
     abilities: cls.abilities.map(a => ({ ...a })),
     inventory: [...cls.inventory, ...inventory],
-    spells: [...cls.spells],
+    spells: spells.length > 0 ? spells : [...cls.spells],
     lore: [...cls.lore, ...lore],
     hp: 8,
     wounds: 0,

@@ -1,4 +1,4 @@
-import { Character } from '../types'
+import { Character, Spell } from '../types'
 import { SKILLS } from '../constants/skills'
 
 const KEY = 'farcounty-characters'
@@ -26,7 +26,11 @@ export const loadCharacters = (): Character[] => {
         })),
         abilities: c.abilities ?? [...(cls.abilities || [])],
         inventory: c.inventory ?? [...(cls.inventory || [])],
-        spells: c.spells ?? [...(cls.spells || [])],
+        spells: Array.isArray(c.spells)
+          ? (c.spells as (Spell | string)[]).map(s =>
+              typeof s === 'string' ? { name: s, description: '' } : s
+            )
+          : [...(cls.spells || [])],
         lore: c.lore ?? [...(cls.lore || [])]
       } as Character
     })

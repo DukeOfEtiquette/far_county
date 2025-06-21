@@ -1,7 +1,8 @@
 import React from 'react'
+import type { Spell } from '../types'
 
 interface Props {
-  spells: string[]
+  spells: Spell[]
 }
 
 const SpellList: React.FC<Props> = ({ spells }) => (
@@ -10,7 +11,9 @@ const SpellList: React.FC<Props> = ({ spells }) => (
     {spells.length > 0 ? (
       <ul className="list-disc list-inside text-white">
         {spells.map(s => (
-          <li key={s}>{s}</li>
+          <li key={s.name}>
+            <span className="font-bold">{s.name}:</span> {s.description}
+          </li>
         ))}
       </ul>
     ) : (

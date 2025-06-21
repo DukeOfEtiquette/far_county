@@ -20,7 +20,7 @@ export interface CharacterClass {
   skillBonuses: Record<string, number>
   abilities: Ability[]
   inventory: InventoryItem[]
-  spells: string[]
+  spells: Spell[]
   lore: string[]
 }
 
@@ -34,7 +34,7 @@ export interface Character {
   skills: Skill[]
   abilities: Ability[]
   inventory: InventoryItem[]
-  spells: string[]
+  spells: Spell[]
   lore: string[]
   hp: number
   /** total number of wounds the character has taken */
@@ -46,6 +46,11 @@ export interface Character {
 }
 
 export interface Ability {
+  name: string
+  description: string
+}
+
+export interface Spell {
   name: string
   description: string
 }

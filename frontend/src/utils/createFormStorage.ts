@@ -1,5 +1,5 @@
 import { classes } from '../constants/defaultData'
-import type { InventoryItem } from '../types'
+import type { InventoryItem, Spell } from '../types'
 
 export interface CreateFormState {
   name: string
@@ -8,6 +8,7 @@ export interface CreateFormState {
   loreInput: string
   lore: string[]
   inventory: InventoryItem[]
+  spells: Spell[]
 }
 
 const KEY = 'farcounty-create-form'
@@ -19,6 +20,7 @@ const emptyState = (): CreateFormState => ({
   loreInput: '',
   lore: [],
   inventory: [],
+  spells: [],
 })
 
 export const loadCreateFormState = (): CreateFormState => {
@@ -33,6 +35,7 @@ export const loadCreateFormState = (): CreateFormState => {
       loreInput: parsed.loreInput ?? '',
       lore: parsed.lore ?? [],
       inventory: parsed.inventory ?? [],
+      spells: parsed.spells ?? [],
     }
   } catch (err) {
     console.error('Failed to parse create form from localStorage:', err)
