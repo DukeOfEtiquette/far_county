@@ -52,7 +52,9 @@ function App() {
         className={`min-h-screen p-4 ${
           theme === 'light'
             ? 'bg-gray-100 text-slate-900'
-            : 'bg-slate-800 text-white'
+            : theme === 'weirdwest'
+              ? 'bg-yellow-950 text-yellow-100'
+              : 'bg-slate-800 text-white'
         }`}
       >
         <header

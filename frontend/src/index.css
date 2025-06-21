@@ -26,6 +26,11 @@ html.light body {
   color: #1f2937;
 }
 
+html.weirdwest body {
+  background: linear-gradient(135deg, #78350f 0%, #451a03 100%);
+  color: #fef3c7;
+}
+
 .section-padding {
   padding: 4rem 1.5rem;
 }
