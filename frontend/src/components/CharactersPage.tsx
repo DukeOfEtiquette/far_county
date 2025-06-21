@@ -17,7 +17,7 @@ const CharactersPage: React.FC<Props> = ({ characters, activeId, onSelect, onUpd
   return (
     <div className="grid md:grid-cols-3 gap-4">
       <div className="md:col-span-1 space-y-4">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">Characters</h2>
+        <h2 className="text-xl font-bold text-amberlite">Characters</h2>
         <CharacterList
           characters={characters}
           activeId={activeId}
@@ -29,7 +29,7 @@ const CharactersPage: React.FC<Props> = ({ characters, activeId, onSelect, onUpd
         {active ? (
           <CharacterSheet character={active} onUpdate={onUpdate} />
         ) : (
-          <p className="text-slate-900 dark:text-white">No character selected.</p>
+          <p className="text-amberlite">No character selected.</p>
         )}
       </div>
     </div>

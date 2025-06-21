@@ -14,7 +14,7 @@ const SkillSelector: React.FC<Props> = ({ skills, selected, onToggle }) => {
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
       {skills.map(skill => (
         <div key={skill} className="flex items-center justify-between">
-          <span className="text-slate-900 dark:text-white mr-2">{skill}</span>
+          <span className="text-amberlite mr-2">{skill}</span>
           <div className="flex space-x-2">
             {[60, 50, 40].map(val => (
               <button
@@ -23,8 +23,8 @@ const SkillSelector: React.FC<Props> = ({ skills, selected, onToggle }) => {
                 disabled={selected[skill] !== val && count(val) >= 2}
                 className={`px-2 py-1 rounded ${
                   selected[skill] === val
-                    ? 'bg-gold-500 text-slate-900'
-                    : 'bg-slate-300 dark:bg-slate-600 text-slate-900 dark:text-white'
+                    ? 'bg-gold-500 text-charred'
+                    : 'bg-bronze text-amberlite'
                 } disabled:opacity-50`}
               >
                 {val}

@@ -14,7 +14,7 @@ function App() {
   const [characters, setCharacters] = useState<Character[]>([])
   const [activeId, setActiveId] = useState<string | null>(null)
   const [loaded, setLoaded] = useState(false)
-  const { theme, cycle } = useTheme()
+  const { cycle } = useTheme()
 
   useEffect(() => {
     const chars = loadCharacters()
@@ -48,18 +48,15 @@ function App() {
 
   return (
     <BrowserRouter>
-      <div
-        className={`min-h-screen p-4 ${
-          theme === 'light'
-            ? 'bg-gray-100 text-slate-900'
-            : 'bg-slate-800 text-white'
-        }`}
-      >
+      <div className="min-h-screen p-4 bg-charred text-amberlite">
         <header
           onClick={cycle}
-          className="font-bold text-2xl mb-4 cursor-pointer text-slate-900 dark:text-white"
+          className="flex items-center mb-4 cursor-pointer bg-charred text-gold border-2 border-bronze p-2 rounded-md shadow-occult"
         >
-          Far County Character Manager v{APP_VERSION}
+          <img src="/logo.png" alt="Far County Logo" className="h-8 w-8 mr-2" />
+          <h1 className="font-display text-2xl tracking-widest">
+            Far County Character Manager v{APP_VERSION}
+          </h1>
         </header>
         <Navbar />
         <Routes>

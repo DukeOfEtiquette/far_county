@@ -8,9 +8,9 @@ const ClassesPage: React.FC = () => (
     {classes.map(cls => (
       <section
         key={cls.name}
-        className="space-y-2 p-4 border rounded-lg bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600"
+        className="space-y-2 p-4 border rounded-lg bg-charred border-bronze"
       >
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">{cls.name}</h2>
+        <h2 className="text-xl font-bold text-amberlite">{cls.name}</h2>
         <AbilityList abilities={cls.abilities} />
         <SpellList spells={cls.spells} />
       </section>
