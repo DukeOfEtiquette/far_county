@@ -118,3 +118,6 @@ Requests are allowed only if `req.hostname` matches one of the `WHITELISTED_DOMA
 ## Deployment on Render
 
 This project is deployed on [Render](https://render.com). Render is configured to automatically build and deploy the Docker containers whenever new commits are pushed to the `master` branch. Ensure your Dockerfile and environment variables (`DATABASE_URL`, `PORT`, `WHITELISTED_DOMAINS`) are up to date in the repository for seamless deployments.
+
+## License
+This project is licensed under the [ISC License](../LICENSE).

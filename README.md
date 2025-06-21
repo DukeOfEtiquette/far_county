@@ -53,3 +53,6 @@ All pull requests run the test suite via GitHub Actions. Tests must pass before 
 
 ## Netlify Deployment
 Deployments are handled by Netlify. The workflow builds and deploys whenever changes are pushed to `master`. Netlify runs `npm run build` and serves the `dist` directory.
+
+## License
+Licensed under the [ISC License](LICENSE).
