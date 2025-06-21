@@ -88,31 +88,31 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-xl text-white font-bold">Create Character</h2>
+      <h2 className="text-xl text-teal-300 font-display">Create Character</h2>
       <NameInput value={name} onChange={setName} />
       <ClassPicker value={clsName} classes={classes} onChange={setClsName} />
-      <p className="text-white">Pick 2 skills at 60, 2 at 50, 2 at 40</p>
+      <p className="text-gray-200">Pick 2 skills at 60, 2 at 50, 2 at 40</p>
       <SkillSelector skills={baseSkills} selected={chosen} onToggle={toggle} />
       <InventorySelector items={inventory} onChange={setInventory} />
       <SpellSelector spells={spells} onChange={setSpells} />
       <div className="space-y-2">
-        <h3 className="text-white font-bold">Lore</h3>
+        <h3 className="text-teal-300 font-display">Lore</h3>
         <div className="flex space-x-2">
           <input
-            className="flex-1 p-2 rounded bg-slate-700 text-white"
+            className="flex-1 p-2 rounded bg-slate-700 text-gray-100"
             placeholder="Add lore"
             value={loreInput}
             onChange={e => setLoreInput(e.target.value)}
           />
           <button
             onClick={addLore}
-            className="px-3 py-2 bg-slate-600 rounded text-white"
+            className="px-3 py-2 bg-indigo-700 rounded text-white"
           >
             Add
           </button>
         </div>
         {lore.length > 0 && (
-          <ul className="list-disc list-inside text-white">
+          <ul className="list-disc list-inside text-gray-100">
             {lore.map(item => (
               <li key={item}>{item}</li>
             ))}
@@ -122,13 +122,13 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
       <div className="flex space-x-2">
         <button
           onClick={randomize}
-          className="px-4 py-2 bg-slate-600 rounded text-white"
+          className="px-4 py-2 bg-indigo-700 rounded text-white"
         >
           Random
         </button>
         <button
           onClick={handleCreate}
-          className="px-4 py-2 bg-gold-500 rounded text-slate-900 font-bold"
+          className="px-4 py-2 bg-teal-500 rounded text-gray-900 font-bold"
         >
           Create
         </button>

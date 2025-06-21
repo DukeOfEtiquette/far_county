@@ -50,7 +50,7 @@ const SkillList: React.FC<Props> = ({ character, onUpdate }) => {
           key={skill.name}
           className="flex items-center justify-between bg-slate-700 p-2 rounded-lg"
         >
-          <span className="text-white w-32">{skill.name}</span>
+          <span className="text-gray-100 w-32">{skill.name}</span>
           {editing && editing.name === skill.name ? (
             <input
               className="w-12 text-center rounded"
@@ -68,7 +68,7 @@ const SkillList: React.FC<Props> = ({ character, onUpdate }) => {
             />
           ) : (
             <span
-              className="text-gold-400 w-12 text-center cursor-pointer"
+              className="text-teal-300 w-12 text-center cursor-pointer"
               onClick={() =>
                 setEditing({ name: skill.name, value: String(skill.rating) })
               }
@@ -79,7 +79,7 @@ const SkillList: React.FC<Props> = ({ character, onUpdate }) => {
           <button
             onClick={() => updateSkill(skill.name, 'success')}
             className={`px-2 py-1 rounded ${
-              skill.success ? 'bg-green-600' : 'bg-slate-600'
+              skill.success ? 'bg-green-600' : 'bg-indigo-700'
             }`}
           >
             S
@@ -87,14 +87,14 @@ const SkillList: React.FC<Props> = ({ character, onUpdate }) => {
           <button
             onClick={() => updateSkill(skill.name, 'failure')}
             className={`px-2 py-1 rounded ${
-              skill.failure ? 'bg-red-600' : 'bg-slate-600'
+              skill.failure ? 'bg-red-600' : 'bg-indigo-700'
             }`}
           >
             F
           </button>
           <button
             onClick={() => improveSkill(skill.name)}
-            className="px-2 py-1 bg-slate-500 rounded"
+            className="px-2 py-1 bg-indigo-600 rounded"
           >
             Improve
           </button>

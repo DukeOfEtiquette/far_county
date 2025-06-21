@@ -46,8 +46,8 @@ function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen p-4 bg-slate-800">
-        <header className="text-white font-bold text-2xl mb-4">
+      <div className="min-h-screen p-6 bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 font-body text-gray-100">
+        <header className="text-teal-300 font-display text-3xl mb-6">
           Far County Character Manager v{APP_VERSION}
         </header>
         <Navbar />

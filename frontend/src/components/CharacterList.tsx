@@ -15,7 +15,7 @@ const CharacterList: React.FC<Props> = ({ characters, activeId, onSelect, onDele
         <button
           onClick={() => onSelect(c.id)}
           className={`flex-1 text-left p-2 rounded-l-lg ${
-            activeId === c.id ? 'bg-gold-500 text-slate-900' : 'bg-slate-700 text-white'
+            activeId === c.id ? 'bg-teal-500 text-gray-900' : 'bg-slate-700 text-gray-100'
           }`}
         >
           {c.name} (Lvl {c.level} {c.class.name} – Sessions {c.sessions})
