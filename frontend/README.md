@@ -65,3 +65,6 @@ deployment you must add the `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID` secrets t
 the repository. Netlify runs `npm run build` and serves the contents of the
 `dist` directory.
 
+
+## License
+This project is licensed under the [ISC License](../LICENSE).
