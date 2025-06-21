@@ -59,7 +59,7 @@ describe('CharacterList', () => {
     const first = screen.getByText('Hero (Lvl 1 Adventurer – Sessions 0)')
     const second = screen.getByText('Mage (Lvl 2 Mage – Sessions 0)')
 
-    expect(first.className).toContain('bg-gold-500')
+    expect(first.className).toContain('bg-gold')
     expect(second.className).toContain('dark:bg-slate-700')
   })
 

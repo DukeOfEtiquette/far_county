@@ -12,7 +12,7 @@ const Randomizer: React.FC<Props> = ({ onRandom, onCreate }) => (
     </button>
     <button
       onClick={onCreate}
-      className="px-4 py-2 bg-gold-500 rounded text-slate-900 font-bold"
+      className="px-4 py-2 bg-gold rounded text-slate-900 font-bold"
     >
       Create
     </button>

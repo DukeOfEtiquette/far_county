@@ -26,7 +26,7 @@ const SkillRating: React.FC<Props> = ({ rating, onSave }) => {
     />
   ) : (
     <span
-      className="text-gold-400 w-12 text-center cursor-pointer"
+      className="text-gold w-12 text-center cursor-pointer"
       onClick={() => setEditing(true)}
     >
       {rating}%

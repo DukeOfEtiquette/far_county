@@ -23,7 +23,7 @@ const SkillSelector: React.FC<Props> = ({ skills, selected, onToggle }) => {
                 disabled={selected[skill] !== val && count(val) >= 2}
                 className={`px-2 py-1 rounded ${
                   selected[skill] === val
-                    ? 'bg-gold-500 text-slate-900'
+                    ? 'bg-gold text-slate-900'
                     : 'bg-slate-300 dark:bg-slate-600 text-slate-900 dark:text-white'
                 } disabled:opacity-50`}
               >

@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom'
 
 const linkClasses = ({ isActive }: { isActive: boolean }) =>
   `px-3 py-2 rounded font-bold ${
-    isActive ? 'text-gold-500' : 'text-slate-900 dark:text-white'
+    isActive ? 'text-gold' : 'text-slate-900 dark:text-white'
   }`
 
 const Navbar: React.FC = () => (
