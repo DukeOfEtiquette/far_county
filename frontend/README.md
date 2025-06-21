@@ -8,6 +8,7 @@ This project provides a small React/TypeScript web application for creating and 
 - Track character skills and automatically calculate HP, Guard, and Dodge.
 - Mark successes and failures for each skill and improve them according to the rules.
 - Maintain multiple characters and switch between them.
+- Browse all available classes and their starting features on the `/classes` reference page.
 
 ## Development
 
@@ -48,6 +49,10 @@ After the container starts, visit `http://localhost:4173` to view the app.
 ## Rules
 
 The `public/pdfs` directory holds several PDFs for Far County. A viewer page is available at `/rules` which embeds each document for quick viewing.
+
+## Classes
+
+Visit `/classes` for a reference list of all character classes, including their starting abilities, inventory, and spells.
 
 ## Continuous Integration
 
