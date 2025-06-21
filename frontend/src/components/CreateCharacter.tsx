@@ -16,10 +16,10 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
   const state = useCreateCharacter(onCreate)
   return (
     <div className="space-y-4">
-      <h2 className="text-xl text-white font-bold">Create Character</h2>
+      <h2 className="text-xl font-bold text-slate-900 dark:text-white">Create Character</h2>
       <NameInput value={state.name} onChange={state.setName} />
       <ClassPicker value={state.clsName} classes={classes} onChange={state.setClsName} />
-      <p className="text-white">Pick 2 skills at 60, 2 at 50, 2 at 40</p>
+      <p className="text-slate-900 dark:text-white">Pick 2 skills at 60, 2 at 50, 2 at 40</p>
       <SkillSelector skills={baseSkills} selected={state.chosen} onToggle={state.toggle} />
       <InventorySelector items={state.inventory} onChange={state.setInventory} />
       <SpellSelector spells={state.spells} onChange={state.setSpells} />

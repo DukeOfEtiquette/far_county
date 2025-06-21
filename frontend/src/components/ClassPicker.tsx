@@ -9,7 +9,7 @@ interface Props {
 
 const ClassPicker: React.FC<Props> = ({ value, classes, onChange }) => (
   <select
-    className="w-full p-2 rounded bg-slate-700 text-white"
+    className="w-full p-2 rounded bg-white text-slate-900 dark:bg-slate-700 dark:text-white"
     value={value}
     onChange={e => onChange(e.target.value)}
   >
