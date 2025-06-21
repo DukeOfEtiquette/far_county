@@ -51,7 +51,7 @@ The `public/pdfs` directory holds several PDFs for Far County. A viewer page is 
 
 ## Classes
 
-The `/classes` page lists all available classes with their abilities and starting equipment.
+The `/classes` page lists all available classes with their abilities and spell lists.
 
 ## Continuous Integration
 
