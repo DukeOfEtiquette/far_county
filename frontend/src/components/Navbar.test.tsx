@@ -25,8 +25,8 @@ describe('Navbar', () => {
       </MemoryRouter>
     )
     expect(screen.getByText('Characters').className).toContain('text-gold-500')
-    expect(screen.getByText('Create').className).toContain('text-white')
-    expect(screen.getByText('Classes').className).toContain('text-white')
+    expect(screen.getByText('Create').className).toContain('dark:text-white')
+    expect(screen.getByText('Classes').className).toContain('dark:text-white')
   })
 
   it('highlights Create on /create', () => {
@@ -36,7 +36,7 @@ describe('Navbar', () => {
       </MemoryRouter>
     )
     expect(screen.getByText('Create').className).toContain('text-gold-500')
-    expect(screen.getByText('Characters').className).toContain('text-white')
-    expect(screen.getByText('Classes').className).toContain('text-white')
+    expect(screen.getByText('Characters').className).toContain('dark:text-white')
+    expect(screen.getByText('Classes').className).toContain('dark:text-white')
   })
 })

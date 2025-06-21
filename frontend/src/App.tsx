@@ -8,11 +8,13 @@ import ClassesPage from './components/ClassesPage'
 import { Character } from './types'
 import { loadCharacters, saveCharacters } from './utils/storage'
 import { APP_VERSION } from './constants/version'
+import useTheme from './hooks/useTheme'
 
 function App() {
   const [characters, setCharacters] = useState<Character[]>([])
   const [activeId, setActiveId] = useState<string | null>(null)
   const [loaded, setLoaded] = useState(false)
+  const { theme, cycle } = useTheme()
 
   useEffect(() => {
     const chars = loadCharacters()
@@ -46,8 +48,17 @@ function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen p-4 bg-slate-800">
-        <header className="text-white font-bold text-2xl mb-4">
+      <div
+        className={`min-h-screen p-4 ${
+          theme === 'light'
+            ? 'bg-gray-100 text-slate-900'
+            : 'bg-slate-800 text-white'
+        }`}
+      >
+        <header
+          onClick={cycle}
+          className="font-bold text-2xl mb-4 cursor-pointer text-slate-900 dark:text-white"
+        >
           Far County Character Manager v{APP_VERSION}
         </header>
         <Navbar />

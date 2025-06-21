@@ -13,8 +13,17 @@ body {
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: linear-gradient(135deg, #0e7490 0%, #3b0764 100%);
   min-height: 100vh;
+}
+
+html.dark body {
+  background: linear-gradient(135deg, #0e7490 0%, #3b0764 100%);
+  color: white;
+}
+
+html.light body {
+  background: linear-gradient(135deg, #fdf2f8 0%, #fff 100%);
+  color: #1f2937;
 }
 
 .section-padding {
