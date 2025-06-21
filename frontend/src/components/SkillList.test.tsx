@@ -82,16 +82,14 @@ test('clicking F when active toggles it off', () => {
   expect(onUpdate).toHaveBeenCalledWith(baseCharacter)
 })
 
-test('improveSkill updates rating based on mocked rolls', () => {
+test('improveSkill updates rating based on mocked roll', () => {
   const character: Character = {
     ...baseCharacter,
     skills: [
       { name: 'Stealth', type: 'Adventuring', rating: 50, success: true, failure: true }
     ]
   }
-  jest.spyOn(Math, 'random')
-    .mockReturnValueOnce(0.9) // roll(100) -> 91 > rating
-    .mockReturnValueOnce(0.4) // roll(5) -> 3
+  jest.spyOn(Math, 'random').mockReturnValueOnce(0.4) // roll(5) -> 3
   const onUpdate = jest.fn()
   render(<SkillList character={character} onUpdate={onUpdate} />)
   fireEvent.click(screen.getByText('Improve'))
@@ -99,6 +97,44 @@ test('improveSkill updates rating based on mocked rolls', () => {
     ...character,
     skills: [
       { name: 'Stealth', type: 'Adventuring', rating: 53, success: false, failure: false }
+    ]
+  })
+})
+
+test('improveSkill always increases by at least 1', () => {
+  const character: Character = {
+    ...baseCharacter,
+    skills: [
+      { name: 'Stealth', type: 'Adventuring', rating: 20, success: true, failure: true }
+    ]
+  }
+  jest.spyOn(Math, 'random').mockReturnValueOnce(0) // roll(5) -> 1
+  const onUpdate = jest.fn()
+  render(<SkillList character={character} onUpdate={onUpdate} />)
+  fireEvent.click(screen.getByText('Improve'))
+  expect(onUpdate).toHaveBeenCalledWith({
+    ...character,
+    skills: [
+      { name: 'Stealth', type: 'Adventuring', rating: 21, success: false, failure: false }
+    ]
+  })
+})
+
+test('improveSkill does not exceed rating 90', () => {
+  const character: Character = {
+    ...baseCharacter,
+    skills: [
+      { name: 'Stealth', type: 'Adventuring', rating: 88, success: true, failure: true }
+    ]
+  }
+  jest.spyOn(Math, 'random').mockReturnValueOnce(0.99) // roll(5) -> 5
+  const onUpdate = jest.fn()
+  render(<SkillList character={character} onUpdate={onUpdate} />)
+  fireEvent.click(screen.getByText('Improve'))
+  expect(onUpdate).toHaveBeenCalledWith({
+    ...character,
+    skills: [
+      { name: 'Stealth', type: 'Adventuring', rating: 90, success: false, failure: false }
     ]
   })
 })
