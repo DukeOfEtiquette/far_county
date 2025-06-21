@@ -30,7 +30,7 @@ WHITELISTED_DOMAINS="example.com,api.myapp.com"
 ## Installation & Local Setup
 ```bash
 # Install deps
-yarn install
+npm install
 
 # Generate Prisma client & run migrations
 npx prisma generate
@@ -39,7 +39,7 @@ npx prisma migrate dev --name init
 npx prisma db seed
 
 # Start dev server
-yarn dev
+npm run dev
 ```
 
 ## Docker
@@ -59,15 +59,15 @@ docker-compose up --build
 
 ```bash
 # Check code style
-yarn lint
+npm run lint
 # Auto-format
-yarn format
+npm run format
 ```
 
 ## Testing
 ```bash
 # Run unit & integration tests
-yarn test
+npm test
 # Watch mode
 yarn test:watch
 ```
@@ -112,7 +112,7 @@ Requests are allowed only if `req.hostname` matches one of the `WHITELISTED_DOMA
 
 ## Contributing
 1. Fork & branch: `feat/your-feature`
-2. Commit & lint: `yarn lint && yarn test`
+2. Commit & lint: `npm run lint && npm test`
 3. Open a PR with description and passing CI checks.
 
 ## Deployment on Render
