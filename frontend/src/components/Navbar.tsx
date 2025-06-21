@@ -12,6 +12,9 @@ const Navbar: React.FC = () => (
     <NavLink to="/create" className={linkClasses}>
       Create
     </NavLink>
+    <NavLink to="/classes" className={linkClasses}>
+      Classes
+    </NavLink>
     <NavLink to="/rules" className={linkClasses}>
       Rules
     </NavLink>

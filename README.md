@@ -41,6 +41,9 @@ After the container starts, visit `http://localhost:4173`.
 ## Rules
 The `frontend/public/pdfs` directory holds several PDFs for Far County. A viewer page is available at `/rules` which embeds each document for quick viewing.
 
+## Classes
+A reference page at `/classes` lists all available classes along with their starting bonuses and abilities.
+
 ## Continuous Integration
 All pull requests run the test suite via GitHub Actions. Tests must pass before changes can be merged.
 
