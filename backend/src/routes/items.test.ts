@@ -16,7 +16,6 @@ jest.mock('@prisma/client', () => {
 import express from 'express';
 import request from 'supertest';
 import itemsRouter from './items';
-import { PrismaClient } from '@prisma/client';
 
 describe('items routes', () => {
   let app: express.Express;
@@ -46,7 +45,9 @@ describe('items routes', () => {
     const res = await request(app).post('/items').send({ name: 'new' });
     expect(res.status).toBe(201);
     expect(res.body).toEqual({ id: 2, name: 'new' });
-    expect(prismaMock.item.create).toHaveBeenCalledWith({ data: { name: 'new' } });
+    expect(prismaMock.item.create).toHaveBeenCalledWith({
+      data: { name: 'new' },
+    });
   });
 
   it('GET /items/:id returns item', async () => {
@@ -55,7 +56,9 @@ describe('items routes', () => {
     const res = await request(app).get('/items/1');
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ id: 1, name: 'one' });
-    expect(prismaMock.item.findUnique).toHaveBeenCalledWith({ where: { id: 1 } });
+    expect(prismaMock.item.findUnique).toHaveBeenCalledWith({
+      where: { id: 1 },
+    });
   });
 
   it('GET /items/:id returns 404 for missing item', async () => {
@@ -71,7 +74,10 @@ describe('items routes', () => {
     const res = await request(app).put('/items/1').send({ name: 'updated' });
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ id: 1, name: 'updated' });
-    expect(prismaMock.item.update).toHaveBeenCalledWith({ where: { id: 1 }, data: { name: 'updated' } });
+    expect(prismaMock.item.update).toHaveBeenCalledWith({
+      where: { id: 1 },
+      data: { name: 'updated' },
+    });
   });
 
   it('DELETE /items/:id removes item', async () => {
