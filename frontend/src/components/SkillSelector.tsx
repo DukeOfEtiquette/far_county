@@ -11,10 +11,12 @@ const SkillSelector: React.FC<Props> = ({ skills, selected, onToggle }) => {
     Object.values(selected).filter(v => v === val).length
 
   return (
-    <div className="grid grid-cols-2 gap-2">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
       {skills.map(skill => (
         <div key={skill} className="flex items-center space-x-2">
-          <span className="text-slate-900 dark:text-white w-24">{skill}</span>
+          <span className="text-slate-900 dark:text-white w-32 whitespace-nowrap">
+            {skill}
+          </span>
           {[60, 50, 40].map(val => (
             <button
               key={val}
