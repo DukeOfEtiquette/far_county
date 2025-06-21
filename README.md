@@ -5,6 +5,10 @@ This repository now hosts two projects:
 - **frontend/** – the React/TypeScript web application.
 - **backend/** – a Node.js API server.
 
+The **backend** exposes a REST API for persisting data. Start it by following
+`backend/README.md` and the frontend can send HTTP requests to store or load
+characters.
+
 The sections below describe working with the front-end.
 
 ## Features
