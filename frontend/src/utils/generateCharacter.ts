@@ -9,6 +9,7 @@ export const generateCharacter = (
   clsName: string,
   chosen: Record<string, number>,
   lore: string[],
+  spells: string[],
   inventory: InventoryItem[]
 ): Character | null => {
   if (!name) return null
@@ -46,7 +47,7 @@ export const generateCharacter = (
     skills,
     abilities: cls.abilities.map(a => ({ ...a })),
     inventory: [...cls.inventory, ...inventory],
-    spells: [...cls.spells],
+    spells: [...cls.spells, ...spells],
     lore: [...cls.lore, ...lore],
     hp: 8,
     wounds: 0,

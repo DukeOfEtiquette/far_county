@@ -7,6 +7,7 @@ export interface CreateFormState {
   chosen: Record<string, number>
   loreInput: string
   lore: string[]
+  spells: string[]
   inventory: InventoryItem[]
 }
 
@@ -18,6 +19,7 @@ const emptyState = (): CreateFormState => ({
   chosen: {},
   loreInput: '',
   lore: [],
+  spells: [],
   inventory: [],
 })
 
@@ -32,6 +34,7 @@ export const loadCreateFormState = (): CreateFormState => {
       chosen: parsed.chosen ?? {},
       loreInput: parsed.loreInput ?? '',
       lore: parsed.lore ?? [],
+      spells: parsed.spells ?? [],
       inventory: parsed.inventory ?? [],
     }
   } catch (err) {

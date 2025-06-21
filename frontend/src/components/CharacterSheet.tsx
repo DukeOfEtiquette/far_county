@@ -3,7 +3,7 @@ import { Character } from '../types'
 import SkillList from './SkillList'
 import AbilityList from './AbilityList'
 import InventorySelector from './InventorySelector'
-import SpellList from './SpellList'
+import SpellSelector from './SpellSelector'
 import LoreList from './LoreList'
 
 interface Props {
@@ -59,7 +59,10 @@ const CharacterSheet: React.FC<Props> = ({ character, onUpdate }) => {
         items={character.inventory}
         onChange={inv => onUpdate({ ...character, inventory: inv })}
       />
-      <SpellList spells={character.spells} />
+      <SpellSelector
+        spells={character.spells}
+        onChange={sp => onUpdate({ ...character, spells: sp })}
+      />
       <LoreList lore={character.lore} />
     </div>
   )

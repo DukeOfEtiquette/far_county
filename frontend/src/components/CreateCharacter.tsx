@@ -13,6 +13,7 @@ import NameInput from './NameInput'
 import ClassPicker from './ClassPicker'
 import SkillSelector from './SkillSelector'
 import InventorySelector from './InventorySelector'
+import SpellSelector from './SpellSelector'
 
 interface Props {
   onCreate: (c: Character) => void
@@ -25,6 +26,7 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
   const [chosen, setChosen] = useState<Record<string, number>>(initial.chosen)
   const [loreInput, setLoreInput] = useState(initial.loreInput)
   const [lore, setLore] = useState<string[]>(initial.lore)
+  const [spells, setSpells] = useState<string[]>(initial.spells)
   const [inventory, setInventory] = useState<InventoryItem[]>(initial.inventory)
 
   useEffect(() => {
@@ -34,9 +36,10 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
       chosen,
       loreInput,
       lore,
+      spells,
       inventory,
     })
-  }, [name, clsName, chosen, loreInput, lore, inventory])
+  }, [name, clsName, chosen, loreInput, lore, spells, inventory])
 
   const shuffle = <T,>(arr: T[]): T[] =>
     [...arr].sort(() => Math.random() - 0.5)
@@ -69,7 +72,7 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
   }
 
   const handleCreate = () => {
-    const char = generateCharacter(name, clsName, chosen, lore, inventory)
+    const char = generateCharacter(name, clsName, chosen, lore, spells, inventory)
     if (!char) return
 
     onCreate(char)
@@ -79,6 +82,7 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
     setChosen({})
     setLoreInput('')
     setLore([])
+    setSpells([])
     setInventory([])
   }
 
@@ -90,6 +94,7 @@ const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
       <p className="text-white">Pick 2 skills at 60, 2 at 50, 2 at 40</p>
       <SkillSelector skills={baseSkills} selected={chosen} onToggle={toggle} />
       <InventorySelector items={inventory} onChange={setInventory} />
+      <SpellSelector spells={spells} onChange={setSpells} />
       <div className="space-y-2">
         <h3 className="text-white font-bold">Lore</h3>
         <div className="flex space-x-2">
