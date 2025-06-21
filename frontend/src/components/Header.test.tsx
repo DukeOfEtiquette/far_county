@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom'
 import { render, fireEvent, cleanup } from '@testing-library/react'
 import Header from './Header'
+import useTheme from '../hooks/useTheme'
 
 afterEach(() => {
   cleanup()
@@ -9,7 +10,11 @@ afterEach(() => {
 })
 
 test('clicking header cycles themes', () => {
-  render(<Header />)
+  function Wrapper() {
+    const { cycle } = useTheme()
+    return <Header onClick={cycle} />
+  }
+  render(<Wrapper />)
   const header = document.querySelector('header') as HTMLElement
   expect(document.documentElement.classList.contains('dark')).toBe(true)
   fireEvent.click(header)

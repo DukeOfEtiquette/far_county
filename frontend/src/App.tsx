@@ -8,11 +8,13 @@ import ClassesPage from './components/ClassesPage'
 import { Character } from './types'
 import { loadCharacters, saveCharacters } from './utils/storage'
 import Header from './components/Header'
+import useTheme from './hooks/useTheme'
 
 function App() {
   const [characters, setCharacters] = useState<Character[]>([])
   const [activeId, setActiveId] = useState<string | null>(null)
   const [loaded, setLoaded] = useState(false)
+  const { cycle } = useTheme()
 
   useEffect(() => {
     const chars = loadCharacters()
@@ -47,7 +49,7 @@ function App() {
   return (
     <BrowserRouter>
       <div className="min-h-screen p-4 bg-charred text-amberlite">
-        <Header />
+        <Header onClick={cycle} />
         <Navbar />
         <Routes>
           <Route
