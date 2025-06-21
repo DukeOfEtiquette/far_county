@@ -32,6 +32,11 @@ html.weird body {
   color: #fef9c3;
 }
 
+html.gold body {
+  background: linear-gradient(135deg, #f9f5ef 0%, #be8c40 70%, #533d1c 100%);
+  color: #1f2937;
+}
+
 .section-padding {
   padding: 4rem 1.5rem;
 }

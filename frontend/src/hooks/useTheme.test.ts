@@ -13,5 +13,7 @@ describe('useTheme', () => {
     expect(result.current.theme).toBe('light')
     act(() => result.current.cycle())
     expect(result.current.theme).toBe('weird')
+    act(() => result.current.cycle())
+    expect(result.current.theme).toBe('gold')
   })
 })

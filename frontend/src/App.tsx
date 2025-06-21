@@ -57,8 +57,9 @@ function App() {
       >
         <header
           onClick={cycle}
-          className="font-bold text-2xl mb-4 cursor-pointer text-slate-900 dark:text-white"
+          className="font-bold text-2xl mb-4 cursor-pointer text-slate-900 dark:text-white flex items-center"
         >
+          <img src="/logo.png" alt="Far County logo" className="h-8 mr-2" />
           Far County Character Manager v{APP_VERSION}
         </header>
         <Navbar />
