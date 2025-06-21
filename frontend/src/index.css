@@ -26,6 +26,12 @@ html.light body {
   color: #1f2937;
 }
 
+html.weird body {
+  /* A strange blend of dusty orange and eerie midnight */
+  background: linear-gradient(135deg, #78350f 0%, #4c0519 50%, #0f172a 100%);
+  color: #fef9c3;
+}
+
 .section-padding {
   padding: 4rem 1.5rem;
 }
