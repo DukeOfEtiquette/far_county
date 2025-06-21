@@ -19,11 +19,13 @@ export default function useTheme() {
     document.documentElement.classList.remove('dark', 'light', 'western')
     document.documentElement.classList.add(theme)
     localStorage.setItem(KEY, theme)
+    console.log('[useTheme] theme set to', theme)
   }, [theme])
 
   const cycle = () => {
     const idx = THEMES.indexOf(theme)
     const next = THEMES[(idx + 1) % THEMES.length]
+    console.log('[useTheme] cycling theme to', next)
     setTheme(next)
   }
 
