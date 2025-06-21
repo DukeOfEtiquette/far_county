@@ -16,6 +16,7 @@ The sections below describe working with the front-end.
 - Track character skills and automatically calculate HP, Guard, and Dodge.
 - Mark successes and failures for each skill and improve them according to the rules.
 - Maintain multiple characters and switch between them.
+- Cycle between **dark**, **light**, and **weird-west** themes by clicking the header in the app.
 
 ## Development
 ```bash
