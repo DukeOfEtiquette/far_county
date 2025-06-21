@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 
-export type Theme = 'dark' | 'light' | 'weird'
+export type Theme = 'dark' | 'western' | 'light'
 
-const THEMES: Theme[] = ['dark', 'light', 'weird']
+const THEMES: Theme[] = ['dark', 'western', 'light']
 const KEY = 'farcounty-theme'
 
 export default function useTheme() {
@@ -16,11 +16,8 @@ export default function useTheme() {
   }, [])
 
   useEffect(() => {
-    document.documentElement.classList.remove('dark', 'light', 'weird')
+    document.documentElement.classList.remove('dark', 'light', 'western')
     document.documentElement.classList.add(theme)
-    if (theme === 'weird') {
-      document.documentElement.classList.add('dark')
-    }
     localStorage.setItem(KEY, theme)
   }, [theme])
 
