@@ -7,9 +7,9 @@ interface Props {
 
 const AbilityList: React.FC<Props> = ({ abilities }) => (
   <div>
-    <h3 className="text-lg font-bold mt-4 text-slate-900 dark:text-white">Abilities</h3>
+    <h3 className="text-lg font-bold mt-4 text-amberlite">Abilities</h3>
     {abilities.length > 0 ? (
-      <ul className="list-disc list-inside text-slate-900 dark:text-white">
+      <ul className="list-disc list-inside text-amberlite">
         {abilities.map(a => (
           <li key={a.name} className="mb-1">
             <span className="font-semibold">{a.name}</span>: {a.description}
@@ -17,7 +17,7 @@ const AbilityList: React.FC<Props> = ({ abilities }) => (
         ))}
       </ul>
     ) : (
-      <p className="text-slate-900 dark:text-white">None</p>
+      <p className="text-amberlite">None</p>
     )}
   </div>
 )

@@ -2,9 +2,7 @@ import React from 'react'
 import { NavLink } from 'react-router-dom'
 
 const linkClasses = ({ isActive }: { isActive: boolean }) =>
-  `px-3 py-2 rounded font-bold ${
-    isActive ? 'text-gold-500' : 'text-slate-900 dark:text-white'
-  }`
+  `px-3 py-2 rounded font-bold ${isActive ? 'text-amberlite' : 'text-gold'}`
 
 const Navbar: React.FC = () => (
   <nav className="flex space-x-4 mb-4">

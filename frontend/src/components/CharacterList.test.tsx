@@ -60,7 +60,7 @@ describe('CharacterList', () => {
     const second = screen.getByText('Mage (Lvl 2 Mage – Sessions 0)')
 
     expect(first.className).toContain('bg-gold-500')
-    expect(second.className).toContain('dark:bg-slate-700')
+    expect(second.className).toContain('bg-charred')
   })
 
   it('calls onSelect when clicked', () => {

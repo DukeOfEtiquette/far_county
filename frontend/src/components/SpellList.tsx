@@ -7,9 +7,9 @@ interface Props {
 
 const SpellList: React.FC<Props> = ({ spells }) => (
   <div>
-    <h3 className="text-lg font-bold mt-4 text-slate-900 dark:text-white">Spells</h3>
+    <h3 className="text-lg font-bold mt-4 text-amberlite">Spells</h3>
     {spells.length > 0 ? (
-      <ul className="list-disc list-inside text-slate-900 dark:text-white">
+      <ul className="list-disc list-inside text-amberlite">
         {spells.map(name => {
           const spell = SPELLS.find(s => s.name === name)
           return (
@@ -21,7 +21,7 @@ const SpellList: React.FC<Props> = ({ spells }) => (
         })}
       </ul>
     ) : (
-      <p className="text-slate-900 dark:text-white">None</p>
+      <p className="text-amberlite">None</p>
     )}
   </div>
 )

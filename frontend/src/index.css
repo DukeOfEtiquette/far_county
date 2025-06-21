@@ -8,7 +8,7 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Spectral SC', 'Poppins', 'Helvetica Neue', Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
@@ -21,15 +21,14 @@ html.dark body {
   color: white;
 }
 
+html.western body {
+  background-color: #1e1409;
+  color: #f5deb3;
+}
+
 html.light body {
   background: linear-gradient(135deg, #fdf2f8 0%, #fff 100%);
   color: #1f2937;
-}
-
-html.weird body {
-  /* A strange blend of dusty orange and eerie midnight */
-  background: linear-gradient(135deg, #78350f 0%, #4c0519 50%, #0f172a 100%);
-  color: #fef9c3;
 }
 
 .section-padding {

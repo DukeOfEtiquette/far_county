@@ -32,23 +32,23 @@ const CharacterSheet: React.FC<Props> = ({ character, onUpdate }) => {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+      <h2 className="text-2xl font-bold text-amberlite">
         {character.name} – Level {character.level} {character.class.name}
       </h2>
-      <p className="text-slate-900 dark:text-white">
+      <p className="text-amberlite">
         HP: {character.hp - character.wounds - character.damage}/{character.hp} | Wounds: {character.wounds} | Damage: {character.damage} | Dodge: {character.dodge} | Guard: {character.guard}
       </p>
       <div className="flex items-center space-x-2">
-        <button onClick={healWound} className="px-2 py-1 bg-slate-300 dark:bg-slate-600 rounded text-slate-900 dark:text-white">-1 Wound</button>
-        <button onClick={addWound} className="px-2 py-1 bg-slate-300 dark:bg-slate-600 rounded text-slate-900 dark:text-white">+1 Wound</button>
-        <button onClick={healDamage} className="px-2 py-1 bg-slate-300 dark:bg-slate-600 rounded text-slate-900 dark:text-white">-1 Damage</button>
-        <button onClick={addDamage} className="px-2 py-1 bg-slate-300 dark:bg-slate-600 rounded text-slate-900 dark:text-white">+1 Damage</button>
+        <button onClick={healWound} className="px-2 py-1 bg-bronze rounded text-amberlite">-1 Wound</button>
+        <button onClick={addWound} className="px-2 py-1 bg-bronze rounded text-amberlite">+1 Wound</button>
+        <button onClick={healDamage} className="px-2 py-1 bg-bronze rounded text-amberlite">-1 Damage</button>
+        <button onClick={addDamage} className="px-2 py-1 bg-bronze rounded text-amberlite">+1 Damage</button>
       </div>
       <div className="flex items-center space-x-2">
-        <span className="text-slate-900 dark:text-white">Sessions: {character.sessions}</span>
+        <span className="text-amberlite">Sessions: {character.sessions}</span>
         <button
           onClick={increment}
-          className="px-2 py-1 bg-slate-300 dark:bg-slate-600 rounded text-slate-900 dark:text-white"
+          className="px-2 py-1 bg-bronze rounded text-amberlite"
         >
           +1
         </button>
