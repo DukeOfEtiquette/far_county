@@ -15,14 +15,14 @@ const CharacterList: React.FC<Props> = ({ characters, activeId, onSelect, onDele
         <button
           onClick={() => onSelect(c.id)}
           className={`flex-1 text-left p-2 rounded-l-lg ${
-            activeId === c.id ? 'bg-gold-500 text-slate-900' : 'bg-slate-700 text-white'
+            activeId === c.id ? 'bg-gold-500 text-slate-900' : 'bg-panel text-main'
           }`}
         >
           {c.name} (Lvl {c.level} {c.class.name} – Sessions {c.sessions})
         </button>
         <button
           onClick={() => onDelete(c.id)}
-          className="px-2 bg-red-600 text-white rounded-r-lg"
+          className="px-2 bg-red-600 text-main rounded-r-lg"
         >
           Delete
         </button>

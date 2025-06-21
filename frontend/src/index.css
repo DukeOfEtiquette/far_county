@@ -13,7 +13,7 @@ body {
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: linear-gradient(135deg, #0e7490 0%, #3b0764 100%);
+  background: var(--background-gradient);
   min-height: 100vh;
 }
 
@@ -72,4 +72,35 @@ body {
     transparent
   );
   animation: shimmer 3s infinite;
+}
+:root {
+  --bg-main: #1e293b;
+  --bg-panel: #334155;
+  --bg-button: #475569;
+  --text-main: #ffffff;
+  --background-gradient: linear-gradient(135deg, #0e7490 0%, #3b0764 100%);
+}
+
+[data-theme='light'] {
+  --bg-main: #f8fafc;
+  --bg-panel: #e5e7eb;
+  --bg-button: #cbd5e1;
+  --text-main: #1e293b;
+  --background-gradient: linear-gradient(135deg, #fef3c7 0%, #f0abfc 100%);
+}
+
+.bg-main {
+  background-color: var(--bg-main);
+}
+
+.bg-panel {
+  background-color: var(--bg-panel);
+}
+
+.bg-button {
+  background-color: var(--bg-button);
+}
+
+.text-main {
+  color: var(--text-main);
 }

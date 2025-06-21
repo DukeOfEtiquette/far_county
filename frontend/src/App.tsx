@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { useTheme } from './ThemeContext'
 import CharactersPage from './components/CharactersPage'
 import CreatePage from './components/CreatePage'
 import Navbar from './components/Navbar'
@@ -13,6 +14,7 @@ function App() {
   const [characters, setCharacters] = useState<Character[]>([])
   const [activeId, setActiveId] = useState<string | null>(null)
   const [loaded, setLoaded] = useState(false)
+  const { cycleTheme } = useTheme()
 
   useEffect(() => {
     const chars = loadCharacters()
@@ -46,8 +48,11 @@ function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen p-4 bg-slate-800">
-        <header className="text-white font-bold text-2xl mb-4">
+      <div className="min-h-screen p-4 bg-main">
+        <header
+          className="text-main font-bold text-2xl mb-4 cursor-pointer"
+          onClick={cycleTheme}
+        >
           Far County Character Manager v{APP_VERSION}
         </header>
         <Navbar />

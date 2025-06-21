@@ -20,9 +20,9 @@ const SpellSelector: React.FC<Props> = ({ spells, onChange }) => {
 
   return (
     <div className="space-y-2">
-      <h3 className="text-white font-bold">Spells</h3>
+      <h3 className="text-main font-bold">Spells</h3>
       {spells.length > 0 && (
-        <ul className="list-disc list-inside text-white">
+        <ul className="list-disc list-inside text-main">
           {spells.map(name => {
             const spell = SPELLS.find(s => s.name === name)
             return (
@@ -40,7 +40,7 @@ const SpellSelector: React.FC<Props> = ({ spells, onChange }) => {
       <div className="flex space-x-2">
         <select
           data-testid="spell-select"
-          className="flex-1 p-2 rounded bg-slate-700 text-white"
+          className="flex-1 p-2 rounded bg-panel text-main"
           value={choice}
           onChange={e => setChoice(e.target.value)}
         >
@@ -50,7 +50,7 @@ const SpellSelector: React.FC<Props> = ({ spells, onChange }) => {
             </option>
           ))}
         </select>
-        <button onClick={add} className="px-3 py-2 bg-slate-600 rounded text-white">
+        <button onClick={add} className="px-3 py-2 bg-button rounded text-main">
           Add
         </button>
       </div>
