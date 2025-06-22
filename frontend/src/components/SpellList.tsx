@@ -1,17 +1,13 @@
 import React from 'react'
 import { SPELLS } from '../constants/spells'
 import { Theme } from '../hooks/useTheme'
+import { textClasses } from '../theme/styles'
 
 interface Props {
   spells: string[]
   theme: Theme
 }
 
-const textClasses: Record<Theme, string> = {
-  dark: 'text-white',
-  western: 'text-amberlite',
-  light: 'text-gray-900',
-}
 
 const SpellList: React.FC<Props> = ({ spells, theme }) => (
   <div>

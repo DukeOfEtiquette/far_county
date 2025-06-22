@@ -1,5 +1,6 @@
 import { render, screen, cleanup } from '@testing-library/react'
 import LoreList from './LoreList'
+import { textClasses } from '../theme/styles'
 
 afterEach(() => cleanup())
 
@@ -18,6 +19,6 @@ describe('LoreList', () => {
   it('applies theme classes', () => {
     render(<LoreList lore={[]} theme="western" />)
     const heading = screen.getByText('Lore')
-    expect(heading.className).toContain('text-amberlite')
+    expect(heading.className).toContain(textClasses.western)
   })
 })

@@ -1,5 +1,6 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react'
 import SpellSelector from './SpellSelector'
+import { textClasses } from '../theme/styles'
 import { SPELLS } from '../constants/spells'
 
 afterEach(() => cleanup())
@@ -20,5 +21,5 @@ test('removes a spell', () => {
 
 test('applies theme classes', () => {
   render(<SpellSelector spells={[]} onChange={() => {}} theme="western" />)
-  expect(screen.getByText('Spells').className).toContain('text-amberlite')
+  expect(screen.getByText('Spells').className).toContain(textClasses.western)
 })

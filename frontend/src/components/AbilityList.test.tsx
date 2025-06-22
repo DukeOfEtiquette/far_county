@@ -1,6 +1,7 @@
 import { render, screen, cleanup } from '@testing-library/react'
 import AbilityList from './AbilityList'
 import type { Ability } from '../types'
+import { textClasses } from '../theme/styles'
 
 afterEach(() => cleanup())
 
@@ -23,6 +24,6 @@ describe('AbilityList', () => {
   it('applies theme classes', () => {
     render(<AbilityList abilities={[]} theme="western" />)
     const heading = screen.getByText('Abilities')
-    expect(heading.className).toContain('text-amberlite')
+    expect(heading.className).toContain(textClasses.western)
   })
 })

@@ -6,6 +6,7 @@ import InventorySelector from './InventorySelector'
 import SpellSelector from './SpellSelector'
 import LoreList from './LoreList'
 import { Theme } from '../hooks/useTheme'
+import { textClasses } from '../theme/styles'
 
 interface Props {
   character: Character
@@ -13,11 +14,6 @@ interface Props {
   theme: Theme
 }
 
-const textClasses: Record<Theme, string> = {
-  dark: 'text-white',
-  western: 'text-amberlite',
-  light: 'text-gray-900',
-}
 
 const buttonClasses: Record<Theme, string> = {
   dark: 'bg-gray-700 text-white',
