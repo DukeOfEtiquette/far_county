@@ -1,9 +1,16 @@
 import { renderHook, act } from '@testing-library/react';
 import useTheme from './useTheme';
 
+const KEY = 'farcounty-theme';
+
 describe('useTheme', () => {
   beforeEach(() => {
     localStorage.clear();
+    document.documentElement.className = '';
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
   });
 
   it('cycles through available themes', () => {
@@ -13,5 +20,30 @@ describe('useTheme', () => {
     expect(result.current.theme).toBe('western');
     act(() => result.current.cycle());
     expect(result.current.theme).toBe('light');
+  });
+
+  it('reads stored theme from localStorage on mount', () => {
+    localStorage.setItem(KEY, 'western');
+    const { result } = renderHook(() => useTheme());
+    expect(result.current.theme).toBe('western');
+    expect(document.documentElement.classList.contains('western')).toBe(true);
+  });
+
+  it('writes the current theme to localStorage when changed', () => {
+    const spy = jest.spyOn(localStorage.__proto__, 'setItem');
+    const { result } = renderHook(() => useTheme());
+    act(() => result.current.cycle());
+    expect(spy).toHaveBeenLastCalledWith(KEY, 'western');
+    act(() => result.current.cycle());
+    expect(spy).toHaveBeenLastCalledWith(KEY, 'light');
+  });
+
+  it('adds the expected class to document.documentElement', () => {
+    const { result } = renderHook(() => useTheme());
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    act(() => result.current.cycle());
+    expect(document.documentElement.classList.contains('western')).toBe(true);
+    act(() => result.current.cycle());
+    expect(document.documentElement.classList.contains('light')).toBe(true);
   });
 });
