@@ -26,28 +26,28 @@ const character: Character = {
 
 test('increments sessions count and hp', () => {
   const onUpdate = jest.fn()
-  render(<CharacterSheet character={character} onUpdate={onUpdate} />)
+  render(<CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />)
   fireEvent.click(screen.getByText('+1'))
   expect(onUpdate).toHaveBeenCalledWith({ ...character, sessions: 1, hp: 9 })
 })
 
 test('adds a wound', () => {
   const onUpdate = jest.fn()
-  render(<CharacterSheet character={character} onUpdate={onUpdate} />)
+  render(<CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />)
   fireEvent.click(screen.getByText('+1 Wound'))
   expect(onUpdate).toHaveBeenCalledWith({ ...character, wounds: 1 })
 })
 
 test('adds damage', () => {
   const onUpdate = jest.fn()
-  render(<CharacterSheet character={character} onUpdate={onUpdate} />)
+  render(<CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />)
   fireEvent.click(screen.getByText('+1 Damage'))
   expect(onUpdate).toHaveBeenCalledWith({ ...character, damage: 1 })
 })
 
 test('adds inventory item', () => {
   const onUpdate = jest.fn()
-  render(<CharacterSheet character={character} onUpdate={onUpdate} />)
+  render(<CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />)
   fireEvent.click(screen.getAllByText('Add')[0])
   expect(onUpdate).toHaveBeenCalledWith({
     ...character,
@@ -58,7 +58,7 @@ test('adds inventory item', () => {
 test('removes inventory item', () => {
   const char: Character = { ...character, inventory: ['Bow'] }
   const onUpdate = jest.fn()
-  render(<CharacterSheet character={char} onUpdate={onUpdate} />)
+  render(<CharacterSheet character={char} onUpdate={onUpdate} theme="dark" />)
   fireEvent.click(screen.getByText('x'))
   expect(onUpdate).toHaveBeenCalledWith({ ...char, inventory: [] })
 })
@@ -69,7 +69,7 @@ test('toggles low status for item', () => {
     inventory: [{ name: 'Torch', low: false }],
   }
   const onUpdate = jest.fn()
-  render(<CharacterSheet character={char} onUpdate={onUpdate} />)
+  render(<CharacterSheet character={char} onUpdate={onUpdate} theme="dark" />)
   fireEvent.click(screen.getByText('Full'))
   expect(onUpdate).toHaveBeenCalledWith({
     ...char,
@@ -79,7 +79,7 @@ test('toggles low status for item', () => {
 
 test('adds a spell', () => {
   const onUpdate = jest.fn()
-  render(<CharacterSheet character={character} onUpdate={onUpdate} />)
+  render(<CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />)
   fireEvent.click(screen.getAllByText('Add')[1])
   expect(onUpdate).toHaveBeenCalledWith({
     ...character,
@@ -90,7 +90,15 @@ test('adds a spell', () => {
 test('removes a spell', () => {
   const char: Character = { ...character, spells: ['Acid Spray'] }
   const onUpdate = jest.fn()
-  render(<CharacterSheet character={char} onUpdate={onUpdate} />)
+  render(<CharacterSheet character={char} onUpdate={onUpdate} theme="dark" />)
   fireEvent.click(screen.getByText('x'))
   expect(onUpdate).toHaveBeenCalledWith({ ...char, spells: [] })
+})
+
+test('applies theme classes', () => {
+  const { container } = render(
+    <CharacterSheet character={character} onUpdate={() => {}} theme="western" />
+  )
+  const heading = container.querySelector('h2') as HTMLElement
+  expect(heading.className).toContain('text-amberlite')
 })

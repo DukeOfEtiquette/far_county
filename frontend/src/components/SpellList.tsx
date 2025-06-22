@@ -1,15 +1,23 @@
 import React from 'react'
 import { SPELLS } from '../constants/spells'
+import { Theme } from '../hooks/useTheme'
 
 interface Props {
   spells: string[]
+  theme: Theme
 }
 
-const SpellList: React.FC<Props> = ({ spells }) => (
+const textClasses: Record<Theme, string> = {
+  dark: 'text-white',
+  western: 'text-amberlite',
+  light: 'text-gray-900',
+}
+
+const SpellList: React.FC<Props> = ({ spells, theme }) => (
   <div>
-    <h3 className="text-lg font-bold mt-4 text-amberlite">Spells</h3>
+    <h3 className={`text-lg font-bold mt-4 ${textClasses[theme]}`}>Spells</h3>
     {spells.length > 0 ? (
-      <ul className="list-disc list-inside text-amberlite">
+      <ul className={`list-disc list-inside ${textClasses[theme]}`}>
         {spells.map(name => {
           const spell = SPELLS.find(s => s.name === name)
           return (
@@ -21,7 +29,7 @@ const SpellList: React.FC<Props> = ({ spells }) => (
         })}
       </ul>
     ) : (
-      <p className="text-amberlite">None</p>
+      <p className={textClasses[theme]}>None</p>
     )}
   </div>
 )

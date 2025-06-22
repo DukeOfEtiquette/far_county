@@ -1,20 +1,28 @@
 import React from 'react'
+import { Theme } from '../hooks/useTheme'
 
 interface Props {
   lore: string[]
+  theme: Theme
 }
 
-const LoreList: React.FC<Props> = ({ lore }) => (
+const textClasses: Record<Theme, string> = {
+  dark: 'text-white',
+  western: 'text-amberlite',
+  light: 'text-gray-900',
+}
+
+const LoreList: React.FC<Props> = ({ lore, theme }) => (
   <div>
-    <h3 className="text-lg font-bold mt-4 text-amberlite">Lore</h3>
+    <h3 className={`text-lg font-bold mt-4 ${textClasses[theme]}`}>Lore</h3>
     {lore.length > 0 ? (
-      <ul className="list-disc list-inside text-amberlite">
+      <ul className={`list-disc list-inside ${textClasses[theme]}`}>
         {lore.map(item => (
           <li key={item}>{item}</li>
         ))}
       </ul>
     ) : (
-      <p className="text-amberlite">None</p>
+      <p className={textClasses[theme]}>None</p>
     )}
   </div>
 )

@@ -6,14 +6,14 @@ afterEach(() => cleanup())
 
 test('adds a combat tool', () => {
   const onChange = jest.fn()
-  render(<InventorySelector items={[]} onChange={onChange} />)
+  render(<InventorySelector items={[]} onChange={onChange} theme="dark" />)
   fireEvent.click(screen.getByText('Add'))
   expect(onChange).toHaveBeenCalledWith([COMBAT_TOOLS[0]])
 })
 
 test('adds a sundry item', () => {
   const onChange = jest.fn()
-  render(<InventorySelector items={[]} onChange={onChange} />)
+  render(<InventorySelector items={[]} onChange={onChange} theme="dark" />)
   fireEvent.change(screen.getByTestId('mode-select'), { target: { value: 'sundry' } })
   fireEvent.change(screen.getByTestId('sundry-input'), { target: { value: 'Rope' } })
   fireEvent.click(screen.getByText('Add'))
@@ -26,8 +26,14 @@ test('toggles low status for sundry item', () => {
     <InventorySelector
       items={[{ name: 'Torch', low: false }]}
       onChange={onChange}
+      theme="dark"
     />
   )
   fireEvent.click(screen.getByText('Full'))
   expect(onChange).toHaveBeenCalledWith([{ name: 'Torch', low: true }])
+})
+
+test('applies theme classes', () => {
+  render(<InventorySelector items={[]} onChange={() => {}} theme="western" />)
+  expect(screen.getByTestId('mode-select').className).toContain('bg-charred')
 })

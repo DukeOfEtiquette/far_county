@@ -1,10 +1,27 @@
 import React, { useState } from 'react'
 import { COMBAT_TOOLS } from '../constants/combatTools'
 import { InventoryItem } from '../types'
+import { Theme } from '../hooks/useTheme'
 
-interface Props { items: InventoryItem[]; onChange: (items: InventoryItem[]) => void }
+interface Props {
+  items: InventoryItem[]
+  onChange: (items: InventoryItem[]) => void
+  theme: Theme
+}
 
-const InventorySelector: React.FC<Props> = ({ items, onChange }) => {
+const textClasses: Record<Theme, string> = {
+  dark: 'text-white',
+  western: 'text-amberlite',
+  light: 'text-gray-900',
+}
+
+const bgClasses: Record<Theme, string> = {
+  dark: 'bg-gray-700',
+  western: 'bg-charred',
+  light: 'bg-gray-200',
+}
+
+const InventorySelector: React.FC<Props> = ({ items, onChange, theme }) => {
   const [mode, setMode] = useState<'combat' | 'sundry'>('combat')
   const [tool, setTool] = useState(COMBAT_TOOLS[0])
   const [text, setText] = useState('')
@@ -32,9 +49,9 @@ const InventorySelector: React.FC<Props> = ({ items, onChange }) => {
   }
   return (
     <div className="space-y-2">
-      <h3 className="text-amberlite font-bold">Inventory ({items.length}/10)</h3>
+      <h3 className={`${textClasses[theme]} font-bold`}>Inventory ({items.length}/10)</h3>
       {items.length > 0 && (
-        <ul className="list-disc list-inside text-amberlite">
+        <ul className={`list-disc list-inside ${textClasses[theme]}`}>
           {items.map((it, i) => (
             <li key={i}>
               {typeof it === 'string' ? (
@@ -52,7 +69,7 @@ const InventorySelector: React.FC<Props> = ({ items, onChange }) => {
                 <>
                   <button
                     onClick={() => toggleLow(i)}
-                    className="mr-1 px-1 rounded bg-bronze text-xs"
+                    className={`mr-1 px-1 rounded text-xs ${bgClasses[theme]} ${textClasses[theme]}`}
                   >
                     {it.low ? 'Low' : 'Full'}
                   </button>
@@ -71,18 +88,18 @@ const InventorySelector: React.FC<Props> = ({ items, onChange }) => {
         </ul>
       )}
       <div className="flex space-x-2">
-        <select data-testid="mode-select" className="p-2 rounded bg-charred text-amberlite" value={mode} onChange={e => setMode(e.target.value as 'combat' | 'sundry')}>
+        <select data-testid="mode-select" className={`p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`} value={mode} onChange={e => setMode(e.target.value as 'combat' | 'sundry')}>
           <option value="combat">Combat Tool</option>
           <option value="sundry">Sundry</option>
         </select>
         {mode === 'combat' ? (
-          <select data-testid="tool-select" className="flex-1 p-2 rounded bg-charred text-amberlite" value={tool} onChange={e => setTool(e.target.value)}>
+          <select data-testid="tool-select" className={`flex-1 p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`} value={tool} onChange={e => setTool(e.target.value)}>
             {COMBAT_TOOLS.map(t => (<option key={t}>{t}</option>))}
           </select>
         ) : (
-          <input data-testid="sundry-input" className="flex-1 p-2 rounded bg-charred text-amberlite" placeholder="Sundry item" value={text} onChange={e => setText(e.target.value)} />
+          <input data-testid="sundry-input" className={`flex-1 p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`} placeholder="Sundry item" value={text} onChange={e => setText(e.target.value)} />
         )}
-        <button onClick={add} disabled={items.length >= 10} className="px-3 py-2 bg-bronze rounded text-amberlite disabled:opacity-50">Add</button>
+        <button onClick={add} disabled={items.length >= 10} className={`px-3 py-2 rounded ${bgClasses[theme]} ${textClasses[theme]} disabled:opacity-50`}>Add</button>
       </div>
     </div>
   )

@@ -21,7 +21,7 @@ test('creates character and navigates home', () => {
   const onCreate = jest.fn()
   render(
     <MemoryRouter>
-      <CreatePage onCreate={onCreate} />
+      <CreatePage onCreate={onCreate} theme="dark" />
     </MemoryRouter>
   )
 

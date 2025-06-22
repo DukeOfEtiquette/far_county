@@ -1,12 +1,26 @@
 import React, { useState } from 'react'
 import { SPELLS } from '../constants/spells'
+import { Theme } from '../hooks/useTheme'
 
 interface Props {
   spells: string[]
   onChange: (spells: string[]) => void
+  theme: Theme
 }
 
-const SpellSelector: React.FC<Props> = ({ spells, onChange }) => {
+const textClasses: Record<Theme, string> = {
+  dark: 'text-white',
+  western: 'text-amberlite',
+  light: 'text-gray-900',
+}
+
+const bgClasses: Record<Theme, string> = {
+  dark: 'bg-gray-700',
+  western: 'bg-charred',
+  light: 'bg-gray-200',
+}
+
+const SpellSelector: React.FC<Props> = ({ spells, onChange, theme }) => {
   const [choice, setChoice] = useState(SPELLS[0].name)
 
   const add = () => {
@@ -20,9 +34,9 @@ const SpellSelector: React.FC<Props> = ({ spells, onChange }) => {
 
   return (
     <div className="space-y-2">
-      <h3 className="font-bold text-amberlite">Spells</h3>
+      <h3 className={`font-bold ${textClasses[theme]}`}>Spells</h3>
       {spells.length > 0 && (
-        <ul className="list-disc list-inside text-amberlite">
+        <ul className={`list-disc list-inside ${textClasses[theme]}`}>
           {spells.map(name => {
             const spell = SPELLS.find(s => s.name === name)
             return (
@@ -40,7 +54,7 @@ const SpellSelector: React.FC<Props> = ({ spells, onChange }) => {
       <div className="flex space-x-2">
         <select
           data-testid="spell-select"
-          className="flex-1 p-2 rounded bg-charred text-amberlite"
+          className={`flex-1 p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
           value={choice}
           onChange={e => setChoice(e.target.value)}
         >
@@ -50,7 +64,7 @@ const SpellSelector: React.FC<Props> = ({ spells, onChange }) => {
             </option>
           ))}
         </select>
-        <button onClick={add} className="px-3 py-2 bg-bronze rounded text-amberlite">
+        <button onClick={add} className={`px-3 py-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}>
           Add
         </button>
       </div>
