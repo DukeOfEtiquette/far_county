@@ -73,7 +73,7 @@ npm run format
 # Run unit & integration tests
 npm test
 # Watch mode
-yarn test:watch
+npm run test:watch
 ```
 
 ## Example API Usage
