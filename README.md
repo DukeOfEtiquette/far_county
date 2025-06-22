@@ -30,8 +30,10 @@ npm run dev
 The site will be available at `http://localhost:5173`.
 
 ## Testing
+Run the test suites for both projects:
 ```bash
-npm test
+cd frontend && npm test
+cd ../backend && npm test
 ```
 
 ## Docker Setup
