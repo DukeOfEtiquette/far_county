@@ -2,6 +2,7 @@ import express from 'express';
 import dotenv from 'dotenv';
 import swaggerUi from 'swagger-ui-express';
 import YAML from 'yamljs';
+import path from 'path';
 import helmet from 'helmet';
 import cors from 'cors';
 import itemsRouter from './routes/items';
@@ -23,7 +24,7 @@ if (allowed.length) {
   app.use(domainWhitelist(allowed));
 }
 
-const openapiDocument = YAML.load('src/openapi.yaml');
+const openapiDocument = YAML.load(path.resolve(__dirname, 'openapi.yaml'));
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(openapiDocument));
 
 app.get('/health', (_req, res) => {
