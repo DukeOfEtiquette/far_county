@@ -1,6 +1,6 @@
 import { PrismaClient } from '@prisma/client';
 
-const prisma = new PrismaClient();
+export const prisma = new PrismaClient();
 
 export async function initDb() {
   await prisma.$executeRaw`
@@ -14,4 +14,8 @@ export async function initDb() {
   if (count === 0) {
     await prisma.item.create({ data: { name: 'Example Item' } });
   }
+}
+
+export function disconnectDb() {
+  return prisma.$disconnect();
 }
