@@ -61,11 +61,12 @@ docker-compose up --build
   verify all sources stay in sync.
 
 ## Linting
+Format and lint the codebase using Prettier:
 
 ```bash
 # Check code style
 npm run lint
-# Auto-format
+# Auto-format with Prettier
 npm run format
 ```
 

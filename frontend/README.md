@@ -34,6 +34,14 @@ match across the repo. You can run the check manually with:
 npm run check-version
 ```
 
+## Formatting
+
+Run Prettier to automatically format the codebase:
+
+```bash
+npm run format
+```
+
 ## Docker Setup
 
 When running the project inside a Docker container you can use the provided
