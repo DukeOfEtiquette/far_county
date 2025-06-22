@@ -1,0 +1,33 @@
+import React from 'react';
+import { SPELLS } from '../constants/spells';
+import { Theme } from '../hooks/useTheme';
+import { textClasses } from '../theme/styles';
+
+interface Props {
+  spells: string[];
+  remove: (name: string) => void;
+  theme: Theme;
+}
+
+const SelectedSpells: React.FC<Props> = ({ spells, remove, theme }) => (
+  <>
+    {spells.length > 0 && (
+      <ul className={`list-disc list-inside ${textClasses[theme]}`}>
+        {spells.map((name) => {
+          const spell = SPELLS.find((s) => s.name === name);
+          return (
+            <li key={name}>
+              <span className="font-semibold">{name}</span>
+              {spell ? `: ${spell.description}` : null}{' '}
+              <button onClick={() => remove(name)} className="ml-1 text-red-500">
+                x
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    )}
+  </>
+);
+
+export default SelectedSpells;

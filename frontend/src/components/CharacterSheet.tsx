@@ -2,13 +2,12 @@ import React from 'react';
 import { Character } from '../types';
 import SkillList from './SkillList';
 import AbilityList from './AbilityList';
-import InventorySelector from './InventorySelector';
-import SpellSelector from './SpellSelector';
-import LoreList from './LoreList';
 import WoundDamageControls from './WoundDamageControls';
 import SessionCounter from './SessionCounter';
 import { Theme } from '../hooks/useTheme';
-import { textClasses } from '../theme/styles';
+import CharacterHeading from './CharacterHeading';
+import useCharacterActions from '../hooks/useCharacterActions';
+import CharacterAssets from './CharacterAssets';
 
 interface Props {
   character: Character;
@@ -17,59 +16,30 @@ interface Props {
 }
 
 const CharacterSheet: React.FC<Props> = ({ character, onUpdate, theme }) => {
-  const increment = () => {
-    const sessions = character.sessions + 1;
-    const hp = Math.min(25, 8 + sessions);
-    onUpdate({ ...character, sessions, hp });
-  };
-
-  const addWound = () =>
-    onUpdate({ ...character, wounds: character.wounds + 1 });
-
-  const healWound = () =>
-    onUpdate({ ...character, wounds: Math.max(0, character.wounds - 1) });
-
-  const addDamage = () =>
-    onUpdate({ ...character, damage: character.damage + 1 });
-
-  const healDamage = () =>
-    onUpdate({ ...character, damage: Math.max(0, character.damage - 1) });
-
+  const actions = useCharacterActions(character, onUpdate);
   return (
     <div className="space-y-4">
-      <h2 className={`text-2xl font-bold ${textClasses[theme]}`}>
-        {character.name} – Level {character.level} {character.class.name}
-      </h2>
+      <CharacterHeading character={character} theme={theme} />
       <WoundDamageControls
         hp={character.hp}
         wounds={character.wounds}
         damage={character.damage}
         dodge={character.dodge}
         guard={character.guard}
-        onAddWound={addWound}
-        onHealWound={healWound}
-        onAddDamage={addDamage}
-        onHealDamage={healDamage}
+        onAddWound={actions.addWound}
+        onHealWound={actions.healWound}
+        onAddDamage={actions.addDamage}
+        onHealDamage={actions.healDamage}
         theme={theme}
       />
       <SessionCounter
         sessions={character.sessions}
-        onIncrement={increment}
+        onIncrement={actions.increment}
         theme={theme}
       />
       <SkillList character={character} onUpdate={onUpdate} theme={theme} />
       <AbilityList abilities={character.abilities} theme={theme} />
-      <InventorySelector
-        items={character.inventory}
-        onChange={(inv) => onUpdate({ ...character, inventory: inv })}
-        theme={theme}
-      />
-      <SpellSelector
-        spells={character.spells}
-        onChange={(sp) => onUpdate({ ...character, spells: sp })}
-        theme={theme}
-      />
-      <LoreList lore={character.lore} theme={theme} />
+      <CharacterAssets character={character} onUpdate={onUpdate} theme={theme} />
     </div>
   );
 };

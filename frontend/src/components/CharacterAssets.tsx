@@ -1,0 +1,30 @@
+import React from 'react';
+import InventorySelector from './InventorySelector';
+import SpellSelector from './SpellSelector';
+import LoreList from './LoreList';
+import { Character } from '../types';
+import { Theme } from '../hooks/useTheme';
+
+interface Props {
+  character: Character;
+  onUpdate: (c: Character) => void;
+  theme: Theme;
+}
+
+const CharacterAssets: React.FC<Props> = ({ character, onUpdate, theme }) => (
+  <>
+    <InventorySelector
+      items={character.inventory}
+      onChange={(inv) => onUpdate({ ...character, inventory: inv })}
+      theme={theme}
+    />
+    <SpellSelector
+      spells={character.spells}
+      onChange={(sp) => onUpdate({ ...character, spells: sp })}
+      theme={theme}
+    />
+    <LoreList lore={character.lore} theme={theme} />
+  </>
+);
+
+export default CharacterAssets;

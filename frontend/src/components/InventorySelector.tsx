@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
-import { COMBAT_TOOLS } from '../constants/combatTools';
+import React from 'react';
 import { InventoryItem } from '../types';
 import { Theme } from '../hooks/useTheme';
-import { textClasses } from '../theme/styles';
 import InventoryItems from './InventoryItems';
 import AddItemControls from './AddItemControls';
+import InventoryHeading from './InventoryHeading';
+import useInventoryState from '../hooks/useInventoryState';
 
 interface Props {
   items: InventoryItem[];
@@ -13,42 +13,22 @@ interface Props {
 }
 
 const InventorySelector: React.FC<Props> = ({ items, onChange, theme }) => {
-  const [mode, setMode] = useState<'combat' | 'sundry'>('combat');
-  const [tool, setTool] = useState(COMBAT_TOOLS[0]);
-  const [text, setText] = useState('');
+  const {
+    mode,
+    tool,
+    text,
+    setMode,
+    setTool,
+    setText,
+    add,
+    remove,
+    toggleLow,
+  } = useInventoryState(items, onChange);
 
-  const add = () => {
-    if (items.length >= 10) return;
-    if (mode === 'combat') {
-      onChange([...items, tool]);
-    } else {
-      const name = text.trim();
-      if (!name) return;
-      onChange([...items, { name, low: false }]);
-      setText('');
-    }
-  };
-
-  const remove = (idx: number) => onChange(items.filter((_, i) => i !== idx));
-
-  const toggleLow = (idx: number) => {
-    const item = items[idx];
-    if (typeof item === 'string') return;
-    const updated = [...items];
-    updated[idx] = { ...item, low: !item.low };
-    onChange(updated);
-  };
   return (
     <div className="space-y-2">
-      <h3 className={`${textClasses[theme]} font-bold`}>
-        Inventory ({items.length}/10)
-      </h3>
-      <InventoryItems
-        items={items}
-        remove={remove}
-        toggleLow={toggleLow}
-        theme={theme}
-      />
+      <InventoryHeading count={items.length} theme={theme} />
+      <InventoryItems items={items} remove={remove} toggleLow={toggleLow} theme={theme} />
       <AddItemControls
         mode={mode}
         tool={tool}
