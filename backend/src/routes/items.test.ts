@@ -50,6 +50,12 @@ describe('items routes', () => {
     });
   });
 
+  it('POST /items returns 400 for invalid name', async () => {
+    const res = await request(app).post('/items').send({});
+    expect(res.status).toBe(400);
+    expect(prismaMock.item.create).not.toHaveBeenCalled();
+  });
+
   it('GET /items/:id returns item', async () => {
     prismaMock.item.findUnique.mockResolvedValueOnce({ id: 1, name: 'one' });
 
@@ -78,6 +84,12 @@ describe('items routes', () => {
       where: { id: 1 },
       data: { name: 'updated' },
     });
+  });
+
+  it('PUT /items/:id returns 400 for invalid name', async () => {
+    const res = await request(app).put('/items/1').send({ name: '' });
+    expect(res.status).toBe(400);
+    expect(prismaMock.item.update).not.toHaveBeenCalled();
   });
 
   it('DELETE /items/:id removes item', async () => {

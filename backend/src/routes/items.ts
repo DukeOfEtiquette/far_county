@@ -11,6 +11,9 @@ router.get('/', async (_req, res) => {
 
 router.post('/', async (req, res) => {
   const { name } = req.body;
+  if (typeof name !== 'string' || !name.trim()) {
+    return res.status(400).end();
+  }
   const item = await prisma.item.create({ data: { name } });
   res.status(201).json(item);
 });
@@ -25,6 +28,9 @@ router.get('/:id', async (req, res) => {
 router.put('/:id', async (req, res) => {
   const id = Number(req.params.id);
   const { name } = req.body;
+  if (typeof name !== 'string' || !name.trim()) {
+    return res.status(400).end();
+  }
   const item = await prisma.item.update({ where: { id }, data: { name } });
   res.json(item);
 });
