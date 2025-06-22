@@ -1,0 +1,91 @@
+import { renderHook, act } from '@testing-library/react'
+import useCreateCharacter from './useCreateCharacter'
+import { baseSkills, classes } from '../constants/defaultData'
+import { COMBAT_TOOLS } from '../constants/combatTools'
+import { RANDOM_NAMES, SUNDRY_OPTIONS } from '../constants/randomData'
+import * as gen from '../utils/generateCharacter'
+
+beforeEach(() => {
+  localStorage.clear()
+})
+
+afterEach(() => {
+  jest.restoreAllMocks()
+})
+
+describe('useCreateCharacter', () => {
+  it('randomizes values deterministically', () => {
+    jest.spyOn(Math, 'random').mockReturnValue(0.5)
+    const { result } = renderHook(() => useCreateCharacter(jest.fn()))
+    act(() => {
+      result.current.randomize()
+    })
+    expect(result.current.name).toBe(RANDOM_NAMES[5])
+    expect(result.current.chosen).toEqual({
+      [baseSkills[0]]: 60,
+      [baseSkills[1]]: 60,
+      [baseSkills[2]]: 50,
+      [baseSkills[3]]: 50,
+      [baseSkills[4]]: 40,
+      [baseSkills[5]]: 40,
+    })
+    expect(result.current.inventory).toEqual([
+      COMBAT_TOOLS[3],
+      { name: SUNDRY_OPTIONS[0], low: false },
+      { name: SUNDRY_OPTIONS[1], low: false },
+      { name: SUNDRY_OPTIONS[2], low: false },
+    ])
+  })
+
+  it('toggles skill values', () => {
+    const { result } = renderHook(() => useCreateCharacter(jest.fn()))
+    act(() => result.current.toggle('Stealth', 60))
+    expect(result.current.chosen).toEqual({ Stealth: 60 })
+    act(() => result.current.toggle('Stealth', 60))
+    expect(result.current.chosen).toEqual({ Stealth: 20 })
+  })
+
+  it('adds lore and clears input', () => {
+    const { result } = renderHook(() => useCreateCharacter(jest.fn()))
+    act(() => {
+      result.current.setLoreInput(' mystery ')
+    })
+    act(() => {
+      result.current.addLore()
+    })
+    expect(result.current.lore).toEqual(['mystery'])
+    expect(result.current.loreInput).toBe('')
+  })
+
+  it('creates character and resets state', () => {
+    const onCreate = jest.fn()
+    const char = {
+      id: '1',
+      name: 'Hero',
+      class: classes[0],
+      level: 1,
+      sessions: 0,
+      skills: [],
+      abilities: [],
+      inventory: [],
+      spells: [],
+      lore: [],
+      hp: 8,
+      wounds: 0,
+      damage: 0,
+      guard: 0,
+      dodge: 0,
+    }
+    jest.spyOn(gen, 'generateCharacter').mockReturnValue(char as any)
+    const { result } = renderHook(() => useCreateCharacter(onCreate))
+    act(() => {
+      result.current.setName('Hero')
+      result.current.handleCreate()
+    })
+    expect(onCreate).toHaveBeenCalledWith(char)
+    expect(result.current.name).toBe('')
+    expect(localStorage.getItem('farcounty-create-form')).toBe(
+      '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[]}'
+    )
+  })
+})
