@@ -1,27 +1,27 @@
-import { renderHook, act } from '@testing-library/react'
-import useCreateCharacter from './useCreateCharacter'
-import { baseSkills, classes } from '../constants/defaultData'
-import { COMBAT_TOOLS } from '../constants/combatTools'
-import { RANDOM_NAMES, SUNDRY_OPTIONS } from '../constants/randomData'
-import * as gen from '../utils/generateCharacter'
-import type { Character } from '../types'
+import { renderHook, act } from '@testing-library/react';
+import useCreateCharacter from './useCreateCharacter';
+import { baseSkills, classes } from '../constants/defaultData';
+import { COMBAT_TOOLS } from '../constants/combatTools';
+import { RANDOM_NAMES, SUNDRY_OPTIONS } from '../constants/randomData';
+import * as gen from '../utils/generateCharacter';
+import type { Character } from '../types';
 
 beforeEach(() => {
-  localStorage.clear()
-})
+  localStorage.clear();
+});
 
 afterEach(() => {
-  jest.restoreAllMocks()
-})
+  jest.restoreAllMocks();
+});
 
 describe('useCreateCharacter', () => {
   it('randomizes values deterministically', () => {
-    jest.spyOn(Math, 'random').mockReturnValue(0.5)
-    const { result } = renderHook(() => useCreateCharacter(jest.fn()))
+    jest.spyOn(Math, 'random').mockReturnValue(0.5);
+    const { result } = renderHook(() => useCreateCharacter(jest.fn()));
     act(() => {
-      result.current.randomize()
-    })
-    expect(result.current.name).toBe(RANDOM_NAMES[5])
+      result.current.randomize();
+    });
+    expect(result.current.name).toBe(RANDOM_NAMES[5]);
     expect(result.current.chosen).toEqual({
       [baseSkills[0]]: 60,
       [baseSkills[1]]: 60,
@@ -29,37 +29,37 @@ describe('useCreateCharacter', () => {
       [baseSkills[3]]: 50,
       [baseSkills[4]]: 40,
       [baseSkills[5]]: 40,
-    })
+    });
     expect(result.current.inventory).toEqual([
       COMBAT_TOOLS[3],
       { name: SUNDRY_OPTIONS[0], low: false },
       { name: SUNDRY_OPTIONS[1], low: false },
       { name: SUNDRY_OPTIONS[2], low: false },
-    ])
-  })
+    ]);
+  });
 
   it('toggles skill values', () => {
-    const { result } = renderHook(() => useCreateCharacter(jest.fn()))
-    act(() => result.current.toggle('Stealth', 60))
-    expect(result.current.chosen).toEqual({ Stealth: 60 })
-    act(() => result.current.toggle('Stealth', 60))
-    expect(result.current.chosen).toEqual({ Stealth: 20 })
-  })
+    const { result } = renderHook(() => useCreateCharacter(jest.fn()));
+    act(() => result.current.toggle('Stealth', 60));
+    expect(result.current.chosen).toEqual({ Stealth: 60 });
+    act(() => result.current.toggle('Stealth', 60));
+    expect(result.current.chosen).toEqual({ Stealth: 20 });
+  });
 
   it('adds lore and clears input', () => {
-    const { result } = renderHook(() => useCreateCharacter(jest.fn()))
+    const { result } = renderHook(() => useCreateCharacter(jest.fn()));
     act(() => {
-      result.current.setLoreInput(' mystery ')
-    })
+      result.current.setLoreInput(' mystery ');
+    });
     act(() => {
-      result.current.addLore()
-    })
-    expect(result.current.lore).toEqual(['mystery'])
-    expect(result.current.loreInput).toBe('')
-  })
+      result.current.addLore();
+    });
+    expect(result.current.lore).toEqual(['mystery']);
+    expect(result.current.loreInput).toBe('');
+  });
 
   it('creates character and resets state', () => {
-    const onCreate = jest.fn()
+    const onCreate = jest.fn();
     const char = {
       id: '1',
       name: 'Hero',
@@ -76,19 +76,17 @@ describe('useCreateCharacter', () => {
       damage: 0,
       guard: 0,
       dodge: 0,
-    }
-    jest
-      .spyOn(gen, 'generateCharacter')
-      .mockReturnValue(char as Character)
-    const { result } = renderHook(() => useCreateCharacter(onCreate))
+    };
+    jest.spyOn(gen, 'generateCharacter').mockReturnValue(char as Character);
+    const { result } = renderHook(() => useCreateCharacter(onCreate));
     act(() => {
-      result.current.setName('Hero')
-      result.current.handleCreate()
-    })
-    expect(onCreate).toHaveBeenCalledWith(char)
-    expect(result.current.name).toBe('')
+      result.current.setName('Hero');
+      result.current.handleCreate();
+    });
+    expect(onCreate).toHaveBeenCalledWith(char);
+    expect(result.current.name).toBe('');
     expect(localStorage.getItem('farcounty-create-form')).toBe(
-      '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[]}'
-    )
-  })
-})
+      '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[]}',
+    );
+  });
+});

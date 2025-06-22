@@ -1,12 +1,12 @@
-import { render, screen, fireEvent, cleanup } from '@testing-library/react'
-import AddItemControls from './AddItemControls'
-import { bgClasses } from '../theme/styles'
-import { COMBAT_TOOLS } from '../constants/combatTools'
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import AddItemControls from './AddItemControls';
+import { bgClasses } from '../theme/styles';
+import { COMBAT_TOOLS } from '../constants/combatTools';
 
-afterEach(() => cleanup())
+afterEach(() => cleanup());
 
 test('calls add when button clicked', () => {
-  const add = jest.fn()
+  const add = jest.fn();
   render(
     <AddItemControls
       mode="combat"
@@ -18,11 +18,11 @@ test('calls add when button clicked', () => {
       setText={() => {}}
       add={add}
       theme="dark"
-    />
-  )
-  fireEvent.click(screen.getByText('Add'))
-  expect(add).toHaveBeenCalled()
-})
+    />,
+  );
+  fireEvent.click(screen.getByText('Add'));
+  expect(add).toHaveBeenCalled();
+});
 
 test('applies theme classes', () => {
   render(
@@ -36,7 +36,9 @@ test('applies theme classes', () => {
       setText={() => {}}
       add={() => {}}
       theme="western"
-    />
-  )
-  expect(screen.getByTestId('mode-select').className).toContain(bgClasses.western)
-})
+    />,
+  );
+  expect(screen.getByTestId('mode-select').className).toContain(
+    bgClasses.western,
+  );
+});

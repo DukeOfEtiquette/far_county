@@ -10,6 +10,7 @@
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "test": "jest --coverage",
+    "format": "prettier --check .",
     "check-version": "node ../scripts/check-version.js"
   },
   "keywords": [],
@@ -38,6 +39,7 @@
     "jest-environment-jsdom": "^30.0.2",
     "jsdom": "^26.1.0",
     "postcss": "^8.5.6",
+    "prettier": "^3.5.3",
     "tailwindcss": "^3.4.17",
     "ts-jest": "^29.4.0",
     "typescript": "~5.0.0",

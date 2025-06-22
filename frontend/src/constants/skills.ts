@@ -1,8 +1,8 @@
-export type SkillType = 'Saves' | 'Adventuring' | 'Combat'
+export type SkillType = 'Saves' | 'Adventuring' | 'Combat';
 
 export interface SkillInfo {
-  name: string
-  type: SkillType
+  name: string;
+  type: SkillType;
 }
 
 export const SKILLS: SkillInfo[] = [
@@ -17,7 +17,7 @@ export const SKILLS: SkillInfo[] = [
   { name: 'Medicine', type: 'Adventuring' },
   { name: 'Tinkering', type: 'Adventuring' },
   { name: 'Brawling', type: 'Combat' },
-  { name: 'Marksmanship', type: 'Combat' }
-]
+  { name: 'Marksmanship', type: 'Combat' },
+];
 
-export const BASE_SKILL_NAMES = SKILLS.map(s => s.name)
+export const BASE_SKILL_NAMES = SKILLS.map((s) => s.name);

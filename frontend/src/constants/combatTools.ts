@@ -5,5 +5,5 @@ export const COMBAT_TOOLS = [
   'Rifle',
   'Shotgun',
   'Cannon',
-  'Armor'
-]
+  'Armor',
+];

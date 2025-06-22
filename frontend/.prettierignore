@@ -1,0 +1,4 @@
+dist/
+coverage/
+public/pdf.worker.min.mjs
+

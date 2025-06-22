@@ -1,10 +1,10 @@
 # Far County Character Manager v0.0.3
 
-This project provides a small React/TypeScript web application for creating and managing characters for the *Far County* tabletop role‑playing game. All data is stored in the browser using `localStorage` so you can manage a stable of characters without a backend.
+This project provides a small React/TypeScript web application for creating and managing characters for the _Far County_ tabletop role‑playing game. All data is stored in the browser using `localStorage` so you can manage a stable of characters without a backend.
 
 ## Features
 
-- Create new characters following the basic rules from *Far County*.
+- Create new characters following the basic rules from _Far County_.
 - Track character skills and automatically calculate HP, Guard, and Dodge.
 - Mark successes and failures for each skill and improve them according to the rules.
 - Maintain multiple characters and switch between them.
@@ -66,6 +66,6 @@ deployment you must add the `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID` secrets t
 the repository. Netlify runs `npm run build` and serves the contents of the
 `dist` directory.
 
-
 ## License
+
 This project is licensed under the [ISC License](../LICENSE).
