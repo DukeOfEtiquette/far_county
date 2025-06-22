@@ -80,6 +80,18 @@ describe('items routes', () => {
     expect(res.status).toBe(404);
   });
 
+  it('GET /items/:id returns 400 for invalid id', async () => {
+    const res = await request(app).get('/items/foo');
+    expect(res.status).toBe(400);
+    expect(prismaMock.item.findUnique).not.toHaveBeenCalled();
+  });
+
+  it('GET /items/:id returns 400 for non-integer id', async () => {
+    const res = await request(app).get('/items/1.2');
+    expect(res.status).toBe(400);
+    expect(prismaMock.item.findUnique).not.toHaveBeenCalled();
+  });
+
   it('PUT /items/:id updates item', async () => {
     prismaMock.item.update.mockResolvedValueOnce({ id: 1, name: 'updated' });
 
@@ -110,11 +122,35 @@ describe('items routes', () => {
     expect(prismaMock.item.update).not.toHaveBeenCalled();
   });
 
+  it('PUT /items/:id returns 400 for invalid id', async () => {
+    const res = await request(app).put('/items/foo').send({ name: 'test' });
+    expect(res.status).toBe(400);
+    expect(prismaMock.item.update).not.toHaveBeenCalled();
+  });
+
+  it('PUT /items/:id returns 400 for non-integer id', async () => {
+    const res = await request(app).put('/items/1.5').send({ name: 'test' });
+    expect(res.status).toBe(400);
+    expect(prismaMock.item.update).not.toHaveBeenCalled();
+  });
+
   it('DELETE /items/:id removes item', async () => {
     prismaMock.item.delete.mockResolvedValueOnce({});
 
     const res = await request(app).delete('/items/1');
     expect(res.status).toBe(204);
     expect(prismaMock.item.delete).toHaveBeenCalledWith({ where: { id: 1 } });
+  });
+
+  it('DELETE /items/:id returns 400 for invalid id', async () => {
+    const res = await request(app).delete('/items/xyz');
+    expect(res.status).toBe(400);
+    expect(prismaMock.item.delete).not.toHaveBeenCalled();
+  });
+
+  it('DELETE /items/:id returns 400 for non-integer id', async () => {
+    const res = await request(app).delete('/items/4.5');
+    expect(res.status).toBe(400);
+    expect(prismaMock.item.delete).not.toHaveBeenCalled();
   });
 });
