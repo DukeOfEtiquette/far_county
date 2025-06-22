@@ -212,4 +212,30 @@ describe('items routes', () => {
     expect(errorSpy).toHaveBeenCalled();
     errorSpy.mockRestore();
   });
+
+  it('PUT /items/:id handles prisma error', async () => {
+    prismaMock.item.findUnique.mockResolvedValueOnce({ id: 1, name: 'old' });
+    prismaMock.item.update.mockRejectedValueOnce(new Error('db fail'));
+    const errorSpy = jest.spyOn(console, 'error').mockImplementation();
+
+    const res = await request(app).put('/items/1').send({ name: 'new' });
+
+    expect(res.status).toBe(500);
+    expect(res.body).toEqual({ message: 'Internal server error' });
+    expect(errorSpy).toHaveBeenCalled();
+    errorSpy.mockRestore();
+  });
+
+  it('DELETE /items/:id handles prisma error', async () => {
+    prismaMock.item.findUnique.mockResolvedValueOnce({ id: 1, name: 'old' });
+    prismaMock.item.delete.mockRejectedValueOnce(new Error('db fail'));
+    const errorSpy = jest.spyOn(console, 'error').mockImplementation();
+
+    const res = await request(app).delete('/items/1');
+
+    expect(res.status).toBe(500);
+    expect(res.body).toEqual({ message: 'Internal server error' });
+    expect(errorSpy).toHaveBeenCalled();
+    errorSpy.mockRestore();
+  });
 });
