@@ -18,7 +18,11 @@ The sections below describe working with the front-end.
 - Maintain multiple characters and switch between them.
 
 ## Development
+Use Node.js 18 with [nvm](https://github.com/nvm-sh/nvm):
+
 ```bash
+nvm install
+nvm use
 cd frontend
 npm install
 npm run dev
