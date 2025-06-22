@@ -1,10 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: 'class',
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
@@ -36,7 +33,7 @@ export default {
         bronze: '#5c4328',
         ember: '#c04000',
         charred: '#1e1409',
-        amberlite: '#f5deb3'
+        amberlite: '#f5deb3',
       },
       fontFamily: {
         serif: ['"Spectral SC"', 'serif'],
@@ -47,24 +44,24 @@ export default {
       },
       animation: {
         'pulse-glow': 'pulse-glow 2s ease-in-out infinite alternate',
-        'float': 'float 6s ease-in-out infinite',
-        'shimmer': 'shimmer 2s linear infinite',
+        float: 'float 6s ease-in-out infinite',
+        shimmer: 'shimmer 2s linear infinite',
       },
       keyframes: {
         'pulse-glow': {
           '0%': { boxShadow: '0 0 5px currentColor' },
           '100%': { boxShadow: '0 0 20px currentColor, 0 0 30px currentColor' },
         },
-        'float': {
+        float: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-10px)' },
         },
-        'shimmer': {
+        shimmer: {
           '0%': { transform: 'translateX(-100%)' },
           '100%': { transform: 'translateX(100%)' },
-        }
-      }
+        },
+      },
     },
   },
   plugins: [],
-}
+};

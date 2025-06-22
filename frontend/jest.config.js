@@ -3,7 +3,7 @@ export default {
   testEnvironment: 'jsdom',
   extensionsToTreatAsEsm: ['.ts', '.tsx'],
   moduleNameMapper: {
-    '^(\\.{1,2}/.*)\\.js$': '$1'
+    '^(\\.{1,2}/.*)\\.js$': '$1',
   },
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   collectCoverage: true,
@@ -15,7 +15,7 @@ export default {
       branches: 20,
       functions: 20,
       lines: 20,
-      statements: 20
-    }
-  }
-}
+      statements: 20,
+    },
+  },
+};

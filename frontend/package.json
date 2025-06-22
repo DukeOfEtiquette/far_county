@@ -10,7 +10,8 @@
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "test": "jest --coverage",
-    "check-version": "node ../scripts/check-version.js"
+    "check-version": "node ../scripts/check-version.js",
+    "format": "prettier --check ."
   },
   "keywords": [],
   "author": "",

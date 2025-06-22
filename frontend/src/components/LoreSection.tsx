@@ -1,17 +1,22 @@
-import React from 'react'
-import { Theme } from '../hooks/useTheme'
-import { textClasses, bgClasses } from '../theme/styles'
+import React from 'react';
+import { Theme } from '../hooks/useTheme';
+import { textClasses, bgClasses } from '../theme/styles';
 
 interface Props {
-  lore: string[]
-  loreInput: string
-  onLoreInputChange: (v: string) => void
-  addLore: () => void
-  theme: Theme
+  lore: string[];
+  loreInput: string;
+  onLoreInputChange: (v: string) => void;
+  addLore: () => void;
+  theme: Theme;
 }
 
-
-const LoreSection: React.FC<Props> = ({ lore, loreInput, onLoreInputChange, addLore, theme }) => (
+const LoreSection: React.FC<Props> = ({
+  lore,
+  loreInput,
+  onLoreInputChange,
+  addLore,
+  theme,
+}) => (
   <div className="space-y-2">
     <h3 className={`font-bold ${textClasses[theme]}`}>Lore</h3>
     <div className="flex space-x-2">
@@ -19,20 +24,23 @@ const LoreSection: React.FC<Props> = ({ lore, loreInput, onLoreInputChange, addL
         className={`flex-1 p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
         placeholder="Add lore"
         value={loreInput}
-        onChange={e => onLoreInputChange(e.target.value)}
+        onChange={(e) => onLoreInputChange(e.target.value)}
       />
-      <button onClick={addLore} className={`px-3 py-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}>
+      <button
+        onClick={addLore}
+        className={`px-3 py-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
+      >
         Add
       </button>
     </div>
     {lore.length > 0 && (
       <ul className={`list-disc list-inside ${textClasses[theme]}`}>
-        {lore.map(item => (
+        {lore.map((item) => (
           <li key={item}>{item}</li>
         ))}
       </ul>
     )}
   </div>
-)
+);
 
-export default LoreSection
+export default LoreSection;
