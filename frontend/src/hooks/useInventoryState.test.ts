@@ -12,6 +12,7 @@ describe('useInventoryState', () => {
     const onChange = jest.fn();
     const { result } = renderHook(() => useInventoryState(['Bow'], onChange));
     act(() => result.current.add());
+    expect(onChange).toHaveBeenCalledTimes(1);
     expect(onChange).toHaveBeenCalledWith(['Bow', COMBAT_TOOLS[0]]);
   });
 
@@ -21,6 +22,7 @@ describe('useInventoryState', () => {
     act(() => result.current.setMode('sundry'));
     act(() => result.current.setText(' rope '));
     act(() => result.current.add());
+    expect(onChange).toHaveBeenCalledTimes(1);
     expect(onChange).toHaveBeenCalledWith([{ name: 'rope', low: false }]);
     expect(result.current.text).toBe('');
   });
@@ -30,6 +32,7 @@ describe('useInventoryState', () => {
     const onChange = jest.fn();
     const { result } = renderHook(() => useInventoryState(items, onChange));
     act(() => result.current.remove(0));
+    expect(onChange).toHaveBeenCalledTimes(1);
     expect(onChange).toHaveBeenCalledWith([{ name: 'Torch', low: false }]);
   });
 
@@ -38,6 +41,7 @@ describe('useInventoryState', () => {
     const onChange = jest.fn();
     const { result } = renderHook(() => useInventoryState(items, onChange));
     act(() => result.current.toggleLow(0));
+    expect(onChange).toHaveBeenCalledTimes(1);
     expect(onChange).toHaveBeenCalledWith([{ name: 'Torch', low: true }]);
   });
 
