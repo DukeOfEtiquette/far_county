@@ -1,8 +1,8 @@
 import React from 'react';
-import { COMBAT_TOOLS } from '../constants/combatTools';
 import { Theme } from '../hooks/useTheme';
+import AddItemModeSelect from './AddItemModeSelect';
+import AddItemInput from './AddItemInput';
 import { bgClasses, textClasses } from '../theme/styles';
-
 interface Props {
   mode: 'combat' | 'sundry';
   tool: string;
@@ -27,35 +27,15 @@ const AddItemControls: React.FC<Props> = ({
   theme,
 }) => (
   <div className="flex space-x-2">
-    <select
-      data-testid="mode-select"
-      className={`p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
-      value={mode}
-      onChange={(e) => setMode(e.target.value as 'combat' | 'sundry')}
-    >
-      <option value="combat">Combat Tool</option>
-      <option value="sundry">Sundry</option>
-    </select>
-    {mode === 'combat' ? (
-      <select
-        data-testid="tool-select"
-        className={`flex-1 p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
-        value={tool}
-        onChange={(e) => setTool(e.target.value)}
-      >
-        {COMBAT_TOOLS.map((t) => (
-          <option key={t}>{t}</option>
-        ))}
-      </select>
-    ) : (
-      <input
-        data-testid="sundry-input"
-        className={`flex-1 p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
-        placeholder="Sundry item"
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-      />
-    )}
+    <AddItemModeSelect mode={mode} setMode={setMode} theme={theme} />
+    <AddItemInput
+      mode={mode}
+      tool={tool}
+      text={text}
+      setTool={setTool}
+      setText={setText}
+      theme={theme}
+    />
     <button
       onClick={add}
       disabled={!canAdd}
