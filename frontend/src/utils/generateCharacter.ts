@@ -39,7 +39,7 @@ export const generateCharacter = (
   const brawling = skills.find(s => s.name === 'Brawling')!.rating
   const agility = skills.find(s => s.name === 'Agility')!.rating
   return {
-    id: Math.random().toString(36).slice(2),
+    id: crypto.randomUUID(),
     name,
     class: cls,
     level: 1,
