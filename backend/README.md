@@ -57,7 +57,8 @@ docker-compose up --build
 - Serve OpenAPI docs at `GET /docs`
 - Define routes and schemas in `src/routes` and `src/openapi.yaml`
 - The `info.version` field in `src/openapi.yaml` matches the version in
-  `package.json`. Run `npm run check-version` to verify all sources stay in sync.
+  `package.json`. Run `npm run check-version` (see `scripts/check-version.js`) to
+  verify all sources stay in sync.
 
 ## Linting
 
