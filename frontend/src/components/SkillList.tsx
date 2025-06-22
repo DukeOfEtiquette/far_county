@@ -2,9 +2,11 @@ import React from 'react'
 import type { Character } from '../types'
 import SkillRating from './SkillRating'
 import { useSkillImprovement } from '../hooks/useSkillImprovement'
+import useTheme from '../hooks/useTheme'
 
 interface Props { character: Character; onUpdate: (c: Character) => void }
 const SkillList: React.FC<Props> = ({ character, onUpdate }) => {
+  const { theme } = useTheme()
   const { update, improve } = useSkillImprovement(character, onUpdate)
   const save = (name: string, rating: number) =>
     onUpdate({
@@ -12,7 +14,7 @@ const SkillList: React.FC<Props> = ({ character, onUpdate }) => {
       skills: character.skills.map(s => (s.name === name ? { ...s, rating } : s)),
     })
   return (
-    <div className="space-y-2">
+    <div className="space-y-2" data-theme={theme}>
       {character.skills.map(skill => (
         <div
           key={skill.name}

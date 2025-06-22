@@ -3,15 +3,12 @@ import { classes } from '../constants/defaultData'
 import AbilityList from './AbilityList'
 import SpellList from './SpellList'
 import { Theme } from '../hooks/useTheme'
+import { CARD_THEME_CLASSES } from '../constants/theme'
 
 interface Props {
   theme: Theme
 }
-const themeClasses: Record<Theme, string> = {
-  dark: 'bg-gray-800 text-white border-gray-700',
-  western: 'bg-charred text-amberlite border-bronze',
-  light: 'bg-white text-gray-900 border-gray-300'
-}
+const themeClasses: Record<Theme, string> = CARD_THEME_CLASSES
 
 const ClassesPage: React.FC<Props> = ({ theme }) => (
   <div className="space-y-8">

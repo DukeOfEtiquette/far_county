@@ -13,10 +13,14 @@ describe('AbilityList', () => {
     expect(screen.getByText('Abilities')).toBeInTheDocument()
     expect(screen.getByText('Test')).toBeInTheDocument()
     expect(screen.getByText(/Desc/)).toBeInTheDocument()
+    const container = screen.getByText('Abilities').parentElement
+    expect(container).toHaveAttribute('data-theme', 'dark')
   })
 
   it('shows None when empty', () => {
     render(<AbilityList abilities={[]} />)
     expect(screen.getByText('None')).toBeInTheDocument()
+    const container = screen.getByText('None').parentElement
+    expect(container).toHaveAttribute('data-theme', 'dark')
   })
 })

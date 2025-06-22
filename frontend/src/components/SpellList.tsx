@@ -1,12 +1,15 @@
 import React from 'react'
 import { SPELLS } from '../constants/spells'
+import useTheme from '../hooks/useTheme'
 
 interface Props {
   spells: string[]
 }
 
-const SpellList: React.FC<Props> = ({ spells }) => (
-  <div>
+const SpellList: React.FC<Props> = ({ spells }) => {
+  const { theme } = useTheme()
+  return (
+  <div data-theme={theme}>
     <h3 className="text-lg font-bold mt-4 text-amberlite">Spells</h3>
     {spells.length > 0 ? (
       <ul className="list-disc list-inside text-amberlite">
@@ -24,6 +27,7 @@ const SpellList: React.FC<Props> = ({ spells }) => (
       <p className="text-amberlite">None</p>
     )}
   </div>
-)
+  )
+}
 
 export default SpellList

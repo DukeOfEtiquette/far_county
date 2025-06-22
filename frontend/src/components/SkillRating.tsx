@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import useTheme from '../hooks/useTheme'
 
 interface Props {
   rating: number
@@ -6,6 +7,7 @@ interface Props {
 }
 
 const SkillRating: React.FC<Props> = ({ rating, onSave }) => {
+  const { theme } = useTheme()
   const [editing, setEditing] = useState(false)
   const [value, setValue] = useState(String(rating))
 
@@ -17,6 +19,7 @@ const SkillRating: React.FC<Props> = ({ rating, onSave }) => {
 
   return editing ? (
     <input
+      data-theme={theme}
       className="w-12 text-center rounded"
       value={value}
       autoFocus
@@ -26,6 +29,7 @@ const SkillRating: React.FC<Props> = ({ rating, onSave }) => {
     />
   ) : (
     <span
+      data-theme={theme}
       className="text-gold-400 w-12 text-center cursor-pointer"
       onClick={() => setEditing(true)}
     >

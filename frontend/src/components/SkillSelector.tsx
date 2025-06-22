@@ -1,4 +1,5 @@
 import React from 'react'
+import useTheme from '../hooks/useTheme'
 
 interface Props {
   skills: string[]
@@ -7,11 +8,12 @@ interface Props {
 }
 
 const SkillSelector: React.FC<Props> = ({ skills, selected, onToggle }) => {
+  const { theme } = useTheme()
   const count = (val: number) =>
     Object.values(selected).filter(v => v === val).length
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" data-theme={theme}>
       {skills.map(skill => (
         <div key={skill} className="flex items-center justify-between">
           <span className="text-amberlite mr-2">{skill}</span>

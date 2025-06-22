@@ -17,6 +17,7 @@ test('clicking header cycles themes', () => {
   const { container } = render(<Wrapper />)
   const header = container.querySelector('header') as HTMLElement
   expect(document.documentElement.classList.contains('dark')).toBe(true)
+  expect(header).toHaveAttribute('data-theme', 'dark')
   fireEvent.click(header)
   expect(document.documentElement.classList.contains('western')).toBe(true)
   fireEvent.click(header)
@@ -30,7 +31,8 @@ test('header styling updates with theme', () => {
   }
   const { container } = render(<Wrapper />)
   const header = container.querySelector('header') as HTMLElement
-  expect(header.className).toContain('bg-gray-900')
+  expect(header.className).toContain('bg-gray-800')
+  expect(header).toHaveAttribute('data-theme', 'dark')
   fireEvent.click(header)
   expect(header.className).toContain('bg-charred')
   fireEvent.click(header)

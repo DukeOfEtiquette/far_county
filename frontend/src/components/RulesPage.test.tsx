@@ -14,5 +14,6 @@ describe('RulesPage', () => {
     expect(iframes[0]).toHaveAttribute('src', '/pdfs/far_county.pdf')
     expect(iframes[1]).toHaveAttribute('src', '/pdfs/charsheet.pdf')
     expect(iframes[2]).toHaveAttribute('src', '/pdfs/shopping_list.pdf')
+    expect(container.firstChild).toHaveAttribute('data-theme', 'dark')
   })
 })

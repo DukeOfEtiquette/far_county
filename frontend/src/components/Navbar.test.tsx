@@ -16,6 +16,8 @@ describe('Navbar', () => {
     expect(screen.getByText('Create')).toBeInTheDocument()
     expect(screen.getByText('Classes')).toBeInTheDocument()
     expect(screen.getByText('Rules')).toBeInTheDocument()
+    const container = screen.getByRole('navigation')
+    expect(container).toHaveAttribute('data-theme', 'dark')
   })
 
   it('highlights Characters on root path', () => {
@@ -27,6 +29,8 @@ describe('Navbar', () => {
     expect(screen.getByText('Characters').className).toContain('text-amberlite')
     expect(screen.getByText('Create').className).toContain('text-gold')
     expect(screen.getByText('Classes').className).toContain('text-gold')
+    const container = screen.getByRole('navigation')
+    expect(container).toHaveAttribute('data-theme', 'dark')
   })
 
   it('highlights Create on /create', () => {
@@ -38,5 +42,7 @@ describe('Navbar', () => {
     expect(screen.getByText('Create').className).toContain('text-amberlite')
     expect(screen.getByText('Characters').className).toContain('text-gold')
     expect(screen.getByText('Classes').className).toContain('text-gold')
+    const container = screen.getByRole('navigation')
+    expect(container).toHaveAttribute('data-theme', 'dark')
   })
 })

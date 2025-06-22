@@ -1,4 +1,5 @@
 import React from 'react'
+import useTheme from '../hooks/useTheme'
 
 interface Props {
   lore: string[]
@@ -7,8 +8,10 @@ interface Props {
   addLore: () => void
 }
 
-const LoreSection: React.FC<Props> = ({ lore, loreInput, onLoreInputChange, addLore }) => (
-  <div className="space-y-2">
+const LoreSection: React.FC<Props> = ({ lore, loreInput, onLoreInputChange, addLore }) => {
+  const { theme } = useTheme()
+  return (
+  <div className="space-y-2" data-theme={theme}>
     <h3 className="font-bold text-amberlite">Lore</h3>
     <div className="flex space-x-2">
       <input
@@ -29,6 +32,7 @@ const LoreSection: React.FC<Props> = ({ lore, loreInput, onLoreInputChange, addL
       </ul>
     )}
   </div>
-)
+  )
+}
 
 export default LoreSection

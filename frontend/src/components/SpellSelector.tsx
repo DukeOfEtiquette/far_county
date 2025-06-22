@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { SPELLS } from '../constants/spells'
+import useTheme from '../hooks/useTheme'
 
 interface Props {
   spells: string[]
@@ -7,6 +8,7 @@ interface Props {
 }
 
 const SpellSelector: React.FC<Props> = ({ spells, onChange }) => {
+  const { theme } = useTheme()
   const [choice, setChoice] = useState(SPELLS[0].name)
 
   const add = () => {
@@ -19,7 +21,7 @@ const SpellSelector: React.FC<Props> = ({ spells, onChange }) => {
   }
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-2" data-theme={theme}>
       <h3 className="font-bold text-amberlite">Spells</h3>
       {spells.length > 0 && (
         <ul className="list-disc list-inside text-amberlite">

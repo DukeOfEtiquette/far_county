@@ -1,5 +1,6 @@
 import React from 'react'
 import { Character } from '../types'
+import useTheme from '../hooks/useTheme'
 import SkillList from './SkillList'
 import AbilityList from './AbilityList'
 import InventorySelector from './InventorySelector'
@@ -12,6 +13,7 @@ interface Props {
 }
 
 const CharacterSheet: React.FC<Props> = ({ character, onUpdate }) => {
+  const { theme } = useTheme()
   const increment = () => {
     const sessions = character.sessions + 1
     const hp = Math.min(25, 8 + sessions)
@@ -31,7 +33,7 @@ const CharacterSheet: React.FC<Props> = ({ character, onUpdate }) => {
     onUpdate({ ...character, damage: Math.max(0, character.damage - 1) })
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" data-theme={theme}>
       <h2 className="text-2xl font-bold text-amberlite">
         {character.name} – Level {character.level} {character.class.name}
       </h2>

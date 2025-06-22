@@ -61,6 +61,8 @@ describe('CharacterList', () => {
 
     expect(first.className).toContain('bg-gold-500')
     expect(second.className).toContain('bg-charred')
+    const container = first.parentElement?.parentElement
+    expect(container).toHaveAttribute('data-theme', 'dark')
   })
 
   it('calls onSelect when clicked', () => {
@@ -75,6 +77,8 @@ describe('CharacterList', () => {
     )
     fireEvent.click(screen.getByText('Mage (Lvl 2 Mage – Sessions 0)'))
     expect(onSelect).toHaveBeenCalledWith('2')
+    const container = screen.getByText('Mage (Lvl 2 Mage – Sessions 0)').parentElement?.parentElement
+    expect(container).toHaveAttribute('data-theme', 'dark')
   })
 
   it('calls onDelete when Delete clicked', () => {
@@ -89,5 +93,7 @@ describe('CharacterList', () => {
     )
     fireEvent.click(screen.getAllByText('Delete')[0])
     expect(onDelete).toHaveBeenCalledWith('1')
+    const container = screen.getAllByText('Delete')[0].parentElement?.parentElement
+    expect(container).toHaveAttribute('data-theme', 'dark')
   })
 })

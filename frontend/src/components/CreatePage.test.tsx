@@ -30,4 +30,6 @@ test('creates character and navigates home', () => {
 
   expect(onCreate).toHaveBeenCalled()
   expect(mockNavigate).toHaveBeenCalledWith('/')
+  const container = screen.getByText('Create').closest('div')?.parentElement
+  expect(container).toHaveAttribute('data-theme', 'dark')
 })

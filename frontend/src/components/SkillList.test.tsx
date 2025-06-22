@@ -39,6 +39,8 @@ test('clicking S toggles success flag on', () => {
       baseCharacter.skills[1]
     ]
   })
+  const container = screen.getAllByText('S')[0].parentElement?.parentElement
+  expect(container).toHaveAttribute('data-theme', 'dark')
 })
 
 test('clicking S when active toggles it off', () => {
@@ -66,6 +68,8 @@ test('clicking F toggles failure flag on', () => {
       { ...baseCharacter.skills[1], failure: true }
     ]
   })
+  const container = screen.getAllByText('F')[1].parentElement?.parentElement
+  expect(container).toHaveAttribute('data-theme', 'dark')
 })
 
 test('clicking F when active toggles it off', () => {
@@ -99,6 +103,8 @@ test('improveSkill updates rating based on mocked roll', () => {
       { name: 'Stealth', type: 'Adventuring', rating: 53, success: false, failure: false }
     ]
   })
+  const container = screen.getAllByText('Improve')[0].parentElement?.parentElement
+  expect(container).toHaveAttribute('data-theme', 'dark')
 })
 
 test('improveSkill always increases by at least 1', () => {

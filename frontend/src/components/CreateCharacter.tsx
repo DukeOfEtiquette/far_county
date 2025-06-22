@@ -9,13 +9,15 @@ import SpellSelector from './SpellSelector'
 import LoreSection from './LoreSection'
 import Randomizer from './Randomizer'
 import useCreateCharacter from '../hooks/useCreateCharacter'
+import useTheme from '../hooks/useTheme'
 
 interface Props { onCreate: (c: Character) => void }
 
 const CreateCharacter: React.FC<Props> = ({ onCreate }) => {
+  const { theme } = useTheme()
   const state = useCreateCharacter(onCreate)
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" data-theme={theme}>
       <h2 className="text-xl font-bold text-amberlite">Create Character</h2>
       <NameInput value={state.name} onChange={state.setName} />
       <ClassPicker value={state.clsName} classes={classes} onChange={state.setClsName} />

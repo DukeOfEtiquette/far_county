@@ -29,6 +29,8 @@ test('increments sessions count and hp', () => {
   render(<CharacterSheet character={character} onUpdate={onUpdate} />)
   fireEvent.click(screen.getByText('+1'))
   expect(onUpdate).toHaveBeenCalledWith({ ...character, sessions: 1, hp: 9 })
+  const container = screen.getByText('+1').closest('div')?.parentElement
+  expect(container).toHaveAttribute('data-theme', 'dark')
 })
 
 test('adds a wound', () => {

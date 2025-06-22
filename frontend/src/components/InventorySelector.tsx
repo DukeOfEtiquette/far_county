@@ -1,10 +1,12 @@
 import React, { useState } from 'react'
 import { COMBAT_TOOLS } from '../constants/combatTools'
 import { InventoryItem } from '../types'
+import useTheme from '../hooks/useTheme'
 
 interface Props { items: InventoryItem[]; onChange: (items: InventoryItem[]) => void }
 
 const InventorySelector: React.FC<Props> = ({ items, onChange }) => {
+  const { theme } = useTheme()
   const [mode, setMode] = useState<'combat' | 'sundry'>('combat')
   const [tool, setTool] = useState(COMBAT_TOOLS[0])
   const [text, setText] = useState('')
@@ -31,7 +33,7 @@ const InventorySelector: React.FC<Props> = ({ items, onChange }) => {
     onChange(updated)
   }
   return (
-    <div className="space-y-2">
+    <div className="space-y-2" data-theme={theme}>
       <h3 className="text-amberlite font-bold">Inventory ({items.length}/10)</h3>
       {items.length > 0 && (
         <ul className="list-disc list-inside text-amberlite">

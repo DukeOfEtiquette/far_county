@@ -16,6 +16,8 @@ test('random button generates a character', () => {
   expect(char.name).not.toBe('')
   expect(char.inventory.length).toBeGreaterThanOrEqual(1)
   expect(char.inventory.length).toBeLessThanOrEqual(6)
+  const container = screen.getByText('Create').closest('div')?.parentElement
+  expect(container).toHaveAttribute('data-theme', 'dark')
 })
 
 test('form state persists between mounts', () => {
@@ -26,6 +28,8 @@ test('form state persists between mounts', () => {
   unmount()
   render(<CreateCharacter onCreate={() => {}} />)
   expect(screen.getByPlaceholderText('Name')).toHaveValue('Persist')
+  const container = screen.getByText('Random').closest('div')?.parentElement
+  expect(container).toHaveAttribute('data-theme', 'dark')
 })
 
 test('form clears after create', () => {
@@ -37,6 +41,8 @@ test('form clears after create', () => {
   fireEvent.click(screen.getByText('Create'))
   expect(onCreate).toHaveBeenCalled()
   expect(screen.getByPlaceholderText('Name')).toHaveValue('')
+  const container = screen.getByText('Create').closest('div')?.parentElement
+  expect(container).toHaveAttribute('data-theme', 'dark')
 })
 
 test('local storage cleared after create', () => {
@@ -45,10 +51,13 @@ test('local storage cleared after create', () => {
   fireEvent.change(screen.getByPlaceholderText('Name'), {
     target: { value: 'Hero' },
   })
-  fireEvent.click(screen.getByText('Create'))
+  const btn = screen.getByText('Create')
+  const container = btn.closest('div')?.parentElement
+  fireEvent.click(btn)
   unmount()
   expect(onCreate).toHaveBeenCalled()
   expect(localStorage.getItem('farcounty-create-form')).toBe(
     '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[]}'
   )
+  expect(container).toHaveAttribute('data-theme', 'dark')
 })
