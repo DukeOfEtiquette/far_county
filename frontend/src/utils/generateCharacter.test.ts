@@ -4,6 +4,9 @@ import { classes } from '../constants/defaultData';
 describe('generateCharacter', () => {
   beforeEach(() => {
     jest.spyOn(Math, 'random').mockReturnValue(0.5);
+    jest
+      .spyOn(globalThis.crypto, 'randomUUID')
+      .mockReturnValue('00000000-0000-0000-0000-000000000000');
   });
 
   afterEach(() => {
@@ -15,6 +18,7 @@ describe('generateCharacter', () => {
     const char = generateCharacter('Hero', classes[0].name, {}, lore, [], ['Bow']);
     expect(char?.lore).toContain('secret past');
     expect(char?.inventory).toContain('Bow');
+    expect(char?.id).toBe('00000000-0000-0000-0000-000000000000');
     expect(char?.sessions).toBe(0);
     expect(char?.hp).toBe(8);
     expect(char?.wounds).toBe(0);
