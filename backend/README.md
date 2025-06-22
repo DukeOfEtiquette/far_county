@@ -56,6 +56,8 @@ docker-compose up --build
 ## Documentation
 - Serve OpenAPI docs at `GET /docs`
 - Define routes and schemas in `src/routes` and `src/openapi.yaml`
+- The `info.version` field in `src/openapi.yaml` matches the version in
+  `package.json`.
 
 ## Linting
 

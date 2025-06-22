@@ -35,10 +35,13 @@ app.use(errorHandler);
 
 if (process.env.NODE_ENV !== 'test') {
   initDb()
-    .catch((err) => console.error('DB init failed', err))
-    .finally(() => {
+    .then(() => {
       app.listen(PORT, () => {
         console.log(`Server running on port ${PORT}`);
       });
+    })
+    .catch((err) => {
+      console.error('DB init failed', err);
+      process.exit(1);
     });
 }

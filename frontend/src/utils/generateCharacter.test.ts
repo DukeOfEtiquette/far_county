@@ -43,4 +43,9 @@ describe('generateCharacter', () => {
     const luck = char?.skills.find((s) => s.name === 'Luck');
     expect(luck?.rating).toBe(36);
   });
+
+  it('returns null when name is empty', () => {
+    const result = generateCharacter('', classes[0].name, {}, [], [], []);
+    expect(result).toBeNull();
+  });
 });
