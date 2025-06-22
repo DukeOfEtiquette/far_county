@@ -1,18 +1,11 @@
 import React from 'react'
 import { NavLink } from 'react-router-dom'
 import { Theme } from '../hooks/useTheme'
+import { textClasses } from '../theme/styles'
 
 const linkClasses = (theme: Theme) =>
   ({ isActive }: { isActive: boolean }) =>
-    `px-3 py-2 rounded font-bold ${
-      isActive
-        ? theme === 'western'
-          ? 'text-amberlite'
-          : theme === 'dark'
-          ? 'text-white'
-          : 'text-gray-900'
-        : 'text-gold'
-    }`
+    `px-3 py-2 rounded font-bold ${isActive ? textClasses[theme] : 'text-gold'}`
 
 interface Props { theme: Theme }
 

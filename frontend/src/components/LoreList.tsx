@@ -1,16 +1,12 @@
 import React from 'react'
 import { Theme } from '../hooks/useTheme'
+import { textClasses } from '../theme/styles'
 
 interface Props {
   lore: string[]
   theme: Theme
 }
 
-const textClasses: Record<Theme, string> = {
-  dark: 'text-white',
-  western: 'text-amberlite',
-  light: 'text-gray-900',
-}
 
 const LoreList: React.FC<Props> = ({ lore, theme }) => (
   <div>

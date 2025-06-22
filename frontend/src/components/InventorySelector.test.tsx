@@ -1,5 +1,6 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react'
 import InventorySelector from './InventorySelector'
+import { bgClasses } from '../theme/styles'
 import { COMBAT_TOOLS } from '../constants/combatTools'
 
 afterEach(() => cleanup())
@@ -35,5 +36,5 @@ test('toggles low status for sundry item', () => {
 
 test('applies theme classes', () => {
   render(<InventorySelector items={[]} onChange={() => {}} theme="western" />)
-  expect(screen.getByTestId('mode-select').className).toContain('bg-charred')
+  expect(screen.getByTestId('mode-select').className).toContain(bgClasses.western)
 })

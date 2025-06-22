@@ -1,5 +1,6 @@
 import { render, screen, cleanup } from '@testing-library/react'
 import SpellList from './SpellList'
+import { textClasses } from '../theme/styles'
 
 afterEach(() => cleanup())
 
@@ -17,6 +18,6 @@ describe('SpellList', () => {
 
   it('applies theme classes', () => {
     render(<SpellList spells={[]} theme="western" />)
-    expect(screen.getByText('Spells').className).toContain('text-amberlite')
+    expect(screen.getByText('Spells').className).toContain(textClasses.western)
   })
 })

@@ -1,5 +1,6 @@
 import React from 'react'
 import { Theme } from '../hooks/useTheme'
+import { textClasses } from '../theme/styles'
 
 interface Props {
   skills: string[]
@@ -8,11 +9,6 @@ interface Props {
   theme: Theme
 }
 
-const textClasses: Record<Theme, string> = {
-  dark: 'text-white',
-  western: 'text-amberlite',
-  light: 'text-gray-900',
-}
 
 const buttonInactive: Record<Theme, string> = {
   dark: 'bg-gray-700 text-white',

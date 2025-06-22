@@ -1,5 +1,6 @@
 import React from 'react'
 import { Theme } from '../hooks/useTheme'
+import { textClasses, bgClasses } from '../theme/styles'
 
 interface Props {
   lore: string[]
@@ -9,16 +10,6 @@ interface Props {
   theme: Theme
 }
 
-const textClasses: Record<Theme, string> = {
-  dark: 'text-white',
-  western: 'text-amberlite',
-  light: 'text-gray-900',
-}
-const bgClasses: Record<Theme, string> = {
-  dark: 'bg-gray-700',
-  western: 'bg-charred',
-  light: 'bg-gray-200',
-}
 
 const LoreSection: React.FC<Props> = ({ lore, loreInput, onLoreInputChange, addLore, theme }) => (
   <div className="space-y-2">

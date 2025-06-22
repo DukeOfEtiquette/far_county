@@ -1,5 +1,6 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react'
 import CreateCharacter from './CreateCharacter'
+import { textClasses } from '../theme/styles'
 
 afterEach(() => {
   cleanup()
@@ -55,5 +56,5 @@ test('local storage cleared after create', () => {
 
 test('applies theme classes', () => {
   render(<CreateCharacter onCreate={() => {}} theme="western" />)
-  expect(screen.getByText('Create Character').className).toContain('text-amberlite')
+  expect(screen.getByText('Create Character').className).toContain(textClasses.western)
 })

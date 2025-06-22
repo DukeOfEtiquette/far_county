@@ -2,6 +2,7 @@ import "@testing-library/jest-dom"
 import { render, screen, cleanup } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import Navbar from './Navbar'
+import { textClasses } from '../theme/styles'
 
 afterEach(() => cleanup())
 
@@ -46,6 +47,6 @@ describe('Navbar', () => {
         <Navbar theme="western" />
       </MemoryRouter>
     )
-    expect(screen.getByText('Characters').className).toContain('text-amberlite')
+    expect(screen.getByText('Characters').className).toContain(textClasses.western)
   })
 })

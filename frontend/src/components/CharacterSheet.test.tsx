@@ -1,5 +1,6 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react'
 import CharacterSheet from './CharacterSheet'
+import { textClasses } from '../theme/styles'
 import type { Character } from '../types'
 
 afterEach(() => {
@@ -100,5 +101,5 @@ test('applies theme classes', () => {
     <CharacterSheet character={character} onUpdate={() => {}} theme="western" />
   )
   const heading = container.querySelector('h2') as HTMLElement
-  expect(heading.className).toContain('text-amberlite')
+  expect(heading.className).toContain(textClasses.western)
 })

@@ -1,17 +1,13 @@
 import React from 'react'
 import { InventoryItem } from '../types'
 import { Theme } from '../hooks/useTheme'
+import { textClasses } from '../theme/styles'
 
 interface Props {
   items: InventoryItem[]
   theme: Theme
 }
 
-const textClasses: Record<Theme, string> = {
-  dark: 'text-white',
-  western: 'text-amberlite',
-  light: 'text-gray-900',
-}
 
 const InventoryList: React.FC<Props> = ({ items, theme }) => (
   <div>
