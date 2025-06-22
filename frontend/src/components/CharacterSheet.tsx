@@ -6,7 +6,7 @@ import InventorySelector from './InventorySelector'
 import SpellSelector from './SpellSelector'
 import LoreList from './LoreList'
 import { Theme } from '../hooks/useTheme'
-import { textClasses } from '../theme/styles'
+import { textClasses, buttonClasses } from '../theme/styles'
 
 interface Props {
   character: Character
@@ -15,11 +15,6 @@ interface Props {
 }
 
 
-const buttonClasses: Record<Theme, string> = {
-  dark: 'bg-gray-700 text-white',
-  western: 'bg-bronze text-amberlite',
-  light: 'bg-gray-200 text-gray-900',
-}
 
 const CharacterSheet: React.FC<Props> = ({ character, onUpdate, theme }) => {
   const increment = () => {

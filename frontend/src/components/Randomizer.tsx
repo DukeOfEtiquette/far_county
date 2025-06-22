@@ -1,5 +1,6 @@
 import React from 'react'
 import { Theme } from '../hooks/useTheme'
+import { buttonClasses } from '../theme/styles'
 
 interface Props {
   onRandom: () => void
@@ -7,11 +8,6 @@ interface Props {
   theme: Theme
 }
 
-const buttonClasses: Record<Theme, string> = {
-  dark: 'bg-gray-700 text-white',
-  western: 'bg-bronze text-amberlite',
-  light: 'bg-gray-200 text-gray-900',
-}
 
 const Randomizer: React.FC<Props> = ({ onRandom, onCreate, theme }) => (
   <div className="flex space-x-2">

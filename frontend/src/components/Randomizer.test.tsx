@@ -1,5 +1,6 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react'
 import Randomizer from './Randomizer'
+import { buttonClasses } from '../theme/styles'
 
 afterEach(() => cleanup())
 
@@ -20,5 +21,5 @@ test('calls onCreate when Create clicked', () => {
 test('applies theme classes to Random button', () => {
   render(<Randomizer onRandom={() => {}} onCreate={() => {}} theme="western" />)
   const btn = screen.getByText('Random') as HTMLElement
-  expect(btn.className).toContain('bg-bronze')
+  expect(btn.className).toContain(buttonClasses.western)
 })
