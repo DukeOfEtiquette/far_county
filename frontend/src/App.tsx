@@ -14,7 +14,7 @@ function App() {
   const [characters, setCharacters] = useState<Character[]>([])
   const [activeId, setActiveId] = useState<string | null>(null)
   const [loaded, setLoaded] = useState(false)
-  const { cycle } = useTheme()
+  const { theme, cycle } = useTheme()
 
   useEffect(() => {
     const chars = loadCharacters()
@@ -49,7 +49,7 @@ function App() {
   return (
     <BrowserRouter>
       <div className="min-h-screen p-4">
-        <Header onClick={cycle} />
+        <Header onClick={cycle} theme={theme} />
         <Navbar />
         <Routes>
           <Route
