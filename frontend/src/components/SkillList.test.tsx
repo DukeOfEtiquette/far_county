@@ -1,6 +1,7 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import SkillList from './SkillList';
 import type { Character } from '../types';
+import { bgClasses, buttonClasses } from '../theme/styles';
 
 afterEach(() => {
   cleanup();
@@ -239,5 +240,7 @@ test('applies theme styles', () => {
     <SkillList character={baseCharacter} onUpdate={() => {}} theme="western" />,
   );
   const div = container.querySelector('div.flex') as HTMLElement;
-  expect(div.className).toContain('bg-charred');
+  expect(div.className).toContain(bgClasses.western);
+  const btn = screen.getAllByText('Improve')[0] as HTMLElement;
+  expect(btn.className).toContain(buttonClasses.western);
 });

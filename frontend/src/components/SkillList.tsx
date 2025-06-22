@@ -3,6 +3,7 @@ import type { Character } from '../types';
 import SkillRating from './SkillRating';
 import { useSkillImprovement } from '../hooks/useSkillImprovement';
 import { Theme } from '../hooks/useTheme';
+import { textClasses, bgClasses, buttonClasses } from '../theme/styles';
 
 interface Props {
   character: Character;
@@ -23,17 +24,15 @@ const SkillList: React.FC<Props> = ({ character, onUpdate, theme }) => {
       {character.skills.map((skill) => (
         <div
           key={skill.name}
-          className={`flex items-center justify-between border p-2 rounded-lg ${
+          className={`flex items-center justify-between border p-2 rounded-lg ${bgClasses[theme]} ${
             theme === 'dark'
-              ? 'bg-gray-900 border-gray-700'
+              ? 'border-gray-700'
               : theme === 'western'
-                ? 'bg-charred border-bronze'
-                : 'bg-white border-gray-300'
-          }`}
+                ? 'border-bronze'
+                : 'border-gray-300'
+          } ${textClasses[theme]}`}
         >
-          <span
-            className={`${theme === 'light' ? 'text-gray-900' : theme === 'western' ? 'text-amberlite' : 'text-white'} w-32`}
-          >
+          <span className={`${textClasses[theme]} w-32`}>
             {skill.name}
           </span>
           <SkillRating
@@ -43,13 +42,7 @@ const SkillList: React.FC<Props> = ({ character, onUpdate, theme }) => {
           <button
             onClick={() => update(skill.name, 'success')}
             className={`px-2 py-1 rounded ${
-              skill.success
-                ? 'bg-green-600'
-                : theme === 'dark'
-                  ? 'bg-gray-700 text-white'
-                  : theme === 'western'
-                    ? 'bg-bronze text-amberlite'
-                    : 'bg-gray-200 text-gray-900'
+              skill.success ? 'bg-green-600' : buttonClasses[theme]
             }`}
           >
             S
@@ -57,26 +50,14 @@ const SkillList: React.FC<Props> = ({ character, onUpdate, theme }) => {
           <button
             onClick={() => update(skill.name, 'failure')}
             className={`px-2 py-1 rounded ${
-              skill.failure
-                ? 'bg-red-600'
-                : theme === 'dark'
-                  ? 'bg-gray-700 text-white'
-                  : theme === 'western'
-                    ? 'bg-bronze text-amberlite'
-                    : 'bg-gray-200 text-gray-900'
+              skill.failure ? 'bg-red-600' : buttonClasses[theme]
             }`}
           >
             F
           </button>
           <button
             onClick={() => improve(skill.name)}
-            className={`px-2 py-1 rounded ${
-              theme === 'dark'
-                ? 'bg-gray-700 text-white'
-                : theme === 'western'
-                  ? 'bg-bronze text-amberlite'
-                  : 'bg-gray-200 text-gray-900'
-            }`}
+            className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
           >
             Improve
           </button>
