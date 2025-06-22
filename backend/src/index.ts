@@ -8,7 +8,7 @@ import cors from 'cors';
 import itemsRouter from './routes/items';
 import { domainWhitelist } from './middleware/domainWhitelist';
 import { errorHandler } from './middleware/errorHandler';
-import { initDb } from './initDb';
+import { initDb, disconnectDb } from './initDb';
 
 dotenv.config();
 export const app = express();
@@ -33,6 +33,15 @@ app.get('/health', (_req, res) => {
 
 app.use('/items', itemsRouter);
 app.use(errorHandler);
+
+function handleSignal() {
+  disconnectDb().catch((err) => {
+    console.error('DB disconnect failed', err);
+  });
+}
+
+process.on('SIGTERM', handleSignal);
+process.on('SIGINT', handleSignal);
 
 if (process.env.NODE_ENV !== 'test') {
   initDb()
