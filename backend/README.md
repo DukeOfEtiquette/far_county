@@ -8,6 +8,8 @@ A containerizable Node.js & TypeScript API server exposing a PostgreSQL database
 - **Framework**: Express + TypeScript
 - **ORM**: Prisma (PostgreSQL)
 - **Docs**: OpenAPI via `swagger-ui-express`
+- **Security**: Helmet
+- **CORS**: cors
 - **Linting**: ESLint + Prettier
 - **Testing**: Jest + Supertest
 - **Container**: Docker

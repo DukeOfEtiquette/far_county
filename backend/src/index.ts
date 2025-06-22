@@ -2,6 +2,8 @@ import express from 'express';
 import dotenv from 'dotenv';
 import swaggerUi from 'swagger-ui-express';
 import YAML from 'yamljs';
+import helmet from 'helmet';
+import cors from 'cors';
 import itemsRouter from './routes/items';
 import { domainWhitelist } from './middleware/domainWhitelist';
 import { errorHandler } from './middleware/errorHandler';
@@ -15,6 +17,8 @@ const allowed = (process.env.WHITELISTED_DOMAINS || '')
   .filter(Boolean);
 
 app.use(express.json());
+app.use(helmet());
+app.use(cors());
 if (allowed.length) {
   app.use(domainWhitelist(allowed));
 }
