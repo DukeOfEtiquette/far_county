@@ -22,7 +22,9 @@ describe('server startup failure', () => {
 
   it('exits process when initDb rejects', async () => {
     (initDb as any).mockRejectedValue(new Error('fail'));
-    const exitSpy = jest.spyOn(process, 'exit').mockImplementation((() => {}) as any);
+    const exitSpy = jest
+      .spyOn(process, 'exit')
+      .mockImplementation((() => {}) as any);
 
     await import('./index');
     await new Promise(process.nextTick);
