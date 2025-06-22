@@ -30,10 +30,14 @@ npm run dev
 The site will be available at `http://localhost:5173`.
 
 ## Testing
-Run the test suites for both projects:
+Run the linter and test suites for both projects:
 ```bash
-cd frontend && npm test
-cd ../backend && npm test
+cd frontend && npm run lint && npm test
+cd ../backend && npm run lint && npm test
+```
+Version checks run automatically during `npm test`, or you can manually run:
+```bash
+npm run check-version
 ```
 
 ## Docker Setup
