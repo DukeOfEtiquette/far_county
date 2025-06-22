@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { classes } from '../constants/defaultData';
 import AbilityList from './AbilityList';
 import SpellList from './SpellList';
@@ -9,7 +9,7 @@ interface Props {
   theme: Theme;
 }
 
-const ClassesPage: React.FC<Props> = ({ theme }) => (
+const ClassesPage: FC<Props> = ({ theme }) => (
   <div className="space-y-8">
     {classes.map((cls) => (
       <section

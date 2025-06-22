@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { Theme } from '../hooks/useTheme';
 import { textClasses, buttonClasses } from '../theme/styles';
 
@@ -10,7 +10,7 @@ interface Props {
 }
 
 
-const SkillSelector: React.FC<Props> = ({
+const SkillSelector: FC<Props> = ({
   skills,
   selected,
   onToggle,

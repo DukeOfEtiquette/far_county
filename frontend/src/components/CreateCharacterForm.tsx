@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { baseSkills, classes } from '../constants/defaultData';
 import NameInput from './NameInput';
 import ClassPicker from './ClassPicker';
@@ -16,7 +16,7 @@ interface Props {
   theme: Theme;
 }
 
-const CreateCharacterForm: React.FC<Props> = ({ state, theme }) => (
+const CreateCharacterForm: FC<Props> = ({ state, theme }) => (
   <div className="space-y-4">
     <h2 className={`text-xl font-bold ${textClasses[theme]}`}>Create Character</h2>
     <NameInput value={state.name} onChange={state.setName} theme={theme} />

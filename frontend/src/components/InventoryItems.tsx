@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { InventoryItem } from '../types';
 import { Theme } from '../hooks/useTheme';
 import { textClasses, bgClasses } from '../theme/styles';
@@ -10,7 +10,7 @@ interface Props {
   theme: Theme;
 }
 
-const InventoryItems: React.FC<Props> = ({
+const InventoryItems: FC<Props> = ({
   items,
   remove,
   toggleLow,

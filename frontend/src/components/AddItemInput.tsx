@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { COMBAT_TOOLS } from '../constants/combatTools';
 import { Theme } from '../hooks/useTheme';
 import { bgClasses, textClasses } from '../theme/styles';
@@ -12,7 +12,7 @@ interface Props {
   theme: Theme;
 }
 
-const AddItemInput: React.FC<Props> = ({
+const AddItemInput: FC<Props> = ({
   mode,
   tool,
   text,

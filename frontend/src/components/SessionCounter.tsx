@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { Theme } from '../hooks/useTheme';
 import { textClasses, buttonClasses } from '../theme/styles';
 
@@ -8,7 +8,7 @@ interface Props {
   theme: Theme;
 }
 
-const SessionCounter: React.FC<Props> = ({ sessions, onIncrement, theme }) => (
+const SessionCounter: FC<Props> = ({ sessions, onIncrement, theme }) => (
   <div className="flex items-center space-x-2">
     <span className={textClasses[theme]}>Sessions: {sessions}</span>
     <button onClick={onIncrement} className={`px-2 py-1 rounded ${buttonClasses[theme]}`}>+1</button>

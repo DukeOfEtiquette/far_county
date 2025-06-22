@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import { type FC, useState } from 'react';
 
 interface Props {
   rating: number;
   onSave: (v: number) => void;
 }
 
-const SkillRating: React.FC<Props> = ({ rating, onSave }) => {
+const SkillRating: FC<Props> = ({ rating, onSave }) => {
   const [editing, setEditing] = useState(false);
   const [value, setValue] = useState(String(rating));
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import type { Ability } from '../types';
 import { Theme } from '../hooks/useTheme';
 import { textClasses } from '../theme/styles';
@@ -8,7 +8,7 @@ interface Props {
   theme: Theme;
 }
 
-const AbilityList: React.FC<Props> = ({ abilities, theme }) => (
+const AbilityList: FC<Props> = ({ abilities, theme }) => (
   <div>
     <h3 className={`text-lg font-bold mt-4 ${textClasses[theme]}`}>
       Abilities

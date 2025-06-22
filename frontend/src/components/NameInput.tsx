@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { Theme } from '../hooks/useTheme';
 import { bgClasses, textClasses } from '../theme/styles';
 
@@ -8,7 +8,7 @@ interface Props {
   theme: Theme;
 }
 
-const NameInput: React.FC<Props> = ({ value, onChange, theme }) => (
+const NameInput: FC<Props> = ({ value, onChange, theme }) => (
   <input
     className={`w-full p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
     placeholder="Name"

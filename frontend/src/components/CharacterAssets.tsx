@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import InventorySelector from './InventorySelector';
 import SpellSelector from './SpellSelector';
 import LoreList from './LoreList';
@@ -11,7 +11,7 @@ interface Props {
   theme: Theme;
 }
 
-const CharacterAssets: React.FC<Props> = ({ character, onUpdate, theme }) => (
+const CharacterAssets: FC<Props> = ({ character, onUpdate, theme }) => (
   <>
     <InventorySelector
       items={character.inventory}

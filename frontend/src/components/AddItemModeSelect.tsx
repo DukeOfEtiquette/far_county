@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { Theme } from '../hooks/useTheme';
 import { bgClasses, textClasses } from '../theme/styles';
 
@@ -8,7 +8,7 @@ interface Props {
   theme: Theme;
 }
 
-const AddItemModeSelect: React.FC<Props> = ({ mode, setMode, theme }) => (
+const AddItemModeSelect: FC<Props> = ({ mode, setMode, theme }) => (
   <select
     data-testid="mode-select"
     className={`p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}

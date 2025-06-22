@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { Theme } from '../hooks/useTheme';
 import { buttonClasses } from '../theme/styles';
 
@@ -8,7 +8,7 @@ interface Props {
   theme: Theme;
 }
 
-const Randomizer: React.FC<Props> = ({ onRandom, onCreate, theme }) => (
+const Randomizer: FC<Props> = ({ onRandom, onCreate, theme }) => (
   <div className="flex space-x-2">
     <button
       onClick={onRandom}
