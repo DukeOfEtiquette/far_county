@@ -21,10 +21,17 @@ The site will be available at `http://localhost:5173`.
 
 ## Testing
 
-Run the Jest test suite with:
+Run ESLint and the Jest test suite:
 
 ```bash
-npm test
+npm run lint && npm test
+```
+
+`npm test` also executes `npm run check-version` to confirm all version strings
+match across the repo. You can run the check manually with:
+
+```bash
+npm run check-version
 ```
 
 ## Docker Setup
