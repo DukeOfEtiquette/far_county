@@ -48,6 +48,7 @@ You follow these key principles when writing code:
 - Implement integration tests
 - Test responsive layouts
 - Verify error handling
+- Ensure theme awareness is tested for all new UI elements
 
 ### 8. Documentation:
 - Document complex functions

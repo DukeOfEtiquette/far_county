@@ -24,7 +24,7 @@ describe('Navbar', () => {
         <Navbar />
       </MemoryRouter>
     )
-    expect(screen.getByText('Characters').className).toContain('text-amberlite')
+    expect(screen.getByText('Characters').className).toContain('theme-text')
     expect(screen.getByText('Create').className).toContain('text-gold')
     expect(screen.getByText('Classes').className).toContain('text-gold')
   })
@@ -35,7 +35,7 @@ describe('Navbar', () => {
         <Navbar />
       </MemoryRouter>
     )
-    expect(screen.getByText('Create').className).toContain('text-amberlite')
+    expect(screen.getByText('Create').className).toContain('theme-text')
     expect(screen.getByText('Characters').className).toContain('text-gold')
     expect(screen.getByText('Classes').className).toContain('text-gold')
   })

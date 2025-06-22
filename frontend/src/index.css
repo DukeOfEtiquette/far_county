@@ -16,19 +16,37 @@ body {
   min-height: 100vh;
 }
 
+html.dark {
+  --fc-text: #ffffff;
+  --fc-surface: #1f2937;
+  --fc-border: #374151;
+}
+
 html.dark body {
   background: linear-gradient(135deg, #0e7490 0%, #3b0764 100%);
-  color: white;
+  color: var(--fc-text);
+}
+
+html.western {
+  --fc-text: #f5deb3;
+  --fc-surface: #1e1409;
+  --fc-border: #5c4328;
 }
 
 html.western body {
-  background-color: #1e1409;
-  color: #f5deb3;
+  background-color: var(--fc-surface);
+  color: var(--fc-text);
+}
+
+html.light {
+  --fc-text: #1f2937;
+  --fc-surface: #ffffff;
+  --fc-border: #d1d5db;
 }
 
 html.light body {
   background: linear-gradient(135deg, #fdf2f8 0%, #fff 100%);
-  color: #1f2937;
+  color: var(--fc-text);
 }
 
 .section-padding {
@@ -51,6 +69,16 @@ html.light body {
   max-width: 80rem;
   margin-left: auto;
   margin-right: auto;
+}
+
+.theme-text {
+  color: var(--fc-text);
+}
+
+.theme-surface {
+  background-color: var(--fc-surface);
+  color: var(--fc-text);
+  border-color: var(--fc-border);
 }
 
 .gradient-text {

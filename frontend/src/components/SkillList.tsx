@@ -16,15 +16,15 @@ const SkillList: React.FC<Props> = ({ character, onUpdate }) => {
       {character.skills.map(skill => (
         <div
           key={skill.name}
-          className="flex items-center justify-between bg-charred border border-bronze p-2 rounded-lg"
+          className="flex items-center justify-between theme-surface border border-[var(--fc-border)] p-2 rounded-lg"
         >
-          <span className="text-amberlite w-32">{skill.name}</span>
+          <span className="theme-text w-32">{skill.name}</span>
           <SkillRating rating={skill.rating} onSave={r => save(skill.name, r)} />
           <button
             onClick={() => update(skill.name, 'success')}
             className={`px-2 py-1 rounded ${
               skill.success ? 'bg-green-600' : 'bg-bronze'
-            } text-amberlite`}
+            } theme-text`}
           >
             S
           </button>
@@ -32,13 +32,13 @@ const SkillList: React.FC<Props> = ({ character, onUpdate }) => {
             onClick={() => update(skill.name, 'failure')}
             className={`px-2 py-1 rounded ${
               skill.failure ? 'bg-red-600' : 'bg-bronze'
-            } text-amberlite`}
+            } theme-text`}
           >
             F
           </button>
           <button
             onClick={() => improve(skill.name)}
-            className="px-2 py-1 bg-bronze rounded text-amberlite"
+            className="px-2 py-1 bg-bronze rounded theme-text"
           >
             Improve
           </button>

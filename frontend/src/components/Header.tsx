@@ -10,7 +10,7 @@ interface HeaderProps {
 
 const themeClasses: Record<Theme, string> = {
   dark: 'bg-gray-900 text-white border-gray-700 font-serif',
-  western: 'bg-charred text-gold border-bronze font-display',
+  western: 'theme-surface text-gold border-[var(--fc-border)] font-display',
   light: 'bg-white text-gray-900 border-gray-300 font-serif',
 }
 

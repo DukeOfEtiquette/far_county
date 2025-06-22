@@ -170,3 +170,8 @@ test('blank rating keeps original value', () => {
     ],
   })
 })
+
+test('applies theme classes', () => {
+  render(<SkillList character={baseCharacter} onUpdate={() => {}} />)
+  expect(screen.getByText('Stealth').parentElement?.className).toContain('theme-surface')
+})

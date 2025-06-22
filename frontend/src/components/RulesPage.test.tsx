@@ -15,4 +15,9 @@ describe('RulesPage', () => {
     expect(iframes[1]).toHaveAttribute('src', '/pdfs/charsheet.pdf')
     expect(iframes[2]).toHaveAttribute('src', '/pdfs/shopping_list.pdf')
   })
+
+  it('applies theme classes', () => {
+    render(<RulesPage />)
+    expect(screen.getByText('Far County Rules').className).toContain('theme-text')
+  })
 })

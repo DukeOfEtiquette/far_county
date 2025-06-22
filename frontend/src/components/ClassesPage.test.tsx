@@ -32,7 +32,7 @@ test('card styling updates with theme', () => {
   const card = container.querySelector('section') as HTMLElement
   expect(card.className).toContain('bg-gray-800')
   fireEvent.click(screen.getByText('cycle'))
-  expect(card.className).toContain('bg-charred')
+  expect(card.className).toContain('theme-surface')
   fireEvent.click(screen.getByText('cycle'))
   expect(card.className).toContain('bg-white')
 })

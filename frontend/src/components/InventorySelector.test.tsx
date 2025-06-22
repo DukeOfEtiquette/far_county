@@ -31,3 +31,8 @@ test('toggles low status for sundry item', () => {
   fireEvent.click(screen.getByText('Full'))
   expect(onChange).toHaveBeenCalledWith([{ name: 'Torch', low: true }])
 })
+
+test('applies theme classes', () => {
+  render(<InventorySelector items={[]} onChange={() => {}} />)
+  expect(screen.getByText('Inventory (0/10)').className).toContain('theme-text')
+})

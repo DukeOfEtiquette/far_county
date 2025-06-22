@@ -31,3 +31,12 @@ test('creates character and navigates home', () => {
   expect(onCreate).toHaveBeenCalled()
   expect(mockNavigate).toHaveBeenCalledWith('/')
 })
+
+test('applies theme classes', () => {
+  render(
+    <MemoryRouter>
+      <CreatePage onCreate={() => {}} />
+    </MemoryRouter>
+  )
+  expect(screen.getByText('Create Character').className).toContain('theme-text')
+})

@@ -17,3 +17,8 @@ test('removes a spell', () => {
   fireEvent.click(screen.getByText('x'))
   expect(onChange).toHaveBeenCalledWith([])
 })
+
+test('applies theme classes', () => {
+  render(<SpellSelector spells={[]} onChange={() => {}} />)
+  expect(screen.getByText('Spells').className).toContain('theme-text')
+})

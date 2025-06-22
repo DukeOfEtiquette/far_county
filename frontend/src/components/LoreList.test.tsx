@@ -14,4 +14,9 @@ describe('LoreList', () => {
     render(<LoreList lore={[]} />)
     expect(screen.getByText('None')).toBeInTheDocument()
   })
+
+  it('applies theme classes', () => {
+    render(<LoreList lore={[]} />)
+    expect(screen.getByText('Lore').className).toContain('theme-text')
+  })
 })

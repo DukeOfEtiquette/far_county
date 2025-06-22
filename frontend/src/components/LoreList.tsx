@@ -6,15 +6,15 @@ interface Props {
 
 const LoreList: React.FC<Props> = ({ lore }) => (
   <div>
-    <h3 className="text-lg font-bold mt-4 text-amberlite">Lore</h3>
+    <h3 className="text-lg font-bold mt-4 theme-text">Lore</h3>
     {lore.length > 0 ? (
-      <ul className="list-disc list-inside text-amberlite">
+      <ul className="list-disc list-inside theme-text">
         {lore.map(item => (
           <li key={item}>{item}</li>
         ))}
       </ul>
     ) : (
-      <p className="text-amberlite">None</p>
+      <p className="theme-text">None</p>
     )}
   </div>
 )

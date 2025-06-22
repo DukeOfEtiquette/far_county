@@ -32,9 +32,9 @@ const InventorySelector: React.FC<Props> = ({ items, onChange }) => {
   }
   return (
     <div className="space-y-2">
-      <h3 className="text-amberlite font-bold">Inventory ({items.length}/10)</h3>
+      <h3 className="theme-text font-bold">Inventory ({items.length}/10)</h3>
       {items.length > 0 && (
-        <ul className="list-disc list-inside text-amberlite">
+        <ul className="list-disc list-inside theme-text">
           {items.map((it, i) => (
             <li key={i}>
               {typeof it === 'string' ? (
@@ -71,18 +71,18 @@ const InventorySelector: React.FC<Props> = ({ items, onChange }) => {
         </ul>
       )}
       <div className="flex space-x-2">
-        <select data-testid="mode-select" className="p-2 rounded bg-charred text-amberlite" value={mode} onChange={e => setMode(e.target.value as 'combat' | 'sundry')}>
+        <select data-testid="mode-select" className="p-2 rounded theme-surface theme-text" value={mode} onChange={e => setMode(e.target.value as 'combat' | 'sundry')}>
           <option value="combat">Combat Tool</option>
           <option value="sundry">Sundry</option>
         </select>
         {mode === 'combat' ? (
-          <select data-testid="tool-select" className="flex-1 p-2 rounded bg-charred text-amberlite" value={tool} onChange={e => setTool(e.target.value)}>
+          <select data-testid="tool-select" className="flex-1 p-2 rounded theme-surface theme-text" value={tool} onChange={e => setTool(e.target.value)}>
             {COMBAT_TOOLS.map(t => (<option key={t}>{t}</option>))}
           </select>
         ) : (
-          <input data-testid="sundry-input" className="flex-1 p-2 rounded bg-charred text-amberlite" placeholder="Sundry item" value={text} onChange={e => setText(e.target.value)} />
+          <input data-testid="sundry-input" className="flex-1 p-2 rounded theme-surface theme-text" placeholder="Sundry item" value={text} onChange={e => setText(e.target.value)} />
         )}
-        <button onClick={add} disabled={items.length >= 10} className="px-3 py-2 bg-bronze rounded text-amberlite disabled:opacity-50">Add</button>
+        <button onClick={add} disabled={items.length >= 10} className="px-3 py-2 bg-bronze rounded theme-text disabled:opacity-50">Add</button>
       </div>
     </div>
   )

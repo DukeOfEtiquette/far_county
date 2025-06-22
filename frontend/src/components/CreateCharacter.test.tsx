@@ -52,3 +52,8 @@ test('local storage cleared after create', () => {
     '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[]}'
   )
 })
+
+test('applies theme classes', () => {
+  render(<CreateCharacter onCreate={() => {}} />)
+  expect(screen.getByText('Create Character').className).toContain('theme-text')
+})

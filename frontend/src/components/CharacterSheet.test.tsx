@@ -94,3 +94,8 @@ test('removes a spell', () => {
   fireEvent.click(screen.getByText('x'))
   expect(onUpdate).toHaveBeenCalledWith({ ...char, spells: [] })
 })
+
+test('applies theme classes', () => {
+  render(<CharacterSheet character={character} onUpdate={() => {}} />)
+  expect(screen.getByText(/Hero/).className).toContain('theme-text')
+})

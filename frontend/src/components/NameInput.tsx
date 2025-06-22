@@ -7,7 +7,7 @@ interface Props {
 
 const NameInput: React.FC<Props> = ({ value, onChange }) => (
   <input
-    className="w-full p-2 rounded bg-charred text-amberlite"
+    className="w-full p-2 rounded theme-surface theme-text"
     placeholder="Name"
     value={value}
     onChange={e => onChange(e.target.value)}

@@ -19,4 +19,9 @@ describe('AbilityList', () => {
     render(<AbilityList abilities={[]} />)
     expect(screen.getByText('None')).toBeInTheDocument()
   })
+
+  it('applies theme classes', () => {
+    render(<AbilityList abilities={[]} />)
+    expect(screen.getByText('Abilities').className).toContain('theme-text')
+  })
 })

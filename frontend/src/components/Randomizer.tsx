@@ -7,7 +7,7 @@ interface Props {
 
 const Randomizer: React.FC<Props> = ({ onRandom, onCreate }) => (
   <div className="flex space-x-2">
-    <button onClick={onRandom} className="px-4 py-2 bg-bronze rounded text-amberlite">
+    <button onClick={onRandom} className="px-4 py-2 bg-bronze rounded theme-text">
       Random
     </button>
     <button

@@ -32,7 +32,7 @@ test('header styling updates with theme', () => {
   const header = container.querySelector('header') as HTMLElement
   expect(header.className).toContain('bg-gray-900')
   fireEvent.click(header)
-  expect(header.className).toContain('bg-charred')
+  expect(header.className).toContain('theme-surface')
   fireEvent.click(header)
   expect(header.className).toContain('bg-white')
 })

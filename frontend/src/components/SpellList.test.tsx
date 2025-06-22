@@ -14,4 +14,9 @@ describe('SpellList', () => {
     render(<SpellList spells={[]} />)
     expect(screen.getByText('None')).toBeInTheDocument()
   })
+
+  it('applies theme classes', () => {
+    render(<SpellList spells={[]} />)
+    expect(screen.getByText('Spells').className).toContain('theme-text')
+  })
 })
