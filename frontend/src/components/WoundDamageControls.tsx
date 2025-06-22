@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { Theme } from '../hooks/useTheme';
 import { textClasses, buttonClasses } from '../theme/styles';
 
@@ -15,7 +15,7 @@ interface Props {
   theme: Theme;
 }
 
-const WoundDamageControls: React.FC<Props> = ({
+const WoundDamageControls: FC<Props> = ({
   hp,
   wounds,
   damage,

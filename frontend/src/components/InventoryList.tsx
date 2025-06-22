@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { InventoryItem } from '../types';
 import { Theme } from '../hooks/useTheme';
 import { textClasses } from '../theme/styles';
@@ -8,7 +8,7 @@ interface Props {
   theme: Theme;
 }
 
-const InventoryList: React.FC<Props> = ({ items, theme }) => (
+const InventoryList: FC<Props> = ({ items, theme }) => (
   <div>
     <h3 className={`text-lg font-bold mt-4 ${textClasses[theme]}`}>
       Inventory

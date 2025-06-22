@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { Character } from '../types';
 import { Theme } from '../hooks/useTheme';
 import {
@@ -15,7 +15,7 @@ interface Props {
   theme: Theme;
 }
 
-const CharacterList: React.FC<Props> = ({
+const CharacterList: FC<Props> = ({
   characters,
   activeId,
   onSelect,

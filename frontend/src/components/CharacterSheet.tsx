@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { Character } from '../types';
 import SkillList from './SkillList';
 import AbilityList from './AbilityList';
@@ -15,7 +15,7 @@ interface Props {
   theme: Theme;
 }
 
-const CharacterSheet: React.FC<Props> = ({ character, onUpdate, theme }) => {
+const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
   const actions = useCharacterActions(character, onUpdate);
   return (
     <div className="space-y-4">

@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { Theme } from '../hooks/useTheme';
 import { textClasses } from '../theme/styles';
 
@@ -7,7 +7,7 @@ interface Props {
   theme: Theme;
 }
 
-const LoreList: React.FC<Props> = ({ lore, theme }) => (
+const LoreList: FC<Props> = ({ lore, theme }) => (
   <div>
     <h3 className={`text-lg font-bold mt-4 ${textClasses[theme]}`}>Lore</h3>
     {lore.length > 0 ? (

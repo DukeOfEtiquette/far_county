@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { Theme } from '../hooks/useTheme';
 import { bgClasses, textClasses } from '../theme/styles';
 import AddItemModeSelect from './AddItemModeSelect';
@@ -16,7 +16,7 @@ interface Props {
   theme: Theme;
 }
 
-const AddItemControls: React.FC<Props> = ({
+const AddItemControls: FC<Props> = ({
   mode,
   tool,
   text,

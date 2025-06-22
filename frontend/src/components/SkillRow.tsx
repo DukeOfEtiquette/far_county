@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import type { Skill } from '../types';
 import SkillRating from './SkillRating';
 import { Theme } from '../hooks/useTheme';
@@ -12,7 +12,7 @@ interface Props {
   theme: Theme;
 }
 
-const SkillRow: React.FC<Props> = ({ skill, save, update, improve, theme }) => (
+const SkillRow: FC<Props> = ({ skill, save, update, improve, theme }) => (
   <div
     className={`flex items-center justify-between border p-2 rounded-lg ${bgClasses[theme]} ${
       theme === 'dark'

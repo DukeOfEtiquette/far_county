@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { SPELLS } from '../constants/spells';
 import { Theme } from '../hooks/useTheme';
 import { bgClasses, textClasses } from '../theme/styles';
@@ -10,7 +10,7 @@ interface Props {
   theme: Theme;
 }
 
-const SpellPicker: React.FC<Props> = ({ choice, setChoice, add, theme }) => (
+const SpellPicker: FC<Props> = ({ choice, setChoice, add, theme }) => (
   <div className="flex space-x-2">
     <select
       data-testid="spell-select"

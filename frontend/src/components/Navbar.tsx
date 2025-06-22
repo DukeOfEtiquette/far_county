@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Theme } from '../hooks/useTheme';
 import { textClasses } from '../theme/styles';
@@ -12,7 +12,7 @@ interface Props {
   theme: Theme;
 }
 
-const Navbar: React.FC<Props> = ({ theme }) => (
+const Navbar: FC<Props> = ({ theme }) => (
   <nav className="flex space-x-4 mb-4">
     <NavLink to="/" className={linkClasses(theme)} end>
       Characters

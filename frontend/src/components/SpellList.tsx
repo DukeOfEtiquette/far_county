@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { SPELLS } from '../constants/spells';
 import { Theme } from '../hooks/useTheme';
 import { textClasses } from '../theme/styles';
@@ -8,7 +8,7 @@ interface Props {
   theme: Theme;
 }
 
-const SpellList: React.FC<Props> = ({ spells, theme }) => (
+const SpellList: FC<Props> = ({ spells, theme }) => (
   <div>
     <h3 className={`text-lg font-bold mt-4 ${textClasses[theme]}`}>Spells</h3>
     {spells.length > 0 ? (

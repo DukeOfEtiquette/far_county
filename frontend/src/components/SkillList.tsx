@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import type { Character } from '../types';
 import SkillRow from './SkillRow';
 import { useSkillImprovement } from '../hooks/useSkillImprovement';
@@ -9,7 +9,7 @@ interface Props {
   onUpdate: (c: Character) => void;
   theme: Theme;
 }
-const SkillList: React.FC<Props> = ({ character, onUpdate, theme }) => {
+const SkillList: FC<Props> = ({ character, onUpdate, theme }) => {
   const { update, improve } = useSkillImprovement(character, onUpdate);
   const save = (name: string, rating: number) =>
     onUpdate({

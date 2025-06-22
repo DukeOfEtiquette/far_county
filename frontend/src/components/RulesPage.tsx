@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { Theme } from '../hooks/useTheme';
 import { textClasses } from '../theme/styles';
 
@@ -6,7 +6,7 @@ interface Props {
   theme: Theme;
 }
 
-const RulesPage: React.FC<Props> = ({ theme }) => (
+const RulesPage: FC<Props> = ({ theme }) => (
   <div className="space-y-8">
     <section>
       <h2 className={`text-xl font-bold mb-2 ${textClasses[theme]}`}>

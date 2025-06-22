@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { type FC, useState } from 'react';
 import { SPELLS } from '../constants/spells';
 import { Theme } from '../hooks/useTheme';
 import { textClasses } from '../theme/styles';
@@ -11,7 +11,7 @@ interface Props {
   theme: Theme;
 }
 
-const SpellSelector: React.FC<Props> = ({ spells, onChange, theme }) => {
+const SpellSelector: FC<Props> = ({ spells, onChange, theme }) => {
   const [choice, setChoice] = useState(SPELLS[0].name);
   const add = () => {
     if (!spells.includes(choice)) onChange([...spells, choice]);

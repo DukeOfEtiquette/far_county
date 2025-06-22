@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import CreateCharacter from './CreateCharacter';
 import { Character } from '../types';
 import { useNavigate } from 'react-router-dom';
@@ -9,7 +9,7 @@ interface Props {
   theme: Theme;
 }
 
-const CreatePage: React.FC<Props> = ({ onCreate, theme }) => {
+const CreatePage: FC<Props> = ({ onCreate, theme }) => {
   const navigate = useNavigate();
 
   const handleCreate = (c: Character) => {

@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 
 import { Theme } from '../hooks/useTheme';
 import { headerClasses } from '../theme/components';
@@ -9,7 +9,7 @@ interface HeaderProps {
 }
 
 
-const Header: React.FC<HeaderProps> = ({ onClick, theme }) => {
+const Header: FC<HeaderProps> = ({ onClick, theme }) => {
   return (
     <header
       onClick={onClick}

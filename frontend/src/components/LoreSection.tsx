@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { Theme } from '../hooks/useTheme';
 import { textClasses, bgClasses } from '../theme/styles';
 
@@ -10,7 +10,7 @@ interface Props {
   theme: Theme;
 }
 
-const LoreSection: React.FC<Props> = ({
+const LoreSection: FC<Props> = ({
   lore,
   loreInput,
   onLoreInputChange,

@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { InventoryItem } from '../types';
 import { Theme } from '../hooks/useTheme';
 import InventoryItems from './InventoryItems';
@@ -12,7 +12,7 @@ interface Props {
   theme: Theme;
 }
 
-const InventorySelector: React.FC<Props> = ({ items, onChange, theme }) => {
+const InventorySelector: FC<Props> = ({ items, onChange, theme }) => {
   const {
     mode,
     tool,

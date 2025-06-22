@@ -1,4 +1,4 @@
-import React from 'react';
+import type { FC } from 'react';
 import { SPELLS } from '../constants/spells';
 import { Theme } from '../hooks/useTheme';
 import { textClasses } from '../theme/styles';
@@ -9,7 +9,7 @@ interface Props {
   theme: Theme;
 }
 
-const SelectedSpells: React.FC<Props> = ({ spells, remove, theme }) => (
+const SelectedSpells: FC<Props> = ({ spells, remove, theme }) => (
   <>
     {spells.length > 0 && (
       <ul className={`list-disc list-inside ${textClasses[theme]}`}>
