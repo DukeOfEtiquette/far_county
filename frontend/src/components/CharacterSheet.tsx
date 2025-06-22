@@ -5,8 +5,10 @@ import AbilityList from './AbilityList';
 import InventorySelector from './InventorySelector';
 import SpellSelector from './SpellSelector';
 import LoreList from './LoreList';
+import WoundDamageControls from './WoundDamageControls';
+import SessionCounter from './SessionCounter';
 import { Theme } from '../hooks/useTheme';
-import { textClasses, buttonClasses } from '../theme/styles';
+import { textClasses } from '../theme/styles';
 
 interface Props {
   character: Character;
@@ -38,48 +40,23 @@ const CharacterSheet: React.FC<Props> = ({ character, onUpdate, theme }) => {
       <h2 className={`text-2xl font-bold ${textClasses[theme]}`}>
         {character.name} – Level {character.level} {character.class.name}
       </h2>
-      <p className={textClasses[theme]}>
-        HP: {character.hp - character.wounds - character.damage}/{character.hp}{' '}
-        | Wounds: {character.wounds} | Damage: {character.damage} | Dodge:{' '}
-        {character.dodge} | Guard: {character.guard}
-      </p>
-      <div className="flex items-center space-x-2">
-        <button
-          onClick={healWound}
-          className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
-        >
-          -1 Wound
-        </button>
-        <button
-          onClick={addWound}
-          className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
-        >
-          +1 Wound
-        </button>
-        <button
-          onClick={healDamage}
-          className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
-        >
-          -1 Damage
-        </button>
-        <button
-          onClick={addDamage}
-          className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
-        >
-          +1 Damage
-        </button>
-      </div>
-      <div className="flex items-center space-x-2">
-        <span className={textClasses[theme]}>
-          Sessions: {character.sessions}
-        </span>
-        <button
-          onClick={increment}
-          className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
-        >
-          +1
-        </button>
-      </div>
+      <WoundDamageControls
+        hp={character.hp}
+        wounds={character.wounds}
+        damage={character.damage}
+        dodge={character.dodge}
+        guard={character.guard}
+        onAddWound={addWound}
+        onHealWound={healWound}
+        onAddDamage={addDamage}
+        onHealDamage={healDamage}
+        theme={theme}
+      />
+      <SessionCounter
+        sessions={character.sessions}
+        onIncrement={increment}
+        theme={theme}
+      />
       <SkillList character={character} onUpdate={onUpdate} theme={theme} />
       <AbilityList abilities={character.abilities} theme={theme} />
       <InventorySelector
