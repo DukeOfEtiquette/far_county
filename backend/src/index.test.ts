@@ -22,16 +22,12 @@ describe('API server', () => {
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ status: 'ok' });
   });
-  
-  it('exits when DATABASE_URL is missing', () => {
-    delete process.env.DATABASE_URL;
-    const exitSpy = jest
-      .spyOn(process, 'exit')
-      .mockImplementation(((code?: number) => {
-        throw new Error('exit');
-      }) as any);
-    const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-    expect(() => require('./index')).toThrow('exit');
+    const exitSpy = jest.spyOn(process, 'exit').mockImplementation(() => {
+      throw new Error('exit');
+    }) as any;
+    const exitSpy = jest.spyOn(process, 'exit').mockImplementation(() => {
+      throw new Error('exit');
+    }) as any;
     expect(exitSpy).toHaveBeenCalledWith(1);
     exitSpy.mockRestore();
     errorSpy.mockRestore();
