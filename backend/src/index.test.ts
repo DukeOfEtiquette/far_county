@@ -8,6 +8,12 @@ describe('API server', () => {
     expect(res.body).toEqual({ status: 'ok' });
   });
 
+  it('sets security and CORS headers', async () => {
+    const res = await request(app).get('/health');
+    expect(res.headers['x-dns-prefetch-control']).toBe('off');
+    expect(res.headers['access-control-allow-origin']).toBe('*');
+  });
+  
   it('serves Swagger UI docs', async () => {
     const res = await request(app).get('/docs').redirects(1);
     expect(res.status).toBe(200);
