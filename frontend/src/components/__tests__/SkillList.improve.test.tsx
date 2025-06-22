@@ -1,0 +1,136 @@
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import SkillList from '../SkillList';
+import type { Character } from '../../types';
+import { baseCharacter } from '../testUtils/testData';
+
+afterEach(() => {
+  cleanup();
+  jest.restoreAllMocks();
+});
+
+describe('SkillList improvement logic', () => {
+  test('improveSkill updates rating based on mocked roll', () => {
+    const character: Character = {
+      ...baseCharacter,
+      skills: [
+        {
+          name: 'Stealth',
+          type: 'Adventuring',
+          rating: 50,
+          success: true,
+          failure: true,
+        },
+      ],
+    };
+    jest.spyOn(Math, 'random').mockReturnValueOnce(0.4); // roll(5) -> 3
+    const onUpdate = jest.fn();
+    render(<SkillList character={character} onUpdate={onUpdate} theme="dark" />);
+    fireEvent.click(screen.getByText('Improve'));
+    expect(onUpdate).toHaveBeenCalledWith({
+      ...character,
+      skills: [
+        {
+          name: 'Stealth',
+          type: 'Adventuring',
+          rating: 53,
+          success: false,
+          failure: false,
+        },
+      ],
+    });
+  });
+
+  test('improveSkill always increases by at least 1', () => {
+    const character: Character = {
+      ...baseCharacter,
+      skills: [
+        {
+          name: 'Stealth',
+          type: 'Adventuring',
+          rating: 20,
+          success: true,
+          failure: true,
+        },
+      ],
+    };
+    jest.spyOn(Math, 'random').mockReturnValueOnce(0); // roll(5) -> 1
+    const onUpdate = jest.fn();
+    render(<SkillList character={character} onUpdate={onUpdate} theme="dark" />);
+    fireEvent.click(screen.getByText('Improve'));
+    expect(onUpdate).toHaveBeenCalledWith({
+      ...character,
+      skills: [
+        {
+          name: 'Stealth',
+          type: 'Adventuring',
+          rating: 21,
+          success: false,
+          failure: false,
+        },
+      ],
+    });
+  });
+
+  test('improveSkill does not exceed rating 90', () => {
+    const character: Character = {
+      ...baseCharacter,
+      skills: [
+        {
+          name: 'Stealth',
+          type: 'Adventuring',
+          rating: 88,
+          success: true,
+          failure: true,
+        },
+      ],
+    };
+    jest.spyOn(Math, 'random').mockReturnValueOnce(0.99); // roll(5) -> 5
+    const onUpdate = jest.fn();
+    render(<SkillList character={character} onUpdate={onUpdate} theme="dark" />);
+    fireEvent.click(screen.getByText('Improve'));
+    expect(onUpdate).toHaveBeenCalledWith({
+      ...character,
+      skills: [
+        {
+          name: 'Stealth',
+          type: 'Adventuring',
+          rating: 90,
+          success: false,
+          failure: false,
+        },
+      ],
+    });
+  });
+
+  test('editing a rating saves the new value on enter', () => {
+    const onUpdate = jest.fn();
+    render(<SkillList character={baseCharacter} onUpdate={onUpdate} theme="dark" />);
+    fireEvent.click(screen.getByText('30%'));
+    const input = screen.getByDisplayValue('30');
+    fireEvent.change(input, { target: { value: '55' } });
+    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter' });
+    expect(onUpdate).toHaveBeenCalledWith({
+      ...baseCharacter,
+      skills: [
+        { ...baseCharacter.skills[0], rating: 55 },
+        baseCharacter.skills[1],
+      ],
+    });
+  });
+
+  test('blank rating keeps original value', () => {
+    const onUpdate = jest.fn();
+    render(<SkillList character={baseCharacter} onUpdate={onUpdate} theme="dark" />);
+    fireEvent.click(screen.getByText('30%'));
+    const input = screen.getByDisplayValue('30');
+    fireEvent.change(input, { target: { value: '' } });
+    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter' });
+    expect(onUpdate).toHaveBeenCalledWith({
+      ...baseCharacter,
+      skills: [
+        { ...baseCharacter.skills[0], rating: 30 },
+        baseCharacter.skills[1],
+      ],
+    });
+  });
+});
