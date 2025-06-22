@@ -16,6 +16,7 @@ jest.mock('@prisma/client', () => {
 import express from 'express';
 import request from 'supertest';
 import itemsRouter from './items';
+import { errorHandler } from '../middleware/errorHandler';
 
 describe('items routes', () => {
   let app: express.Express;
@@ -24,6 +25,7 @@ describe('items routes', () => {
     app = express();
     app.use(express.json());
     app.use('/items', itemsRouter);
+    app.use(errorHandler);
   });
 
   afterEach(() => {
@@ -173,5 +175,41 @@ describe('items routes', () => {
     const res = await request(app).delete('/items/99');
     expect(res.status).toBe(404);
     expect(prismaMock.item.delete).not.toHaveBeenCalled();
+  });
+
+  it('GET /items handles prisma error', async () => {
+    prismaMock.item.findMany.mockRejectedValueOnce(new Error('db fail'));
+    const errorSpy = jest.spyOn(console, 'error').mockImplementation();
+
+    const res = await request(app).get('/items');
+
+    expect(res.status).toBe(500);
+    expect(res.body).toEqual({ message: 'Internal server error' });
+    expect(errorSpy).toHaveBeenCalled();
+    errorSpy.mockRestore();
+  });
+
+  it('POST /items handles prisma error', async () => {
+    prismaMock.item.create.mockRejectedValueOnce(new Error('db fail'));
+    const errorSpy = jest.spyOn(console, 'error').mockImplementation();
+
+    const res = await request(app).post('/items').send({ name: 'oops' });
+
+    expect(res.status).toBe(500);
+    expect(res.body).toEqual({ message: 'Internal server error' });
+    expect(errorSpy).toHaveBeenCalled();
+    errorSpy.mockRestore();
+  });
+
+  it('GET /items/:id handles prisma error', async () => {
+    prismaMock.item.findUnique.mockRejectedValueOnce(new Error('db fail'));
+    const errorSpy = jest.spyOn(console, 'error').mockImplementation();
+
+    const res = await request(app).get('/items/1');
+
+    expect(res.status).toBe(500);
+    expect(res.body).toEqual({ message: 'Internal server error' });
+    expect(errorSpy).toHaveBeenCalled();
+    errorSpy.mockRestore();
   });
 });
