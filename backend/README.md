@@ -17,7 +17,7 @@ A containerizable Node.js & TypeScript API server exposing a PostgreSQL database
 - Node.js & Yarn/NPM for local development
 
 ## Configuration
-Create a `.env` file in project root:
+Copy `.env.example` to `.env` in project root:
 ```env
 POSTGRES_USER=user
 POSTGRES_PASSWORD=password
