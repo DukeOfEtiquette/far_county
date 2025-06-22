@@ -3,7 +3,6 @@ import type { Character } from '../types';
 import SkillRow from './SkillRow';
 import { useSkillImprovement } from '../hooks/useSkillImprovement';
 import { Theme } from '../hooks/useTheme';
-import { textClasses, bgClasses, buttonClasses } from '../theme/styles';
 
 interface Props {
   character: Character;
