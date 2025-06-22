@@ -5,7 +5,7 @@ afterEach(() => cleanup())
 
 describe('RulesPage', () => {
   it('renders all rule sections', () => {
-    const { container } = render(<RulesPage />)
+    const { container } = render(<RulesPage theme="dark" />)
     const iframes = container.querySelectorAll('iframe')
     expect(screen.getByText('Far County Rules')).toBeInTheDocument()
     expect(screen.getByText('Character Sheet')).toBeInTheDocument()

@@ -30,7 +30,7 @@ const baseCharacter: Character = {
 
 test('clicking S toggles success flag on', () => {
   const onUpdate = jest.fn()
-  render(<SkillList character={baseCharacter} onUpdate={onUpdate} />)
+  render(<SkillList character={baseCharacter} onUpdate={onUpdate} theme="dark" />)
   fireEvent.click(screen.getAllByText('S')[0])
   expect(onUpdate).toHaveBeenCalledWith({
     ...baseCharacter,
@@ -50,14 +50,14 @@ test('clicking S when active toggles it off', () => {
     ]
   }
   const onUpdate = jest.fn()
-  render(<SkillList character={character} onUpdate={onUpdate} />)
+  render(<SkillList character={character} onUpdate={onUpdate} theme="dark" />)
   fireEvent.click(screen.getAllByText('S')[0])
   expect(onUpdate).toHaveBeenCalledWith(baseCharacter)
 })
 
 test('clicking F toggles failure flag on', () => {
   const onUpdate = jest.fn()
-  render(<SkillList character={baseCharacter} onUpdate={onUpdate} />)
+  render(<SkillList character={baseCharacter} onUpdate={onUpdate} theme="dark" />)
   fireEvent.click(screen.getAllByText('F')[1])
   expect(onUpdate).toHaveBeenCalledWith({
     ...baseCharacter,
@@ -77,7 +77,7 @@ test('clicking F when active toggles it off', () => {
     ]
   }
   const onUpdate = jest.fn()
-  render(<SkillList character={character} onUpdate={onUpdate} />)
+  render(<SkillList character={character} onUpdate={onUpdate} theme="dark" />)
   fireEvent.click(screen.getAllByText('F')[1])
   expect(onUpdate).toHaveBeenCalledWith(baseCharacter)
 })
@@ -91,7 +91,7 @@ test('improveSkill updates rating based on mocked roll', () => {
   }
   jest.spyOn(Math, 'random').mockReturnValueOnce(0.4) // roll(5) -> 3
   const onUpdate = jest.fn()
-  render(<SkillList character={character} onUpdate={onUpdate} />)
+  render(<SkillList character={character} onUpdate={onUpdate} theme="dark" />)
   fireEvent.click(screen.getByText('Improve'))
   expect(onUpdate).toHaveBeenCalledWith({
     ...character,
@@ -110,7 +110,7 @@ test('improveSkill always increases by at least 1', () => {
   }
   jest.spyOn(Math, 'random').mockReturnValueOnce(0) // roll(5) -> 1
   const onUpdate = jest.fn()
-  render(<SkillList character={character} onUpdate={onUpdate} />)
+  render(<SkillList character={character} onUpdate={onUpdate} theme="dark" />)
   fireEvent.click(screen.getByText('Improve'))
   expect(onUpdate).toHaveBeenCalledWith({
     ...character,
@@ -129,7 +129,7 @@ test('improveSkill does not exceed rating 90', () => {
   }
   jest.spyOn(Math, 'random').mockReturnValueOnce(0.99) // roll(5) -> 5
   const onUpdate = jest.fn()
-  render(<SkillList character={character} onUpdate={onUpdate} />)
+  render(<SkillList character={character} onUpdate={onUpdate} theme="dark" />)
   fireEvent.click(screen.getByText('Improve'))
   expect(onUpdate).toHaveBeenCalledWith({
     ...character,
@@ -141,7 +141,7 @@ test('improveSkill does not exceed rating 90', () => {
 
 test('editing a rating saves the new value on enter', () => {
   const onUpdate = jest.fn()
-  render(<SkillList character={baseCharacter} onUpdate={onUpdate} />)
+  render(<SkillList character={baseCharacter} onUpdate={onUpdate} theme="dark" />)
   fireEvent.click(screen.getByText('30%'))
   const input = screen.getByDisplayValue('30')
   fireEvent.change(input, { target: { value: '55' } })
@@ -157,7 +157,7 @@ test('editing a rating saves the new value on enter', () => {
 
 test('blank rating keeps original value', () => {
   const onUpdate = jest.fn()
-  render(<SkillList character={baseCharacter} onUpdate={onUpdate} />)
+  render(<SkillList character={baseCharacter} onUpdate={onUpdate} theme="dark" />)
   fireEvent.click(screen.getByText('30%'))
   const input = screen.getByDisplayValue('30')
   fireEvent.change(input, { target: { value: '' } })
@@ -169,4 +169,12 @@ test('blank rating keeps original value', () => {
       baseCharacter.skills[1],
     ],
   })
+})
+
+test('applies theme styles', () => {
+  const { container } = render(
+    <SkillList character={baseCharacter} onUpdate={() => {}} theme="western" />
+  )
+  const div = container.querySelector('div.flex') as HTMLElement
+  expect(div.className).toContain('bg-charred')
 })

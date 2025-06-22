@@ -21,8 +21,8 @@ const ClassesPage: React.FC<Props> = ({ theme }) => (
         className={`space-y-2 p-4 border rounded-lg ${themeClasses[theme]}`}
       >
         <h2 className="text-xl font-bold">{cls.name}</h2>
-        <AbilityList abilities={cls.abilities} />
-        <SpellList spells={cls.spells} />
+        <AbilityList abilities={cls.abilities} theme={theme} />
+        <SpellList spells={cls.spells} theme={theme} />
       </section>
     ))}
   </div>

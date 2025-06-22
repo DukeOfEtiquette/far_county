@@ -50,7 +50,7 @@ function App() {
     <BrowserRouter>
       <div className="min-h-screen p-4">
         <Header onClick={cycle} theme={theme} />
-        <Navbar />
+        <Navbar theme={theme} />
         <Routes>
           <Route
             path="/"
@@ -61,14 +61,15 @@ function App() {
                 onSelect={setActiveId}
                 onUpdate={updateCharacter}
                 onDelete={deleteCharacter}
+                theme={theme}
               />
             }
           />
           <Route
             path="/create"
-            element={<CreatePage onCreate={addCharacter} />}
+            element={<CreatePage onCreate={addCharacter} theme={theme} />}
           />
-          <Route path="/rules" element={<RulesPage />} />
+          <Route path="/rules" element={<RulesPage theme={theme} />} />
           <Route path="/classes" element={<ClassesPage theme={theme} />} />
         </Routes>
       </div>

@@ -9,7 +9,7 @@ describe('Navbar', () => {
   it('renders all links', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
-        <Navbar />
+        <Navbar theme="dark" />
       </MemoryRouter>
     )
     expect(screen.getByText('Characters')).toBeInTheDocument()
@@ -21,10 +21,10 @@ describe('Navbar', () => {
   it('highlights Characters on root path', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
-        <Navbar />
+        <Navbar theme="dark" />
       </MemoryRouter>
     )
-    expect(screen.getByText('Characters').className).toContain('text-amberlite')
+    expect(screen.getByText('Characters').className).toContain('text-white')
     expect(screen.getByText('Create').className).toContain('text-gold')
     expect(screen.getByText('Classes').className).toContain('text-gold')
   })
@@ -32,11 +32,20 @@ describe('Navbar', () => {
   it('highlights Create on /create', () => {
     render(
       <MemoryRouter initialEntries={['/create']}>
-        <Navbar />
+        <Navbar theme="dark" />
       </MemoryRouter>
     )
-    expect(screen.getByText('Create').className).toContain('text-amberlite')
+    expect(screen.getByText('Create').className).toContain('text-white')
     expect(screen.getByText('Characters').className).toContain('text-gold')
     expect(screen.getByText('Classes').className).toContain('text-gold')
+  })
+
+  it('applies theme classes', () => {
+    render(
+      <MemoryRouter>
+        <Navbar theme="western" />
+      </MemoryRouter>
+    )
+    expect(screen.getByText('Characters').className).toContain('text-amberlite')
   })
 })

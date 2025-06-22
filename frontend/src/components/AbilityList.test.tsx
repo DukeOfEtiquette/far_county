@@ -9,14 +9,20 @@ describe('AbilityList', () => {
     const abilities: Ability[] = [
       { name: 'Test', description: 'Desc' }
     ]
-    render(<AbilityList abilities={abilities} />)
+    render(<AbilityList abilities={abilities} theme="dark" />)
     expect(screen.getByText('Abilities')).toBeInTheDocument()
     expect(screen.getByText('Test')).toBeInTheDocument()
     expect(screen.getByText(/Desc/)).toBeInTheDocument()
   })
 
   it('shows None when empty', () => {
-    render(<AbilityList abilities={[]} />)
+    render(<AbilityList abilities={[]} theme="dark" />)
     expect(screen.getByText('None')).toBeInTheDocument()
+  })
+
+  it('applies theme classes', () => {
+    render(<AbilityList abilities={[]} theme="western" />)
+    const heading = screen.getByText('Abilities')
+    expect(heading.className).toContain('text-amberlite')
   })
 })

@@ -1,6 +1,7 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react'
 import CharacterList from './CharacterList'
 import type { Character } from '../types'
+import useTheme from '../hooks/useTheme'
 
 
 afterEach(() => {
@@ -45,48 +46,37 @@ const characters: Character[] = [
 ]
 
 describe('CharacterList', () => {
-  it('renders characters and highlights active', () => {
-    const onSelect = jest.fn()
-    render(
-      <CharacterList
-        characters={characters}
-        activeId="1"
-        onSelect={onSelect}
-        onDelete={() => {}}
-      />
-    )
+  it('renders characters and highlights active with theme classes', () => {
+    function Wrapper() {
+      const { theme } = useTheme()
+      return (
+        <CharacterList
+          characters={characters}
+          activeId="1"
+          onSelect={() => {}}
+          onDelete={() => {}}
+          theme={theme}
+        />
+      )
+    }
 
+    render(<Wrapper />)
     const first = screen.getByText('Hero (Lvl 1 Adventurer – Sessions 0)')
     const second = screen.getByText('Mage (Lvl 2 Mage – Sessions 0)')
-
-    expect(first.className).toContain('bg-gold-500')
-    expect(second.className).toContain('bg-charred')
+    expect(first.className).toContain('bg-gray-700')
+    expect(second.className).toContain('bg-gray-900')
   })
 
   it('calls onSelect when clicked', () => {
     const onSelect = jest.fn()
-    render(
-      <CharacterList
-        characters={characters}
-        activeId={null}
-        onSelect={onSelect}
-        onDelete={() => {}}
-      />
-    )
+    render(<CharacterList characters={characters} activeId={null} onSelect={onSelect} onDelete={() => {}} theme="dark" />)
     fireEvent.click(screen.getByText('Mage (Lvl 2 Mage – Sessions 0)'))
     expect(onSelect).toHaveBeenCalledWith('2')
   })
 
   it('calls onDelete when Delete clicked', () => {
     const onDelete = jest.fn()
-    render(
-      <CharacterList
-        characters={characters}
-        activeId={null}
-        onSelect={() => {}}
-        onDelete={onDelete}
-      />
-    )
+    render(<CharacterList characters={characters} activeId={null} onSelect={() => {}} onDelete={onDelete} theme="dark" />)
     fireEvent.click(screen.getAllByText('Delete')[0])
     expect(onDelete).toHaveBeenCalledWith('1')
   })

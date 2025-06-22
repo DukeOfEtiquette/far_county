@@ -8,7 +8,7 @@ afterEach(() => {
 
 test('random button generates a character', () => {
   const onCreate = jest.fn()
-  render(<CreateCharacter onCreate={onCreate} />)
+  render(<CreateCharacter onCreate={onCreate} theme="dark" />)
   fireEvent.click(screen.getByText('Random'))
   fireEvent.click(screen.getByText('Create'))
   expect(onCreate).toHaveBeenCalled()
@@ -19,18 +19,18 @@ test('random button generates a character', () => {
 })
 
 test('form state persists between mounts', () => {
-  const { unmount } = render(<CreateCharacter onCreate={() => {}} />)
+  const { unmount } = render(<CreateCharacter onCreate={() => {}} theme="dark" />)
   fireEvent.change(screen.getByPlaceholderText('Name'), {
     target: { value: 'Persist' },
   })
   unmount()
-  render(<CreateCharacter onCreate={() => {}} />)
+  render(<CreateCharacter onCreate={() => {}} theme="dark" />)
   expect(screen.getByPlaceholderText('Name')).toHaveValue('Persist')
 })
 
 test('form clears after create', () => {
   const onCreate = jest.fn()
-  render(<CreateCharacter onCreate={onCreate} />)
+  render(<CreateCharacter onCreate={onCreate} theme="dark" />)
   fireEvent.change(screen.getByPlaceholderText('Name'), {
     target: { value: 'Hero' },
   })
@@ -41,7 +41,7 @@ test('form clears after create', () => {
 
 test('local storage cleared after create', () => {
   const onCreate = jest.fn()
-  const { unmount } = render(<CreateCharacter onCreate={onCreate} />)
+  const { unmount } = render(<CreateCharacter onCreate={onCreate} theme="dark" />)
   fireEvent.change(screen.getByPlaceholderText('Name'), {
     target: { value: 'Hero' },
   })
@@ -51,4 +51,9 @@ test('local storage cleared after create', () => {
   expect(localStorage.getItem('farcounty-create-form')).toBe(
     '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[]}'
   )
+})
+
+test('applies theme classes', () => {
+  render(<CreateCharacter onCreate={() => {}} theme="western" />)
+  expect(screen.getByText('Create Character').className).toContain('text-amberlite')
 })
