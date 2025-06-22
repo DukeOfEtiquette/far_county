@@ -1,10 +1,11 @@
-import { render, screen, cleanup } from '@testing-library/react'
+import { render, screen, cleanup, fireEvent } from '@testing-library/react'
 import ClassesPage from './ClassesPage'
+import useTheme from '../hooks/useTheme'
 
 afterEach(() => cleanup())
 
 test('renders class info', () => {
-  render(<ClassesPage />)
+  render(<ClassesPage theme="dark" />)
   expect(screen.getByText('Adventurer')).toBeInTheDocument()
   expect(screen.getByText('Mage')).toBeInTheDocument()
   expect(screen.getByText('Rogue')).toBeInTheDocument()
@@ -15,4 +16,23 @@ test('renders class info', () => {
   // classes should not show inventory or lore sections
   expect(screen.queryByText('Inventory')).toBeNull()
   expect(screen.queryByText('Lore')).toBeNull()
+})
+
+test('card styling updates with theme', () => {
+  function Wrapper() {
+    const { theme, cycle } = useTheme()
+    return (
+      <div>
+        <button onClick={cycle}>cycle</button>
+        <ClassesPage theme={theme} />
+      </div>
+    )
+  }
+  const { container } = render(<Wrapper />)
+  const card = container.querySelector('section') as HTMLElement
+  expect(card.className).toContain('bg-gray-800')
+  fireEvent.click(screen.getByText('cycle'))
+  expect(card.className).toContain('bg-charred')
+  fireEvent.click(screen.getByText('cycle'))
+  expect(card.className).toContain('bg-white')
 })

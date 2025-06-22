@@ -69,7 +69,7 @@ function App() {
             element={<CreatePage onCreate={addCharacter} />}
           />
           <Route path="/rules" element={<RulesPage />} />
-          <Route path="/classes" element={<ClassesPage />} />
+          <Route path="/classes" element={<ClassesPage theme={theme} />} />
         </Routes>
       </div>
     </BrowserRouter>
