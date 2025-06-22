@@ -1,0 +1,86 @@
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import CreateCharacterForm from './CreateCharacterForm';
+import { textClasses } from '../theme/styles';
+import { COMBAT_TOOLS } from '../constants/combatTools';
+import { SPELLS } from '../constants/spells';
+import { baseSkills } from '../constants/defaultData';
+
+afterEach(() => cleanup());
+
+function makeState() {
+  return {
+    name: '',
+    setName: jest.fn(),
+    clsName: 'Adventurer',
+    setClsName: jest.fn(),
+    chosen: {},
+    toggle: jest.fn(),
+    loreInput: '',
+    setLoreInput: jest.fn(),
+    lore: [],
+    addLore: jest.fn(),
+    spells: [],
+    setSpells: jest.fn(),
+    inventory: [],
+    setInventory: jest.fn(),
+    randomize: jest.fn(),
+    handleCreate: jest.fn(),
+  };
+}
+
+test('renders subcomponents', () => {
+  const state = makeState();
+  render(<CreateCharacterForm state={state} theme="dark" />);
+  expect(screen.getByPlaceholderText('Name')).toBeInTheDocument();
+  expect(screen.getByDisplayValue('Adventurer')).toBeInTheDocument();
+  expect(screen.getByText(baseSkills[0])).toBeInTheDocument();
+  expect(screen.getByText('Inventory (0/10)')).toBeInTheDocument();
+  expect(screen.getByText('Spells')).toBeInTheDocument();
+  expect(screen.getByText('Lore')).toBeInTheDocument();
+  expect(screen.getByText('Random')).toBeInTheDocument();
+});
+
+test('applies theme classes to header', () => {
+  const state = makeState();
+  render(<CreateCharacterForm state={state} theme="western" />);
+  expect(screen.getByText('Create Character').className).toContain(
+    textClasses.western,
+  );
+});
+
+test('calls callbacks on user actions', () => {
+  const state = makeState();
+  render(<CreateCharacterForm state={state} theme="dark" />);
+  fireEvent.change(screen.getByPlaceholderText('Name'), {
+    target: { value: 'Hero' },
+  });
+  expect(state.setName).toHaveBeenCalledWith('Hero');
+
+  fireEvent.change(screen.getByDisplayValue('Adventurer'), {
+    target: { value: 'Mage' },
+  });
+  expect(state.setClsName).toHaveBeenCalledWith('Mage');
+
+  fireEvent.click(screen.getAllByText('60')[0]);
+  expect(state.toggle).toHaveBeenCalledWith(baseSkills[0], 60);
+
+  fireEvent.click(screen.getAllByText('Add')[0]);
+  expect(state.setInventory).toHaveBeenCalledWith([COMBAT_TOOLS[0]]);
+
+  fireEvent.click(screen.getAllByText('Add')[1]);
+  expect(state.setSpells).toHaveBeenCalledWith([SPELLS[0].name]);
+
+  fireEvent.change(screen.getByPlaceholderText('Add lore'), {
+    target: { value: 'History' },
+  });
+  expect(state.setLoreInput).toHaveBeenCalledWith('History');
+
+  fireEvent.click(screen.getAllByText('Add')[2]);
+  expect(state.addLore).toHaveBeenCalled();
+
+  fireEvent.click(screen.getByText('Random'));
+  expect(state.randomize).toHaveBeenCalled();
+
+  fireEvent.click(screen.getByText('Create'));
+  expect(state.handleCreate).toHaveBeenCalled();
+});
