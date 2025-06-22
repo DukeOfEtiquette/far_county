@@ -1,4 +1,5 @@
 import type { FC } from 'react';
+import logoBase64 from '../assets/logoBase64';
 
 import { Theme } from '../hooks/useTheme';
 import { headerClasses } from '../theme/components';
@@ -15,7 +16,11 @@ const Header: FC<HeaderProps> = ({ onClick, theme }) => {
       onClick={onClick}
       className={`flex items-center mb-4 cursor-pointer border-2 p-2 rounded-md shadow-occult ${headerClasses[theme]}`}
     >
-      <img src="/logo.png" alt="Far County Logo" className="h-8 w-8 mr-2" />
+      <img
+        src={`data:image/png;base64,${logoBase64}`}
+        alt="Far County Logo"
+        className="h-8 w-8 mr-2"
+      />
       <h1 className="text-2xl tracking-widest">Far County</h1>
     </header>
   );
