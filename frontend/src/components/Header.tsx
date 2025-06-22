@@ -21,7 +21,7 @@ const Header: React.FC<HeaderProps> = ({ onClick, theme }) => {
       className={`flex items-center mb-4 cursor-pointer border-2 p-2 rounded-md shadow-occult ${themeClasses[theme]}`}
     >
       <img src="/logo.png" alt="Far County Logo" className="h-8 w-8 mr-2" />
-      <h1 className="text-2xl tracking-widest">Far County Character Manager v{APP_VERSION}</h1>
+      <h1 className="text-2xl tracking-widest">Far County v{APP_VERSION}</h1>
     </header>
   )
 }
