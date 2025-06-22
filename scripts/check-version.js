@@ -29,6 +29,7 @@ const frontend = path.join(root, 'frontend');
 const sources = [
   { name: 'package.json', version: getVersionFromPackage(path.join(frontend, 'package.json')) },
   { name: 'package-lock.json', version: getVersionFromPackage(path.join(frontend, 'package-lock.json')) },
+  { name: 'frontend/README.md', version: getVersionFromReadme(path.join(frontend, 'README.md')) },
   { name: 'README.md', version: getVersionFromReadme(path.join(root, 'README.md')) },
   { name: 'src/constants/version.ts', version: getVersionFromVersionTs(path.join(frontend, 'src/constants/version.ts')) },
   { name: 'public/version.js', version: getVersionFromVersionJs(path.join(frontend, 'public/version.js')) },
