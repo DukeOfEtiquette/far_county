@@ -1,17 +1,19 @@
-import React from 'react'
-import { Theme } from '../hooks/useTheme'
-import { buttonClasses } from '../theme/styles'
+import React from 'react';
+import { Theme } from '../hooks/useTheme';
+import { buttonClasses } from '../theme/styles';
 
 interface Props {
-  onRandom: () => void
-  onCreate: () => void
-  theme: Theme
+  onRandom: () => void;
+  onCreate: () => void;
+  theme: Theme;
 }
-
 
 const Randomizer: React.FC<Props> = ({ onRandom, onCreate, theme }) => (
   <div className="flex space-x-2">
-    <button onClick={onRandom} className={`px-4 py-2 rounded ${buttonClasses[theme]}`}>
+    <button
+      onClick={onRandom}
+      className={`px-4 py-2 rounded ${buttonClasses[theme]}`}
+    >
       Random
     </button>
     <button
@@ -21,6 +23,6 @@ const Randomizer: React.FC<Props> = ({ onRandom, onCreate, theme }) => (
       Create
     </button>
   </div>
-)
+);
 
-export default Randomizer
+export default Randomizer;

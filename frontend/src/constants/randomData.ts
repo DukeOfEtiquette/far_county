@@ -8,8 +8,8 @@ export const RANDOM_NAMES = [
   'Quinn',
   'Riley',
   'Drew',
-  'Morgan'
-]
+  'Morgan',
+];
 
 export const SUNDRY_OPTIONS = [
   'Rope',
@@ -21,5 +21,5 @@ export const SUNDRY_OPTIONS = [
   'Flint and Steel',
   'Lantern',
   'Compass',
-  'Chalk'
-]
+  'Chalk',
+];

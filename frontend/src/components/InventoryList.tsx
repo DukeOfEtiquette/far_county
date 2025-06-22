@@ -1,22 +1,25 @@
-import React from 'react'
-import { InventoryItem } from '../types'
-import { Theme } from '../hooks/useTheme'
-import { textClasses } from '../theme/styles'
+import React from 'react';
+import { InventoryItem } from '../types';
+import { Theme } from '../hooks/useTheme';
+import { textClasses } from '../theme/styles';
 
 interface Props {
-  items: InventoryItem[]
-  theme: Theme
+  items: InventoryItem[];
+  theme: Theme;
 }
-
 
 const InventoryList: React.FC<Props> = ({ items, theme }) => (
   <div>
-    <h3 className={`text-lg font-bold mt-4 ${textClasses[theme]}`}>Inventory</h3>
+    <h3 className={`text-lg font-bold mt-4 ${textClasses[theme]}`}>
+      Inventory
+    </h3>
     {items.length > 0 ? (
       <ul className={`list-disc list-inside ${textClasses[theme]}`}>
-        {items.map(it => (
+        {items.map((it) => (
           <li key={typeof it === 'string' ? it : it.name}>
-            {typeof it === 'string' ? it : `${it.name}${it.low ? ' (Low)' : ''}`}
+            {typeof it === 'string'
+              ? it
+              : `${it.name}${it.low ? ' (Low)' : ''}`}
           </li>
         ))}
       </ul>
@@ -24,6 +27,6 @@ const InventoryList: React.FC<Props> = ({ items, theme }) => (
       <p className={textClasses[theme]}>None</p>
     )}
   </div>
-)
+);
 
-export default InventoryList
+export default InventoryList;

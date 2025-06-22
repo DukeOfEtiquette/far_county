@@ -1,32 +1,36 @@
-import React from 'react'
-import { Theme } from '../hooks/useTheme'
-import { textClasses } from '../theme/styles'
+import React from 'react';
+import { Theme } from '../hooks/useTheme';
+import { textClasses } from '../theme/styles';
 
 interface Props {
-  skills: string[]
-  selected: Record<string, number>
-  onToggle: (skill: string, val: number) => void
-  theme: Theme
+  skills: string[];
+  selected: Record<string, number>;
+  onToggle: (skill: string, val: number) => void;
+  theme: Theme;
 }
-
 
 const buttonInactive: Record<Theme, string> = {
   dark: 'bg-gray-700 text-white',
   western: 'bg-bronze text-amberlite',
   light: 'bg-gray-200 text-gray-900',
-}
+};
 
-const SkillSelector: React.FC<Props> = ({ skills, selected, onToggle, theme }) => {
+const SkillSelector: React.FC<Props> = ({
+  skills,
+  selected,
+  onToggle,
+  theme,
+}) => {
   const count = (val: number) =>
-    Object.values(selected).filter(v => v === val).length
+    Object.values(selected).filter((v) => v === val).length;
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-      {skills.map(skill => (
+      {skills.map((skill) => (
         <div key={skill} className="flex items-center justify-between">
           <span className={`${textClasses[theme]} mr-2`}>{skill}</span>
           <div className="flex space-x-2">
-            {[60, 50, 40].map(val => (
+            {[60, 50, 40].map((val) => (
               <button
                 key={val}
                 onClick={() => onToggle(skill, val)}
@@ -44,7 +48,7 @@ const SkillSelector: React.FC<Props> = ({ skills, selected, onToggle, theme }) =
         </div>
       ))}
     </div>
-  )
-}
+  );
+};
 
-export default SkillSelector
+export default SkillSelector;

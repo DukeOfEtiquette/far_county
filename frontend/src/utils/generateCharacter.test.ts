@@ -15,7 +15,14 @@ describe('generateCharacter', () => {
 
   it('includes custom lore items', () => {
     const lore = ['secret past'];
-    const char = generateCharacter('Hero', classes[0].name, {}, lore, [], ['Bow']);
+    const char = generateCharacter(
+      'Hero',
+      classes[0].name,
+      {},
+      lore,
+      [],
+      ['Bow'],
+    );
     expect(char?.lore).toContain('secret past');
     expect(char?.inventory).toContain('Bow');
     expect(char?.id).toBe('00000000-0000-0000-0000-000000000000');

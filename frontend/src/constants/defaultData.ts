@@ -1,8 +1,8 @@
-import { BASE_SKILL_NAMES } from './skills'
+import { BASE_SKILL_NAMES } from './skills';
 
-export const baseSkills = BASE_SKILL_NAMES
+export const baseSkills = BASE_SKILL_NAMES;
 
-import type { CharacterClass } from '../types'
+import type { CharacterClass } from '../types';
 
 export const classes: CharacterClass[] = [
   {
@@ -11,12 +11,13 @@ export const classes: CharacterClass[] = [
     abilities: [
       {
         name: 'Cheat Death',
-        description: 'The next time you would die, toss a coin. On success, you must cross out this Advance, but you survive. On failure, you perish.'
-      }
+        description:
+          'The next time you would die, toss a coin. On success, you must cross out this Advance, but you survive. On failure, you perish.',
+      },
     ],
     inventory: [],
     spells: [],
-    lore: []
+    lore: [],
   },
   {
     name: 'Mage',
@@ -24,7 +25,7 @@ export const classes: CharacterClass[] = [
     abilities: [],
     inventory: [],
     spells: [],
-    lore: []
+    lore: [],
   },
   {
     name: 'Rogue',
@@ -32,6 +33,6 @@ export const classes: CharacterClass[] = [
     abilities: [],
     inventory: [],
     spells: [],
-    lore: []
-  }
-]
+    lore: [],
+  },
+];

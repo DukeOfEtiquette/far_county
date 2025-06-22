@@ -1,27 +1,29 @@
-import React, { useState } from 'react'
+import React, { useState } from 'react';
 
 interface Props {
-  rating: number
-  onSave: (v: number) => void
+  rating: number;
+  onSave: (v: number) => void;
 }
 
 const SkillRating: React.FC<Props> = ({ rating, onSave }) => {
-  const [editing, setEditing] = useState(false)
-  const [value, setValue] = useState(String(rating))
+  const [editing, setEditing] = useState(false);
+  const [value, setValue] = useState(String(rating));
 
   const save = () => {
-    const trimmed = value.trim()
-    onSave(trimmed === '' ? rating : parseInt(trimmed, 10))
-    setEditing(false)
-  }
+    const trimmed = value.trim();
+    onSave(trimmed === '' ? rating : parseInt(trimmed, 10));
+    setEditing(false);
+  };
 
   return editing ? (
     <input
       className="w-12 text-center rounded"
       value={value}
       autoFocus
-      onChange={e => setValue(e.target.value)}
-      onKeyDown={e => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
+      onChange={(e) => setValue(e.target.value)}
+      onKeyDown={(e) =>
+        e.key === 'Enter' && (e.target as HTMLInputElement).blur()
+      }
       onBlur={save}
     />
   ) : (
@@ -31,7 +33,7 @@ const SkillRating: React.FC<Props> = ({ rating, onSave }) => {
     >
       {rating}%
     </span>
-  )
-}
+  );
+};
 
-export default SkillRating
+export default SkillRating;

@@ -1,27 +1,55 @@
-import { render, screen, fireEvent, cleanup } from '@testing-library/react'
-import ClassPicker from './ClassPicker'
-import type { CharacterClass } from '../types'
-import { bgClasses, textClasses } from '../theme/styles'
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import ClassPicker from './ClassPicker';
+import type { CharacterClass } from '../types';
+import { bgClasses, textClasses } from '../theme/styles';
 
-afterEach(() => cleanup())
+afterEach(() => cleanup());
 
 const classes: CharacterClass[] = [
-  { name: 'Fighter', skillBonuses: {}, abilities: [], inventory: [], spells: [], lore: [] },
-  { name: 'Mage', skillBonuses: {}, abilities: [], inventory: [], spells: [], lore: [] }
-]
+  {
+    name: 'Fighter',
+    skillBonuses: {},
+    abilities: [],
+    inventory: [],
+    spells: [],
+    lore: [],
+  },
+  {
+    name: 'Mage',
+    skillBonuses: {},
+    abilities: [],
+    inventory: [],
+    spells: [],
+    lore: [],
+  },
+];
 
 test('calls onChange when selection changes', () => {
-  const onChange = jest.fn()
-  render(<ClassPicker value="Fighter" classes={classes} onChange={onChange} theme="dark" />)
-  fireEvent.change(screen.getByDisplayValue('Fighter'), { target: { value: 'Mage' } })
-  expect(onChange).toHaveBeenCalledWith('Mage')
-})
+  const onChange = jest.fn();
+  render(
+    <ClassPicker
+      value="Fighter"
+      classes={classes}
+      onChange={onChange}
+      theme="dark"
+    />,
+  );
+  fireEvent.change(screen.getByDisplayValue('Fighter'), {
+    target: { value: 'Mage' },
+  });
+  expect(onChange).toHaveBeenCalledWith('Mage');
+});
 
 test('applies theme classes', () => {
   const { container } = render(
-    <ClassPicker value="Fighter" classes={classes} onChange={() => {}} theme="western" />
-  )
-  const select = container.querySelector('select') as HTMLElement
-  expect(select.className).toContain(bgClasses.western)
-  expect(select.className).toContain(textClasses.western)
-})
+    <ClassPicker
+      value="Fighter"
+      classes={classes}
+      onChange={() => {}}
+      theme="western"
+    />,
+  );
+  const select = container.querySelector('select') as HTMLElement;
+  expect(select.className).toContain(bgClasses.western);
+  expect(select.className).toContain(textClasses.western);
+});

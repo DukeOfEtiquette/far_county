@@ -1,16 +1,23 @@
-import { render, screen, fireEvent, cleanup } from '@testing-library/react'
-import CharacterSheet from './CharacterSheet'
-import { textClasses } from '../theme/styles'
-import type { Character } from '../types'
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import CharacterSheet from './CharacterSheet';
+import { textClasses } from '../theme/styles';
+import type { Character } from '../types';
 
 afterEach(() => {
-  cleanup()
-})
+  cleanup();
+});
 
 const character: Character = {
   id: '1',
   name: 'Hero',
-  class: { name: 'Adventurer', skillBonuses: {}, abilities: [], inventory: [], spells: [], lore: [] },
+  class: {
+    name: 'Adventurer',
+    skillBonuses: {},
+    abilities: [],
+    inventory: [],
+    spells: [],
+    lore: [],
+  },
   level: 1,
   sessions: 0,
   skills: [],
@@ -22,84 +29,98 @@ const character: Character = {
   wounds: 0,
   damage: 0,
   dodge: 2,
-  guard: 1
-}
+  guard: 1,
+};
 
 test('increments sessions count and hp', () => {
-  const onUpdate = jest.fn()
-  render(<CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />)
-  fireEvent.click(screen.getByText('+1'))
-  expect(onUpdate).toHaveBeenCalledWith({ ...character, sessions: 1, hp: 9 })
-})
+  const onUpdate = jest.fn();
+  render(
+    <CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />,
+  );
+  fireEvent.click(screen.getByText('+1'));
+  expect(onUpdate).toHaveBeenCalledWith({ ...character, sessions: 1, hp: 9 });
+});
 
 test('adds a wound', () => {
-  const onUpdate = jest.fn()
-  render(<CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />)
-  fireEvent.click(screen.getByText('+1 Wound'))
-  expect(onUpdate).toHaveBeenCalledWith({ ...character, wounds: 1 })
-})
+  const onUpdate = jest.fn();
+  render(
+    <CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />,
+  );
+  fireEvent.click(screen.getByText('+1 Wound'));
+  expect(onUpdate).toHaveBeenCalledWith({ ...character, wounds: 1 });
+});
 
 test('adds damage', () => {
-  const onUpdate = jest.fn()
-  render(<CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />)
-  fireEvent.click(screen.getByText('+1 Damage'))
-  expect(onUpdate).toHaveBeenCalledWith({ ...character, damage: 1 })
-})
+  const onUpdate = jest.fn();
+  render(
+    <CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />,
+  );
+  fireEvent.click(screen.getByText('+1 Damage'));
+  expect(onUpdate).toHaveBeenCalledWith({ ...character, damage: 1 });
+});
 
 test('adds inventory item', () => {
-  const onUpdate = jest.fn()
-  render(<CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />)
-  fireEvent.click(screen.getAllByText('Add')[0])
+  const onUpdate = jest.fn();
+  render(
+    <CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />,
+  );
+  fireEvent.click(screen.getAllByText('Add')[0]);
   expect(onUpdate).toHaveBeenCalledWith({
     ...character,
     inventory: ['Hand Weapon'],
-  })
-})
+  });
+});
 
 test('removes inventory item', () => {
-  const char: Character = { ...character, inventory: ['Bow'] }
-  const onUpdate = jest.fn()
-  render(<CharacterSheet character={char} onUpdate={onUpdate} theme="dark" />)
-  fireEvent.click(screen.getByText('x'))
-  expect(onUpdate).toHaveBeenCalledWith({ ...char, inventory: [] })
-})
+  const char: Character = { ...character, inventory: ['Bow'] };
+  const onUpdate = jest.fn();
+  render(<CharacterSheet character={char} onUpdate={onUpdate} theme="dark" />);
+  fireEvent.click(screen.getByText('x'));
+  expect(onUpdate).toHaveBeenCalledWith({ ...char, inventory: [] });
+});
 
 test('toggles low status for item', () => {
   const char: Character = {
     ...character,
     inventory: [{ name: 'Torch', low: false }],
-  }
-  const onUpdate = jest.fn()
-  render(<CharacterSheet character={char} onUpdate={onUpdate} theme="dark" />)
-  fireEvent.click(screen.getByText('Full'))
+  };
+  const onUpdate = jest.fn();
+  render(<CharacterSheet character={char} onUpdate={onUpdate} theme="dark" />);
+  fireEvent.click(screen.getByText('Full'));
   expect(onUpdate).toHaveBeenCalledWith({
     ...char,
     inventory: [{ name: 'Torch', low: true }],
-  })
-})
+  });
+});
 
 test('adds a spell', () => {
-  const onUpdate = jest.fn()
-  render(<CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />)
-  fireEvent.click(screen.getAllByText('Add')[1])
+  const onUpdate = jest.fn();
+  render(
+    <CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />,
+  );
+  fireEvent.click(screen.getAllByText('Add')[1]);
   expect(onUpdate).toHaveBeenCalledWith({
     ...character,
     spells: ['Acid Spray'],
-  })
-})
+  });
+});
 
 test('removes a spell', () => {
-  const char: Character = { ...character, spells: ['Acid Spray'] }
-  const onUpdate = jest.fn()
-  render(<CharacterSheet character={char} onUpdate={onUpdate} theme="dark" />)
-  fireEvent.click(screen.getByText('x'))
-  expect(onUpdate).toHaveBeenCalledWith({ ...char, spells: [] })
-})
+  const char: Character = { ...character, spells: ['Acid Spray'] };
+  const onUpdate = jest.fn();
+  render(<CharacterSheet character={char} onUpdate={onUpdate} theme="dark" />);
+  fireEvent.click(screen.getByText('x'));
+  expect(onUpdate).toHaveBeenCalledWith({ ...char, spells: [] });
+});
 
 test('applies theme classes', () => {
   const { container } = render(
-    <CharacterSheet character={character} onUpdate={() => {}} theme="western" />
-  )
-  const heading = container.querySelector('h2') as HTMLElement
-  expect(heading.className).toContain(textClasses.western)
-})
+    <CharacterSheet
+      character={character}
+      onUpdate={() => {}}
+      theme="western"
+    />,
+  );
+  const heading = container.querySelector('h2') as HTMLElement;
+  expect(heading.className).toContain(textClasses.western);
+});

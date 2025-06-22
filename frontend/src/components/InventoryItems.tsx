@@ -1,16 +1,21 @@
-import React from 'react'
-import { InventoryItem } from '../types'
-import { Theme } from '../hooks/useTheme'
-import { textClasses, bgClasses } from '../theme/styles'
+import React from 'react';
+import { InventoryItem } from '../types';
+import { Theme } from '../hooks/useTheme';
+import { textClasses, bgClasses } from '../theme/styles';
 
 interface Props {
-  items: InventoryItem[]
-  remove: (idx: number) => void
-  toggleLow: (idx: number) => void
-  theme: Theme
+  items: InventoryItem[];
+  remove: (idx: number) => void;
+  toggleLow: (idx: number) => void;
+  theme: Theme;
 }
 
-const InventoryItems: React.FC<Props> = ({ items, remove, toggleLow, theme }) => (
+const InventoryItems: React.FC<Props> = ({
+  items,
+  remove,
+  toggleLow,
+  theme,
+}) => (
   <>
     {items.length > 0 && (
       <ul className={`list-disc list-inside ${textClasses[theme]}`}>
@@ -19,7 +24,9 @@ const InventoryItems: React.FC<Props> = ({ items, remove, toggleLow, theme }) =>
             {typeof it === 'string' ? (
               <>
                 {it}{' '}
-                <button onClick={() => remove(i)} className="ml-1 text-red-500">x</button>
+                <button onClick={() => remove(i)} className="ml-1 text-red-500">
+                  x
+                </button>
               </>
             ) : (
               <>
@@ -30,7 +37,9 @@ const InventoryItems: React.FC<Props> = ({ items, remove, toggleLow, theme }) =>
                   {it.low ? 'Low' : 'Full'}
                 </button>
                 {it.name}{' '}
-                <button onClick={() => remove(i)} className="ml-1 text-red-500">x</button>
+                <button onClick={() => remove(i)} className="ml-1 text-red-500">
+                  x
+                </button>
               </>
             )}
           </li>
@@ -38,6 +47,6 @@ const InventoryItems: React.FC<Props> = ({ items, remove, toggleLow, theme }) =>
       </ul>
     )}
   </>
-)
+);
 
-export default InventoryItems
+export default InventoryItems;

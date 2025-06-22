@@ -1,17 +1,17 @@
-import React from 'react'
+import React from 'react';
 
-import { Theme } from '../hooks/useTheme'
+import { Theme } from '../hooks/useTheme';
 
 interface HeaderProps {
-  onClick: () => void
-  theme: Theme
+  onClick: () => void;
+  theme: Theme;
 }
 
 const themeClasses: Record<Theme, string> = {
   dark: 'bg-gray-900 text-white border-gray-700 font-serif',
   western: 'bg-charred text-gold border-bronze font-display',
   light: 'bg-white text-gray-900 border-gray-300 font-serif',
-}
+};
 
 const Header: React.FC<HeaderProps> = ({ onClick, theme }) => {
   return (
@@ -22,7 +22,7 @@ const Header: React.FC<HeaderProps> = ({ onClick, theme }) => {
       <img src="/logo.png" alt="Far County Logo" className="h-8 w-8 mr-2" />
       <h1 className="text-2xl tracking-widest">Far County</h1>
     </header>
-  )
-}
+  );
+};
 
-export default Header
+export default Header;

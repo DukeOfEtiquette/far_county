@@ -1,13 +1,16 @@
-import React from 'react'
-import { NavLink } from 'react-router-dom'
-import { Theme } from '../hooks/useTheme'
-import { textClasses } from '../theme/styles'
+import React from 'react';
+import { NavLink } from 'react-router-dom';
+import { Theme } from '../hooks/useTheme';
+import { textClasses } from '../theme/styles';
 
-const linkClasses = (theme: Theme) =>
+const linkClasses =
+  (theme: Theme) =>
   ({ isActive }: { isActive: boolean }) =>
-    `px-3 py-2 rounded font-bold ${isActive ? textClasses[theme] : 'text-gold'}`
+    `px-3 py-2 rounded font-bold ${isActive ? textClasses[theme] : 'text-gold'}`;
 
-interface Props { theme: Theme }
+interface Props {
+  theme: Theme;
+}
 
 const Navbar: React.FC<Props> = ({ theme }) => (
   <nav className="flex space-x-4 mb-4">
@@ -24,6 +27,6 @@ const Navbar: React.FC<Props> = ({ theme }) => (
       Rules
     </NavLink>
   </nav>
-)
+);
 
-export default Navbar
+export default Navbar;
