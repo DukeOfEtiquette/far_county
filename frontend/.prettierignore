@@ -1,1 +1,4 @@
 public/pdf.worker.min.mjs
+
+coverage/
+.memex/
