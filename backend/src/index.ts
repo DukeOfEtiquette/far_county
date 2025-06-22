@@ -8,6 +8,16 @@ import { errorHandler } from './middleware/errorHandler';
 import { initDb } from './initDb';
 
 dotenv.config();
+
+const missingEnv: string[] = [];
+if (!process.env.DATABASE_URL) missingEnv.push('DATABASE_URL');
+if (!process.env.WHITELISTED_DOMAINS) missingEnv.push('WHITELISTED_DOMAINS');
+
+if (missingEnv.length) {
+  console.error(`Missing environment variables: ${missingEnv.join(', ')}`);
+  process.exit(1);
+}
+
 export const app = express();
 const PORT = process.env.PORT || 4000;
 const allowed = (process.env.WHITELISTED_DOMAINS || '')
