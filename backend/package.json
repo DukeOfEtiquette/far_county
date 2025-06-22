@@ -1,6 +1,6 @@
 {
   "name": "backend",
-  "version": "0.1.0",
+  "version": "0.0.3",
   "main": "dist/index.js",
   "scripts": {
     "dev": "ts-node src/index.ts",
@@ -10,7 +10,7 @@
     "format": "prettier --write 'src/**/*.ts'",
     "test": "npm run check-version && jest",
     "test:watch": "jest --watch",
-    "check-version": "node ../scripts/check-backend-version.js"
+    "check-version": "node ../scripts/check-version.js"
   },
   "dependencies": {
     "@prisma/client": "^5.12.1",

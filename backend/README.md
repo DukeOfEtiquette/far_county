@@ -1,4 +1,4 @@
-# API Server v0.1.0
+# API Server v0.0.3
 
 ## Overview
 A containerizable Node.js & TypeScript API server exposing a PostgreSQL database with domain-based request whitelisting. Includes OpenAPI documentation, ESLint/Prettier linting, and Jest unit tests.
@@ -57,7 +57,7 @@ docker-compose up --build
 - Serve OpenAPI docs at `GET /docs`
 - Define routes and schemas in `src/routes` and `src/openapi.yaml`
 - The `info.version` field in `src/openapi.yaml` matches the version in
-  `package.json`.
+  `package.json`. Run `npm run check-version` to verify all sources stay in sync.
 
 ## Linting
 

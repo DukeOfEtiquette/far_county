@@ -25,6 +25,13 @@ function getVersionFromReadme(file) {
 
 const root = path.resolve(__dirname, '..');
 const frontend = path.join(root, 'frontend');
+const backend = path.join(root, 'backend');
+
+function getVersionFromOpenapi(file) {
+  const content = fs.readFileSync(file, 'utf8');
+  const match = content.match(/version:\s*([\d.]+)/);
+  return match ? match[1] : null;
+}
 
 const sources = [
   { name: 'package.json', version: getVersionFromPackage(path.join(frontend, 'package.json')) },
@@ -33,6 +40,8 @@ const sources = [
   { name: 'README.md', version: getVersionFromReadme(path.join(root, 'README.md')) },
   { name: 'src/constants/version.ts', version: getVersionFromVersionTs(path.join(frontend, 'src/constants/version.ts')) },
   { name: 'public/version.js', version: getVersionFromVersionJs(path.join(frontend, 'public/version.js')) },
+  { name: 'backend/package.json', version: getVersionFromPackage(path.join(backend, 'package.json')) },
+  { name: 'backend/src/openapi.yaml', version: getVersionFromOpenapi(path.join(backend, 'src/openapi.yaml')) },
 ];
 
 const versions = new Set(sources.map(s => s.version));
