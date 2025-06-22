@@ -33,6 +33,10 @@ router.put('/:id', async (req, res) => {
   if (!Number.isInteger(id)) {
     return res.status(400).end();
   }
+  const existing = await prisma.item.findUnique({ where: { id } });
+  if (!existing) {
+    return res.status(404).end();
+  }
   const { name } = req.body;
   if (typeof name !== 'string' || !name.trim()) {
     return res.status(400).end();
@@ -45,6 +49,10 @@ router.delete('/:id', async (req, res) => {
   const id = Number(req.params.id);
   if (!Number.isInteger(id)) {
     return res.status(400).end();
+  }
+  const existing = await prisma.item.findUnique({ where: { id } });
+  if (!existing) {
+    return res.status(404).end();
   }
   await prisma.item.delete({ where: { id } });
   res.status(204).end();

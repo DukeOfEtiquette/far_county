@@ -93,6 +93,7 @@ describe('items routes', () => {
   });
 
   it('PUT /items/:id updates item', async () => {
+    prismaMock.item.findUnique.mockResolvedValueOnce({ id: 1, name: 'old' });
     prismaMock.item.update.mockResolvedValueOnce({ id: 1, name: 'updated' });
 
     const res = await request(app).put('/items/1').send({ name: 'updated' });
@@ -105,18 +106,21 @@ describe('items routes', () => {
   });
 
   it('PUT /items/:id returns 400 for invalid name', async () => {
+    prismaMock.item.findUnique.mockResolvedValueOnce({ id: 1, name: 'old' });
     const res = await request(app).put('/items/1').send({ name: '' });
     expect(res.status).toBe(400);
     expect(prismaMock.item.update).not.toHaveBeenCalled();
   });
 
   it('PUT /items/:id rejects non-string name', async () => {
+    prismaMock.item.findUnique.mockResolvedValueOnce({ id: 1, name: 'old' });
     const res = await request(app).put('/items/1').send({ name: 123 });
     expect(res.status).toBe(400);
     expect(prismaMock.item.update).not.toHaveBeenCalled();
   });
 
   it('PUT /items/:id rejects whitespace-only name', async () => {
+    prismaMock.item.findUnique.mockResolvedValueOnce({ id: 1, name: 'old' });
     const res = await request(app).put('/items/1').send({ name: '   ' });
     expect(res.status).toBe(400);
     expect(prismaMock.item.update).not.toHaveBeenCalled();
@@ -134,7 +138,16 @@ describe('items routes', () => {
     expect(prismaMock.item.update).not.toHaveBeenCalled();
   });
 
+  it('PUT /items/:id returns 404 for missing item', async () => {
+    prismaMock.item.findUnique.mockResolvedValueOnce(null);
+
+    const res = await request(app).put('/items/2').send({ name: 'none' });
+    expect(res.status).toBe(404);
+    expect(prismaMock.item.update).not.toHaveBeenCalled();
+  });
+
   it('DELETE /items/:id removes item', async () => {
+    prismaMock.item.findUnique.mockResolvedValueOnce({ id: 1, name: 'a' });
     prismaMock.item.delete.mockResolvedValueOnce({});
 
     const res = await request(app).delete('/items/1');
@@ -151,6 +164,14 @@ describe('items routes', () => {
   it('DELETE /items/:id returns 400 for non-integer id', async () => {
     const res = await request(app).delete('/items/4.5');
     expect(res.status).toBe(400);
+    expect(prismaMock.item.delete).not.toHaveBeenCalled();
+  });
+
+  it('DELETE /items/:id returns 404 for missing item', async () => {
+    prismaMock.item.findUnique.mockResolvedValueOnce(null);
+
+    const res = await request(app).delete('/items/99');
+    expect(res.status).toBe(404);
     expect(prismaMock.item.delete).not.toHaveBeenCalled();
   });
 });
