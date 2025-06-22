@@ -4,6 +4,7 @@ import { baseSkills, classes } from '../constants/defaultData'
 import { COMBAT_TOOLS } from '../constants/combatTools'
 import { RANDOM_NAMES, SUNDRY_OPTIONS } from '../constants/randomData'
 import * as gen from '../utils/generateCharacter'
+import type { Character } from '../types'
 
 beforeEach(() => {
   localStorage.clear()
@@ -76,7 +77,9 @@ describe('useCreateCharacter', () => {
       guard: 0,
       dodge: 0,
     }
-    jest.spyOn(gen, 'generateCharacter').mockReturnValue(char as any)
+    jest
+      .spyOn(gen, 'generateCharacter')
+      .mockReturnValue(char as Character)
     const { result } = renderHook(() => useCreateCharacter(onCreate))
     act(() => {
       result.current.setName('Hero')
