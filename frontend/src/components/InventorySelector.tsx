@@ -18,37 +18,39 @@ const InventorySelector: React.FC<Props> = ({ items, onChange, theme }) => {
   const [text, setText] = useState('');
 
   const add = () => {
-    if (items.length >= 10) return;
-    if (mode === 'combat') {
-      onChange([...items, tool]);
-    } else {
-      const name = text.trim();
-      if (!name) return;
-      onChange([...items, { name, low: false }]);
-      setText('');
-    }
-  };
-
-  const remove = (idx: number) => onChange(items.filter((_, i) => i !== idx));
-
-  const toggleLow = (idx: number) => {
-    const item = items[idx];
-    if (typeof item === 'string') return;
-    const updated = [...items];
-    updated[idx] = { ...item, low: !item.low };
-    onChange(updated);
-  };
-  return (
-    <div className="space-y-2">
-      <h3 className={`${textClasses[theme]} font-bold`}>Inventory ({items.length}/10)</h3>
-      <InventoryItems items={items} remove={remove} toggleLow={toggleLow} theme={theme} />
-      <AddItemControls
-        mode={mode}
-        tool={tool}
-        text={text}
-        canAdd={items.length < 10}
-        setMode={setMode}
-        setTool={setTool}
+          {items.map((it, i) => {
+            return (
+              <li key={i}>
+                {typeof it === 'string' ? (
+                  <>
+                    {it}{' '}
+                    <button
+                      onClick={() => remove(i)}
+                      className="ml-1 text-red-500"
+                    >
+                      x
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      onClick={() => toggleLow(i)}
+                      className={`mr-1 px-1 rounded text-xs ${bgClasses[theme]} ${textClasses[theme]}`}
+                    >
+                      {it.low ? 'Low' : 'Full'}
+                    </button>
+                    {it.name}{' '}
+                    <button
+                      onClick={() => remove(i)}
+                      className="ml-1 text-red-500"
+                    >
+                      x
+                    </button>
+                  </>
+                )}
+              </li>
+            );
+          })}
         setText={setText}
         add={add}
         theme={theme}
