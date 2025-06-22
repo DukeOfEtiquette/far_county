@@ -1,6 +1,6 @@
 import React from 'react';
 import { Theme } from '../hooks/useTheme';
-import { textClasses } from '../theme/styles';
+import { textClasses, buttonClasses } from '../theme/styles';
 
 interface Props {
   skills: string[];
@@ -9,11 +9,6 @@ interface Props {
   theme: Theme;
 }
 
-const buttonInactive: Record<Theme, string> = {
-  dark: 'bg-gray-700 text-white',
-  western: 'bg-bronze text-amberlite',
-  light: 'bg-gray-200 text-gray-900',
-};
 
 const SkillSelector: React.FC<Props> = ({
   skills,
@@ -38,7 +33,7 @@ const SkillSelector: React.FC<Props> = ({
                 className={`px-2 py-1 rounded ${
                   selected[skill] === val
                     ? 'bg-gold-500 text-charred'
-                    : buttonInactive[theme]
+                    : buttonClasses[theme]
                 } disabled:opacity-50`}
               >
                 {val}
