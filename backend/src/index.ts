@@ -4,6 +4,7 @@ import swaggerUi from 'swagger-ui-express';
 import YAML from 'yamljs';
 import itemsRouter from './routes/items';
 import { domainWhitelist } from './middleware/domainWhitelist';
+import { errorHandler } from './middleware/errorHandler';
 import { initDb } from './initDb';
 
 dotenv.config();
@@ -26,6 +27,7 @@ app.get('/health', (_req, res) => {
 });
 
 app.use('/items', itemsRouter);
+app.use(errorHandler);
 
 if (process.env.NODE_ENV !== 'test') {
   initDb()
