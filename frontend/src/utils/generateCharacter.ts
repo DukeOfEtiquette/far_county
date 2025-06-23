@@ -1,8 +1,7 @@
 import { Character, Skill, InventoryItem } from '../types';
 import { classes } from '../constants/defaultData';
 import { SKILLS } from '../constants/skills';
-
-const roll = (s: number) => Math.floor(Math.random() * s) + 1;
+import { roll } from './random';
 
 export const generateCharacter = (
   name: string,
@@ -20,7 +19,8 @@ export const generateCharacter = (
     success: false,
     failure: false,
   }));
-  const cls = classes.find((c) => c.name === clsName)!;
+  const cls = classes.find((c) => c.name === clsName);
+  if (!cls) return null;
   Object.entries(cls.skillBonuses).forEach(([skill, bonus]) => {
     const existing = skills.find((s) => s.name === skill);
     if (existing) {

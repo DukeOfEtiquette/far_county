@@ -1,6 +1,6 @@
 let prismaMock: any;
 
-jest.mock('@prisma/client', () => {
+jest.mock('../initDb', () => {
   prismaMock = {
     item: {
       findMany: jest.fn(),
@@ -10,7 +10,7 @@ jest.mock('@prisma/client', () => {
       delete: jest.fn(),
     },
   };
-  return { PrismaClient: jest.fn(() => prismaMock) };
+  return { prisma: prismaMock };
 });
 
 import express from 'express';

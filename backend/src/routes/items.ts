@@ -1,8 +1,6 @@
 import { Router } from 'express';
-import { PrismaClient } from '@prisma/client';
 import { asyncHandler } from '../utils/asyncHandler';
-
-const prisma = new PrismaClient();
+import { prisma } from '../initDb';
 const router = Router();
 
 router.get(

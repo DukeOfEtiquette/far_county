@@ -4,6 +4,7 @@ import { baseSkills, classes } from '../constants/defaultData';
 import { COMBAT_TOOLS } from '../constants/combatTools';
 import { RANDOM_NAMES, SUNDRY_OPTIONS } from '../constants/randomData';
 import * as gen from '../utils/generateCharacter';
+import * as random from '../utils/random';
 import type { Character } from '../types';
 
 beforeEach(() => {
@@ -17,6 +18,7 @@ afterEach(() => {
 describe('useCreateCharacter', () => {
   it('randomizes values deterministically', () => {
     jest.spyOn(Math, 'random').mockReturnValue(0.5);
+    jest.spyOn(random, 'shuffle').mockImplementation((a) => [...a]);
     const { result } = renderHook(() => useCreateCharacter(jest.fn()));
     act(() => {
       result.current.randomize();
