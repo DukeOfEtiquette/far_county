@@ -1,6 +1,7 @@
 import { renderHook, act } from '@testing-library/react';
 import { useSkillImprovement } from './useSkillImprovement';
 import type { Character } from '../types';
+import * as random from '../utils/random';
 
 afterEach(() => {
   jest.restoreAllMocks();
@@ -53,7 +54,9 @@ describe('useSkillImprovement', () => {
   it('improves rating based on roll', () => {
     const onUpdate = jest.fn();
     const character = makeCharacter(50, true, true);
-    jest.spyOn(Math, 'random').mockReturnValueOnce(0.4); // roll(5) -> 3
+    jest
+      .spyOn(random, 'roll')
+      .mockImplementationOnce((s) => Math.floor(0.4 * s) + 1);
     const { result } = renderHook(() =>
       useSkillImprovement(character, onUpdate),
     );
@@ -75,7 +78,9 @@ describe('useSkillImprovement', () => {
   it('caps rating at 90', () => {
     const onUpdate = jest.fn();
     const character = makeCharacter(88, true, true);
-    jest.spyOn(Math, 'random').mockReturnValueOnce(0.99); // roll(5) -> 5
+    jest
+      .spyOn(random, 'roll')
+      .mockImplementationOnce((s) => Math.floor(0.99 * s) + 1);
     const { result } = renderHook(() =>
       useSkillImprovement(character, onUpdate),
     );

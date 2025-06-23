@@ -1,6 +1,5 @@
 import { Character } from '../types';
-
-const roll = (s: number) => Math.floor(Math.random() * s) + 1;
+import { roll } from '../utils/random';
 
 export const useSkillImprovement = (
   character: Character,
