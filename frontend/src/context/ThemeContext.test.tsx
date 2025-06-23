@@ -1,7 +1,6 @@
 import { render, fireEvent } from '@testing-library/react';
 import { ThemeProvider, useThemeContext } from './ThemeContext';
-
-const KEY = 'farcounty-theme';
+import { THEME_KEY } from '../constants/storageKeys';
 
 function TestButton() {
   const { theme, cycle } = useThemeContext();
@@ -72,9 +71,9 @@ describe('ThemeContext', () => {
     const btn = getByRole('button');
     fireEvent.click(btn);
     expect(btn.getAttribute('data-theme')).toBe('western');
-    expect(window.localStorage.setItem).toHaveBeenLastCalledWith(KEY, 'western');
+    expect(window.localStorage.setItem).toHaveBeenLastCalledWith(THEME_KEY, 'western');
     fireEvent.click(btn);
     expect(btn.getAttribute('data-theme')).toBe('light');
-    expect(window.localStorage.setItem).toHaveBeenLastCalledWith(KEY, 'light');
+    expect(window.localStorage.setItem).toHaveBeenLastCalledWith(THEME_KEY, 'light');
   });
 });

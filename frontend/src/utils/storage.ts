@@ -1,10 +1,9 @@
 import { Character } from '../types';
 import { SKILLS } from '../constants/skills';
-
-const KEY = 'farcounty-characters';
+import { CHARACTERS_KEY } from '../constants/storageKeys';
 
 export const loadCharacters = (): Character[] => {
-  const raw = localStorage.getItem(KEY);
+  const raw = localStorage.getItem(CHARACTERS_KEY);
   if (!raw) return [];
   try {
     const parsed = JSON.parse(raw) as unknown;
@@ -52,5 +51,5 @@ export const loadCharacters = (): Character[] => {
 };
 
 export const saveCharacters = (chars: Character[]) => {
-  localStorage.setItem(KEY, JSON.stringify(chars));
+  localStorage.setItem(CHARACTERS_KEY, JSON.stringify(chars));
 };

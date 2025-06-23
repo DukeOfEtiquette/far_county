@@ -1,5 +1,6 @@
 import { classes } from '../constants/defaultData';
 import type { InventoryItem } from '../types';
+import { CREATE_FORM_KEY } from '../constants/storageKeys';
 
 export interface CreateFormState {
   name: string;
@@ -11,7 +12,6 @@ export interface CreateFormState {
   inventory: InventoryItem[];
 }
 
-const KEY = 'farcounty-create-form';
 
 const emptyState = (): CreateFormState => ({
   name: '',
@@ -24,7 +24,7 @@ const emptyState = (): CreateFormState => ({
 });
 
 export const loadCreateFormState = (): CreateFormState => {
-  const raw = localStorage.getItem(KEY);
+  const raw = localStorage.getItem(CREATE_FORM_KEY);
   if (!raw) return emptyState();
   try {
     const parsed = JSON.parse(raw) as Partial<CreateFormState>;
@@ -39,15 +39,15 @@ export const loadCreateFormState = (): CreateFormState => {
     };
   } catch (err) {
     console.error('Failed to parse create form from localStorage:', err);
-    localStorage.removeItem(KEY);
+    localStorage.removeItem(CREATE_FORM_KEY);
     return emptyState();
   }
 };
 
 export const saveCreateFormState = (state: CreateFormState) => {
-  localStorage.setItem(KEY, JSON.stringify(state));
+  localStorage.setItem(CREATE_FORM_KEY, JSON.stringify(state));
 };
 
 export const clearCreateFormState = () => {
-  localStorage.removeItem(KEY);
+  localStorage.removeItem(CREATE_FORM_KEY);
 };

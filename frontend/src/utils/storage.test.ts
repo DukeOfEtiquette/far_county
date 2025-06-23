@@ -1,4 +1,5 @@
 import { loadCharacters } from './storage';
+import { CHARACTERS_KEY } from '../constants/storageKeys';
 
 describe('storage utilities', () => {
   beforeEach(() => {
@@ -24,7 +25,7 @@ describe('storage utilities', () => {
         guard: 1,
       },
     ];
-    localStorage.setItem('farcounty-characters', JSON.stringify(raw));
+    localStorage.setItem(CHARACTERS_KEY, JSON.stringify(raw));
     const result = loadCharacters();
     expect(result).toHaveLength(1);
     expect(result[0].class).toEqual({
@@ -45,7 +46,7 @@ describe('storage utilities', () => {
   });
 
   it('throws on malformed JSON', () => {
-    localStorage.setItem('farcounty-characters', 'not json');
+    localStorage.setItem(CHARACTERS_KEY, 'not json');
     expect(() => loadCharacters()).toThrow();
   });
 });
