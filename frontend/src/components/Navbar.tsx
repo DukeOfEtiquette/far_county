@@ -13,7 +13,11 @@ interface Props {
 }
 
 const Navbar: FC<Props> = ({ theme }) => (
-  <nav className="flex space-x-4 mb-4" role="navigation" aria-label="Main">
+  <nav
+    className="flex flex-col space-y-2 md:flex-row md:space-y-0 md:space-x-4 mb-4"
+    role="navigation"
+    aria-label="Main"
+  >
     <NavLink to="/" className={linkClasses(theme)} end aria-label="Characters">
       Characters
     </NavLink>
@@ -22,9 +26,6 @@ const Navbar: FC<Props> = ({ theme }) => (
     </NavLink>
     <NavLink to="/classes" className={linkClasses(theme)} aria-label="Classes">
       Classes
-    </NavLink>
-    <NavLink to="/items" className={linkClasses(theme)} aria-label="Items">
-      Items
     </NavLink>
     <NavLink to="/rules" className={linkClasses(theme)} aria-label="Rules">
       Rules
