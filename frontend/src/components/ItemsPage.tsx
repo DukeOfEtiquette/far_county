@@ -11,7 +11,10 @@ const ItemsPage: FC<Props> = ({ theme }) => {
   const { data, isLoading, error } = useItemsQuery();
 
   if (isLoading) return <div>Loading...</div>;
-  if (error) return <div className="text-red-500">Error loading items</div>;
+  if (error) {
+    console.error(error);
+    return <div className="text-red-500">Error loading items</div>;
+  }
 
   return (
     <ul className={`space-y-2 ${textClasses[theme]}`}>
