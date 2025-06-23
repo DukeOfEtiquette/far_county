@@ -37,6 +37,11 @@ Run the linter and test suites for both projects from the repository root:
 npm test
 ```
 This executes `npm run lint && npm test` inside `frontend` and then in `backend`.
+Run just the linters without tests:
+```bash
+npm run lint
+```
+This executes `npm --prefix frontend run lint && npm --prefix backend run lint && npm run lint:scripts`.
 The equivalent commands are:
 ```bash
 cd frontend && npm run lint && npm test
