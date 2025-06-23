@@ -1,10 +1,11 @@
 import type { FC } from 'react';
-import { InventoryItem } from '../types';
+import type { InventoryItem as Item } from '../types';
 import { Theme } from '../hooks/useTheme';
-import { textClasses, bgClasses } from '../theme/styles';
+import { textClasses } from '../theme/styles';
+import InventoryItem from './InventoryItem';
 
 interface Props {
-  items: InventoryItem[];
+  items: Item[];
   remove: (idx: number) => void;
   toggleLow: (idx: number) => void;
   theme: Theme;
@@ -20,29 +21,14 @@ const InventoryItems: FC<Props> = ({
     {items.length > 0 && (
       <ul className={`list-disc list-inside ${textClasses[theme]}`}>
         {items.map((it, i) => (
-          <li key={i}>
-            {typeof it === 'string' ? (
-              <>
-                {it}{' '}
-                <button onClick={() => remove(i)} className="ml-1 text-red-500">
-                  x
-                </button>
-              </>
-            ) : (
-              <>
-                <button
-                  onClick={() => toggleLow(i)}
-                  className={`mr-1 px-1 rounded text-xs ${bgClasses[theme]} ${textClasses[theme]}`}
-                >
-                  {it.low ? 'Low' : 'Full'}
-                </button>
-                {it.name}{' '}
-                <button onClick={() => remove(i)} className="ml-1 text-red-500">
-                  x
-                </button>
-              </>
-            )}
-          </li>
+          <InventoryItem
+            key={i}
+            item={it}
+            index={i}
+            remove={remove}
+            toggleLow={toggleLow}
+            theme={theme}
+          />
         ))}
       </ul>
     )}
