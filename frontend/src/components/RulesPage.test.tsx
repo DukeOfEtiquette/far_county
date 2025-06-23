@@ -1,18 +1,14 @@
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import RulesPage from './RulesPage';
 
-afterEach(() => cleanup());
+const originalFetch = global.fetch;
 
-describe('RulesPage', () => {
-  it('renders all rule sections', () => {
-    const { container } = render(<RulesPage theme="dark" />);
-    const iframes = container.querySelectorAll('iframe');
-    expect(screen.getByText('Far County Rules')).toBeInTheDocument();
-    expect(screen.getByText('Character Sheet')).toBeInTheDocument();
-    expect(screen.getByText('Shopping List')).toBeInTheDocument();
-    expect(iframes).toHaveLength(3);
-    expect(iframes[0]).toHaveAttribute('src', '/pdfs/far_county.pdf');
-    expect(iframes[1]).toHaveAttribute('src', '/pdfs/charsheet.pdf');
-    expect(iframes[2]).toHaveAttribute('src', '/pdfs/shopping_list.pdf');
-  });
+afterEach(() => {
+  global.fetch = originalFetch;
+});
+
+it('renders fetched text', async () => {
+  global.fetch = jest.fn().mockResolvedValue({ text: async () => 'hello' });
+  render(<RulesPage theme="dark" />);
+  await waitFor(() => expect(screen.getAllByText('hello').length).toBe(2));
 });

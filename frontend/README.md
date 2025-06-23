@@ -63,7 +63,7 @@ After the container starts, visit `http://localhost:4173` to view the app.
 
 ## Rules
 
-The `public/pdfs` directory holds several PDFs for Far County. A viewer page is available at `/rules` which embeds each document for quick viewing.
+The `/rules` page now displays text scraped from the rulebook and shopping list PDFs. The original files remain in `public/pdfs` for reference. A sortable, filterable spell table appears beneath the rules.
 
 ## Classes
 

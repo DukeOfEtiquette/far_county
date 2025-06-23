@@ -65,13 +65,17 @@ const characters = [
   },
 ];
 
+const originalFetch = global.fetch;
+
 beforeEach(() => {
+  global.fetch = jest.fn().mockResolvedValue({ text: async () => '' });
   localStorage.setItem(CHARACTERS_KEY, JSON.stringify(characters));
 });
 
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  global.fetch = originalFetch;
 });
 
 test('loads characters from storage and sets active character', () => {
@@ -79,9 +83,7 @@ test('loads characters from storage and sets active character', () => {
   expect(
     screen.getByText('Hero (Lvl 1 Adventurer – Sessions 0)'),
   ).toBeInTheDocument();
-  expect(
-    screen.getByText(/Hero – Level 1 Adventurer/),
-  ).toBeInTheDocument();
+  expect(screen.getByText(/Hero – Level 1 Adventurer/)).toBeInTheDocument();
 });
 
 test('navigates between routes', () => {
@@ -93,7 +95,5 @@ test('navigates between routes', () => {
   fireEvent.click(screen.getByText('Classes'));
   expect(screen.getByText('Adventurer')).toBeInTheDocument();
   fireEvent.click(screen.getByText('Characters'));
-  expect(
-    screen.getByText(/Hero – Level 1 Adventurer/),
-  ).toBeInTheDocument();
+  expect(screen.getByText(/Hero – Level 1 Adventurer/)).toBeInTheDocument();
 });
