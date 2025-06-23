@@ -16,6 +16,7 @@ function setupTempDir() {
   const frontendDir = path.join(tmp, 'frontend');
   const backendDir = path.join(tmp, 'backend');
   fs.mkdirSync(path.join(frontendDir, 'src/constants'), { recursive: true });
+  fs.mkdirSync(path.join(frontendDir, 'public'), { recursive: true });
   fs.mkdirSync(backendDir, { recursive: true });
   fs.mkdirSync(path.join(backendDir, 'src'), { recursive: true });
 
@@ -31,6 +32,10 @@ function setupTempDir() {
   fs.copyFileSync(
     path.resolve(__dirname, '../../frontend/src/constants/version.ts'),
     path.join(frontendDir, 'src/constants/version.ts'),
+  );
+  fs.copyFileSync(
+    path.resolve(__dirname, '../../frontend/public/version.js'),
+    path.join(frontendDir, 'public/version.js'),
   );
   fs.copyFileSync(
     path.resolve(__dirname, '../../frontend/README.md'),
@@ -98,6 +103,22 @@ describe('check-version script', () => {
       .readFileSync(openapi, 'utf8')
       .replace(/version:\s*\d+\.\d+\.\d+/, 'version: 9.9.9');
     fs.writeFileSync(openapi, content);
+    const result = spawnSync(
+      'node',
+      [path.join(tmp, 'scripts/check-version.js')],
+      { encoding: 'utf8' },
+    );
+    expect(result.status).not.toBe(0);
+    expect(result.stderr + result.stdout).toMatch(/Version mismatch detected/);
+  });
+
+  test('fails when public version file differs', () => {
+    const tmp = setupTempDir();
+    const versionJs = path.join(tmp, 'frontend/public/version.js');
+    const content = fs
+      .readFileSync(versionJs, 'utf8')
+      .replace(/APP_VERSION\s*=\s*['"][^'"]+['"]/, "APP_VERSION = '9.9.9'");
+    fs.writeFileSync(versionJs, content);
     const result = spawnSync(
       'node',
       [path.join(tmp, 'scripts/check-version.js')],
