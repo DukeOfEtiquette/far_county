@@ -21,6 +21,9 @@ function setupTempDir() {
   fs.copyFileSync(path.resolve(__dirname, '../../frontend/src/constants/version.ts'), path.join(frontendDir, 'src/constants/version.ts'));
   fs.copyFileSync(path.resolve(__dirname, '../../backend/package.json'), path.join(backendDir, 'package.json'));
   fs.copyFileSync(path.resolve(__dirname, '../../backend/package-lock.json'), path.join(backendDir, 'package-lock.json'));
+  fs.copyFileSync(path.resolve(__dirname, '../../backend/README.md'), path.join(backendDir, 'README.md'));
+  fs.copyFileSync(path.resolve(__dirname, '../../package.json'), path.join(tmp, 'package.json'));
+  fs.copyFileSync(path.resolve(__dirname, '../../README.md'), path.join(tmp, 'README.md'));
 
   return tmp;
 }
