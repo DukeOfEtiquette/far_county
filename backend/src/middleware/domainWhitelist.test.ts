@@ -20,5 +20,6 @@ describe('domainWhitelist middleware', () => {
     const app = createApp();
     const res = await request(app).get('/').set('Host', 'bad.com');
     expect(res.status).toBe(403);
+    expect(res.body).toEqual({ message: 'Forbidden' });
   });
 });
