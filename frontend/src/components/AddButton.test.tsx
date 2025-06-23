@@ -20,3 +20,8 @@ test('applies theme classes', () => {
   expect(btn.className).toContain(bgClasses.western);
   expect(btn.className).toContain(textClasses.western);
 });
+
+test('sets aria-label', () => {
+  render(<AddButton onClick={() => {}} disabled={false} theme="dark" />);
+  expect(screen.getByTestId('add-button')).toHaveAttribute('aria-label', 'Add item');
+});

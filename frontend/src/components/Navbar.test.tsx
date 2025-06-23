@@ -50,4 +50,15 @@ describe('Navbar', () => {
       textClasses.western,
     );
   });
+
+  it('sets navigation role and aria labels', () => {
+    render(
+      <MemoryRouter>
+        <Navbar theme="dark" />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('navigation')).toBeInTheDocument();
+    expect(screen.getByLabelText('Characters')).toBeInTheDocument();
+    expect(screen.getByLabelText('Create')).toBeInTheDocument();
+  });
 });

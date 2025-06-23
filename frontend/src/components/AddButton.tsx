@@ -11,6 +11,7 @@ interface Props {
 const AddButton: FC<Props> = ({ onClick, disabled, theme }) => (
   <button
     data-testid="add-button"
+    aria-label="Add item"
     onClick={onClick}
     disabled={disabled}
     className={`px-3 py-2 rounded ${bgClasses[theme]} ${textClasses[theme]} disabled:opacity-50`}

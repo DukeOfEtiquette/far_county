@@ -19,3 +19,8 @@ test('applies theme', () => {
     bgClasses.western,
   );
 });
+
+test('adds aria-label', () => {
+  render(<AddItemModeSelect mode="combat" setMode={() => {}} theme="dark" />);
+  expect(screen.getByTestId('mode-select')).toHaveAttribute('aria-label', 'Item type');
+});
