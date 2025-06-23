@@ -9,7 +9,6 @@ interface HeaderProps {
   theme: Theme;
 }
 
-
 const Header: FC<HeaderProps> = ({ onClick, theme }) => {
   return (
     <header

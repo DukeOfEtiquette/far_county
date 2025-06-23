@@ -35,14 +35,7 @@ describe('generateCharacter', () => {
     expect(char?.damage).toBe(0);
   });
   it('applies class skill bonuses', () => {
-    const char = generateCharacter(
-      'Hero',
-      classes[0].name,
-      {},
-      [],
-      [],
-      [],
-    );
+    const char = generateCharacter('Hero', classes[0].name, {}, [], [], []);
     const luck = char?.skills.find((s) => s.name === 'Luck');
     expect(luck?.rating).toBe(36);
   });

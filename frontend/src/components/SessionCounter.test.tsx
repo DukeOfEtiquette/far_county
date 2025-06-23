@@ -10,6 +10,8 @@ test('clicking button triggers increment', () => {
 });
 
 test('applies theme', () => {
-  render(<SessionCounter sessions={2} onIncrement={() => {}} theme="western" />);
+  render(
+    <SessionCounter sessions={2} onIncrement={() => {}} theme="western" />,
+  );
   expect(screen.getByText(/Sessions/).className).toContain(textClasses.western);
 });

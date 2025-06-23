@@ -11,7 +11,13 @@ interface Props {
   theme: Theme;
 }
 
-const InventoryItem: FC<Props> = ({ item, index, remove, toggleLow, theme }) => (
+const InventoryItem: FC<Props> = ({
+  item,
+  index,
+  remove,
+  toggleLow,
+  theme,
+}) => (
   <li>
     {typeof item === 'string' ? (
       <>

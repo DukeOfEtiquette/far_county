@@ -39,7 +39,11 @@ describe('SkillList', () => {
 
   it('passes theme classes to each SkillRow', () => {
     const { container } = render(
-      <SkillList character={baseCharacter} onUpdate={() => {}} theme="western" />,
+      <SkillList
+        character={baseCharacter}
+        onUpdate={() => {}}
+        theme="western"
+      />,
     );
     const rows = container.querySelectorAll('div.flex');
     rows.forEach((row) => {

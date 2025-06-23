@@ -5,7 +5,9 @@ import useItemsQuery from './useItemsQuery';
 describe('useItemsQuery', () => {
   const wrapper = ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider
-      client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+      client={
+        new QueryClient({ defaultOptions: { queries: { retry: false } } })
+      }
     >
       {children}
     </QueryClientProvider>
@@ -18,9 +20,10 @@ describe('useItemsQuery', () => {
   });
 
   it('returns data on success', async () => {
-    (globalThis.fetch as jest.Mock) = jest
-      .fn()
-      .mockResolvedValue({ ok: true, json: async () => [{ id: 1, name: 'axe' }] });
+    (globalThis.fetch as jest.Mock) = jest.fn().mockResolvedValue({
+      ok: true,
+      json: async () => [{ id: 1, name: 'axe' }],
+    });
 
     const { result } = renderHook(() => useItemsQuery(), { wrapper });
 
@@ -29,7 +32,9 @@ describe('useItemsQuery', () => {
   });
 
   it('handles error state', async () => {
-    (globalThis.fetch as jest.Mock) = jest.fn().mockResolvedValue({ ok: false });
+    (globalThis.fetch as jest.Mock) = jest
+      .fn()
+      .mockResolvedValue({ ok: false });
 
     const { result } = renderHook(() => useItemsQuery(), { wrapper });
     await waitFor(() => expect(result.current.status).toBe('error'));

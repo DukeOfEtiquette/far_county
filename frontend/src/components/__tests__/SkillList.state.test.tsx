@@ -11,7 +11,9 @@ afterEach(() => {
 describe('SkillList state toggling', () => {
   test('clicking S toggles success flag on', () => {
     const onUpdate = jest.fn();
-    render(<SkillList character={baseCharacter} onUpdate={onUpdate} theme="dark" />);
+    render(
+      <SkillList character={baseCharacter} onUpdate={onUpdate} theme="dark" />,
+    );
     fireEvent.click(screen.getAllByText('S')[0]);
     expect(onUpdate).toHaveBeenCalledWith({
       ...baseCharacter,
@@ -31,14 +33,18 @@ describe('SkillList state toggling', () => {
       ],
     };
     const onUpdate = jest.fn();
-    render(<SkillList character={character} onUpdate={onUpdate} theme="dark" />);
+    render(
+      <SkillList character={character} onUpdate={onUpdate} theme="dark" />,
+    );
     fireEvent.click(screen.getAllByText('S')[0]);
     expect(onUpdate).toHaveBeenCalledWith(baseCharacter);
   });
 
   test('clicking F toggles failure flag on', () => {
     const onUpdate = jest.fn();
-    render(<SkillList character={baseCharacter} onUpdate={onUpdate} theme="dark" />);
+    render(
+      <SkillList character={baseCharacter} onUpdate={onUpdate} theme="dark" />,
+    );
     fireEvent.click(screen.getAllByText('F')[1]);
     expect(onUpdate).toHaveBeenCalledWith({
       ...baseCharacter,
@@ -58,7 +64,9 @@ describe('SkillList state toggling', () => {
       ],
     };
     const onUpdate = jest.fn();
-    render(<SkillList character={character} onUpdate={onUpdate} theme="dark" />);
+    render(
+      <SkillList character={character} onUpdate={onUpdate} theme="dark" />,
+    );
     fireEvent.click(screen.getAllByText('F')[1]);
     expect(onUpdate).toHaveBeenCalledWith(baseCharacter);
   });

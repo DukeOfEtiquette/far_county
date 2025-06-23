@@ -24,7 +24,10 @@ const SpellPicker: FC<Props> = ({ choice, setChoice, add, theme }) => (
         </option>
       ))}
     </select>
-    <button onClick={add} className={`px-3 py-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}>
+    <button
+      onClick={add}
+      className={`px-3 py-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
+    >
       Add
     </button>
   </div>

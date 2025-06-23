@@ -11,7 +11,12 @@ interface Props {
 const SessionCounter: FC<Props> = ({ sessions, onIncrement, theme }) => (
   <div className="flex items-center space-x-2">
     <span className={textClasses[theme]}>Sessions: {sessions}</span>
-    <button onClick={onIncrement} className={`px-2 py-1 rounded ${buttonClasses[theme]}`}>+1</button>
+    <button
+      onClick={onIncrement}
+      className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
+    >
+      +1
+    </button>
   </div>
 );
 
