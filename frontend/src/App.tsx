@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import ErrorBoundary from './components/ErrorBoundary';
 import CharactersPage from './components/CharactersPage';
 import CreatePage from './components/CreatePage';
 import Navbar from './components/Navbar';
@@ -52,7 +53,8 @@ function App() {
       <div className="min-h-screen p-4">
         <Header onClick={cycle} theme={theme} />
         <Navbar theme={theme} />
-        <Routes>
+        <ErrorBoundary>
+          <Routes>
           <Route
             path="/"
             element={
@@ -73,7 +75,8 @@ function App() {
           <Route path="/rules" element={<RulesPage theme={theme} />} />
           <Route path="/classes" element={<ClassesPage theme={theme} />} />
           <Route path="*" element={<NotFoundPage theme={theme} />} />
-        </Routes>
+          </Routes>
+        </ErrorBoundary>
       </div>
     </BrowserRouter>
   );
