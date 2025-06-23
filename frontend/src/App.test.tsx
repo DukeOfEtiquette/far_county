@@ -2,6 +2,10 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 import { CHARACTERS_KEY } from './constants/storageKeys';
+import useTextFile from './hooks/useTextFile';
+
+jest.mock('./hooks/useTextFile');
+const mockedTextFile = useTextFile as jest.MockedFunction<typeof useTextFile>;
 
 // Replace BrowserRouter with MemoryRouter for testing
 jest.mock('react-router-dom', () => {
@@ -67,6 +71,11 @@ const characters = [
 
 beforeEach(() => {
   localStorage.setItem(CHARACTERS_KEY, JSON.stringify(characters));
+  mockedTextFile.mockReturnValue({
+    data: 'text',
+    isLoading: false,
+    error: null,
+  } as unknown as ReturnType<typeof useTextFile>);
 });
 
 afterEach(() => {
