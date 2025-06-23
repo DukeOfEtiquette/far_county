@@ -1,6 +1,7 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import CreateCharacter from './CreateCharacter';
 import { textClasses } from '../theme/styles';
+import { CREATE_FORM_KEY } from '../constants/storageKeys';
 
 afterEach(() => {
   cleanup();
@@ -53,7 +54,7 @@ test('local storage cleared after create', () => {
   fireEvent.click(screen.getByText('Create'));
   unmount();
   expect(onCreate).toHaveBeenCalled();
-  expect(localStorage.getItem('farcounty-create-form')).toBe(
+  expect(localStorage.getItem(CREATE_FORM_KEY)).toBe(
     '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[]}',
   );
 });

@@ -1,7 +1,6 @@
 import { renderHook, act } from '@testing-library/react';
 import useTheme from './useTheme';
-
-const KEY = 'farcounty-theme';
+import { THEME_KEY } from '../constants/storageKeys';
 
 describe('useTheme', () => {
   beforeEach(() => {
@@ -23,7 +22,7 @@ describe('useTheme', () => {
   });
 
   it('reads stored theme from localStorage on mount', () => {
-    localStorage.setItem(KEY, 'western');
+    localStorage.setItem(THEME_KEY, 'western');
     const { result } = renderHook(() => useTheme());
     expect(result.current.theme).toBe('western');
     expect(document.documentElement.classList.contains('western')).toBe(true);
@@ -33,9 +32,9 @@ describe('useTheme', () => {
     const spy = jest.spyOn(localStorage.__proto__, 'setItem');
     const { result } = renderHook(() => useTheme());
     act(() => result.current.cycle());
-    expect(spy).toHaveBeenLastCalledWith(KEY, 'western');
+    expect(spy).toHaveBeenLastCalledWith(THEME_KEY, 'western');
     act(() => result.current.cycle());
-    expect(spy).toHaveBeenLastCalledWith(KEY, 'light');
+    expect(spy).toHaveBeenLastCalledWith(THEME_KEY, 'light');
   });
 
   it('adds the expected class to document.documentElement', () => {

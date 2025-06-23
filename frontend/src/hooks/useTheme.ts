@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
+import { THEME_KEY } from '../constants/storageKeys';
 
 export type Theme = 'dark' | 'western' | 'light';
 
 const THEMES: Theme[] = ['dark', 'western', 'light'];
-const KEY = 'farcounty-theme';
 
 export default function useTheme() {
   const [theme, setTheme] = useState<Theme>('dark');
 
   useEffect(() => {
-    const stored = localStorage.getItem(KEY) as Theme | null;
+    const stored = localStorage.getItem(THEME_KEY) as Theme | null;
     if (stored && THEMES.includes(stored)) {
       setTheme(stored);
     }
@@ -18,7 +18,7 @@ export default function useTheme() {
   useEffect(() => {
     document.documentElement.classList.remove('dark', 'light', 'western');
     document.documentElement.classList.add(theme);
-    localStorage.setItem(KEY, theme);
+    localStorage.setItem(THEME_KEY, theme);
   }, [theme]);
 
   const cycle = () => {

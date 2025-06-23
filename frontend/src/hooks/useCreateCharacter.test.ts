@@ -6,6 +6,7 @@ import { RANDOM_NAMES, SUNDRY_OPTIONS } from '../constants/randomData';
 import * as gen from '../utils/generateCharacter';
 import * as random from '../utils/random';
 import type { Character } from '../types';
+import { CREATE_FORM_KEY } from '../constants/storageKeys';
 
 beforeEach(() => {
   localStorage.clear();
@@ -87,7 +88,7 @@ describe('useCreateCharacter', () => {
     });
     expect(onCreate).toHaveBeenCalledWith(char);
     expect(result.current.name).toBe('');
-    expect(localStorage.getItem('farcounty-create-form')).toBe(
+    expect(localStorage.getItem(CREATE_FORM_KEY)).toBe(
       '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[]}',
     );
   });

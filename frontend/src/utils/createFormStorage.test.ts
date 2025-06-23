@@ -4,8 +4,7 @@ import {
   clearCreateFormState,
 } from './createFormStorage';
 import { classes } from '../constants/defaultData';
-
-const KEY = 'farcounty-create-form';
+import { CREATE_FORM_KEY } from '../constants/storageKeys';
 
 beforeEach(() => {
   localStorage.clear();
@@ -41,7 +40,7 @@ describe('createFormStorage', () => {
     };
     const spy = jest.spyOn(localStorage.__proto__, 'setItem');
     saveCreateFormState(state);
-    expect(spy).toHaveBeenCalledWith(KEY, JSON.stringify(state));
+    expect(spy).toHaveBeenCalledWith(CREATE_FORM_KEY, JSON.stringify(state));
     const loaded = loadCreateFormState();
     expect(loaded).toEqual(state);
   });
@@ -49,10 +48,10 @@ describe('createFormStorage', () => {
   it('handles corrupted JSON and clears storage', () => {
     const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
     const removeSpy = jest.spyOn(localStorage.__proto__, 'removeItem');
-    localStorage.setItem(KEY, 'not json');
+    localStorage.setItem(CREATE_FORM_KEY, 'not json');
     const result = loadCreateFormState();
     expect(errorSpy).toHaveBeenCalled();
-    expect(removeSpy).toHaveBeenCalledWith(KEY);
+    expect(removeSpy).toHaveBeenCalledWith(CREATE_FORM_KEY);
     expect(result).toEqual({
       name: '',
       clsName: classes[0].name,
@@ -65,10 +64,10 @@ describe('createFormStorage', () => {
   });
 
   it('clears stored state', () => {
-    localStorage.setItem(KEY, '{"foo":"bar"}');
+    localStorage.setItem(CREATE_FORM_KEY, '{"foo":"bar"}');
     const spy = jest.spyOn(localStorage.__proto__, 'removeItem');
     clearCreateFormState();
-    expect(spy).toHaveBeenCalledWith(KEY);
-    expect(localStorage.getItem(KEY)).toBeNull();
+    expect(spy).toHaveBeenCalledWith(CREATE_FORM_KEY);
+    expect(localStorage.getItem(CREATE_FORM_KEY)).toBeNull();
   });
 });

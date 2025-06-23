@@ -1,6 +1,7 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
+import { CHARACTERS_KEY } from './constants/storageKeys';
 
 // Replace BrowserRouter with MemoryRouter for testing
 jest.mock('react-router-dom', () => {
@@ -65,7 +66,7 @@ const characters = [
 ];
 
 beforeEach(() => {
-  localStorage.setItem('farcounty-characters', JSON.stringify(characters));
+  localStorage.setItem(CHARACTERS_KEY, JSON.stringify(characters));
 });
 
 afterEach(() => {
