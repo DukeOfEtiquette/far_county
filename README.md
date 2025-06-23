@@ -18,7 +18,9 @@ The sections below describe working with the front-end.
 - Maintain multiple characters and switch between them.
 
 ## Development
-Use Node.js 18 with [nvm](https://github.com/nvm-sh/nvm):
+Use Node.js 18 with [nvm](https://github.com/nvm-sh/nvm). The `.nvmrc`
+file pins this version so running `nvm use` automatically selects the
+correct Node:
 
 ```bash
 nvm install
