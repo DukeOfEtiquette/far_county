@@ -18,14 +18,21 @@ describe('random utilities', () => {
   });
 
   describe('shuffle', () => {
-    it('returns a permutation without mutating the input', () => {
+    it('uses Fisher–Yates and does not mutate input', () => {
       const arr = [1, 2, 3, 4];
-      const copy = [...arr];
+      const spy = jest.spyOn(Math, 'random');
+      spy
+        .mockReturnValueOnce(0.1)
+        .mockReturnValueOnce(0.7)
+        .mockReturnValueOnce(0.2);
+
       const result = shuffle(arr);
 
-      expect(arr).toEqual(copy);
+      expect(arr).toEqual([1, 2, 3, 4]);
+      expect(result).toEqual([2, 4, 3, 1]);
       expect(result).not.toBe(arr);
-      expect(result.sort()).toEqual(copy.sort());
+
+      spy.mockRestore();
     });
   });
 });
