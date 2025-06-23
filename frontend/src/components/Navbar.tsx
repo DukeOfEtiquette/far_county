@@ -23,6 +23,9 @@ const Navbar: FC<Props> = ({ theme }) => (
     <NavLink to="/classes" className={linkClasses(theme)}>
       Classes
     </NavLink>
+    <NavLink to="/items" className={linkClasses(theme)}>
+      Items
+    </NavLink>
     <NavLink to="/rules" className={linkClasses(theme)}>
       Rules
     </NavLink>
