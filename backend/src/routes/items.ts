@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { asyncHandler } from '../utils/asyncHandler';
 import { prisma } from '../initDb';
+import { validateItemId } from './validateItemId';
 const router = Router();
 
 router.get(
@@ -25,11 +26,9 @@ router.post(
 
 router.get(
   '/:id',
-  asyncHandler(async (req, res) => {
-    const id = parseInt(req.params.id, 10);
-    if (!/^\d+$/.test(req.params.id) || Number.isNaN(id)) {
-      return res.status(400).end();
-    }
+  validateItemId,
+  asyncHandler(async (_req, res) => {
+    const id = res.locals.itemId as number;
     const item = await prisma.item.findUnique({ where: { id } });
     if (!item) return res.status(404).end();
     res.json(item);
@@ -38,11 +37,9 @@ router.get(
 
 router.put(
   '/:id',
+  validateItemId,
   asyncHandler(async (req, res) => {
-    const id = parseInt(req.params.id, 10);
-    if (!/^\d+$/.test(req.params.id) || Number.isNaN(id)) {
-      return res.status(400).end();
-    }
+    const id = res.locals.itemId as number;
     const existing = await prisma.item.findUnique({ where: { id } });
     if (!existing) {
       return res.status(404).end();
@@ -58,11 +55,9 @@ router.put(
 
 router.delete(
   '/:id',
-  asyncHandler(async (req, res) => {
-    const id = parseInt(req.params.id, 10);
-    if (!/^\d+$/.test(req.params.id) || Number.isNaN(id)) {
-      return res.status(400).end();
-    }
+  validateItemId,
+  asyncHandler(async (_req, res) => {
+    const id = res.locals.itemId as number;
     const existing = await prisma.item.findUnique({ where: { id } });
     if (!existing) {
       return res.status(404).end();
