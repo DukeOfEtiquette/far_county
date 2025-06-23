@@ -5,7 +5,8 @@
   "scripts": {
     "test": "npm --prefix frontend run lint && npm --prefix frontend test && npm --prefix backend run lint && npm --prefix backend test && npm run lint:scripts && npm run test:scripts",
     "test:scripts": "npx jest scripts/__tests__",
-    "lint:scripts": "eslint \"scripts/**/*.js\""
+    "lint:scripts": "eslint \"scripts/**/*.js\"",
+    "format": "npm --prefix frontend run format && npm --prefix backend run format"
   },
   "devDependencies": {
     "jest": "^30.0.2",

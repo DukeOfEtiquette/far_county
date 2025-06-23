@@ -29,13 +29,19 @@ function updateLock(file) {
 
 function updateVersionTs(file) {
   const content = fs.readFileSync(file, 'utf8');
-  const updated = content.replace(/APP_VERSION\s*=\s*['"]([^'"]+)['"]/, `APP_VERSION = '${newVersion}'`);
+  const updated = content.replace(
+    /APP_VERSION\s*=\s*['"]([^'"]+)['"]/,
+    `APP_VERSION = '${newVersion}'`,
+  );
   fs.writeFileSync(file, updated);
 }
 
 function updateOpenApi(file) {
   const content = fs.readFileSync(file, 'utf8');
-  const updated = content.replace(/version:\s*\d+\.\d+\.\d+/, `version: ${newVersion}`);
+  const updated = content.replace(
+    /version:\s*\d+\.\d+\.\d+/,
+    `version: ${newVersion}`,
+  );
   fs.writeFileSync(file, updated);
 }
 

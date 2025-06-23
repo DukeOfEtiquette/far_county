@@ -51,6 +51,13 @@ Use the bump script to update every version string at once:
 node scripts/bump-version.js 1.2.3
 ```
 
+## Formatting
+Run Prettier across both the frontend and backend projects:
+```bash
+npm run format
+```
+This executes `npm --prefix frontend run format` and `npm --prefix backend run format`.
+
 ## Docker Setup
 Use the provided script inside `frontend/`:
 ```bash
