@@ -1,4 +1,4 @@
-import type { Theme } from '../hooks/useTheme';
+import type { Theme } from '@src/hooks/useTheme';
 
 export const textClasses: Record<Theme, string> = {
   dark: 'text-white',
