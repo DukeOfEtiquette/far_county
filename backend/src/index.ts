@@ -7,6 +7,7 @@ import helmet from 'helmet';
 import cors from 'cors';
 import itemsRouter from './routes/items';
 import { domainWhitelist } from './middleware/domainWhitelist';
+import { notFound } from './middleware/notFound';
 import { errorHandler } from './middleware/errorHandler';
 import { initDb, disconnectDb } from './initDb';
 
@@ -32,6 +33,7 @@ app.get('/health', (_req, res) => {
 });
 
 app.use('/items', itemsRouter);
+app.use(notFound);
 app.use(errorHandler);
 
 function handleSignal() {
