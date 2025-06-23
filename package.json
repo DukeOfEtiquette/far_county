@@ -7,14 +7,16 @@
     "lint": "npm --prefix frontend run lint && npm --prefix backend run lint && npm run lint:scripts",
     "test:scripts": "npx jest scripts/__tests__",
     "lint:scripts": "eslint \"scripts/**/*.js\"",
-    "format": "npm --prefix frontend run format && npm --prefix backend run format"
+    "format": "npm --prefix frontend run format && npm --prefix backend run format",
+    "build:docs": "vitepress build docs-src"
   },
   "devDependencies": {
-    "jest": "^30.0.2",
     "@eslint/js": "^9.29.0",
     "eslint": "^9.1.0",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-prettier": "^5.1.3",
-    "prettier": "^3.2.5"
+    "jest": "^30.0.2",
+    "prettier": "^3.2.5",
+    "vitepress": "^1.6.3"
   }
 }

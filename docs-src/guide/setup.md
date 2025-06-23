@@ -1,0 +1,36 @@
+# Getting Started
+
+Use Node.js 18 with nvm:
+
+```bash
+nvm install
+nvm use
+```
+
+Install dependencies and start the dev server:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The site is served at `http://localhost:5173`.
+
+## Testing
+
+Run all linters and tests from the repository root:
+
+```bash
+npm test
+```
+
+To lint without running tests:
+
+```bash
+npm run lint
+```
+
+## Deployment
+
+Deployments are handled by Netlify. Pushing to `master` triggers the build and deploy workflow which runs `npm run build` and serves the generated `dist` directory.
