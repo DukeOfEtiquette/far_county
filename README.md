@@ -46,6 +46,10 @@ Version checks run automatically during `npm test`, or you can manually run:
 ```bash
 npm run check-version
 ```
+Use the bump script to update every version string at once:
+```bash
+node scripts/bump-version.js 1.2.3
+```
 
 ## Docker Setup
 Use the provided script inside `frontend/`:
