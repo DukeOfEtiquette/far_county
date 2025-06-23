@@ -1,6 +1,7 @@
 import { renderHook, act } from '@testing-library/react';
 import useInventoryState from './useInventoryState';
 import { COMBAT_TOOLS } from '../constants/combatTools';
+import { MAX_INVENTORY_ITEMS } from '../constants/limits';
 import type { InventoryItem } from '../types';
 
 afterEach(() => {
@@ -53,8 +54,8 @@ describe('useInventoryState', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it('respects the 10 item limit', () => {
-    const items = Array(10).fill('Bow');
+  it(`respects the ${MAX_INVENTORY_ITEMS} item limit`, () => {
+    const items = Array(MAX_INVENTORY_ITEMS).fill('Bow');
     const onChange = jest.fn();
     const { result } = renderHook(() => useInventoryState(items, onChange));
     act(() => result.current.add());
