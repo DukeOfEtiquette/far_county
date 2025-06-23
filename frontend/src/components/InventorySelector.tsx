@@ -5,6 +5,7 @@ import InventoryItems from './InventoryItems';
 import AddItemControls from './AddItemControls';
 import InventoryHeading from './InventoryHeading';
 import useInventoryState from '../hooks/useInventoryState';
+import { MAX_INVENTORY_ITEMS } from '../constants/limits';
 
 interface Props {
   items: InventoryItem[];
@@ -33,7 +34,7 @@ const InventorySelector: FC<Props> = ({ items, onChange, theme }) => {
         mode={mode}
         tool={tool}
         text={text}
-        canAdd={items.length < 10}
+        canAdd={items.length < MAX_INVENTORY_ITEMS}
         setMode={setMode}
         setTool={setTool}
         setText={setText}

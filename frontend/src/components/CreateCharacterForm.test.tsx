@@ -2,6 +2,7 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import CreateCharacterForm from './CreateCharacterForm';
 import { textClasses } from '../theme/styles';
 import { COMBAT_TOOLS } from '../constants/combatTools';
+import { MAX_INVENTORY_ITEMS } from '../constants/limits';
 import { SPELLS } from '../constants/spells';
 import { baseSkills } from '../constants/defaultData';
 
@@ -34,7 +35,7 @@ test('renders subcomponents', () => {
   expect(screen.getByPlaceholderText('Name')).toBeInTheDocument();
   expect(screen.getByDisplayValue('Adventurer')).toBeInTheDocument();
   expect(screen.getByText(baseSkills[0])).toBeInTheDocument();
-  expect(screen.getByText('Inventory (0/10)')).toBeInTheDocument();
+  expect(screen.getByText(`Inventory (0/${MAX_INVENTORY_ITEMS})`)).toBeInTheDocument();
   expect(screen.getByText('Spells')).toBeInTheDocument();
   expect(screen.getByText('Lore')).toBeInTheDocument();
   expect(screen.getByText('Random')).toBeInTheDocument();
