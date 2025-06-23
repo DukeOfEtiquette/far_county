@@ -22,4 +22,11 @@ describe('domainWhitelist middleware', () => {
     expect(res.status).toBe(403);
     expect(res.body).toEqual({ message: 'Forbidden' });
   });
+
+  it('rejects request without Host header', async () => {
+    const app = createApp();
+    const res = await request(app).get('/');
+    expect(res.status).toBe(403);
+    expect(res.body).toEqual({ message: 'Forbidden' });
+  });
 });
