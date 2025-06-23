@@ -19,15 +19,21 @@ describe('signal handling', () => {
     jest.clearAllMocks();
   });
 
-  it('disconnects prisma on SIGINT', async () => {
-    await import('./index');
+  it('disconnects prisma and closes server on SIGINT', async () => {
+    const index = await import('./index');
+    const close = jest.fn((cb?: () => void) => cb && cb());
+    index.server = { close } as any;
     process.emit('SIGINT');
+    expect(close).toHaveBeenCalled();
     expect(disconnectDb).toHaveBeenCalled();
   });
 
-  it('disconnects prisma on SIGTERM', async () => {
-    await import('./index');
+  it('disconnects prisma and closes server on SIGTERM', async () => {
+    const index = await import('./index');
+    const close = jest.fn((cb?: () => void) => cb && cb());
+    index.server = { close } as any;
     process.emit('SIGTERM');
+    expect(close).toHaveBeenCalled();
     expect(disconnectDb).toHaveBeenCalled();
   });
 });
