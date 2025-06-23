@@ -1,7 +1,7 @@
 {
   "name": "far-county",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.0.3",
   "scripts": {
     "test": "npm --prefix frontend run lint && npm --prefix frontend test && npm --prefix backend run lint && npm --prefix backend test && npm run test:scripts",
     "test:scripts": "node frontend/node_modules/jest/bin/jest.js scripts/__tests__"

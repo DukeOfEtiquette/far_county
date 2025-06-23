@@ -11,6 +11,12 @@ function getVersionFromVersionTs(file) {
   return match ? match[1] : null;
 }
 
+function getVersionFromReadme(file) {
+  const firstLine = fs.readFileSync(file, 'utf8').split('\n')[0];
+  const match = firstLine.match(/v(\d+\.\d+\.\d+)/);
+  return match ? match[1] : null;
+}
+
 const root = path.resolve(__dirname, '..');
 const frontend = path.join(root, 'frontend');
 const backend = path.join(root, 'backend');
@@ -21,6 +27,9 @@ const sources = [
   { name: 'src/constants/version.ts', version: getVersionFromVersionTs(path.join(frontend, 'src/constants/version.ts')) },
   { name: 'backend/package.json', version: getVersionFromPackage(path.join(backend, 'package.json')) },
   { name: 'backend/package-lock.json', version: getVersionFromPackage(path.join(backend, 'package-lock.json')) },
+  { name: 'root package.json', version: getVersionFromPackage(path.join(root, 'package.json')) },
+  { name: 'README.md', version: getVersionFromReadme(path.join(root, 'README.md')) },
+  { name: 'backend/README.md', version: getVersionFromReadme(path.join(backend, 'README.md')) },
 ];
 
 const versions = new Set(sources.map(s => s.version));
