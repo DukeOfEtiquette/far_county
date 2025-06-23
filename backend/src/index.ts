@@ -5,6 +5,7 @@ import YAML from 'yamljs';
 import path from 'path';
 import helmet from 'helmet';
 import cors from 'cors';
+import type { Server } from 'http';
 import itemsRouter from './routes/items';
 import { domainWhitelist } from './middleware/domainWhitelist';
 import { notFound } from './middleware/notFound';
@@ -13,6 +14,7 @@ import { initDb, disconnectDb } from './initDb';
 
 dotenv.config();
 export const app = express();
+export let server: Server | undefined;
 const PORT = process.env.PORT || 4000;
 const allowed = (process.env.WHITELISTED_DOMAINS || '')
   .split(',')
@@ -37,9 +39,17 @@ app.use(notFound);
 app.use(errorHandler);
 
 function handleSignal() {
-  disconnectDb().catch((err) => {
-    console.error('DB disconnect failed', err);
-  });
+  if (server) {
+    server.close(() => {
+      disconnectDb().catch((err) => {
+        console.error('DB disconnect failed', err);
+      });
+    });
+  } else {
+    disconnectDb().catch((err) => {
+      console.error('DB disconnect failed', err);
+    });
+  }
 }
 
 process.on('SIGTERM', handleSignal);
@@ -48,7 +58,7 @@ process.on('SIGINT', handleSignal);
 if (process.env.NODE_ENV !== 'test') {
   initDb()
     .then(() => {
-      app.listen(PORT, () => {
+      server = app.listen(PORT, () => {
         console.log(`Server running on port ${PORT}`);
       });
     })
