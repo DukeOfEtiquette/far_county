@@ -52,3 +52,4 @@ venv.bak/
 # Memex specific
 .memex/secrets
 .memex/temp
+docs/
