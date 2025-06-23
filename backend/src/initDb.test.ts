@@ -1,4 +1,12 @@
-let prismaMock: any;
+interface PrismaMock {
+  $executeRaw: jest.Mock;
+  item: {
+    count: jest.Mock;
+    create: jest.Mock;
+  };
+}
+
+let prismaMock: PrismaMock;
 
 jest.mock('@prisma/client', () => {
   prismaMock = {
@@ -7,7 +15,7 @@ jest.mock('@prisma/client', () => {
       count: jest.fn(),
       create: jest.fn(),
     },
-  };
+  } as PrismaMock;
   return { PrismaClient: jest.fn(() => prismaMock) };
 });
 

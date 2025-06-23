@@ -1,4 +1,14 @@
-let prismaMock: any;
+interface PrismaMock {
+  item: {
+    findMany: jest.Mock;
+    create: jest.Mock;
+    findUnique: jest.Mock;
+    update: jest.Mock;
+    delete: jest.Mock;
+  };
+}
+
+let prismaMock: PrismaMock;
 
 jest.mock('../initDb', () => {
   prismaMock = {
@@ -9,7 +19,7 @@ jest.mock('../initDb', () => {
       update: jest.fn(),
       delete: jest.fn(),
     },
-  };
+  } as PrismaMock;
   return { prisma: prismaMock };
 });
 
