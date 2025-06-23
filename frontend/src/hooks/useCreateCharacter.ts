@@ -9,7 +9,7 @@ import {
   saveCreateFormState,
   clearCreateFormState,
 } from '../utils/createFormStorage';
-const shuffle = <T>(arr: T[]) => [...arr].sort(() => Math.random() - 0.5);
+import { shuffle } from '../utils/random';
 
 export default function useCreateCharacter(onCreate: (c: Character) => void) {
   const i = loadCreateFormState();

@@ -1,9 +1,12 @@
 import { generateCharacter } from './generateCharacter';
 import { classes } from '../constants/defaultData';
+import * as random from './random';
 
 describe('generateCharacter', () => {
   beforeEach(() => {
-    jest.spyOn(Math, 'random').mockReturnValue(0.5);
+    jest
+      .spyOn(random, 'roll')
+      .mockImplementation((s) => Math.floor(0.5 * s) + 1);
     jest
       .spyOn(globalThis.crypto, 'randomUUID')
       .mockReturnValue('00000000-0000-0000-0000-000000000000');

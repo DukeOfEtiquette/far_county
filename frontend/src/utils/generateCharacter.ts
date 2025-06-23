@@ -1,8 +1,7 @@
 import { Character, Skill, InventoryItem } from '../types';
 import { classes } from '../constants/defaultData';
 import { SKILLS } from '../constants/skills';
-
-const roll = (s: number) => Math.floor(Math.random() * s) + 1;
+import { roll } from './random';
 
 export const generateCharacter = (
   name: string,

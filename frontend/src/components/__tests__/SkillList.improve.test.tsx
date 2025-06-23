@@ -2,6 +2,7 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import SkillList from '../SkillList';
 import type { Character } from '../../types';
 import { baseCharacter } from '../testUtils/testData';
+import * as random from '../../utils/random';
 
 afterEach(() => {
   cleanup();
@@ -22,7 +23,9 @@ describe('SkillList improvement logic', () => {
         },
       ],
     };
-    jest.spyOn(Math, 'random').mockReturnValueOnce(0.4); // roll(5) -> 3
+    jest
+      .spyOn(random, 'roll')
+      .mockImplementationOnce((s) => Math.floor(0.4 * s) + 1);
     const onUpdate = jest.fn();
     render(<SkillList character={character} onUpdate={onUpdate} theme="dark" />);
     fireEvent.click(screen.getByText('Improve'));
@@ -53,7 +56,9 @@ describe('SkillList improvement logic', () => {
         },
       ],
     };
-    jest.spyOn(Math, 'random').mockReturnValueOnce(0); // roll(5) -> 1
+    jest
+      .spyOn(random, 'roll')
+      .mockImplementationOnce((s) => Math.floor(0 * s) + 1);
     const onUpdate = jest.fn();
     render(<SkillList character={character} onUpdate={onUpdate} theme="dark" />);
     fireEvent.click(screen.getByText('Improve'));
@@ -84,7 +89,9 @@ describe('SkillList improvement logic', () => {
         },
       ],
     };
-    jest.spyOn(Math, 'random').mockReturnValueOnce(0.99); // roll(5) -> 5
+    jest
+      .spyOn(random, 'roll')
+      .mockImplementationOnce((s) => Math.floor(0.99 * s) + 1);
     const onUpdate = jest.fn();
     render(<SkillList character={character} onUpdate={onUpdate} theme="dark" />);
     fireEvent.click(screen.getByText('Improve'));
