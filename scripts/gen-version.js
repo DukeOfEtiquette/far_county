@@ -13,10 +13,11 @@ if (!match) {
 }
 const version = match[1];
 
-const output = `window.APP_VERSION = '${version}';\n` +
+const output =
+  `window.APP_VERSION = '${version}';\n` +
   "document.querySelectorAll('.app-version').forEach((el) => {\n" +
-  "  el.textContent = `v${window.APP_VERSION}`;\n" +
-  "});\n";
+  '  el.textContent = `v${window.APP_VERSION}`;\n' +
+  '});\n';
 
 fs.writeFileSync(outFile, output);
 console.log(`Generated ${outFile} with version ${version}`);
