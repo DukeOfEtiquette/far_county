@@ -12,8 +12,8 @@ function getVersionFromVersionTs(file) {
 }
 
 function getVersionFromOpenApi(file) {
-  const yaml = require(path.join(__dirname, '../backend/node_modules/js-yaml'));
-  const doc = yaml.load(fs.readFileSync(file, 'utf8')) || {};
+  const YAML = require(path.join(__dirname, '../backend/node_modules/yamljs'));
+  const doc = YAML.load(file) || {};
   return doc.info ? doc.info.version : null;
 }
 
