@@ -26,8 +26,8 @@ router.post(
 router.get(
   '/:id',
   asyncHandler(async (req, res) => {
-    const id = Number(req.params.id);
-    if (!Number.isInteger(id)) {
+    const id = parseInt(req.params.id, 10);
+    if (!/^\d+$/.test(req.params.id) || Number.isNaN(id)) {
       return res.status(400).end();
     }
     const item = await prisma.item.findUnique({ where: { id } });
@@ -39,8 +39,8 @@ router.get(
 router.put(
   '/:id',
   asyncHandler(async (req, res) => {
-    const id = Number(req.params.id);
-    if (!Number.isInteger(id)) {
+    const id = parseInt(req.params.id, 10);
+    if (!/^\d+$/.test(req.params.id) || Number.isNaN(id)) {
       return res.status(400).end();
     }
     const existing = await prisma.item.findUnique({ where: { id } });
@@ -59,8 +59,8 @@ router.put(
 router.delete(
   '/:id',
   asyncHandler(async (req, res) => {
-    const id = Number(req.params.id);
-    if (!Number.isInteger(id)) {
+    const id = parseInt(req.params.id, 10);
+    if (!/^\d+$/.test(req.params.id) || Number.isNaN(id)) {
       return res.status(400).end();
     }
     const existing = await prisma.item.findUnique({ where: { id } });
