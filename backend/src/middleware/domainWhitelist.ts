@@ -6,6 +6,6 @@ export function domainWhitelist(allowed: string[]) {
     if (allowed.includes(host)) {
       return next();
     }
-    res.status(403).send('Forbidden');
+    res.status(403).json({ message: 'Forbidden' });
   };
 }
