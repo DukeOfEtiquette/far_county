@@ -1,4 +1,4 @@
-import type { Theme } from '../hooks/useTheme';
+import type { Theme } from '@src/hooks/useTheme';
 
 export const activeClasses: Record<Theme, string> = {
   dark: 'bg-gray-700 text-white',

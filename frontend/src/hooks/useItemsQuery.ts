@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { FIVE_MINUTES_MS } from '../constants/query';
+import { FIVE_MINUTES_MS } from '@src/constants/query';
 
 export interface Item {
   id: number;

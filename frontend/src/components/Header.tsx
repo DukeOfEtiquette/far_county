@@ -1,8 +1,8 @@
 import type { FC } from 'react';
-import logoBase64 from '../assets/logoBase64';
+import logoBase64 from '@src/assets/logoBase64';
 
-import { Theme } from '../hooks/useTheme';
-import { headerClasses } from '../theme/components';
+import { Theme } from '@src/hooks/useTheme';
+import { headerClasses } from '@src/theme/components';
 
 interface HeaderProps {
   onClick: () => void;

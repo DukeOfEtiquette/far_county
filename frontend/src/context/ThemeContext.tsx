@@ -1,5 +1,5 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import useTheme, { type Theme } from '../hooks/useTheme';
+import useTheme, { type Theme } from '@src/hooks/useTheme';
 
 interface ThemeContextValue {
   theme: Theme;
