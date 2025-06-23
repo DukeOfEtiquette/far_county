@@ -3,6 +3,8 @@ import ErrorBoundary from './ErrorBoundary';
 
 function ProblemChild() {
   throw new Error('Error');
+  // return statement ensures valid JSX return type for TypeScript
+  return null;
 }
 
 describe('ErrorBoundary', () => {
