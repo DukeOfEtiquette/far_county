@@ -3,6 +3,12 @@ import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 import { CHARACTERS_KEY } from './constants/storageKeys';
 
+beforeAll(() => {
+  global.fetch = jest.fn(() =>
+    Promise.resolve({ text: () => Promise.resolve('') })
+  ) as jest.Mock;
+});
+
 // Replace BrowserRouter with MemoryRouter for testing
 jest.mock('react-router-dom', () => {
   const actual = jest.requireActual('react-router-dom');

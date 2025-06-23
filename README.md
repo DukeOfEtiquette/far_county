@@ -71,7 +71,7 @@ docker run -p 4173:4173 farcounty
 After the container starts, visit `http://localhost:4173`.
 
 ## Rules
-The `frontend/public/pdfs` directory holds several PDFs for Far County. A viewer page is available at `/rules` which embeds each document for quick viewing.
+The `frontend/public/pdfs` directory holds the original PDF references. The `/rules` page now displays the scraped text from these documents directly on the site and includes a sortable spell table.
 
 ## Classes
 A reference page at `/classes` lists all available classes with their abilities and spell lists.

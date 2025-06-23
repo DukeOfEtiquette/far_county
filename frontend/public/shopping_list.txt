@@ -1,0 +1,85 @@
+Goods and Services
+Cost
+10
+35
+50
+60
+500
+50
+
+Combat Tools
+Hand Weapon, Bow
+Pair of Pistols
+Rifle
+Shotgun
+Cannon
+Armor
+
+Cost
+
+Sundries
+Tool, ex. Lantern, Crowbar, Hatchet, Saw, Glue, Magnifying Glass, Manacles,
+Snare, Lockpicks, Mirror, Writing Set, Fishing Pole, Shovel, Grappling Hook,
+Collapsible Pole, 30ft Rope, Iron Spikes
+Luxury Good, ex. Spyglass, Thermometer, Fancy Clothing, Jewelry
+Chemicals (acids, ether, antitoxin, poison, flammable oil, etc.)
+Explosives
+One unit of quantum Supplies (50% chance to include desired tools/good)
+Fine Meal
+
+1
+10
+2
+1
+5
+1
+Cost / Week
+5
+10
+20
+
+Room & Board
+Dormitory Bed
+Boarding House
+House Rental
+
+Cost / Day
+2
+4
+6
+
+Hirelings*
+Porter or Laborer
+Craftsman or Expert (area of expertise +4, relevant tools)
+Soldier (15 HP, pistol, rifle, knife), including combat pay
+*Unless otherwise noted, hirelings are assumed to have 10 HP and +0 in all stats.
+
+Cost
+1
+5
+20
+150
+250
+
+Animals
+Small Animal (rat, chicken, rabbit)
+Working Dog, Hunting Raptor
+Livestock (steer, sheep, goat, pig)
+Pack Animal
+Saddle Horse (with tack)
+
+Cost
+65 / 75
+50
+600
+1,500
+25,000
+
+Transportation & Structures
+Wagon / Buggy
+Rowboat
+Small Structure (3-room house)
+Large Structure (warehouse)
+Fort
+
+

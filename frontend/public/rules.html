@@ -16,13 +16,16 @@
         height: 600px;
         border: 1px solid #ccc;
       }
+      pre {
+        white-space: pre-wrap;
+      }
     </style>
   </head>
   <body>
     <h1>Far County Rules</h1>
     <section>
       <h2>Far County Rules</h2>
-      <iframe src="/pdfs/far_county.pdf"></iframe>
+      <pre id="rules"></pre>
     </section>
     <section>
       <h2>Character Sheet</h2>
@@ -30,9 +33,21 @@
     </section>
     <section>
       <h2>Shopping List</h2>
-      <iframe src="/pdfs/shopping_list.pdf"></iframe>
+      <pre id="shopping"></pre>
     </section>
     <div class="app-version fixed bottom-2 right-2 text-black"></div>
     <script src="/version.js"></script>
+    <script>
+      fetch('/far_county.txt')
+        .then((r) => r.text())
+        .then((t) => {
+          document.getElementById('rules').textContent = t;
+        });
+      fetch('/shopping_list.txt')
+        .then((r) => r.text())
+        .then((t) => {
+          document.getElementById('shopping').textContent = t;
+        });
+    </script>
   </body>
 </html>
