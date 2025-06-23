@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.0.3",
   "scripts": {
+    "format": "npm --prefix frontend run format && npm --prefix backend run format",
     "test": "npm --prefix frontend run lint && npm --prefix frontend test && npm --prefix backend run lint && npm --prefix backend test && npm run test:scripts",
     "test:scripts": "npx jest scripts/__tests__"
   },

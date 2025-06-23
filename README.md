@@ -47,6 +47,12 @@ Version checks run automatically during `npm test`, or you can manually run:
 npm run check-version
 ```
 
+## Formatting
+To format both projects at once run:
+```bash
+npm run format
+```
+
 ## Docker Setup
 Use the provided script inside `frontend/`:
 ```bash
