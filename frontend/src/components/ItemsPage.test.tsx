@@ -6,10 +6,12 @@ import useItemsQuery from '../hooks/useItemsQuery';
 jest.mock('../hooks/useItemsQuery');
 
 const mocked = useItemsQuery as jest.MockedFunction<typeof useItemsQuery>;
+let errorSpy: jest.SpyInstance;
 
 afterEach(() => {
   cleanup();
   jest.resetAllMocks();
+  errorSpy?.mockRestore();
 });
 
 describe('ItemsPage', () => {
@@ -23,14 +25,17 @@ describe('ItemsPage', () => {
     expect(screen.getByText('Loading...')).toBeInTheDocument();
   });
 
-  it('shows error state', () => {
+  it('shows error state and logs error', () => {
+    const err = new Error('fail');
+    errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
     mocked.mockReturnValue({
       data: undefined,
       isLoading: false,
-      error: new Error('fail'),
+      error: err,
     } as unknown as ReturnType<typeof useItemsQuery>);
     render(<ItemsPage theme="dark" />);
     expect(screen.getByText('Error loading items')).toBeInTheDocument();
+    expect(errorSpy).toHaveBeenCalledWith(err);
   });
 
   it('renders items with theme classes', () => {
