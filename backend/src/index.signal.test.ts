@@ -24,4 +24,10 @@ describe('signal handling', () => {
     process.emit('SIGINT');
     expect(disconnectDb).toHaveBeenCalled();
   });
+
+  it('disconnects prisma on SIGTERM', async () => {
+    await import('./index');
+    process.emit('SIGTERM');
+    expect(disconnectDb).toHaveBeenCalled();
+  });
 });
