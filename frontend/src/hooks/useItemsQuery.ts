@@ -19,6 +19,6 @@ export default function useItemsQuery() {
     queryKey: ['items'],
     queryFn: fetchItems,
     staleTime: FIVE_MINUTES_MS,
-    cacheTime: FIVE_MINUTES_MS,
+    gcTime: FIVE_MINUTES_MS,
   });
 }
