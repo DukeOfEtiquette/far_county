@@ -11,6 +11,12 @@ function getVersionFromVersionTs(file) {
   return match ? match[1] : null;
 }
 
+function getVersionFromOpenApi(file) {
+  const yaml = require(path.join(__dirname, '../backend/node_modules/js-yaml'));
+  const doc = yaml.load(fs.readFileSync(file, 'utf8')) || {};
+  return doc.info ? doc.info.version : null;
+}
+
 const root = path.resolve(__dirname, '..');
 const frontend = path.join(root, 'frontend');
 const backend = path.join(root, 'backend');
@@ -21,6 +27,7 @@ const sources = [
   { name: 'src/constants/version.ts', version: getVersionFromVersionTs(path.join(frontend, 'src/constants/version.ts')) },
   { name: 'backend/package.json', version: getVersionFromPackage(path.join(backend, 'package.json')) },
   { name: 'backend/package-lock.json', version: getVersionFromPackage(path.join(backend, 'package-lock.json')) },
+  { name: 'backend/src/openapi.yaml', version: getVersionFromOpenApi(path.join(backend, 'src/openapi.yaml')) },
 ];
 
 const versions = new Set(sources.map(s => s.version));
