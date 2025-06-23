@@ -1,3 +1,4 @@
+// Ensure OpenAPI version stays in sync with package.json
 import fs from 'fs';
 import path from 'path';
 import YAML from 'yamljs';
