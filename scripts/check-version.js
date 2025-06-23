@@ -23,6 +23,12 @@ function getVersionFromOpenApi(file) {
   return match ? match[1] : null;
 }
 
+function getVersionFromVersionJs(file) {
+  const content = fs.readFileSync(file, 'utf8');
+  const match = content.match(/APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
+  return match ? match[1] : null;
+}
+
 const root = path.resolve(__dirname, '..');
 const frontend = path.join(root, 'frontend');
 const backend = path.join(root, 'backend');
@@ -41,6 +47,10 @@ const sources = [
     version: getVersionFromVersionTs(
       path.join(frontend, 'src/constants/version.ts'),
     ),
+  },
+  {
+    name: 'public/version.js',
+    version: getVersionFromVersionJs(path.join(frontend, 'public/version.js')),
   },
   {
     name: 'backend/package.json',
