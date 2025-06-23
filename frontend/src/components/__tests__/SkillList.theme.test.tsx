@@ -8,7 +8,11 @@ afterEach(() => cleanup());
 describe('SkillList theme classes', () => {
   test('applies theme styles', () => {
     const { container } = render(
-      <SkillList character={baseCharacter} onUpdate={() => {}} theme="western" />,
+      <SkillList
+        character={baseCharacter}
+        onUpdate={() => {}}
+        theme="western"
+      />,
     );
     const div = container.querySelector('div.flex') as HTMLElement;
     expect(div.className).toContain(bgClasses.western);

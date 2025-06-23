@@ -39,7 +39,11 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
       />
       <SkillList character={character} onUpdate={onUpdate} theme={theme} />
       <AbilityList abilities={character.abilities} theme={theme} />
-      <CharacterAssets character={character} onUpdate={onUpdate} theme={theme} />
+      <CharacterAssets
+        character={character}
+        onUpdate={onUpdate}
+        theme={theme}
+      />
     </div>
   );
 };

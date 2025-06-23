@@ -9,7 +9,7 @@ jest.mock('react-router-dom', () => {
   return {
     ...actual,
     BrowserRouter: ({ children }: { children: React.ReactNode }) => (
-      <MemoryRouter initialEntries={["/unknown"]}>{children}</MemoryRouter>
+      <MemoryRouter initialEntries={['/unknown']}>{children}</MemoryRouter>
     ),
   };
 });
@@ -23,5 +23,7 @@ test('renders fallback for unknown URL', () => {
 
 test('applies theme classes', () => {
   const { container } = render(<NotFoundPage theme="western" />);
-  expect(container.querySelector('h2')?.className).toContain(textClasses.western);
+  expect(container.querySelector('h2')?.className).toContain(
+    textClasses.western,
+  );
 });

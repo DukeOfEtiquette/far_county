@@ -19,7 +19,10 @@ const SelectedSpells: FC<Props> = ({ spells, remove, theme }) => (
             <li key={name}>
               <span className="font-semibold">{name}</span>
               {spell ? `: ${spell.description}` : null}{' '}
-              <button onClick={() => remove(name)} className="ml-1 text-red-500">
+              <button
+                onClick={() => remove(name)}
+                className="ml-1 text-red-500"
+              >
                 x
               </button>
             </li>

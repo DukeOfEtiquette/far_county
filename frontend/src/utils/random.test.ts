@@ -4,7 +4,10 @@ describe('random utilities', () => {
   describe('roll', () => {
     it('returns integers from 1 to s', () => {
       const spy = jest.spyOn(Math, 'random');
-      spy.mockReturnValueOnce(0).mockReturnValueOnce(0.999).mockReturnValueOnce(0.42);
+      spy
+        .mockReturnValueOnce(0)
+        .mockReturnValueOnce(0.999)
+        .mockReturnValueOnce(0.42);
 
       expect(roll(6)).toBe(1);
       expect(roll(6)).toBe(6);

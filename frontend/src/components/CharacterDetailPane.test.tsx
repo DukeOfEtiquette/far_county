@@ -27,7 +27,11 @@ describe('CharacterDetailPane', () => {
 
   it('shows message when no character', () => {
     render(
-      <CharacterDetailPane character={null} onUpdate={() => {}} theme="western" />,
+      <CharacterDetailPane
+        character={null}
+        onUpdate={() => {}}
+        theme="western"
+      />,
     );
     const msg = screen.getByText('No character selected.');
     expect(msg).toBeInTheDocument();

@@ -5,7 +5,14 @@ import type { Character } from '../types';
 const makeCharacter = (overrides: Partial<Character> = {}): Character => ({
   id: '1',
   name: 'Hero',
-  class: { name: 'Adventurer', skillBonuses: {}, abilities: [], inventory: [], spells: [], lore: [] },
+  class: {
+    name: 'Adventurer',
+    skillBonuses: {},
+    abilities: [],
+    inventory: [],
+    spells: [],
+    lore: [],
+  },
   level: 1,
   sessions: 0,
   skills: [],
@@ -29,7 +36,9 @@ describe('useCharacterActions', () => {
   it('increments sessions and hp', () => {
     const onUpdate = jest.fn();
     const character = makeCharacter();
-    const { result } = renderHook(() => useCharacterActions(character, onUpdate));
+    const { result } = renderHook(() =>
+      useCharacterActions(character, onUpdate),
+    );
     act(() => result.current.increment());
     expect(onUpdate).toHaveBeenCalledWith({ ...character, sessions: 1, hp: 9 });
   });
@@ -37,7 +46,9 @@ describe('useCharacterActions', () => {
   it('adds a wound', () => {
     const onUpdate = jest.fn();
     const character = makeCharacter();
-    const { result } = renderHook(() => useCharacterActions(character, onUpdate));
+    const { result } = renderHook(() =>
+      useCharacterActions(character, onUpdate),
+    );
     act(() => result.current.addWound());
     expect(onUpdate).toHaveBeenCalledWith({ ...character, wounds: 1 });
   });
@@ -45,7 +56,9 @@ describe('useCharacterActions', () => {
   it('heals a wound down to zero', () => {
     const onUpdate = jest.fn();
     const character = makeCharacter({ wounds: 1 });
-    const { result } = renderHook(() => useCharacterActions(character, onUpdate));
+    const { result } = renderHook(() =>
+      useCharacterActions(character, onUpdate),
+    );
     act(() => result.current.healWound());
     expect(onUpdate).toHaveBeenCalledWith({ ...character, wounds: 0 });
   });
@@ -53,7 +66,9 @@ describe('useCharacterActions', () => {
   it('adds damage', () => {
     const onUpdate = jest.fn();
     const character = makeCharacter();
-    const { result } = renderHook(() => useCharacterActions(character, onUpdate));
+    const { result } = renderHook(() =>
+      useCharacterActions(character, onUpdate),
+    );
     act(() => result.current.addDamage());
     expect(onUpdate).toHaveBeenCalledWith({ ...character, damage: 1 });
   });
@@ -61,7 +76,9 @@ describe('useCharacterActions', () => {
   it('heals damage down to zero', () => {
     const onUpdate = jest.fn();
     const character = makeCharacter({ damage: 1 });
-    const { result } = renderHook(() => useCharacterActions(character, onUpdate));
+    const { result } = renderHook(() =>
+      useCharacterActions(character, onUpdate),
+    );
     act(() => result.current.healDamage());
     expect(onUpdate).toHaveBeenCalledWith({ ...character, damage: 0 });
   });

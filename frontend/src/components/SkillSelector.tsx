@@ -9,13 +9,7 @@ interface Props {
   theme: Theme;
 }
 
-
-const SkillSelector: FC<Props> = ({
-  skills,
-  selected,
-  onToggle,
-  theme,
-}) => {
+const SkillSelector: FC<Props> = ({ skills, selected, onToggle, theme }) => {
   const count = (val: number) =>
     Object.values(selected).filter((v) => v === val).length;
 

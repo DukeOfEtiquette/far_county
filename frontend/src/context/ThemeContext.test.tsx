@@ -43,7 +43,7 @@ describe('ThemeContext', () => {
     const { getByRole } = render(
       <ThemeProvider>
         <TestButton />
-      </ThemeProvider>
+      </ThemeProvider>,
     );
     const btn = getByRole('button');
     expect(btn.getAttribute('data-theme')).toBe('dark');
@@ -55,7 +55,7 @@ describe('ThemeContext', () => {
     const { getByRole } = render(
       <ThemeProvider>
         <TestButton />
-      </ThemeProvider>
+      </ThemeProvider>,
     );
     const btn = getByRole('button');
     expect(btn.getAttribute('data-theme')).toBe('western');
@@ -66,14 +66,20 @@ describe('ThemeContext', () => {
     const { getByRole } = render(
       <ThemeProvider>
         <TestButton />
-      </ThemeProvider>
+      </ThemeProvider>,
     );
     const btn = getByRole('button');
     fireEvent.click(btn);
     expect(btn.getAttribute('data-theme')).toBe('western');
-    expect(window.localStorage.setItem).toHaveBeenLastCalledWith(THEME_KEY, 'western');
+    expect(window.localStorage.setItem).toHaveBeenLastCalledWith(
+      THEME_KEY,
+      'western',
+    );
     fireEvent.click(btn);
     expect(btn.getAttribute('data-theme')).toBe('light');
-    expect(window.localStorage.setItem).toHaveBeenLastCalledWith(THEME_KEY, 'light');
+    expect(window.localStorage.setItem).toHaveBeenLastCalledWith(
+      THEME_KEY,
+      'light',
+    );
   });
 });

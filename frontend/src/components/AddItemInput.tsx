@@ -19,7 +19,7 @@ const AddItemInput: FC<Props> = ({
   setTool,
   setText,
   theme,
-}) => (
+}) =>
   mode === 'combat' ? (
     <select
       data-testid="tool-select"
@@ -41,7 +41,6 @@ const AddItemInput: FC<Props> = ({
       value={text}
       onChange={(e) => setText(e.target.value)}
     />
-  )
-);
+  );
 
 export default AddItemInput;

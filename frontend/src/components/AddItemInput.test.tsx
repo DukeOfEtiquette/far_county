@@ -46,5 +46,7 @@ test('applies theme classes', () => {
       theme="western"
     />,
   );
-  expect(screen.getByTestId('tool-select').className).toContain(bgClasses.western);
+  expect(screen.getByTestId('tool-select').className).toContain(
+    bgClasses.western,
+  );
 });

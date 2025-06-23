@@ -5,7 +5,14 @@ import type { Character } from '../types';
 const character: Character = {
   id: '1',
   name: 'Hero',
-  class: { name: 'Adventurer', skillBonuses: {}, abilities: [], inventory: [], spells: [], lore: [] },
+  class: {
+    name: 'Adventurer',
+    skillBonuses: {},
+    abilities: [],
+    inventory: [],
+    spells: [],
+    lore: [],
+  },
   level: 1,
   sessions: 0,
   skills: [],
@@ -22,7 +29,9 @@ const character: Character = {
 
 test('calls onUpdate for inventory change', () => {
   const onUpdate = jest.fn();
-  render(<CharacterAssets character={character} onUpdate={onUpdate} theme="dark" />);
+  render(
+    <CharacterAssets character={character} onUpdate={onUpdate} theme="dark" />,
+  );
   fireEvent.click(screen.getAllByText('Add')[0]);
   expect(onUpdate).toHaveBeenCalled();
 });

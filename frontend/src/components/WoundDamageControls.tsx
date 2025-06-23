@@ -29,13 +29,34 @@ const WoundDamageControls: FC<Props> = ({
 }) => (
   <>
     <p className={textClasses[theme]}>
-      HP: {hp - wounds - damage}/{hp} | Wounds: {wounds} | Damage: {damage} | Dodge: {dodge} | Guard: {guard}
+      HP: {hp - wounds - damage}/{hp} | Wounds: {wounds} | Damage: {damage} |
+      Dodge: {dodge} | Guard: {guard}
     </p>
     <div className="flex items-center space-x-2">
-      <button onClick={onHealWound} className={`px-2 py-1 rounded ${buttonClasses[theme]}`}>-1 Wound</button>
-      <button onClick={onAddWound} className={`px-2 py-1 rounded ${buttonClasses[theme]}`}>+1 Wound</button>
-      <button onClick={onHealDamage} className={`px-2 py-1 rounded ${buttonClasses[theme]}`}>-1 Damage</button>
-      <button onClick={onAddDamage} className={`px-2 py-1 rounded ${buttonClasses[theme]}`}>+1 Damage</button>
+      <button
+        onClick={onHealWound}
+        className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
+      >
+        -1 Wound
+      </button>
+      <button
+        onClick={onAddWound}
+        className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
+      >
+        +1 Wound
+      </button>
+      <button
+        onClick={onHealDamage}
+        className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
+      >
+        -1 Damage
+      </button>
+      <button
+        onClick={onAddDamage}
+        className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
+      >
+        +1 Damage
+      </button>
     </div>
   </>
 );

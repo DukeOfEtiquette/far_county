@@ -2,17 +2,29 @@ import { headerClasses, classCardClasses } from './components';
 
 describe('theme component classes', () => {
   it('provides dark theme classes', () => {
-    expect(headerClasses.dark).toBe('bg-gray-900 text-white border-gray-700 font-serif');
-    expect(classCardClasses.dark).toBe('bg-gray-800 text-white border-gray-700');
+    expect(headerClasses.dark).toBe(
+      'bg-gray-900 text-white border-gray-700 font-serif',
+    );
+    expect(classCardClasses.dark).toBe(
+      'bg-gray-800 text-white border-gray-700',
+    );
   });
 
   it('provides western theme classes', () => {
-    expect(headerClasses.western).toBe('bg-charred text-gold border-bronze font-display');
-    expect(classCardClasses.western).toBe('bg-charred text-amberlite border-bronze');
+    expect(headerClasses.western).toBe(
+      'bg-charred text-gold border-bronze font-display',
+    );
+    expect(classCardClasses.western).toBe(
+      'bg-charred text-amberlite border-bronze',
+    );
   });
 
   it('provides light theme classes', () => {
-    expect(headerClasses.light).toBe('bg-white text-gray-900 border-gray-300 font-serif');
-    expect(classCardClasses.light).toBe('bg-white text-gray-900 border-gray-300');
+    expect(headerClasses.light).toBe(
+      'bg-white text-gray-900 border-gray-300 font-serif',
+    );
+    expect(classCardClasses.light).toBe(
+      'bg-white text-gray-900 border-gray-300',
+    );
   });
 });

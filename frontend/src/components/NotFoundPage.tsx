@@ -8,7 +8,9 @@ interface Props {
 
 const NotFoundPage: FC<Props> = ({ theme }) => (
   <div className="space-y-2">
-    <h2 className={`text-xl font-bold ${textClasses[theme]}`}>Page Not Found</h2>
+    <h2 className={`text-xl font-bold ${textClasses[theme]}`}>
+      Page Not Found
+    </h2>
     <p className={textClasses[theme]}>Sorry, this page does not exist.</p>
   </div>
 );

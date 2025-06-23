@@ -12,8 +12,14 @@ const renderItem = (
 ) =>
   render(
     <ul>
-      <InventoryItem item={item} index={0} remove={remove} toggleLow={toggle} theme={theme} />
-    </ul>
+      <InventoryItem
+        item={item}
+        index={0}
+        remove={remove}
+        toggleLow={toggle}
+        theme={theme}
+      />
+    </ul>,
   );
 
 test('calls remove when x clicked', () => {

@@ -56,27 +56,27 @@ function App() {
         <Navbar theme={theme} />
         <ErrorBoundary>
           <Routes>
-          <Route
-            path="/"
-            element={
-              <CharactersPage
-                characters={characters}
-                activeId={activeId}
-                onSelect={setActiveId}
-                onUpdate={updateCharacter}
-                onDelete={deleteCharacter}
-                theme={theme}
-              />
-            }
-          />
-          <Route
-            path="/create"
-            element={<CreatePage onCreate={addCharacter} theme={theme} />}
-          />
-          <Route path="/rules" element={<RulesPage theme={theme} />} />
-          <Route path="/items" element={<ItemsPage theme={theme} />} />
-          <Route path="/classes" element={<ClassesPage theme={theme} />} />
-          <Route path="*" element={<NotFoundPage theme={theme} />} />
+            <Route
+              path="/"
+              element={
+                <CharactersPage
+                  characters={characters}
+                  activeId={activeId}
+                  onSelect={setActiveId}
+                  onUpdate={updateCharacter}
+                  onDelete={deleteCharacter}
+                  theme={theme}
+                />
+              }
+            />
+            <Route
+              path="/create"
+              element={<CreatePage onCreate={addCharacter} theme={theme} />}
+            />
+            <Route path="/rules" element={<RulesPage theme={theme} />} />
+            <Route path="/items" element={<ItemsPage theme={theme} />} />
+            <Route path="/classes" element={<ClassesPage theme={theme} />} />
+            <Route path="*" element={<NotFoundPage theme={theme} />} />
           </Routes>
         </ErrorBoundary>
       </div>

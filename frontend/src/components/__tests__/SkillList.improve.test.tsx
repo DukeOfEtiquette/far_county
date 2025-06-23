@@ -27,7 +27,9 @@ describe('SkillList improvement logic', () => {
       .spyOn(random, 'roll')
       .mockImplementationOnce((s) => Math.floor(0.4 * s) + 1);
     const onUpdate = jest.fn();
-    render(<SkillList character={character} onUpdate={onUpdate} theme="dark" />);
+    render(
+      <SkillList character={character} onUpdate={onUpdate} theme="dark" />,
+    );
     fireEvent.click(screen.getByText('Improve'));
     expect(onUpdate).toHaveBeenCalledWith({
       ...character,
@@ -60,7 +62,9 @@ describe('SkillList improvement logic', () => {
       .spyOn(random, 'roll')
       .mockImplementationOnce((s) => Math.floor(0 * s) + 1);
     const onUpdate = jest.fn();
-    render(<SkillList character={character} onUpdate={onUpdate} theme="dark" />);
+    render(
+      <SkillList character={character} onUpdate={onUpdate} theme="dark" />,
+    );
     fireEvent.click(screen.getByText('Improve'));
     expect(onUpdate).toHaveBeenCalledWith({
       ...character,
@@ -93,7 +97,9 @@ describe('SkillList improvement logic', () => {
       .spyOn(random, 'roll')
       .mockImplementationOnce((s) => Math.floor(0.99 * s) + 1);
     const onUpdate = jest.fn();
-    render(<SkillList character={character} onUpdate={onUpdate} theme="dark" />);
+    render(
+      <SkillList character={character} onUpdate={onUpdate} theme="dark" />,
+    );
     fireEvent.click(screen.getByText('Improve'));
     expect(onUpdate).toHaveBeenCalledWith({
       ...character,
@@ -111,7 +117,9 @@ describe('SkillList improvement logic', () => {
 
   test('editing a rating saves the new value on enter', () => {
     const onUpdate = jest.fn();
-    render(<SkillList character={baseCharacter} onUpdate={onUpdate} theme="dark" />);
+    render(
+      <SkillList character={baseCharacter} onUpdate={onUpdate} theme="dark" />,
+    );
     fireEvent.click(screen.getByText('30%'));
     const input = screen.getByDisplayValue('30');
     fireEvent.change(input, { target: { value: '55' } });
@@ -127,7 +135,9 @@ describe('SkillList improvement logic', () => {
 
   test('blank rating keeps original value', () => {
     const onUpdate = jest.fn();
-    render(<SkillList character={baseCharacter} onUpdate={onUpdate} theme="dark" />);
+    render(
+      <SkillList character={baseCharacter} onUpdate={onUpdate} theme="dark" />,
+    );
     fireEvent.click(screen.getByText('30%'));
     const input = screen.getByDisplayValue('30');
     fireEvent.change(input, { target: { value: '' } });

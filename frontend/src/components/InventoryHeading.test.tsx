@@ -12,5 +12,7 @@ test('displays count', () => {
 
 test('applies theme classes', () => {
   render(<InventoryHeading count={0} theme="western" />);
-  expect(screen.getByText(/Inventory/).className).toContain(textClasses.western);
+  expect(screen.getByText(/Inventory/).className).toContain(
+    textClasses.western,
+  );
 });

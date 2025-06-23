@@ -29,7 +29,12 @@ const InventorySelector: FC<Props> = ({ items, onChange, theme }) => {
   return (
     <div className="space-y-2">
       <InventoryHeading count={items.length} theme={theme} />
-      <InventoryItems items={items} remove={remove} toggleLow={toggleLow} theme={theme} />
+      <InventoryItems
+        items={items}
+        remove={remove}
+        toggleLow={toggleLow}
+        theme={theme}
+      />
       <AddItemControls
         mode={mode}
         tool={tool}

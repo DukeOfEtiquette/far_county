@@ -6,7 +6,14 @@ import type { Character } from '../types';
 const character = {
   id: '1',
   name: 'Hero',
-  class: { name: 'Adventurer', skillBonuses: {}, abilities: [], inventory: [], spells: [], lore: [] },
+  class: {
+    name: 'Adventurer',
+    skillBonuses: {},
+    abilities: [],
+    inventory: [],
+    spells: [],
+    lore: [],
+  },
   level: 1,
   sessions: 0,
   skills: [],

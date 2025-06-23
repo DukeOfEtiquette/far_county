@@ -12,7 +12,6 @@ export interface CreateFormState {
   inventory: InventoryItem[];
 }
 
-
 const emptyState = (): CreateFormState => ({
   name: '',
   clsName: classes[0].name,
