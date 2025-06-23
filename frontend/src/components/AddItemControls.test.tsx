@@ -20,7 +20,7 @@ test('calls add when button clicked', () => {
       theme="dark"
     />,
   );
-  fireEvent.click(screen.getByText('Add'));
+  fireEvent.click(screen.getByTestId('add-button'));
   expect(add).toHaveBeenCalled();
 });
 

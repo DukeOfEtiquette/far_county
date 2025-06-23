@@ -1,8 +1,8 @@
 import type { FC } from 'react';
 import { Theme } from '../hooks/useTheme';
-import { bgClasses, textClasses } from '../theme/styles';
 import AddItemModeSelect from './AddItemModeSelect';
 import AddItemInput from './AddItemInput';
+import AddButton from './AddButton';
 
 interface Props {
   mode: 'combat' | 'sundry';
@@ -37,13 +37,7 @@ const AddItemControls: FC<Props> = ({
       setText={setText}
       theme={theme}
     />
-    <button
-      onClick={add}
-      disabled={!canAdd}
-      className={`px-3 py-2 rounded ${bgClasses[theme]} ${textClasses[theme]} disabled:opacity-50`}
-    >
-      Add
-    </button>
+    <AddButton onClick={add} disabled={!canAdd} theme={theme} />
   </div>
 );
 
