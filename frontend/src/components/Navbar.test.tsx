@@ -16,6 +16,7 @@ describe('Navbar', () => {
     expect(screen.getByText('Create')).toBeInTheDocument();
     expect(screen.getByText('Classes')).toBeInTheDocument();
     expect(screen.getByText('Rules')).toBeInTheDocument();
+    expect(screen.queryByText('Items')).not.toBeInTheDocument();
   });
 
   it('highlights Characters on root path', () => {
