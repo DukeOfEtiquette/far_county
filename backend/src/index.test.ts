@@ -18,4 +18,10 @@ describe('API server', () => {
     expect(res.status).toBe(200);
     expect(res.text).toContain('Swagger UI');
   });
+
+  it('returns 404 for unmatched routes', async () => {
+    const res = await request(app).get('/nope');
+    expect(res.status).toBe(404);
+    expect(res.body).toEqual({ message: 'Not found' });
+  });
 });

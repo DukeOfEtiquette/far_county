@@ -9,6 +9,12 @@ paths:
       responses:
         '200':
           description: OK
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /items:
     get:
       summary: Get all items
