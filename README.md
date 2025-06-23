@@ -30,7 +30,12 @@ npm run dev
 The site will be available at `http://localhost:5173`.
 
 ## Testing
-Run the linter and test suites for both projects:
+Run the linter and test suites for both projects from the repository root:
+```bash
+npm test
+```
+This executes `npm run lint && npm test` inside `frontend` and then in `backend`.
+The equivalent commands are:
 ```bash
 cd frontend && npm run lint && npm test
 cd ../backend && npm run lint && npm test
