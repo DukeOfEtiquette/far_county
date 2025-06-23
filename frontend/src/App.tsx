@@ -5,6 +5,7 @@ import CreatePage from './components/CreatePage';
 import Navbar from './components/Navbar';
 import RulesPage from './components/RulesPage';
 import ClassesPage from './components/ClassesPage';
+import NotFoundPage from './components/NotFoundPage';
 import { Character } from './types';
 import { loadCharacters, saveCharacters } from './utils/storage';
 import Header from './components/Header';
@@ -71,6 +72,7 @@ function App() {
           />
           <Route path="/rules" element={<RulesPage theme={theme} />} />
           <Route path="/classes" element={<ClassesPage theme={theme} />} />
+          <Route path="*" element={<NotFoundPage theme={theme} />} />
         </Routes>
       </div>
     </BrowserRouter>
