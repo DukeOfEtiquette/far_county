@@ -4,15 +4,14 @@ import RulesPage from './RulesPage';
 afterEach(() => cleanup());
 
 describe('RulesPage', () => {
-  it('renders all rule sections', () => {
-    const { container } = render(<RulesPage theme="dark" />);
-    const iframes = container.querySelectorAll('iframe');
+  it('renders text sections and spells table', () => {
+    render(<RulesPage theme="dark" />);
     expect(screen.getByText('Far County Rules')).toBeInTheDocument();
     expect(screen.getByText('Character Sheet')).toBeInTheDocument();
     expect(screen.getByText('Shopping List')).toBeInTheDocument();
-    expect(iframes).toHaveLength(3);
-    expect(iframes[0]).toHaveAttribute('src', '/pdfs/far_county.pdf');
-    expect(iframes[1]).toHaveAttribute('src', '/pdfs/charsheet.pdf');
-    expect(iframes[2]).toHaveAttribute('src', '/pdfs/shopping_list.pdf');
+    expect(screen.getByText('FAR COUNTY')).toBeInTheDocument();
+    expect(screen.getByText('Goods and Services')).toBeInTheDocument();
+    expect(screen.getByText('Download PDF')).toBeInTheDocument();
+    expect(screen.getByText('Acid Spray')).toBeInTheDocument();
   });
 });
