@@ -20,7 +20,8 @@ export const generateCharacter = (
     success: false,
     failure: false,
   }));
-  const cls = classes.find((c) => c.name === clsName)!;
+  const cls = classes.find((c) => c.name === clsName);
+  if (!cls) return null;
   Object.entries(cls.skillBonuses).forEach(([skill, bonus]) => {
     const existing = skills.find((s) => s.name === skill);
     if (existing) {

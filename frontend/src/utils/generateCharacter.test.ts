@@ -48,4 +48,9 @@ describe('generateCharacter', () => {
     const result = generateCharacter('', classes[0].name, {}, [], [], []);
     expect(result).toBeNull();
   });
+
+  it('returns null when class is not found', () => {
+    const result = generateCharacter('Hero', 'MissingClass', {}, [], [], []);
+    expect(result).toBeNull();
+  });
 });
