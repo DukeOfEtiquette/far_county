@@ -14,7 +14,9 @@ test('renders select in combat mode', () => {
       theme="dark"
     />,
   );
-  expect(screen.getByTestId('tool-select')).toBeInTheDocument();
+  const select = screen.getByTestId('tool-select');
+  expect(select).toBeInTheDocument();
+  expect(select).toHaveAttribute('aria-label', 'Combat tool');
 });
 
 test('renders input in sundry mode', () => {
@@ -28,7 +30,9 @@ test('renders input in sundry mode', () => {
       theme="dark"
     />,
   );
-  expect(screen.getByTestId('sundry-input')).toBeInTheDocument();
+  const input = screen.getByTestId('sundry-input');
+  expect(input).toBeInTheDocument();
+  expect(input).toHaveAttribute('aria-label', 'Sundry item');
 });
 
 test('applies theme classes', () => {

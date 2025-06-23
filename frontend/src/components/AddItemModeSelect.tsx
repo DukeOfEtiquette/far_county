@@ -11,6 +11,7 @@ interface Props {
 const AddItemModeSelect: FC<Props> = ({ mode, setMode, theme }) => (
   <select
     data-testid="mode-select"
+    aria-label="Item type"
     className={`p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
     value={mode}
     onChange={(e) => setMode(e.target.value as 'combat' | 'sundry')}

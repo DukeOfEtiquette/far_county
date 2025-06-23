@@ -23,6 +23,7 @@ const AddItemInput: FC<Props> = ({
   mode === 'combat' ? (
     <select
       data-testid="tool-select"
+      aria-label="Combat tool"
       className={`flex-1 p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
       value={tool}
       onChange={(e) => setTool(e.target.value)}
@@ -34,6 +35,7 @@ const AddItemInput: FC<Props> = ({
   ) : (
     <input
       data-testid="sundry-input"
+      aria-label="Sundry item"
       className={`flex-1 p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
       placeholder="Sundry item"
       value={text}
