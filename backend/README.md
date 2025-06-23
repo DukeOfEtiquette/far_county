@@ -52,6 +52,7 @@ docker-compose up --build
 - **db**: PostgreSQL
 - **app**: API server on `$PORT`
 - **env_file**: both services load variables from `.env`
+- **WHITELISTED_DOMAINS**: passed to the `app` container to restrict allowed hostnames
 
 ## Documentation
 - Serve OpenAPI docs at `GET /docs`
