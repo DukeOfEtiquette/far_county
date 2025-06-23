@@ -24,4 +24,16 @@ describe('API server', () => {
     expect(res.status).toBe(404);
     expect(res.body).toEqual({ message: 'Not found' });
   });
+
+  it('rejects requests from non-whitelisted domains', async () => {
+    jest.resetModules();
+    process.env.WHITELISTED_DOMAINS = 'allowed.com';
+    const { app: restrictedApp } = await import('./index');
+    const res = await request(restrictedApp)
+      .get('/health')
+      .set('Host', 'bad.com');
+    expect(res.status).toBe(403);
+    delete process.env.WHITELISTED_DOMAINS;
+    jest.resetModules();
+  });
 });
