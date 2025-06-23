@@ -14,8 +14,10 @@ export const useSkillImprovement = (
   };
 
   const improve = (name: string) => {
+    let updated = false;
     const skills = character.skills.map((s) => {
       if (s.name !== name || !(s.success && s.failure)) return s;
+      updated = true;
       if (s.rating >= 90) return { ...s, success: false, failure: false };
       const gain = roll(5);
       return {
@@ -25,7 +27,9 @@ export const useSkillImprovement = (
         failure: false,
       };
     });
-    onUpdate({ ...character, skills });
+    if (updated) {
+      onUpdate({ ...character, skills });
+    }
   };
 
   return { update, improve };

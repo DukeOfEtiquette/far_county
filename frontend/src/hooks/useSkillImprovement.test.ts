@@ -10,6 +10,7 @@ const makeCharacter = (
   rating = 30,
   success = false,
   failure = false,
+  name = 'Stealth',
 ): Character => ({
   id: '1',
   name: 'Hero',
@@ -23,7 +24,7 @@ const makeCharacter = (
   },
   level: 1,
   sessions: 0,
-  skills: [{ name: 'Stealth', type: 'Adventuring', rating, success, failure }],
+  skills: [{ name, type: 'Adventuring', rating, success, failure }],
   abilities: [],
   inventory: [],
   spells: [],
@@ -91,5 +92,16 @@ describe('useSkillImprovement', () => {
         },
       ],
     });
+  });
+
+  it("doesn't improve when only success is true", () => {
+    const onUpdate = jest.fn();
+    const character = makeCharacter(30, true, false, 'SkillName');
+    const { result } = renderHook(() =>
+      useSkillImprovement(character, onUpdate),
+    );
+    act(() => result.current.improve('SkillName'));
+    expect(onUpdate).not.toHaveBeenCalled();
+    expect(character.skills[0].rating).toBe(30);
   });
 });
