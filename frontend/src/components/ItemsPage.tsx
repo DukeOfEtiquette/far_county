@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import useItemsQuery from '../hooks/useItemsQuery';
+import useItemsQuery, { type Item } from '../hooks/useItemsQuery';
 import { Theme } from '../hooks/useTheme';
 import { textClasses, bgClasses } from '../theme/styles';
 
@@ -15,7 +15,7 @@ const ItemsPage: FC<Props> = ({ theme }) => {
 
   return (
     <ul className={`space-y-2 ${textClasses[theme]}`}>
-      {data?.map((item) => (
+      {data?.map((item: Item) => (
         <li key={item.id} className={`p-2 rounded ${bgClasses[theme]}`}>
           {item.name}
         </li>

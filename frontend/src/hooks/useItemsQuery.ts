@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { FIVE_MINUTES_MS } from '../constants/query';
 
 export interface Item {
   id: number;
@@ -17,5 +18,7 @@ export default function useItemsQuery() {
   return useQuery<Item[], Error>({
     queryKey: ['items'],
     queryFn: fetchItems,
+    staleTime: FIVE_MINUTES_MS,
+    gcTime: FIVE_MINUTES_MS,
   });
 }
