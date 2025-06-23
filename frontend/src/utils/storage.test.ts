@@ -4,6 +4,11 @@ import { CHARACTERS_KEY } from '../constants/storageKeys';
 describe('storage utilities', () => {
   beforeEach(() => {
     localStorage.clear();
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
   });
 
   it('returns empty array when nothing stored', () => {
