@@ -7,4 +7,3 @@ Welcome to the Far County Character Manager docs site. These pages provide an ov
 - [Pages & Features](reference/pages.md)
 - [State Management](reference/state.md)
 - [Requested Features](requested-features.md)
-- [Eldritch Theme](feature-requests/eldritch-theme.md)
