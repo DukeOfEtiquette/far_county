@@ -56,7 +56,8 @@ docker-compose up --build
 - **WHITELISTED_DOMAINS**: passed to the `app` container to restrict allowed hostnames
 
 ## Documentation
-- Serve OpenAPI docs at `GET /docs`
+- Swagger UI is available at `http://localhost:4000/docs` when the server is running.
+- The default `.env.example` now includes `localhost` in `WHITELISTED_DOMAINS` so the docs are accessible without custom headers.
 - Define routes and schemas in `src/routes` and `src/openapi.yaml`
 - The `info.version` field in `src/openapi.yaml` matches the version in
   `package.json`. Run `npm run check-version` (see `scripts/check-version.js`) to

@@ -6,4 +6,5 @@ Welcome to the Far County Character Manager docs site. These pages provide an ov
 - [Styling Themes](guide/theme.md)
 - [Pages & Features](reference/pages.md)
 - [State Management](reference/state.md)
+- [API Documentation](reference/api.md)
 - [Requested Features](requested-features.md)
