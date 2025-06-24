@@ -32,3 +32,33 @@ Always keep these version strings identical. Validate that the version displayed
 ## Validation
 
 Always work with a Test-driven development (TDD) cycle of Red-Green-Refactor. Always meet testing coverage requirements.
+
+## Feature Request Template
+
+The following is a markdown template for requesting a new feature.
+
+```
+    ## Feature Request: <<Feature Name>>
+
+    **Background:**
+    [Provide a brief description of the feature and its purpose]
+
+    **Design Changes:**
+    [Describe the proposed design changes, including any UI/UX considerations]
+
+    **Impact:**
+    [Explain the potential impact on users, systems, and other features]
+
+    **API Changes:**
+    [Detail any changes to existing APIs or new APIs]
+
+    **Implementation Details:**
+    [Outline the specific components, technologies, and integration points]
+
+    **Assumptions:**
+    [List any assumptions made during the design phase]
+
+    **Evaluation Criteria:**
+    [Define how to determine if the feature is successful]
+
+```
