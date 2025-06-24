@@ -7,3 +7,4 @@ Welcome to the Far County Character Manager docs site. These pages provide an ov
 - [Pages & Features](reference/pages.md)
 - [State Management](reference/state.md)
 - [Requested Features](requested-features.md)
+- [Spell Search Prefix Matching](feature-requests/spell-search-prefix.md)
