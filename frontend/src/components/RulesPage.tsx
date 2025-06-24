@@ -1,7 +1,6 @@
 import type { FC } from 'react';
 import { Theme } from '../hooks/useTheme';
 import { textClasses } from '../theme/styles';
-import SpellTable from './SpellTable';
 import { FAR_COUNTY_RULES, SHOPPING_LIST } from '../constants/farCountyRules';
 
 interface Props {
@@ -68,12 +67,6 @@ const RulesPage: FC<Props> = ({ theme }) => {
           Shopping List
         </h2>
         {shop.map((line, i) => renderLine(line, i))}
-      </section>
-      <section>
-        <h2 className={`text-xl font-bold mb-2 ${textClasses[theme]}`}>
-          Spells
-        </h2>
-        <SpellTable theme={theme} />
       </section>
     </div>
   );

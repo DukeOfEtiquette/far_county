@@ -7,6 +7,7 @@ import Navbar from './components/Navbar';
 import RulesPage from './components/RulesPage';
 import ClassesPage from './components/ClassesPage';
 import ItemsPage from './components/ItemsPage';
+import SpellsPage from './components/SpellsPage';
 import NotFoundPage from './components/NotFoundPage';
 import { Character } from './types';
 import { loadCharacters, saveCharacters } from './utils/storage';
@@ -74,6 +75,7 @@ function App() {
               element={<CreatePage onCreate={addCharacter} theme={theme} />}
             />
             <Route path="/rules" element={<RulesPage theme={theme} />} />
+            <Route path="/spells" element={<SpellsPage theme={theme} />} />
             <Route path="/items" element={<ItemsPage theme={theme} />} />
             <Route path="/classes" element={<ClassesPage theme={theme} />} />
             <Route path="*" element={<NotFoundPage theme={theme} />} />

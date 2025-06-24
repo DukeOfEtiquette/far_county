@@ -12,6 +12,7 @@ describe('HamburgerMenu', () => {
     const button = screen.getByLabelText('Open menu');
     fireEvent.click(button);
     expect(screen.getByText('Characters')).toBeInTheDocument();
+    expect(screen.getByText('Spells')).toBeInTheDocument();
     fireEvent.click(screen.getByText('Create'));
     expect(screen.queryByText('Characters')).not.toBeInTheDocument();
   });

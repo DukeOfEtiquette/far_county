@@ -57,6 +57,9 @@ const HamburgerMenu: FC<Props> = ({ theme }) => {
             <NavLink to="/classes" className={() => linkClasses(theme)}>
               Classes
             </NavLink>
+            <NavLink to="/spells" className={() => linkClasses(theme)}>
+              Spells
+            </NavLink>
             <NavLink to="/rules" className={() => linkClasses(theme)}>
               Rules
             </NavLink>
