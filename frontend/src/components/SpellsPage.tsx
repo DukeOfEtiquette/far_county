@@ -10,6 +10,13 @@ interface Props {
 const SpellsPage: FC<Props> = ({ theme }) => (
   <div className="space-y-2">
     <h2 className={`text-xl font-bold mb-2 ${textClasses[theme]}`}>Spells</h2>
+    <p className={textClasses[theme]}>
+      Refer to the{' '}
+      <a href="/rules#spellcasting" className="underline">
+        spellcasting rules
+      </a>{' '}
+      for more information.
+    </p>
     <SpellTable theme={theme} />
   </div>
 );

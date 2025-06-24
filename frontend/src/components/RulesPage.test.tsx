@@ -12,5 +12,6 @@ describe('RulesPage', () => {
     expect(screen.getByText('FAR COUNTY')).toBeInTheDocument();
     expect(screen.getByText('Goods and Services')).toBeInTheDocument();
     expect(screen.getByText('Download PDF')).toBeInTheDocument();
+    expect(screen.getByText('Spellcasting').id).toBe('spellcasting');
   });
 });
