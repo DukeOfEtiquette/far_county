@@ -35,4 +35,6 @@ test('card styling updates with theme', () => {
   expect(card.className).toContain('bg-charred');
   fireEvent.click(screen.getByText('cycle'));
   expect(card.className).toContain('bg-white');
+  fireEvent.click(screen.getByText('cycle'));
+  expect(card.className).toContain('bg-purple-800');
 });

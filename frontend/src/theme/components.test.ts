@@ -27,4 +27,13 @@ describe('theme component classes', () => {
       'bg-white text-gray-900 border-gray-300',
     );
   });
+
+  it('provides eldritch theme classes', () => {
+    expect(headerClasses.eldritch).toBe(
+      'bg-purple-900 text-green-300 border-green-500 font-mono',
+    );
+    expect(classCardClasses.eldritch).toBe(
+      'bg-purple-800 text-green-300 border-green-500',
+    );
+  });
 });
