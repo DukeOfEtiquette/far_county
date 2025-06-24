@@ -1,6 +1,6 @@
 # Getting Started
 
-Use Node.js 18 with nvm:
+Use Node.js 20 with nvm:
 
 ```bash
 nvm install
