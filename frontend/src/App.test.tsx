@@ -88,6 +88,8 @@ test('navigates between routes', () => {
   expect(screen.getByText('Create Character')).toBeInTheDocument();
   fireEvent.click(screen.getByText('Rules'));
   expect(screen.getByText('Far County Rules')).toBeInTheDocument();
+  fireEvent.click(screen.getByText('Spells'));
+  expect(screen.getByText('Acid Spray')).toBeInTheDocument();
   fireEvent.click(screen.getByText('Classes'));
   expect(screen.getByText('Adventurer')).toBeInTheDocument();
   fireEvent.click(screen.getByText('Characters'));
