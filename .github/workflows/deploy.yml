@@ -3,6 +3,8 @@ name: Deploy to Netlify
 on:
   push:
     branches: [ "master" ]
+    paths:
+      - 'frontend/**'
 
 jobs:
   build-deploy:

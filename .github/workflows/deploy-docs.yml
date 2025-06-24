@@ -3,6 +3,8 @@ name: Deploy Docs to Netlify
 on:
   push:
     branches: [ "master" ]
+    paths:
+      - 'docs-src/**'
 
 jobs:
   build-deploy:
