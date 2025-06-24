@@ -79,3 +79,13 @@ The following is a markdown template for requesting a new feature.
     [Define how to determine if the feature is successful]
 
 ```
+
+## Codebase Review Requests
+
+When a user asks an agent to "review the codebase," the request is for a thorough critique of the repository. The agent should:
+
+- Check for inconsistent patterns and code redundancies.
+- Highlight files or areas that lack test coverage.
+- Call out bad practices or outdated approaches.
+- Provide a list of suggested tasks to improve code quality and maintainability.
+
