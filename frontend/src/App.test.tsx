@@ -85,7 +85,7 @@ test('loads characters from storage and sets active character', () => {
 test('navigates between routes', () => {
   render(<App />);
   fireEvent.click(screen.getByText('Create'));
-  expect(screen.getByText('Create Character')).toBeInTheDocument();
+  expect(screen.getByPlaceholderText('Name')).toBeInTheDocument();
   fireEvent.click(screen.getByText('Rules'));
   expect(screen.getByText('Core Rules')).toBeInTheDocument();
   fireEvent.click(screen.getByText('Spells'));

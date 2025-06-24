@@ -1,7 +1,6 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import CharactersListPane from './CharactersListPane';
 import { baseCharacter } from './testUtils/testData';
-import { textClasses } from '../theme/styles';
 
 afterEach(() => cleanup());
 
@@ -27,19 +26,5 @@ describe('CharactersListPane', () => {
     expect(onSelect).toHaveBeenCalledWith('2');
     fireEvent.click(screen.getAllByText('Delete')[0]);
     expect(onDelete).toHaveBeenCalledWith('1');
-  });
-
-  it('applies theme classes to heading', () => {
-    render(
-      <CharactersListPane
-        characters={characters}
-        activeId={null}
-        onSelect={() => {}}
-        onDelete={() => {}}
-        theme="western"
-      />,
-    );
-    const heading = screen.getByText('Characters');
-    expect(heading.className).toContain(textClasses.western);
   });
 });

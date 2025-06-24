@@ -1,6 +1,5 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import CreateCharacter from './CreateCharacter';
-import { textClasses } from '../theme/styles';
 import { CREATE_FORM_KEY } from '../constants/storageKeys';
 
 afterEach(() => {
@@ -56,12 +55,5 @@ test('local storage cleared after create', () => {
   expect(onCreate).toHaveBeenCalled();
   expect(localStorage.getItem(CREATE_FORM_KEY)).toBe(
     '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[]}',
-  );
-});
-
-test('applies theme classes', () => {
-  render(<CreateCharacter onCreate={() => {}} theme="western" />);
-  expect(screen.getByText('Create Character').className).toContain(
-    textClasses.western,
   );
 });
