@@ -2,6 +2,7 @@ import { useEffect, type FC } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Theme } from '../hooks/useTheme';
 import { textClasses } from '../theme/styles';
+import ShoppingTable from './ShoppingTable';
 
 interface Props {
   theme: Theme;
@@ -419,6 +420,8 @@ const RulesPage: FC<Props> = ({ theme }) => {
         (50 %). Strongholds provide narrative benefits, require 10 % seasonal
         upkeep, and can supply resources, hirelings, or special facilities.
       </p>
+
+      <ShoppingTable theme={theme} />
     </div>
   );
 };
