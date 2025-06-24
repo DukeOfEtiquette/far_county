@@ -1,4 +1,5 @@
 import { render, fireEvent, cleanup } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import Header from './Header';
 import useTheme from '../hooks/useTheme';
 
@@ -11,7 +12,11 @@ afterEach(() => {
 test('clicking header cycles themes', () => {
   function Wrapper() {
     const { theme, cycle } = useTheme();
-    return <Header onClick={cycle} theme={theme} />;
+    return (
+      <MemoryRouter>
+        <Header onClick={cycle} theme={theme} />
+      </MemoryRouter>
+    );
   }
   const { container } = render(<Wrapper />);
   const header = container.querySelector('header') as HTMLElement;
@@ -25,7 +30,11 @@ test('clicking header cycles themes', () => {
 test('header styling updates with theme', () => {
   function Wrapper() {
     const { theme, cycle } = useTheme();
-    return <Header onClick={cycle} theme={theme} />;
+    return (
+      <MemoryRouter>
+        <Header onClick={cycle} theme={theme} />
+      </MemoryRouter>
+    );
   }
   const { container } = render(<Wrapper />);
   const header = container.querySelector('header') as HTMLElement;
