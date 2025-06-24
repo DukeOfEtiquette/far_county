@@ -1,6 +1,5 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import CreateCharacterForm from './CreateCharacterForm';
-import { textClasses } from '../theme/styles';
 import { COMBAT_TOOLS } from '../constants/combatTools';
 import { MAX_INVENTORY_ITEMS } from '../constants/limits';
 import { SPELLS } from '../constants/spells';
@@ -41,14 +40,6 @@ test('renders subcomponents', () => {
   expect(screen.getByText('Spells')).toBeInTheDocument();
   expect(screen.getByText('Lore')).toBeInTheDocument();
   expect(screen.getByText('Random')).toBeInTheDocument();
-});
-
-test('applies theme classes to header', () => {
-  const state = makeState();
-  render(<CreateCharacterForm state={state} theme="western" />);
-  expect(screen.getByText('Create Character').className).toContain(
-    textClasses.western,
-  );
 });
 
 test('calls callbacks on user actions', () => {

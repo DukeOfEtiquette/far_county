@@ -2,7 +2,6 @@ import type { FC } from 'react';
 import CharacterList from './CharacterList';
 import { Character } from '../types';
 import { Theme } from '../hooks/useTheme';
-import { textClasses } from '../theme/styles';
 
 interface Props {
   characters: Character[];
@@ -20,7 +19,6 @@ const CharactersListPane: FC<Props> = ({
   theme,
 }) => (
   <div className="md:col-span-1 space-y-4">
-    <h2 className={`text-xl font-bold ${textClasses[theme]}`}>Characters</h2>
     <CharacterList
       characters={characters}
       activeId={activeId}
