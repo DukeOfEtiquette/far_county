@@ -230,7 +230,7 @@ damage before applying any modifiers, such as from Bonus Hits).
  Hits inflicted from shooting may be decreased by targets’ Dodge score.
  A successful attack always inflicts a minimum of one hit.
 When you are hit by a point-blank attack, you may reduce the number of hits
-you suffer by your Guard. Characters may only do so once per Round of combat.
+ Several paces.
 During the Round, you may choose to dodge instead of fight. Make an Agility
 test: on success, you may reduce all incoming damage by [Agility Bonus].
 Successful attacks against surprised, unsuspecting, or flat-footed enemies
@@ -395,7 +395,7 @@ parley) require a Turn to complete. The Random Encounter Check may signal a
 Random Encounter, an Omen (sign or sighting), or a null result. A second Omen
 result in the same delve is typically treated as a Random Encounter.
 If the characters try to rest in the dungeon, including administering first aid
-or recovering HP after a fight, they must first pass an Exploration Turn without
+ Minor Monster: 1d6 | Major Monster: 1d10 | Ancient Monster: 1d12+4
 an Encounter. If they do without incident, they may then complete the normal
 recovery rules (reset current HP to maximum less current Wounds).
 
@@ -754,7 +754,7 @@ Cost
 
 Combat Tools
 Hand Weapon, Bow
-Pair of Pistols
+ Unless otherwise noted, hirelings are assumed to have 10 HP and +0 in all stats.
 Rifle
 Shotgun
 Cannon
