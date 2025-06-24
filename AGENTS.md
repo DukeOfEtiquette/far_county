@@ -70,7 +70,7 @@ The following is a markdown template for requesting a new feature.
     [Detail any changes to existing APIs or new APIs]
 
     **Implementation Details:**
-    [Outline the specific components, technologies, and integration points]
+    [Outline the specific components, technologies, and integration points, which may include code snippets]
 
     **Assumptions:**
     [List any assumptions made during the design phase]
