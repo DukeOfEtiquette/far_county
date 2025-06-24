@@ -6,3 +6,5 @@
 - **/classes** – lists all classes with their abilities and spell lists.
 
 The header includes a theme toggle on the logo and navigation links. Clicking "Far County" returns you to the Characters page. Character data is persisted in the browser using `localStorage`.
+
+When you scroll past the navigation bar a small arrow appears in the bottom-right corner. Click it to smoothly return to the top of the page.
