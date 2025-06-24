@@ -5,4 +5,4 @@
 - **/spells** – shows all spells in a sortable and filterable table.
 - **/classes** – lists all classes with their abilities and spell lists.
 
-The header includes a theme toggle and navigation links. Character data is persisted in the browser using `localStorage`.
+The header includes navigation links, and clicking the logo cycles the theme. Character data is persisted in the browser using `localStorage`.

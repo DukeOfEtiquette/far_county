@@ -1,6 +1,6 @@
 # Styling Themes
 
-The app includes **dark**, **western**, and **light** themes. Click the header to cycle through them. Theme preference is saved in `localStorage` under the key `theme`.
+The app includes **dark**, **western**, and **light** themes. Click the logo in the header to cycle through them. Theme preference is saved in `localStorage` under the key `theme`.
 
 To add a new theme:
 
