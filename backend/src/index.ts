@@ -23,12 +23,13 @@ const allowed = (process.env.WHITELISTED_DOMAINS || '')
 app.use(express.json());
 app.use(helmet());
 app.use(cors());
-if (allowed.length) {
-  app.use(domainWhitelist(allowed));
-}
 
 const openapiDocument = YAML.load(path.resolve(__dirname, 'openapi.yaml'));
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(openapiDocument));
+
+if (allowed.length) {
+  app.use(domainWhitelist(allowed));
+}
 
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok' });
