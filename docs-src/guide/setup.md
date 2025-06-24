@@ -34,3 +34,4 @@ npm run lint
 ## Deployment
 
 Deployments are handled by Netlify. Pushing to `master` triggers the build and deploy workflow which runs `npm run build` and serves the generated `dist` directory.
+For single page application routes to work when reloading or navigating directly to a URL, Netlify rewrites all requests to `index.html`. This repository provides a `_redirects` file and a `[[redirects]]` rule in `netlify.toml` for that purpose.
