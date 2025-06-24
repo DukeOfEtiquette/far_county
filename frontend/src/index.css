@@ -7,6 +7,12 @@ html {
   font-size: 18px;
 }
 
+@media (min-width: 768px) {
+  html {
+    font-size: 20px;
+  }
+}
+
 body {
   margin: 0;
   font-family: 'Spectral SC', 'Poppins', 'Helvetica Neue', Arial, sans-serif;
