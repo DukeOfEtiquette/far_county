@@ -138,15 +138,10 @@ Luck
 
 Bushcraft
 Stealth
-Medicine
-Tinkering
-
-Brawling
-Marksmanship
-
-Note that certain Skills are deliberately omitted from these mechanics,
-including Skills relating to parley (diplomacy, negotiation), learning (arcane
-lore, history, religion), and reading people (empathy, insight), all of which are
+ Grit: Increase maximum HP by +[Bonus].
+ Might: At point-blank range, hand to hand attacks inflict +[Bonus] hits.
+ Agility: When dodging, you may avoid up to [Bonus] hits.
+ Discipline: Increase maximum Spell Power by +[Bonus].
 reserved for roleplaying (or for the Lore mechanics).
 
 New Adventuring Skills
