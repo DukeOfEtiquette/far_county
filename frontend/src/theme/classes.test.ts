@@ -18,4 +18,10 @@ describe('theme utility classes', () => {
     expect(inactiveClasses.light).toBe('bg-white text-gray-900');
     expect(deleteClasses.light).toBe('bg-red-500');
   });
+
+  it('provides eldritch theme classes', () => {
+    expect(activeClasses.eldritch).toBe('bg-purple-700 text-green-300');
+    expect(inactiveClasses.eldritch).toBe('bg-purple-900 text-green-300');
+    expect(deleteClasses.eldritch).toBe('bg-red-700');
+  });
 });

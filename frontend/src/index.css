@@ -38,6 +38,11 @@ html.light body {
   color: #1f2937;
 }
 
+html.eldritch body {
+  background: linear-gradient(135deg, #4c1d95 0%, #065f46 100%);
+  color: #d1fae5;
+}
+
 .section-padding {
   padding: 4rem 1.5rem;
 }

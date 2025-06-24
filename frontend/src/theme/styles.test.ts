@@ -18,4 +18,10 @@ describe('theme style classes', () => {
     expect(bgClasses.light).toBe('bg-gray-200');
     expect(buttonClasses.light).toBe('bg-gray-200 text-gray-900');
   });
+
+  it('maps eldritch theme classes', () => {
+    expect(textClasses.eldritch).toBe('text-green-300');
+    expect(bgClasses.eldritch).toBe('bg-purple-900');
+    expect(buttonClasses.eldritch).toBe('bg-purple-900 text-green-300');
+  });
 });
