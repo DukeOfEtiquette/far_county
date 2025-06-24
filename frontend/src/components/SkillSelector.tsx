@@ -18,7 +18,7 @@ const SkillSelector: FC<Props> = ({ skills, selected, onToggle, theme }) => {
       {skills.map((skill) => (
         <div key={skill} className="flex items-center justify-between">
           <span className={`${textClasses[theme]} mr-2`}>{skill}</span>
-          <div className="flex space-x-2">
+          <div className="flex flex-wrap gap-2">
             {[60, 50, 40].map((val) => (
               <button
                 key={val}

@@ -27,7 +27,7 @@ const AddItemControls: FC<Props> = ({
   add,
   theme,
 }) => (
-  <div className="flex space-x-2">
+  <div className="flex flex-wrap gap-2">
     <AddItemModeSelect mode={mode} setMode={setMode} theme={theme} />
     <AddItemInput
       mode={mode}

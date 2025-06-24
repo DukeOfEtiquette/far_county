@@ -32,7 +32,7 @@ const WoundDamageControls: FC<Props> = ({
       HP: {hp - wounds - damage}/{hp} | Wounds: {wounds} | Damage: {damage} |
       Dodge: {dodge} | Guard: {guard}
     </p>
-    <div className="flex items-center space-x-2">
+    <div className="flex flex-wrap items-center gap-2">
       <button
         onClick={onHealWound}
         className={`px-2 py-1 rounded ${buttonClasses[theme]}`}

@@ -9,7 +9,7 @@ interface Props {
 }
 
 const Randomizer: FC<Props> = ({ onRandom, onCreate, theme }) => (
-  <div className="flex space-x-2">
+  <div className="flex flex-wrap gap-2">
     <button
       onClick={onRandom}
       className={`px-4 py-2 rounded ${buttonClasses[theme]}`}
