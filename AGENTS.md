@@ -51,6 +51,7 @@ Always work with a Test-driven development (TDD) cycle of Red-Green-Refactor. Al
 - All new features must be documented in the `docs-src` project.
 - When asked to use the New Feature Template, add the resulting text as a Feature Request in the `docs-src` project so it can be implemented later.
 - When a prompt explicitly requests a **New Feature Request**, convert the remaining details of that prompt into the template below. Save it as a new page under `docs-src/feature-requests/`, link the page from `docs-src/index.md`, and update `docs-src/requested-features.md` accordingly. Do not implement the feature itself.
+- When a prompt instructs an agent to **implement a feature**, locate the matching request under `docs-src/feature-requests/` and follow the Implement Feature Workflow.
 
 ## Feature Request Template
 
@@ -81,6 +82,16 @@ The following is a markdown template for requesting a new feature.
     [Define how to determine if the feature is successful]
 
 ```
+
+## Implement Feature Workflow
+
+When a user request references a feature file under `docs-src/feature-requests/` and explicitly asks to implement it, follow these steps:
+
+1. Open and review the specified feature request to understand the design and requirements.
+2. Implement the code changes across the repository, adding documentation and automated tests as needed.
+3. Edit the feature request markdown file and add `Status: Completed` to indicate it has been implemented.
+4. Update `docs-src/requested-features.md` and any index pages to remove or mark the request as completed.
+5. Ensure `npm test` passes before submitting the pull request.
 
 ## Codebase Review Requests
 
