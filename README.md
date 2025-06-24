@@ -8,7 +8,7 @@ Comprehensive project documentation lives in `docs-src` and can be generated wit
 - **backend/** – a Node.js API server.
 - **docs-src/** – documentation site built with VitePress.
 
-Visit [far-county.netlify.app](https://far-county.netlify.app) for the live app and [far-county-docs.netlfiy.app](https://far-county-docs.netlfiy.app) for the docs.
+Visit [far-county.netlify.app](https://far-county.netlify.app) for the live app and [far-county-docs.netlify.app](https://far-county-docs.netlify.app) for the docs.
 
 The **backend** exposes a REST API for persisting data. Start it by following
 `backend/README.md` and the frontend can send HTTP requests to store or load
