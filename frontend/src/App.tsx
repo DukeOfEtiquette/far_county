@@ -11,6 +11,7 @@ import NotFoundPage from './components/NotFoundPage';
 import { Character } from './types';
 import { loadCharacters, saveCharacters } from './utils/storage';
 import Header from './components/Header';
+import HamburgerMenu from './components/HamburgerMenu';
 import useTheme from './hooks/useTheme';
 
 function App() {
@@ -52,8 +53,12 @@ function App() {
   return (
     <BrowserRouter>
       <div className="min-h-screen p-4">
-        <Header onClick={cycle} theme={theme} />
-        <Navbar theme={theme} />
+        <Header onClick={cycle} theme={theme}>
+          <HamburgerMenu theme={theme} />
+        </Header>
+        <div className="hidden md:block">
+          <Navbar theme={theme} />
+        </div>
         <ErrorBoundary>
           <Routes>
             <Route

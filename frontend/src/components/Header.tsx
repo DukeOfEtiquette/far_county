@@ -7,9 +7,10 @@ import { headerClasses } from '@src/theme/components';
 interface HeaderProps {
   onClick: () => void;
   theme: Theme;
+  children?: React.ReactNode;
 }
 
-const Header: FC<HeaderProps> = ({ onClick, theme }) => {
+const Header: FC<HeaderProps> = ({ onClick, theme, children }) => {
   return (
     <header
       onClick={onClick}
@@ -20,7 +21,8 @@ const Header: FC<HeaderProps> = ({ onClick, theme }) => {
         alt="Far County Logo"
         className="h-8 w-8 mr-2"
       />
-      <h1 className="text-2xl tracking-widest">Far County</h1>
+      <h1 className="text-2xl tracking-widest flex-1">Far County</h1>
+      {children}
     </header>
   );
 };
