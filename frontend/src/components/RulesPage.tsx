@@ -20,9 +20,14 @@ const RulesPage: FC<Props> = ({ theme }) => {
     const bulletPattern =
       /^([\d]+[.)]|[\u2022\u2023\u25E6\u2043\u00B7\u2022]|[\uF0B0\u25AA\u25B8\u25CF]|[\u2022]||)/;
     if (headingPattern.test(line) && !line.endsWith(':')) {
+      const id = line
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
       return (
         <h3
           key={index}
+          id={id}
           className={`text-lg font-semibold mt-4 ${textClasses[theme]}`}
         >
           {line}
