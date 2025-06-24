@@ -1,19 +1,18 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import SpellTable from './SpellTable';
-import { SPELLS } from '../constants/spells';
 import { bgClasses, textClasses } from '../theme/styles';
 
 afterEach(() => cleanup());
 
 describe('SpellTable', () => {
-  it('filters spells based on search input', () => {
+  it('filters spells using prefix matching', () => {
     render(<SpellTable theme="dark" />);
-    expect(screen.getByText(SPELLS[0].name)).toBeInTheDocument();
     fireEvent.change(screen.getByPlaceholderText('Filter spells'), {
-      target: { value: SPELLS[1].name.slice(0, 4) },
+      target: { value: 'or' },
     });
-    expect(screen.queryByText(SPELLS[0].name)).toBeNull();
-    expect(screen.getByText(SPELLS[1].name)).toBeInTheDocument();
+    expect(screen.getByText('Oracle')).toBeInTheDocument();
+    expect(screen.queryByText('Ooze Form')).toBeNull();
+    expect(screen.queryByText('Anthropomorphize')).toBeNull();
   });
 
   it('sort button toggles order', () => {
