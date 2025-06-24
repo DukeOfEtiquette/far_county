@@ -22,7 +22,7 @@ The sections below describe working with the front-end.
 
 ## Development
 
-Use Node.js 18 with [nvm](https://github.com/nvm-sh/nvm). The `.nvmrc`
+Use Node.js 20 with [nvm](https://github.com/nvm-sh/nvm). The `.nvmrc`
 file pins this version so running `nvm use` automatically selects the
 correct Node:
 
