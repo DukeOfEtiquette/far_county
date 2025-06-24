@@ -19,7 +19,7 @@ const LoreSection: FC<Props> = ({
 }) => (
   <div className="space-y-2">
     <h3 className={`font-bold ${textClasses[theme]}`}>Lore</h3>
-    <div className="flex space-x-2">
+    <div className="flex flex-wrap gap-2">
       <input
         className={`flex-1 p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
         placeholder="Add lore"
