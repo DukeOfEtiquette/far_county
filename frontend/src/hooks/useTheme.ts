@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { THEME_KEY } from '../constants/storageKeys';
 
-export type Theme = 'dark' | 'western' | 'light';
+export type Theme = 'dark' | 'western' | 'light' | 'eldritch';
 
-const THEMES: Theme[] = ['dark', 'western', 'light'];
+const THEMES: Theme[] = ['dark', 'western', 'light', 'eldritch'];
 
 export default function useTheme() {
   const [theme, setTheme] = useState<Theme>('dark');
@@ -16,7 +16,12 @@ export default function useTheme() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.classList.remove('dark', 'light', 'western');
+    document.documentElement.classList.remove(
+      'dark',
+      'light',
+      'western',
+      'eldritch',
+    );
     document.documentElement.classList.add(theme);
     localStorage.setItem(THEME_KEY, theme);
   }, [theme]);

@@ -25,6 +25,8 @@ test('clicking logo cycles themes', () => {
   expect(document.documentElement.classList.contains('western')).toBe(true);
   fireEvent.click(logo);
   expect(document.documentElement.classList.contains('light')).toBe(true);
+  fireEvent.click(logo);
+  expect(document.documentElement.classList.contains('eldritch')).toBe(true);
 });
 
 test('header styling updates with theme', () => {
@@ -44,6 +46,8 @@ test('header styling updates with theme', () => {
   expect(header.className).toContain('bg-charred');
   fireEvent.click(logo);
   expect(header.className).toContain('bg-white');
+  fireEvent.click(logo);
+  expect(header.className).toContain('bg-purple-900');
 });
 
 test('title links to characters page', () => {
