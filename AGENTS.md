@@ -49,11 +49,27 @@ Always work with a Test-driven development (TDD) cycle of Red-Green-Refactor. Al
 
 - All projects must pass their unit tests with coverage and linter tests before a pull request can be submitted.
 - All new features must be documented in the `docs-src` project.
-- When asked to use the New Feature Template, add the resulting text as a Feature Request in the `docs-src` project so it can be implemented later.
-- When a prompt explicitly requests a **New Feature Request**, convert the remaining details of that prompt into the template below. Save it as a new page under `docs-src/feature-requests/`, link the page from `docs-src/index.md`, and update `docs-src/requested-features.md` accordingly. Do not implement the feature itself.
+
+## Workflows
+
+Below are common, repeatable workflows that require certain input and provide the user an expected output. A prompt will begin in natural language requesting a specific workflow for the remaining prompt.
+
+- When a prompt instructs an agent to provide a "codebase review" or "project review" or "code review" or something similar, follow the Codebase Review Workflow.
+- When a prompt instructs an agent for a **New Feature Request**, follow the New Feature Request Workflow.
 - When a prompt instructs an agent to **implement a feature**, locate the matching request under `docs-src/feature-requests/` and follow the Implement Feature Workflow.
 
-## Feature Request Template
+### New Feature Request Workflow
+
+When a prompt explicitly requests a **New Feature Request**, follow these steps:
+
+1. Convert the remaining details of that prompt into the template below.
+2. Save it as a new page under `docs-src/feature-requests/`.
+3. Link the page from `docs-src/index.md`.
+4. Update `docs-src/requested-features.md` accordingly.
+
+Do not implement the feature itself! Only the `docs-src` project should change as a result of this workflow.
+
+#### Feature Request Template
 
 The following is a markdown template for requesting a new feature.
 
@@ -83,7 +99,7 @@ The following is a markdown template for requesting a new feature.
 
 ```
 
-## Implement Feature Workflow
+### Implement Feature Workflow
 
 When a user request references a feature file under `docs-src/feature-requests/` and explicitly asks to implement it, follow these steps:
 
@@ -93,7 +109,7 @@ When a user request references a feature file under `docs-src/feature-requests/`
 4. Update `docs-src/requested-features.md` and any index pages to remove or mark the request as completed.
 5. Ensure `npm test` passes before submitting the pull request.
 
-## Codebase Review Requests
+### Codebase Review Workflow
 
 When a user asks an agent to "review the codebase," the request is for a thorough critique of the repository. The agent should:
 
@@ -102,3 +118,4 @@ When a user asks an agent to "review the codebase," the request is for a thoroug
 - Call out bad practices or outdated approaches.
 - Provide a list of suggested tasks to improve code quality and maintainability.
 
+The agent should never implement these changes. The user expects the GitHub Codex interface to provide a set of "Start Task" buttons for each suggested task.
