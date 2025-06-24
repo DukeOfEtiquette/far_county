@@ -2,16 +2,18 @@
 
 This repository now hosts two projects:
 
-Comprehensive project documentation can be generated with `npm run build:docs`. The static site will be created in `docs/`.
+Comprehensive project documentation lives in `docs-src` and can be generated with `npm run build:docs`. The static site will be created in `docs/`.
 
 - **frontend/** – the React/TypeScript web application.
 - **backend/** – a Node.js API server.
+- **docs-src/** – documentation site built with VitePress.
+
+Visit [far-county.netlify.app](https://far-county.netlify.app) for the live app and [far-county-docs.netlfiy.app](https://far-county-docs.netlfiy.app) for the docs.
 
 The **backend** exposes a REST API for persisting data. Start it by following
 `backend/README.md` and the frontend can send HTTP requests to store or load
 characters.
 
-The sections below describe working with the front-end.
 
 ## Features
 
@@ -19,22 +21,6 @@ The sections below describe working with the front-end.
 - Track character skills and automatically calculate HP, Guard, and Dodge.
 - Mark successes and failures for each skill and improve them according to the rules.
 - Maintain multiple characters and switch between them.
-
-## Development
-
-Use Node.js 20 with [nvm](https://github.com/nvm-sh/nvm). The `.nvmrc`
-file pins this version so running `nvm use` automatically selects the
-correct Node:
-
-```bash
-nvm install
-nvm use
-cd frontend
-npm install
-npm run dev
-```
-
-The site will be available at `http://localhost:5173`.
 
 ## Testing
 
@@ -81,30 +67,7 @@ npm run format
 
 This executes `npm --prefix frontend run format` and `npm --prefix backend run format`.
 
-## Docker Setup
 
-Use the provided script inside `frontend/`:
-
-```bash
-./frontend/setup.sh
-```
-
-Build an image with the `frontend/Dockerfile`:
-
-```bash
-docker build -t farcounty frontend
-docker run -p 4173:4173 farcounty
-```
-
-After the container starts, visit `http://localhost:4173`.
-
-## Rules
-
-The `frontend/public/pdfs` directory holds several PDFs for Far County. A viewer page is available at `/rules` which embeds each document for quick viewing.
-
-## Classes
-
-A reference page at `/classes` lists all available classes with their abilities and spell lists.
 
 ## Continuous Integration
 
