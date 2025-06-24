@@ -16,7 +16,7 @@ A containerizable Node.js & TypeScript API server exposing a PostgreSQL database
 
 ## Prerequisites
 - Docker
-- Use Node.js 18 with [nvm](https://github.com/nvm-sh/nvm). The `.nvmrc` file pins this version so running `nvm use` automatically selects the correct Node.
+- Use Node.js 22 with [nvm](https://github.com/nvm-sh/nvm). The `.nvmrc` file pins this version so running `nvm use` automatically selects the correct Node.
 - Yarn or npm for local development
 
 ## Configuration

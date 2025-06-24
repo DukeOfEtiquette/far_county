@@ -12,10 +12,10 @@ const SpellTable: FC<Props> = ({ theme }) => {
   const [asc, setAsc] = useState(true);
   const spells = useMemo(() => {
     const filtered = SPELLS.filter((s) =>
-      s.name.toLowerCase().includes(search.toLowerCase())
+      s.name.toLowerCase().includes(search.toLowerCase()),
     );
     const sorted = [...filtered].sort((a, b) =>
-      asc ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name)
+      asc ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name),
     );
     return sorted;
   }, [search, asc]);
@@ -38,10 +38,7 @@ const SpellTable: FC<Props> = ({ theme }) => {
       <table className={`w-full border ${textClasses[theme]}`}>
         <thead>
           <tr className="border-b">
-            <th
-              className="cursor-pointer p-2"
-              onClick={() => setAsc(!asc)}
-            >
+            <th className="cursor-pointer p-2" onClick={() => setAsc(!asc)}>
               Name
             </th>
             <th className="p-2">Description</th>
