@@ -12,6 +12,7 @@ import NotFoundPage from './components/NotFoundPage';
 import { Character } from './types';
 import { loadCharacters, saveCharacters } from './utils/storage';
 import Header from './components/Header';
+import ScrollToTop from './components/ScrollToTop';
 import useTheme from './hooks/useTheme';
 
 function App() {
@@ -81,6 +82,7 @@ function App() {
             <Route path="*" element={<NotFoundPage theme={theme} />} />
           </Routes>
         </ErrorBoundary>
+        <ScrollToTop theme={theme} />
       </div>
     </BrowserRouter>
   );
