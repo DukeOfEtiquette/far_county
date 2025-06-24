@@ -1,4 +1,4 @@
-import { render, fireEvent, cleanup } from '@testing-library/react';
+import { render, fireEvent, cleanup, screen } from '@testing-library/react';
 import Header from './Header';
 import useTheme from '../hooks/useTheme';
 
@@ -34,4 +34,13 @@ test('header styling updates with theme', () => {
   expect(header.className).toContain('bg-charred');
   fireEvent.click(header);
   expect(header.className).toContain('bg-white');
+});
+
+test('renders hamburger menu button', () => {
+  function Wrapper() {
+    const { theme, cycle } = useTheme();
+    return <Header onClick={cycle} theme={theme} />;
+  }
+  render(<Wrapper />);
+  expect(screen.getByLabelText('Open menu')).toBeInTheDocument();
 });
