@@ -1,6 +1,4 @@
-import { defineConfig } from 'vitepress';
-
-export default defineConfig({
+export default {
   title: 'Far County Docs',
   description: 'Documentation for Far County Character Manager',
   outDir: '../docs',
@@ -12,4 +10,4 @@ export default defineConfig({
       { text: 'Reference', link: '/reference/pages' },
     ],
   },
-});
+};
