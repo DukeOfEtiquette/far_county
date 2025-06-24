@@ -81,5 +81,11 @@ describe('ThemeContext', () => {
       THEME_KEY,
       'light',
     );
+    fireEvent.click(btn);
+    expect(btn.getAttribute('data-theme')).toBe('eldritch');
+    expect(window.localStorage.setItem).toHaveBeenLastCalledWith(
+      THEME_KEY,
+      'eldritch',
+    );
   });
 });

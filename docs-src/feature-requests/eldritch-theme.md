@@ -1,5 +1,7 @@
 ## Feature Request: Eldritch Theme
 
+**Status: Implemented**
+
 **Background:**
 The current application offers dark, western, and light themes. An eldritch theme would provide a mysterious arcane aesthetic for players who prefer a more otherworldly look.
 

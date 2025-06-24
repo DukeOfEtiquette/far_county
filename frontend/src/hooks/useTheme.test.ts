@@ -19,6 +19,8 @@ describe('useTheme', () => {
     expect(result.current.theme).toBe('western');
     act(() => result.current.cycle());
     expect(result.current.theme).toBe('light');
+    act(() => result.current.cycle());
+    expect(result.current.theme).toBe('eldritch');
   });
 
   it('reads stored theme from localStorage on mount', () => {
@@ -35,6 +37,8 @@ describe('useTheme', () => {
     expect(spy).toHaveBeenLastCalledWith(THEME_KEY, 'western');
     act(() => result.current.cycle());
     expect(spy).toHaveBeenLastCalledWith(THEME_KEY, 'light');
+    act(() => result.current.cycle());
+    expect(spy).toHaveBeenLastCalledWith(THEME_KEY, 'eldritch');
   });
 
   it('adds the expected class to document.documentElement', () => {
@@ -44,5 +48,7 @@ describe('useTheme', () => {
     expect(document.documentElement.classList.contains('western')).toBe(true);
     act(() => result.current.cycle());
     expect(document.documentElement.classList.contains('light')).toBe(true);
+    act(() => result.current.cycle());
+    expect(document.documentElement.classList.contains('eldritch')).toBe(true);
   });
 });

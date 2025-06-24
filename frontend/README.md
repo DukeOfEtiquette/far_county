@@ -8,7 +8,7 @@ This project provides a small React/TypeScript web application for creating and 
 - Track character skills and automatically calculate HP, Guard, and Dodge.
 - Mark successes and failures for each skill and improve them according to the rules.
 - Maintain multiple characters and switch between them.
-- Click the header to cycle through dark, western, and light themes.
+- Click the header to cycle through dark, western, light, and eldritch themes.
 
 ## Development
 
