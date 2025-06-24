@@ -1,4 +1,4 @@
-import { render, fireEvent, cleanup } from '@testing-library/react';
+import { render, fireEvent, cleanup, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Header from './Header';
 import useTheme from '../hooks/useTheme';
@@ -9,7 +9,7 @@ afterEach(() => {
   document.documentElement.className = '';
 });
 
-test('clicking header cycles themes', () => {
+test('clicking logo cycles themes', () => {
   function Wrapper() {
     const { theme, cycle } = useTheme();
     return (
@@ -18,12 +18,12 @@ test('clicking header cycles themes', () => {
       </MemoryRouter>
     );
   }
-  const { container } = render(<Wrapper />);
-  const header = container.querySelector('header') as HTMLElement;
+  const { getByAltText } = render(<Wrapper />);
+  const logo = getByAltText('Far County Logo');
   expect(document.documentElement.classList.contains('dark')).toBe(true);
-  fireEvent.click(header);
+  fireEvent.click(logo);
   expect(document.documentElement.classList.contains('western')).toBe(true);
-  fireEvent.click(header);
+  fireEvent.click(logo);
   expect(document.documentElement.classList.contains('light')).toBe(true);
 });
 
@@ -36,11 +36,24 @@ test('header styling updates with theme', () => {
       </MemoryRouter>
     );
   }
-  const { container } = render(<Wrapper />);
+  const { container, getByAltText } = render(<Wrapper />);
   const header = container.querySelector('header') as HTMLElement;
+  const logo = getByAltText('Far County Logo');
   expect(header.className).toContain('bg-gray-900');
-  fireEvent.click(header);
+  fireEvent.click(logo);
   expect(header.className).toContain('bg-charred');
-  fireEvent.click(header);
+  fireEvent.click(logo);
   expect(header.className).toContain('bg-white');
+});
+
+test('title links to characters page', () => {
+  render(
+    <MemoryRouter>
+      <Header onClick={() => {}} theme="dark" />
+    </MemoryRouter>,
+  );
+  const link = (screen.getByText('Far County') as HTMLAnchorElement).closest(
+    'a',
+  );
+  expect(link).toHaveAttribute('href', '/');
 });
