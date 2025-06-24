@@ -1,4 +1,4 @@
-# Far County Character Manager v0.0.3
+# Far County Character Manager v0.0.4
 
 This project provides a small React/TypeScript web application for creating and managing characters for the _Far County_ tabletop role‑playing game. All data is stored in the browser using `localStorage` so you can manage a stable of characters without a backend.
 

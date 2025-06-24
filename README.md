@@ -1,4 +1,4 @@
-# Far County Character Manager v0.0.3
+# Far County Character Manager v0.0.4
 
 This repository now hosts two projects:
 

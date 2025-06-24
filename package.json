@@ -1,7 +1,7 @@
 {
   "name": "far-county",
   "private": true,
-  "version": "0.0.3",
+  "version": "0.0.4",
   "scripts": {
     "test": "npm --prefix frontend run lint && npm --prefix frontend test && npm --prefix backend run lint && npm --prefix backend test && npm run lint:scripts && npm run test:scripts",
     "lint": "npm --prefix frontend run lint && npm --prefix backend run lint && npm run lint:scripts",
