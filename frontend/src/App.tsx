@@ -4,6 +4,7 @@ import ErrorBoundary from './components/ErrorBoundary';
 import CharactersPage from './components/CharactersPage';
 import CreatePage from './components/CreatePage';
 import Navbar from './components/Navbar';
+import ScrollToTopButton from './components/ScrollToTopButton';
 import RulesPage from './components/RulesPage';
 import ClassesPage from './components/ClassesPage';
 import ItemsPage from './components/ItemsPage';
@@ -81,6 +82,7 @@ function App() {
             <Route path="*" element={<NotFoundPage theme={theme} />} />
           </Routes>
         </ErrorBoundary>
+        <ScrollToTopButton theme={theme} />
       </div>
     </BrowserRouter>
   );
