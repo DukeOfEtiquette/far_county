@@ -1,4 +1,4 @@
-# API Server v0.0.3
+# API Server v0.0.4
 
 ## Overview
 A containerizable Node.js & TypeScript API server exposing a PostgreSQL database with domain-based request whitelisting. Includes OpenAPI documentation, ESLint/Prettier linting, and Jest unit tests.
