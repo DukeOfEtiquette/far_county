@@ -50,6 +50,7 @@ Always work with a Test-driven development (TDD) cycle of Red-Green-Refactor. Al
 - All projects must pass their unit tests with coverage and linter tests before a pull request can be submitted.
 - All new features must be documented in the `docs-src` project.
 - When asked to use the New Feature Template, add the resulting text as a Feature Request in the `docs-src` project so it can be implemented later.
+- When a prompt explicitly requests a **New Feature Request**, convert the remaining details of that prompt into the template below. Save it as a new page under `docs-src/feature-requests/`, link the page from `docs-src/index.md`, and update `docs-src/requested-features.md` accordingly. Do not implement the feature itself.
 
 ## Feature Request Template
 
