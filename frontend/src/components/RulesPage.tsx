@@ -1,4 +1,5 @@
-import type { FC } from 'react';
+import { useEffect, type FC } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Theme } from '../hooks/useTheme';
 import { textClasses } from '../theme/styles';
 import { FAR_COUNTY_RULES, SHOPPING_LIST } from '../constants/farCountyRules';
@@ -8,6 +9,15 @@ interface Props {
 }
 
 const RulesPage: FC<Props> = ({ theme }) => {
+  const location = useLocation();
+  useEffect(() => {
+    if (location.hash) {
+      const id = location.hash.substring(1);
+      const el = document.getElementById(id);
+      el?.scrollIntoView();
+    }
+  }, [location]);
+
   const rules = FAR_COUNTY_RULES.split('\n')
     .map((l) => l.trim())
     .filter((l) => l.length && !/^\d+$/.test(l));
@@ -20,9 +30,14 @@ const RulesPage: FC<Props> = ({ theme }) => {
     const bulletPattern =
       /^([\d]+[.)]|[\u2022\u2023\u25E6\u2043\u00B7\u2022]|[\uF0B0\u25AA\u25B8\u25CF]|[\u2022]||)/;
     if (headingPattern.test(line) && !line.endsWith(':')) {
+      const id =
+        line.trim().toLowerCase() === 'spellcasting'
+          ? 'spellcasting'
+          : undefined;
       return (
         <h3
           key={index}
+          id={id}
           className={`text-lg font-semibold mt-4 ${textClasses[theme]}`}
         >
           {line}
