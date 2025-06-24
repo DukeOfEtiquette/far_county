@@ -1,0 +1,25 @@
+name: Deploy Docs to Netlify
+
+on:
+  push:
+    branches: [ "master" ]
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: npm run build:docs
+      - name: Deploy
+        uses: netlify/actions/cli@master
+        with:
+          args: deploy --prod --dir=docs
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_DOCS_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_DOCS_SITE_ID }}
