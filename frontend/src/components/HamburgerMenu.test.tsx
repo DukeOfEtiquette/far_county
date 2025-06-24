@@ -28,4 +28,16 @@ describe('HamburgerMenu', () => {
     fireEvent.mouseDown(document.body);
     expect(screen.queryByText('Characters')).not.toBeInTheDocument();
   });
+
+  it('uses light theme styles when provided', () => {
+    render(
+      <MemoryRouter>
+        <HamburgerMenu theme="light" />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByLabelText('Open menu'));
+    const menu = screen.getByLabelText('Close menu')
+      .parentElement as HTMLDivElement;
+    expect(menu.className).toContain('bg-gray-200');
+  });
 });
