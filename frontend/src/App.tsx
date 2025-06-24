@@ -52,7 +52,7 @@ function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen p-4">
+      <div className="min-h-screen p-4 container-custom">
         <Header onClick={cycle} theme={theme} />
         <Navbar theme={theme} />
         <ErrorBoundary>
