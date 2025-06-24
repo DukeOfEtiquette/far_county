@@ -47,6 +47,9 @@ Always make sure the version displayed by the application matches the package ve
 
 Always work with a Test-driven development (TDD) cycle of Red-Green-Refactor. Always meet testing coverage requirements.
 
+- All projects must pass their unit tests with coverage and linter tests before a pull request can be submitted.
+- All new features must be documented in the `docs-src` project.
+
 ## Feature Request Template
 
 The following is a markdown template for requesting a new feature.
