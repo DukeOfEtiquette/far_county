@@ -49,6 +49,7 @@ Always work with a Test-driven development (TDD) cycle of Red-Green-Refactor. Al
 
 - All projects must pass their unit tests with coverage and linter tests before a pull request can be submitted.
 - All new features must be documented in the `docs-src` project.
+- When asked to use the New Feature Template, add the resulting text as a Feature Request in the `docs-src` project so it can be implemented later.
 
 ## Feature Request Template
 
