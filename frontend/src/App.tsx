@@ -53,34 +53,36 @@ function App() {
   return (
     <BrowserRouter>
       <div className="min-h-screen p-4">
-        <Header onClick={cycle} theme={theme} />
-        <Navbar theme={theme} />
-        <ErrorBoundary>
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <CharactersPage
-                  characters={characters}
-                  activeId={activeId}
-                  onSelect={setActiveId}
-                  onUpdate={updateCharacter}
-                  onDelete={deleteCharacter}
-                  theme={theme}
-                />
-              }
-            />
-            <Route
-              path="/create"
-              element={<CreatePage onCreate={addCharacter} theme={theme} />}
-            />
-            <Route path="/rules" element={<RulesPage theme={theme} />} />
-            <Route path="/spells" element={<SpellsPage theme={theme} />} />
-            <Route path="/items" element={<ItemsPage theme={theme} />} />
-            <Route path="/classes" element={<ClassesPage theme={theme} />} />
-            <Route path="*" element={<NotFoundPage theme={theme} />} />
-          </Routes>
-        </ErrorBoundary>
+        <div className="max-w-[1250px] mx-auto">
+          <Header onClick={cycle} theme={theme} />
+          <Navbar theme={theme} />
+          <ErrorBoundary>
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <CharactersPage
+                    characters={characters}
+                    activeId={activeId}
+                    onSelect={setActiveId}
+                    onUpdate={updateCharacter}
+                    onDelete={deleteCharacter}
+                    theme={theme}
+                  />
+                }
+              />
+              <Route
+                path="/create"
+                element={<CreatePage onCreate={addCharacter} theme={theme} />}
+              />
+              <Route path="/rules" element={<RulesPage theme={theme} />} />
+              <Route path="/spells" element={<SpellsPage theme={theme} />} />
+              <Route path="/items" element={<ItemsPage theme={theme} />} />
+              <Route path="/classes" element={<ClassesPage theme={theme} />} />
+              <Route path="*" element={<NotFoundPage theme={theme} />} />
+            </Routes>
+          </ErrorBoundary>
+        </div>
       </div>
     </BrowserRouter>
   );
