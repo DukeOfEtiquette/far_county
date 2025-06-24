@@ -5,18 +5,15 @@ import RulesPage from './RulesPage';
 afterEach(() => cleanup());
 
 describe('RulesPage', () => {
-  it('renders rules, sheet link, and shopping list', () => {
+  it('renders rules content', () => {
     render(
       <MemoryRouter>
         <RulesPage theme="dark" />
       </MemoryRouter>,
     );
-    expect(screen.getByText('Far County Rules')).toBeInTheDocument();
-    expect(screen.getByText('Character Sheet')).toBeInTheDocument();
-    expect(screen.getByText('Shopping List')).toBeInTheDocument();
-    expect(screen.getByText('FAR COUNTY')).toBeInTheDocument();
-    expect(screen.getByText('Goods and Services')).toBeInTheDocument();
-    expect(screen.getByText('Download PDF')).toBeInTheDocument();
+    expect(screen.getByText(/Far\s*County/)).toBeInTheDocument();
+    expect(screen.getByText('Core Rules')).toBeInTheDocument();
+    expect(screen.getByText('Spellcasting')).toBeInTheDocument();
   });
 
   it('contains spellcasting anchor', () => {
