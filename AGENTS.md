@@ -4,30 +4,44 @@ This document provides guidelines for developing and maintaining the **Far Count
 
 ## File Structure
 
-- `/src` – main application source
-  - `/components` – React components
-  - `/types` – TypeScript type definitions
-  - `/utils` – helper functions for local storage
-- `/public` – static assets and reference PDFs
-- `/index.html` – entry HTML page
+The repository contains three main projects:
+
+### `frontend/`
+
+- `src/` – main application source
+  - `components/` – React components
+  - `types/` – TypeScript type definitions
+  - `utils/` – helper functions for local storage
+- `public/` – static assets and reference PDFs
+- `index.html` – entry HTML page
 - `tailwind.config.js`, `postcss.config.js` – styling configuration
 - `tsconfig.json`, `tsconfig.node.json` – TypeScript configuration
 - `vite.config.ts` – Vite build setup
 
+### `backend/`
+
+- `src/` – API source files and the OpenAPI specification
+- `prisma/` – database schema and migrations
+- `Dockerfile`, `docker-compose.yml` – container configuration
+
+### `docs-src/`
+
+- `.vitepress/` – documentation site configuration
+- `guide/` and `reference/` – documentation content
+
 ## Coding Conventions
 
-Refer to `frontend/.memex/rules.md` for coding conventions, pull request guidelines, and other repository rules.
+Refer to `RULES.md` for coding conventions, pull request guidelines, and other repository rules.
 
 ## Versioning
 
-The application version appears in several files:
+Version numbers are synchronized across projects using helper scripts in the `scripts/` directory.
 
-- `package.json` and `package-lock.json`
-- `README.md` header
-- `src/constants/version.ts`
-- `public/version.js`
+- `check-version.js` verifies that all tracked files share the same version.
+- `bump-version.js` updates the version consistently throughout the repository.
+- `gen-version.js` generates the client-facing version file for the frontend.
 
-Always keep these version strings identical. Validate that the version displayed on the site matches the package version and README.
+Always make sure the version displayed by the application matches the package version and README.
 
 ## Validation
 
