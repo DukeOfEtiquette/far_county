@@ -3,6 +3,7 @@ export default {
   description: 'Documentation for Far County Character Manager',
   outDir: '../docs',
   cleanUrls: true,
+  appearance: 'dark',
   themeConfig: {
     nav: [
       { text: 'Home', link: '/' },

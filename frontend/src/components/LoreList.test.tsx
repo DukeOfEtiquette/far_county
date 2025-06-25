@@ -7,7 +7,6 @@ afterEach(() => cleanup());
 describe('LoreList', () => {
   it('renders lore items', () => {
     render(<LoreList lore={['Story']} theme="dark" />);
-    expect(screen.getByText('Lore')).toBeInTheDocument();
     expect(screen.getByText('Story')).toBeInTheDocument();
   });
 
@@ -18,7 +17,7 @@ describe('LoreList', () => {
 
   it('applies theme classes', () => {
     render(<LoreList lore={[]} theme="western" />);
-    const heading = screen.getByText('Lore');
-    expect(heading.className).toContain(textClasses.western);
+    const none = screen.getByText('None');
+    expect(none.className).toContain(textClasses.western);
   });
 });

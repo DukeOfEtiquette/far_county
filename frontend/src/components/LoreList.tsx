@@ -9,7 +9,6 @@ interface Props {
 
 const LoreList: FC<Props> = ({ lore, theme }) => (
   <div>
-    <h3 className={`text-lg font-bold mt-4 ${textClasses[theme]}`}>Lore</h3>
     {lore.length > 0 ? (
       <ul className={`list-disc list-inside ${textClasses[theme]}`}>
         {lore.map((item) => (
