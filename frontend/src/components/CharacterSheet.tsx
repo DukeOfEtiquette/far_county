@@ -8,6 +8,7 @@ import { Theme } from '../hooks/useTheme';
 import CharacterHeading from './CharacterHeading';
 import useCharacterActions from '../hooks/useCharacterActions';
 import CharacterAssets from './CharacterAssets';
+import BaseStatList from './BaseStatList';
 
 interface Props {
   character: Character;
@@ -37,6 +38,7 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
         onIncrement={actions.increment}
         theme={theme}
       />
+      <BaseStatList stats={character.baseStats} theme={theme} />
       <SkillList character={character} onUpdate={onUpdate} theme={theme} />
       <AbilityList abilities={character.abilities} theme={theme} />
       <CharacterAssets

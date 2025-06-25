@@ -33,6 +33,7 @@ export const loadCharacters = (): Character[] => {
         sessions: typeof c.sessions === 'number' ? c.sessions : 0,
         wounds: typeof c.wounds === 'number' ? c.wounds : 0,
         damage: typeof c.damage === 'number' ? c.damage : 0,
+        baseStats: c.baseStats ?? {},
         skills: (c.skills || []).map((s) => ({
           ...s,
           type:
