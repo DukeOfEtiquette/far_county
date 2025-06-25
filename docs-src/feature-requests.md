@@ -5,9 +5,13 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 ## Pending
 
 - [Sticky Header and Navigation](feature-requests/sticky-header-navigation.md)
+<<<<<<< codex/rearrange-inventoryselector-components
+- [Inventory Selector Control Order](feature-requests/inventory-selector-controls-order.md)
+=======
 <<<<<<< codex/refactor-loresection-component
 - [Modular Lore Section](feature-requests/modular-lore-section.md)
 =======
+>>>>>>> master
 - [Spell Selector Order](feature-requests/spell-selector-order.md)
 >>>>>>> master
 
