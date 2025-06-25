@@ -7,7 +7,7 @@ const makeCharacter = (overrides: Partial<Character> = {}): Character => ({
   name: 'Hero',
   class: {
     name: 'Adventurer',
-    skillBonuses: {},
+    favoredStatBonuses: {},
     abilities: [],
     inventory: [],
     spells: [],
@@ -15,6 +15,8 @@ const makeCharacter = (overrides: Partial<Character> = {}): Character => ({
   },
   level: 1,
   sessions: 0,
+  baseStats: {},
+  favoredStatBonuses: {},
   skills: [],
   abilities: [],
   inventory: [],

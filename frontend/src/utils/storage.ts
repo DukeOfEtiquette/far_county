@@ -13,7 +13,7 @@ export const loadCharacters = (): Character[] => {
         typeof c.class === 'string'
           ? {
               name: c.class,
-              skillBonuses: {},
+              favoredStatBonuses: {},
               abilities: [],
               inventory: [],
               spells: [],
@@ -21,7 +21,7 @@ export const loadCharacters = (): Character[] => {
             }
           : (c.class ?? {
               name: '',
-              skillBonuses: {},
+              favoredStatBonuses: {},
               abilities: [],
               inventory: [],
               spells: [],
@@ -38,6 +38,10 @@ export const loadCharacters = (): Character[] => {
           type:
             s.type ?? SKILLS.find((d) => d.name === s.name)?.type ?? 'Saves',
         })),
+        baseStats: c.baseStats ?? {},
+        favoredStatBonuses: c.favoredStatBonuses ?? {
+          ...cls.favoredStatBonuses,
+        },
         abilities: c.abilities ?? [...(cls.abilities || [])],
         inventory: c.inventory ?? [...(cls.inventory || [])],
         spells: c.spells ?? [...(cls.spells || [])],

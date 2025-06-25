@@ -7,6 +7,7 @@ import helmet from 'helmet';
 import cors from 'cors';
 import type { Server } from 'http';
 import itemsRouter from './routes/items';
+import abilitiesRouter from './routes/abilities';
 import { domainWhitelist } from './middleware/domainWhitelist';
 import { notFound } from './middleware/notFound';
 import { errorHandler } from './middleware/errorHandler';
@@ -36,6 +37,7 @@ app.get('/health', (_req, res) => {
 });
 
 app.use('/items', itemsRouter);
+app.use('/abilities', abilitiesRouter);
 app.use(notFound);
 app.use(errorHandler);
 

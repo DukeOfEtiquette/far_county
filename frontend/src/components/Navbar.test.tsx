@@ -16,6 +16,7 @@ describe('Navbar', () => {
     expect(screen.getByText('Create')).toBeInTheDocument();
     expect(screen.getByText('Classes')).toBeInTheDocument();
     expect(screen.getByText('Spells')).toBeInTheDocument();
+    expect(screen.getByText('Abilities')).toBeInTheDocument();
     expect(screen.getByText('Rules')).toBeInTheDocument();
   });
 
@@ -29,6 +30,7 @@ describe('Navbar', () => {
     expect(screen.getByText('Create').className).toContain('text-gold');
     expect(screen.getByText('Classes').className).toContain('text-gold');
     expect(screen.getByText('Spells').className).toContain('text-gold');
+    expect(screen.getByText('Abilities').className).toContain('text-gold');
   });
 
   it('highlights Create on /create', () => {
@@ -41,6 +43,7 @@ describe('Navbar', () => {
     expect(screen.getByText('Characters').className).toContain('text-gold');
     expect(screen.getByText('Classes').className).toContain('text-gold');
     expect(screen.getByText('Spells').className).toContain('text-gold');
+    expect(screen.getByText('Abilities').className).toContain('text-gold');
   });
 
   it('applies theme classes', () => {
@@ -64,5 +67,6 @@ describe('Navbar', () => {
     expect(screen.getByLabelText('Characters')).toBeInTheDocument();
     expect(screen.getByLabelText('Create')).toBeInTheDocument();
     expect(screen.getByLabelText('Spells')).toBeInTheDocument();
+    expect(screen.getByLabelText('Abilities')).toBeInTheDocument();
   });
 });

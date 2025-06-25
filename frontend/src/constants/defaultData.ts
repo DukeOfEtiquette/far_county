@@ -7,7 +7,7 @@ import type { CharacterClass } from '../types';
 export const classes: CharacterClass[] = [
   {
     name: 'Adventurer',
-    skillBonuses: { Luck: 10 },
+    favoredStatBonuses: { Luck: 10 },
     abilities: [
       {
         name: 'Cheat Death',
@@ -21,7 +21,7 @@ export const classes: CharacterClass[] = [
   },
   {
     name: 'Mage',
-    skillBonuses: {},
+    favoredStatBonuses: {},
     abilities: [],
     inventory: [],
     spells: [],
@@ -29,7 +29,7 @@ export const classes: CharacterClass[] = [
   },
   {
     name: 'Rogue',
-    skillBonuses: {},
+    favoredStatBonuses: {},
     abilities: [],
     inventory: [],
     spells: [],

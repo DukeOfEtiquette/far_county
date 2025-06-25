@@ -30,6 +30,13 @@ const Navbar: FC<Props> = ({ theme }) => (
     <NavLink to="/spells" className={linkClasses(theme)} aria-label="Spells">
       Spells
     </NavLink>
+    <NavLink
+      to="/abilities"
+      className={linkClasses(theme)}
+      aria-label="Abilities"
+    >
+      Abilities
+    </NavLink>
     <NavLink to="/rules" className={linkClasses(theme)} aria-label="Rules">
       Rules
     </NavLink>

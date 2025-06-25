@@ -24,7 +24,7 @@ describe('SkillList', () => {
     render(
       <SkillList character={baseCharacter} onUpdate={onUpdate} theme="dark" />,
     );
-    fireEvent.click(screen.getByText('30%'));
+    fireEvent.click(screen.getAllByText('30%')[0]);
     const input = screen.getByDisplayValue('30');
     fireEvent.change(input, { target: { value: '35' } });
     fireEvent.blur(input);

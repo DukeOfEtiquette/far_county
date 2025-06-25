@@ -33,6 +33,8 @@ describe('generateCharacter', () => {
     expect(char?.hp).toBe(8);
     expect(char?.wounds).toBe(0);
     expect(char?.damage).toBe(0);
+    expect(char?.baseStats).toBeDefined();
+    expect(char?.favoredStatBonuses).toEqual(classes[0].favoredStatBonuses);
   });
   it('applies class skill bonuses', () => {
     const char = generateCharacter('Hero', classes[0].name, {}, [], [], []);

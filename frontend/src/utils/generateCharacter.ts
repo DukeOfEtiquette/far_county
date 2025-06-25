@@ -19,9 +19,13 @@ export const generateCharacter = (
     success: false,
     failure: false,
   }));
+  const baseStats: Record<string, number> = {};
+  skills.forEach((s) => {
+    baseStats[s.name] = s.rating;
+  });
   const cls = classes.find((c) => c.name === clsName);
   if (!cls) return null;
-  Object.entries(cls.skillBonuses).forEach(([skill, bonus]) => {
+  Object.entries(cls.favoredStatBonuses).forEach(([skill, bonus]) => {
     const existing = skills.find((s) => s.name === skill);
     if (existing) {
       existing.rating += bonus;
@@ -44,6 +48,8 @@ export const generateCharacter = (
     class: cls,
     level: 1,
     sessions: 0,
+    baseStats,
+    favoredStatBonuses: { ...cls.favoredStatBonuses },
     skills,
     abilities: cls.abilities.map((a) => ({ ...a })),
     inventory: [...cls.inventory, ...inventory],

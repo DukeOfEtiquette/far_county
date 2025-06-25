@@ -17,7 +17,7 @@ export type InventoryItem = string | SundryItem;
 
 export interface CharacterClass {
   name: string;
-  skillBonuses: Record<string, number>;
+  favoredStatBonuses: Record<string, number>;
   abilities: Ability[];
   inventory: InventoryItem[];
   spells: string[];
@@ -31,6 +31,8 @@ export interface Character {
   level: number;
   /** number of sessions played with this character */
   sessions: number;
+  baseStats: Record<string, number>;
+  favoredStatBonuses: Record<string, number>;
   skills: Skill[];
   abilities: Ability[];
   inventory: InventoryItem[];

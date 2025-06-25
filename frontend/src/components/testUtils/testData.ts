@@ -5,7 +5,7 @@ export const baseCharacter: Character = {
   name: 'Hero',
   class: {
     name: 'Adventurer',
-    skillBonuses: {},
+    favoredStatBonuses: {},
     abilities: [],
     inventory: [],
     spells: [],
@@ -13,6 +13,8 @@ export const baseCharacter: Character = {
   },
   level: 1,
   sessions: 0,
+  baseStats: { Stealth: 30, Medicine: 40 },
+  favoredStatBonuses: {},
   skills: [
     {
       name: 'Stealth',

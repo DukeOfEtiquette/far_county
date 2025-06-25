@@ -120,7 +120,7 @@ describe('SkillList improvement logic', () => {
     render(
       <SkillList character={baseCharacter} onUpdate={onUpdate} theme="dark" />,
     );
-    fireEvent.click(screen.getByText('30%'));
+    fireEvent.click(screen.getAllByText('30%')[0]);
     const input = screen.getByDisplayValue('30');
     fireEvent.change(input, { target: { value: '55' } });
     fireEvent.keyDown(input, { key: 'Enter', code: 'Enter' });
@@ -138,7 +138,7 @@ describe('SkillList improvement logic', () => {
     render(
       <SkillList character={baseCharacter} onUpdate={onUpdate} theme="dark" />,
     );
-    fireEvent.click(screen.getByText('30%'));
+    fireEvent.click(screen.getAllByText('30%')[0]);
     const input = screen.getByDisplayValue('30');
     fireEvent.change(input, { target: { value: '' } });
     fireEvent.keyDown(input, { key: 'Enter', code: 'Enter' });

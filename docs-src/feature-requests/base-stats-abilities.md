@@ -31,3 +31,4 @@ Add new data structures for base stats, favored stat bonuses, and abilities. Exp
 - Selecting a class correctly stacks Favored Stat Bonuses on top of base stats.
 - The Abilities page lists all abilities with sortable columns and filters by class or effect.
 - New classes with multiple Favored Stat bonuses function correctly.
+Status: Completed

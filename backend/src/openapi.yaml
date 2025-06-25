@@ -175,7 +175,39 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
+        $ref: '#/components/schemas/Error'
+  /abilities:
+    get:
+      summary: Get all abilities
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Ability'
+  /abilities/{name}/classes:
+    get:
+      summary: Get classes starting with ability
+      parameters:
+        - in: path
+          name: name
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+        '404':
+          description: Not found
 components:
   schemas:
     Item:
@@ -188,6 +220,16 @@ components:
       required:
         - id
         - name
+    Ability:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+      required:
+        - name
+        - description
     Error:
       type: object
       properties:

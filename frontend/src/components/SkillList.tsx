@@ -24,6 +24,8 @@ const SkillList: FC<Props> = ({ character, onUpdate, theme }) => {
         <SkillRow
           key={skill.name}
           skill={skill}
+          base={character.baseStats[skill.name] ?? skill.rating}
+          bonus={character.favoredStatBonuses[skill.name] ?? 0}
           save={save}
           update={update}
           improve={improve}

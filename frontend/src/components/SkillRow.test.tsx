@@ -16,6 +16,8 @@ test('calls update on success click', () => {
   render(
     <SkillRow
       skill={skill}
+      base={30}
+      bonus={0}
       save={() => {}}
       update={update}
       improve={() => {}}
@@ -30,6 +32,8 @@ test('applies theme', () => {
   const { container } = render(
     <SkillRow
       skill={skill}
+      base={30}
+      bonus={0}
       save={() => {}}
       update={() => {}}
       improve={() => {}}

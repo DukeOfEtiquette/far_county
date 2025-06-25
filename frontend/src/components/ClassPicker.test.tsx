@@ -8,7 +8,7 @@ afterEach(() => cleanup());
 const classes: CharacterClass[] = [
   {
     name: 'Fighter',
-    skillBonuses: {},
+    favoredStatBonuses: {},
     abilities: [],
     inventory: [],
     spells: [],
@@ -16,7 +16,7 @@ const classes: CharacterClass[] = [
   },
   {
     name: 'Mage',
-    skillBonuses: {},
+    favoredStatBonuses: {},
     abilities: [],
     inventory: [],
     spells: [],

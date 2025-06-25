@@ -17,7 +17,7 @@ const makeCharacter = (
   name: 'Hero',
   class: {
     name: 'Adventurer',
-    skillBonuses: {},
+    favoredStatBonuses: {},
     abilities: [],
     inventory: [],
     spells: [],
@@ -25,6 +25,8 @@ const makeCharacter = (
   },
   level: 1,
   sessions: 0,
+  baseStats: { [name]: rating },
+  favoredStatBonuses: {},
   skills: [{ name, type: 'Adventuring', rating, success, failure }],
   abilities: [],
   inventory: [],
