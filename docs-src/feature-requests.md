@@ -4,9 +4,11 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 ## Pending
 
-- [Unified Header and Navigation](feature-requests/unified-header-navigation.md)
+None
 
 ## Completed
+
+- [Unified Header and Navigation](feature-requests/unified-header-navigation.md)
 
 - [Sticky Header and Navigation](feature-requests/sticky-header-navigation.md)
 - [Eldritch Theme](feature-requests/eldritch-theme.md)
