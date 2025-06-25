@@ -5,6 +5,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 ## Pending
 
 - [Sticky Header and Navigation](feature-requests/sticky-header-navigation.md)
+- [Spell Selector Order](feature-requests/spell-selector-order.md)
 
 ## Completed
 
