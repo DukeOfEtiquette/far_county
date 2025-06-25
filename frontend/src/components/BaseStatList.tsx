@@ -16,7 +16,7 @@ const BaseStatList: FC<Props> = ({ character, theme }) => {
         Base Stats
       </h3>
       {names.length > 0 ? (
-        <ul className={`list-none space-y-1 ${textClasses[theme]}`}>
+        <div className={`space-y-1 ${textClasses[theme]}`}>
           {names.map((name) => {
             const base = character.baseStats[name];
             const bonus = character.class.skillBonuses[name] ?? 0;
@@ -32,18 +32,18 @@ const BaseStatList: FC<Props> = ({ character, theme }) => {
                 ? `${rating}`
                 : `${parts.join(' + ')} = ${rating}`;
             return (
-              <li key={name} className="mb-1 relative group">
+              <div key={name} className="mb-1 relative group">
                 {name}: {rating}%
                 <span
                   role="tooltip"
-                  className="absolute left-0 top-full mt-1 hidden group-hover:block bg-gray-800 text-white text-xs rounded p-1 z-10 whitespace-nowrap"
+                  className="absolute left-0 top-full mt-1 hidden group-hover:block bg-gray-800 text-white text-sm rounded p-1 z-10 whitespace-nowrap"
                 >
                   {tooltip}
                 </span>
-              </li>
+              </div>
             );
           })}
-        </ul>
+        </div>
       ) : (
         <p className={textClasses[theme]}>None</p>
       )}
