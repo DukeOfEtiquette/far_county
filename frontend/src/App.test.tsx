@@ -87,7 +87,7 @@ test('navigates between routes', () => {
   fireEvent.click(screen.getByText('Create'));
   expect(screen.getByPlaceholderText('Name')).toBeInTheDocument();
   fireEvent.click(screen.getByText('Rules'));
-  expect(screen.getByText('Core Rules')).toBeInTheDocument();
+  expect(screen.getByText(/Core Rules/i)).toBeInTheDocument();
   fireEvent.click(screen.getByText('Spells'));
   expect(screen.getByText('Acid Spray')).toBeInTheDocument();
   fireEvent.click(screen.getByText('Classes'));

@@ -13,7 +13,9 @@ describe('RulesPage', () => {
     );
     expect(screen.getByText(/Far\s*County/i)).toBeInTheDocument();
     expect(screen.getByText(/Core Rules/i)).toBeInTheDocument();
-    expect(screen.getByText(/Spellcasting/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /Spellcasting/i }),
+    ).toBeInTheDocument();
   });
 
   it('contains spellcasting anchor', () => {
