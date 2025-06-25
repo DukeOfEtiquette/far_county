@@ -1,29 +1,54 @@
 import type { FC } from 'react';
+import type { Character } from '../types';
 import { Theme } from '../hooks/useTheme';
 import { textClasses } from '../theme/styles';
 
 interface Props {
-  stats: Record<string, number>;
+  character: Character;
   theme: Theme;
 }
 
-const BaseStatList: FC<Props> = ({ stats, theme }) => (
-  <div>
-    <h3 className={`text-lg font-bold mt-4 ${textClasses[theme]}`}>
-      Base Stats
-    </h3>
-    {Object.keys(stats).length > 0 ? (
-      <ul className={`list-disc list-inside ${textClasses[theme]}`}>
-        {Object.entries(stats).map(([name, rating]) => (
-          <li key={name} className="mb-1">
-            {name}: {rating}%
-          </li>
-        ))}
-      </ul>
-    ) : (
-      <p className={textClasses[theme]}>None</p>
-    )}
-  </div>
-);
+const BaseStatList: FC<Props> = ({ character, theme }) => {
+  const names = Object.keys(character.baseStats);
+  return (
+    <div>
+      <h3 className={`text-lg font-bold mt-4 ${textClasses[theme]}`}>
+        Base Stats
+      </h3>
+      {names.length > 0 ? (
+        <div className={`space-y-1 ${textClasses[theme]}`}>
+          {names.map((name) => {
+            const base = character.baseStats[name];
+            const bonus = character.class.skillBonuses[name] ?? 0;
+            const rating =
+              character.skills.find((s) => s.name === name)?.rating ??
+              base + bonus;
+            const improvement = rating - base - bonus;
+            const parts = [base];
+            if (bonus) parts.push(bonus);
+            if (improvement) parts.push(improvement);
+            const tooltip =
+              parts.length === 1
+                ? `${rating}`
+                : `${parts.join(' + ')} = ${rating}`;
+            return (
+              <div key={name} className="mb-1 relative group">
+                {name}: {rating}%
+                <span
+                  role="tooltip"
+                  className="absolute left-0 top-full mt-1 hidden group-hover:block bg-gray-800 text-white text-sm rounded p-1 z-10 whitespace-nowrap"
+                >
+                  {tooltip}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <p className={textClasses[theme]}>None</p>
+      )}
+    </div>
+  );
+};
 
 export default BaseStatList;

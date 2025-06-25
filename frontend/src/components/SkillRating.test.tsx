@@ -53,3 +53,28 @@ test('applies theme classes', () => {
   expect(input.className).toContain(bgClasses.western);
   expect(input.className).toContain(textClasses.western);
 });
+
+test('renders tooltip text', () => {
+  render(
+    <SkillRating
+      rating={30}
+      onSave={() => {}}
+      theme="dark"
+      tooltip="20 + 10 = 30"
+    />,
+  );
+  const tip = screen.getByRole('tooltip');
+  expect(tip.textContent).toBe('20 + 10 = 30');
+  expect(tip.className).toContain('pointer-events-none');
+});
+
+test('uses editValue when provided', () => {
+  const onSave = jest.fn();
+  render(
+    <SkillRating rating={60} editValue={50} onSave={onSave} theme="dark" />,
+  );
+  fireEvent.click(screen.getByText('60%'));
+  const input = screen.getByDisplayValue('50');
+  fireEvent.blur(input);
+  expect(onSave).toHaveBeenCalledWith(50);
+});

@@ -30,6 +30,7 @@ describe('SkillList', () => {
     fireEvent.blur(input);
     expect(onUpdate).toHaveBeenCalledWith({
       ...baseCharacter,
+      baseStats: { ...baseCharacter.baseStats, Stealth: 35 },
       skills: [
         { ...baseCharacter.skills[0], rating: 35 },
         baseCharacter.skills[1],

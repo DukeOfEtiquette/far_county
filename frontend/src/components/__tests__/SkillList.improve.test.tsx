@@ -126,6 +126,7 @@ describe('SkillList improvement logic', () => {
     fireEvent.keyDown(input, { key: 'Enter', code: 'Enter' });
     expect(onUpdate).toHaveBeenCalledWith({
       ...baseCharacter,
+      baseStats: { ...baseCharacter.baseStats, Stealth: 55 },
       skills: [
         { ...baseCharacter.skills[0], rating: 55 },
         baseCharacter.skills[1],
@@ -144,10 +145,36 @@ describe('SkillList improvement logic', () => {
     fireEvent.keyDown(input, { key: 'Enter', code: 'Enter' });
     expect(onUpdate).toHaveBeenCalledWith({
       ...baseCharacter,
+      baseStats: { ...baseCharacter.baseStats, Stealth: 30 },
       skills: [
         { ...baseCharacter.skills[0], rating: 30 },
         baseCharacter.skills[1],
       ],
+    });
+  });
+
+  test('editing base with bonus preserves improvement', () => {
+    const character: Character = {
+      ...baseCharacter,
+      class: { ...baseCharacter.class, skillBonuses: { Stealth: 10 } },
+      skills: [
+        { ...baseCharacter.skills[0], rating: 55 },
+        baseCharacter.skills[1],
+      ],
+      baseStats: { ...baseCharacter.baseStats, Stealth: 45 },
+    };
+    const onUpdate = jest.fn();
+    render(
+      <SkillList character={character} onUpdate={onUpdate} theme="dark" />,
+    );
+    fireEvent.click(screen.getByText('55%'));
+    const input = screen.getByDisplayValue('45');
+    fireEvent.change(input, { target: { value: '50' } });
+    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter' });
+    expect(onUpdate).toHaveBeenCalledWith({
+      ...character,
+      baseStats: { ...character.baseStats, Stealth: 50 },
+      skills: [{ ...character.skills[0], rating: 60 }, character.skills[1]],
     });
   });
 });

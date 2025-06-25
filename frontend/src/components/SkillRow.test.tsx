@@ -1,7 +1,9 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import { useState } from 'react';
 import SkillRow from './SkillRow';
 import { bgClasses } from '../theme/styles';
 import type { Skill } from '../types';
+import type { Theme } from '../hooks/useTheme';
 
 const skill: Skill = {
   name: 'Stealth',
@@ -11,31 +13,58 @@ const skill: Skill = {
   failure: false,
 };
 
+function Wrapper(props: {
+  skill: Skill;
+  base: number;
+  bonus: number;
+  update?: (name: string, f: 'success' | 'failure') => void;
+  theme?: Theme;
+}) {
+  const [tip, setTip] = useState<string | null>(null);
+  return (
+    <SkillRow
+      skill={props.skill}
+      base={props.base}
+      bonus={props.bonus}
+      activeTip={tip}
+      setActiveTip={setTip}
+      save={() => {}}
+      update={props.update ?? (() => {})}
+      improve={() => {}}
+      theme={props.theme ?? 'dark'}
+    />
+  );
+}
+
 test('calls update on success click', () => {
   const update = jest.fn();
-  render(
-    <SkillRow
-      skill={skill}
-      save={() => {}}
-      update={update}
-      improve={() => {}}
-      theme="dark"
-    />,
-  );
+  render(<Wrapper skill={skill} base={30} bonus={0} update={update} />);
   fireEvent.click(screen.getByText('S'));
   expect(update).toHaveBeenCalledWith('Stealth', 'success');
 });
 
+test('shows tooltip with formula', () => {
+  render(<Wrapper skill={skill} base={20} bonus={5} />);
+  const tip = screen.getByRole('tooltip');
+  expect(tip.textContent).toBe('20 + 5 + 5 = 30');
+  expect(tip.className).toContain('pointer-events-none');
+});
+
 test('applies theme', () => {
   const { container } = render(
-    <SkillRow
-      skill={skill}
-      save={() => {}}
-      update={() => {}}
-      improve={() => {}}
-      theme="western"
-    />,
+    <Wrapper skill={skill} base={30} bonus={0} theme="western" />,
   );
   const div = container.firstChild as HTMLElement;
   expect(div.className).toContain(bgClasses.western);
+});
+
+test('clicking name toggles tooltip visibility', () => {
+  render(<Wrapper skill={skill} base={30} bonus={0} />);
+  const name = screen.getByText('Stealth');
+  const tip = screen.getByRole('tooltip');
+  expect(tip.className).toContain('hidden');
+  fireEvent.click(name);
+  expect(tip.className).not.toContain('hidden');
+  fireEvent.click(name);
+  expect(tip.className).toContain('hidden');
 });
