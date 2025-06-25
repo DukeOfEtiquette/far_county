@@ -48,17 +48,19 @@ const SkillRow: FC<Props> = ({
       } ${textClasses[theme]}`}
     >
       <span
-        className={`${textClasses[theme]} w-32 cursor-pointer relative group`}
+        className={`${textClasses[theme]} w-32 cursor-pointer relative`}
         onClick={(e) => {
           e.stopPropagation();
           setActiveTip(showTip ? null : skill.name);
         }}
+        onMouseEnter={() => setActiveTip(skill.name)}
+        onMouseLeave={() => setActiveTip(null)}
       >
         {skill.name}
         <span
           role="tooltip"
           className={`absolute left-0 bottom-full mb-1 ${
-            showTip ? 'block' : 'hidden group-hover:block'
+            showTip ? 'block' : 'hidden'
           } bg-gray-800 text-white text-base rounded p-1 z-10 whitespace-nowrap pointer-events-none`}
         >
           {tooltip}
