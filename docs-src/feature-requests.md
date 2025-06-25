@@ -4,11 +4,11 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 ## Pending
 
-- [Eldritch Theme](feature-requests/eldritch-theme.md)
 - [Sticky Header and Navigation](feature-requests/sticky-header-navigation.md)
 
 ## Completed
 
+- [Eldritch Theme](feature-requests/eldritch-theme.md)
 - [Base Stats and Abilities System](feature-requests/base-stats-abilities.md)
 - [First-Time Create Redirect](feature-requests/first-time-create-redirect.md)
 - [Hover Stat Breakdown](feature-requests/stat-hover-popups.md)
