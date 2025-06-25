@@ -52,6 +52,8 @@ describe('Navbar', () => {
     expect(screen.getByText('Characters').className).toContain(
       textClasses.western,
     );
+    const nav = screen.getByRole('navigation');
+    expect(nav.className).toContain('border-2');
   });
 
   it('sets navigation role and aria labels', () => {

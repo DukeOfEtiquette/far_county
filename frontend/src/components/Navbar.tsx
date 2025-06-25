@@ -2,6 +2,7 @@ import type { FC } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Theme } from '../hooks/useTheme';
 import { textClasses } from '../theme/styles';
+import { navbarClasses } from '../theme/components';
 
 const linkClasses =
   (theme: Theme) =>
@@ -14,7 +15,7 @@ interface Props {
 
 const Navbar: FC<Props> = ({ theme }) => (
   <nav
-    className="hidden md:flex md:space-x-4 mb-4"
+    className={`hidden md:flex md:space-x-4 mb-4 border-2 p-2 rounded-md shadow-occult ${navbarClasses[theme]}`}
     role="navigation"
     aria-label="Main"
   >
