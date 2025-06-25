@@ -66,3 +66,14 @@ test('renders tooltip text', () => {
   const tip = screen.getByRole('tooltip');
   expect(tip.textContent).toBe('20 + 10 = 30');
 });
+
+test('uses editValue when provided', () => {
+  const onSave = jest.fn();
+  render(
+    <SkillRating rating={60} editValue={50} onSave={onSave} theme="dark" />,
+  );
+  fireEvent.click(screen.getByText('60%'));
+  const input = screen.getByDisplayValue('50');
+  fireEvent.blur(input);
+  expect(onSave).toHaveBeenCalledWith(50);
+});

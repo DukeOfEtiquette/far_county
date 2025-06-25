@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import type { Skill } from '../types';
 import SkillRating from './SkillRating';
 import { Theme } from '../hooks/useTheme';
@@ -8,7 +8,7 @@ interface Props {
   skill: Skill;
   base: number;
   bonus: number;
-  save: (name: string, rating: number) => void;
+  save: (name: string, base: number) => void;
   update: (name: string, field: 'success' | 'failure') => void;
   improve: (name: string) => void;
   theme: Theme;
@@ -23,6 +23,12 @@ const SkillRow: FC<Props> = ({
   improve,
   theme,
 }) => {
+  const [showTip, setShowTip] = useState(false);
+  useEffect(() => {
+    const hide = () => setShowTip(false);
+    document.addEventListener('click', hide);
+    return () => document.removeEventListener('click', hide);
+  }, []);
   const improvement = skill.rating - base - bonus;
   const parts = [base];
   if (bonus) parts.push(bonus);
@@ -42,12 +48,28 @@ const SkillRow: FC<Props> = ({
             : 'border-gray-300'
       } ${textClasses[theme]}`}
     >
-      <span className={`${textClasses[theme]} w-32`}>{skill.name}</span>
+      <span
+        className={`${textClasses[theme]} w-32 cursor-pointer relative group`}
+        onClick={(e) => {
+          e.stopPropagation();
+          setShowTip((s) => !s);
+        }}
+      >
+        {skill.name}
+        <span
+          role="tooltip"
+          className={`absolute left-0 top-full mt-1 ${
+            showTip ? 'block' : 'hidden group-hover:block'
+          } bg-gray-800 text-white text-base rounded p-1 z-10 whitespace-nowrap`}
+        >
+          {tooltip}
+        </span>
+      </span>
       <SkillRating
         rating={skill.rating}
+        editValue={base}
         onSave={(r) => save(skill.name, r)}
         theme={theme}
-        tooltip={tooltip}
       />
       <button
         onClick={() => update(skill.name, 'success')}

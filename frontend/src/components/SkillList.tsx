@@ -11,13 +11,20 @@ interface Props {
 }
 const SkillList: FC<Props> = ({ character, onUpdate, theme }) => {
   const { update, improve } = useSkillImprovement(character, onUpdate);
-  const save = (name: string, rating: number) =>
+  const save = (name: string, base: number) => {
+    const bonus = character.class.skillBonuses[name] ?? 0;
+    const skill = character.skills.find((s) => s.name === name);
+    if (!skill) return;
+    const improvement = skill.rating - (character.baseStats[name] ?? 0) - bonus;
+    const rating = base + bonus + improvement;
     onUpdate({
       ...character,
+      baseStats: { ...character.baseStats, [name]: base },
       skills: character.skills.map((s) =>
         s.name === name ? { ...s, rating } : s,
       ),
     });
+  };
   return (
     <div className="space-y-2">
       {character.skills.map((skill) => {

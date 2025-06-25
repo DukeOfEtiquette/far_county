@@ -59,3 +59,22 @@ test('applies theme', () => {
   const div = container.firstChild as HTMLElement;
   expect(div.className).toContain(bgClasses.western);
 });
+
+test('clicking name toggles tooltip visibility', () => {
+  render(
+    <SkillRow
+      skill={skill}
+      base={30}
+      bonus={0}
+      save={() => {}}
+      update={() => {}}
+      improve={() => {}}
+      theme="dark"
+    />,
+  );
+  const name = screen.getByText('Stealth');
+  const tip = screen.getByRole('tooltip');
+  expect(tip.className).toContain('hidden');
+  fireEvent.click(name);
+  expect(tip.className).not.toContain('hidden');
+});

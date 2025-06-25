@@ -7,15 +7,23 @@ interface Props {
   onSave: (v: number) => void;
   theme: Theme;
   tooltip?: string;
+  /** value to edit instead of the displayed rating */
+  editValue?: number;
 }
 
-const SkillRating: FC<Props> = ({ rating, onSave, theme, tooltip }) => {
+const SkillRating: FC<Props> = ({
+  rating,
+  onSave,
+  theme,
+  tooltip,
+  editValue,
+}) => {
   const [editing, setEditing] = useState(false);
-  const [value, setValue] = useState(String(rating));
+  const [value, setValue] = useState(String(editValue ?? rating));
 
   const save = () => {
     const trimmed = value.trim();
-    onSave(trimmed === '' ? rating : parseInt(trimmed, 10));
+    onSave(trimmed === '' ? (editValue ?? rating) : parseInt(trimmed, 10));
     setEditing(false);
   };
 
@@ -34,7 +42,7 @@ const SkillRating: FC<Props> = ({ rating, onSave, theme, tooltip }) => {
     <span
       className="text-gold-400 w-12 text-center cursor-pointer relative group"
       onClick={() => {
-        setValue(String(rating));
+        setValue(String(editValue ?? rating));
         setEditing(true);
       }}
     >
