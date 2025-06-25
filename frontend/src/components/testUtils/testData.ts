@@ -13,6 +13,7 @@ export const baseCharacter: Character = {
   },
   level: 1,
   sessions: 0,
+  baseStats: { Stealth: 30, Medicine: 40 },
   skills: [
     {
       name: 'Stealth',

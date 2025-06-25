@@ -6,6 +6,7 @@ import CreatePage from './components/CreatePage';
 import Navbar from './components/Navbar';
 import RulesPage from './components/RulesPage';
 import ClassesPage from './components/ClassesPage';
+import AbilitiesPage from './components/AbilitiesPage';
 import ItemsPage from './components/ItemsPage';
 import SpellsPage from './components/SpellsPage';
 import NotFoundPage from './components/NotFoundPage';
@@ -77,6 +78,10 @@ function App() {
             />
             <Route path="/rules" element={<RulesPage theme={theme} />} />
             <Route path="/spells" element={<SpellsPage theme={theme} />} />
+            <Route
+              path="/abilities"
+              element={<AbilitiesPage theme={theme} />}
+            />
             <Route path="/items" element={<ItemsPage theme={theme} />} />
             <Route path="/classes" element={<ClassesPage theme={theme} />} />
             <Route path="*" element={<NotFoundPage theme={theme} />} />
