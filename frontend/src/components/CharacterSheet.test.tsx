@@ -114,6 +114,29 @@ test('removes a spell', () => {
   expect(onUpdate).toHaveBeenCalledWith({ ...char, spells: [] });
 });
 
+test('adds lore', () => {
+  const onUpdate = jest.fn();
+  render(
+    <CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />,
+  );
+  fireEvent.change(screen.getByPlaceholderText('Add lore'), {
+    target: { value: 'tale' },
+  });
+  fireEvent.click(screen.getAllByText('Add')[2]);
+  expect(onUpdate).toHaveBeenCalledWith({
+    ...character,
+    lore: ['tale'],
+  });
+});
+
+test('removes lore', () => {
+  const char: Character = { ...character, lore: ['old'] };
+  const onUpdate = jest.fn();
+  render(<CharacterSheet character={char} onUpdate={onUpdate} theme="dark" />);
+  fireEvent.click(screen.getByText('x'));
+  expect(onUpdate).toHaveBeenCalledWith({ ...char, lore: [] });
+});
+
 test('applies theme classes', () => {
   const { container } = render(
     <CharacterSheet
