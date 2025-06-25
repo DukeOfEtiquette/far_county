@@ -20,13 +20,13 @@ const LoreSelector: FC<Props> = ({ lore, onChange, theme }) => {
   return (
     <div className="space-y-2">
       <LoreHeading theme={theme} />
-      <LoreItems items={lore} remove={removeLore} theme={theme} />
       <LoreInput
         value={loreInput}
         onChange={setLoreInput}
         addLore={addLore}
         theme={theme}
       />
+      <LoreItems items={lore} remove={removeLore} theme={theme} />
     </div>
   );
 };
