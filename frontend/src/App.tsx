@@ -1,5 +1,11 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  useNavigate,
+  useLocation,
+} from 'react-router-dom';
 import ErrorBoundary from './components/ErrorBoundary';
 import CharactersPage from './components/CharactersPage';
 import CreatePage from './components/CreatePage';
@@ -16,17 +22,22 @@ import Header from './components/Header';
 import ScrollToTop from './components/ScrollToTop';
 import useTheme from './hooks/useTheme';
 
-function App() {
+function AppContent() {
   const [characters, setCharacters] = useState<Character[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
   const { theme, cycle } = useTheme();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const chars = loadCharacters();
     setCharacters(chars);
     if (chars.length > 0) setActiveId(chars[0].id);
     setLoaded(true);
+    if (chars.length === 0 && location.pathname === '/') {
+      navigate('/create', { replace: true });
+    }
   }, []);
 
   useEffect(() => {
@@ -53,42 +64,45 @@ function App() {
   };
 
   return (
+    <div className="min-h-screen p-4 container-custom">
+      <Header onClick={cycle} theme={theme} />
+      <Navbar theme={theme} />
+      <ErrorBoundary>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <CharactersPage
+                characters={characters}
+                activeId={activeId}
+                onSelect={setActiveId}
+                onUpdate={updateCharacter}
+                onDelete={deleteCharacter}
+                theme={theme}
+              />
+            }
+          />
+          <Route
+            path="/create"
+            element={<CreatePage onCreate={addCharacter} theme={theme} />}
+          />
+          <Route path="/rules" element={<RulesPage theme={theme} />} />
+          <Route path="/spells" element={<SpellsPage theme={theme} />} />
+          <Route path="/abilities" element={<AbilitiesPage theme={theme} />} />
+          <Route path="/items" element={<ItemsPage theme={theme} />} />
+          <Route path="/classes" element={<ClassesPage theme={theme} />} />
+          <Route path="*" element={<NotFoundPage theme={theme} />} />
+        </Routes>
+      </ErrorBoundary>
+      <ScrollToTop theme={theme} />
+    </div>
+  );
+}
+
+function App() {
+  return (
     <BrowserRouter>
-      <div className="min-h-screen p-4 container-custom">
-        <Header onClick={cycle} theme={theme} />
-        <Navbar theme={theme} />
-        <ErrorBoundary>
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <CharactersPage
-                  characters={characters}
-                  activeId={activeId}
-                  onSelect={setActiveId}
-                  onUpdate={updateCharacter}
-                  onDelete={deleteCharacter}
-                  theme={theme}
-                />
-              }
-            />
-            <Route
-              path="/create"
-              element={<CreatePage onCreate={addCharacter} theme={theme} />}
-            />
-            <Route path="/rules" element={<RulesPage theme={theme} />} />
-            <Route path="/spells" element={<SpellsPage theme={theme} />} />
-            <Route
-              path="/abilities"
-              element={<AbilitiesPage theme={theme} />}
-            />
-            <Route path="/items" element={<ItemsPage theme={theme} />} />
-            <Route path="/classes" element={<ClassesPage theme={theme} />} />
-            <Route path="*" element={<NotFoundPage theme={theme} />} />
-          </Routes>
-        </ErrorBoundary>
-        <ScrollToTop theme={theme} />
-      </div>
+      <AppContent />
     </BrowserRouter>
   );
 }

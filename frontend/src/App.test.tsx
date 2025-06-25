@@ -95,3 +95,16 @@ test('navigates between routes', () => {
   fireEvent.click(screen.getByText('Characters'));
   expect(screen.getByText(/Hero – Level 1 Adventurer/)).toBeInTheDocument();
 });
+
+test('redirects to create page when no characters exist', () => {
+  localStorage.clear();
+  render(<App />);
+  expect(screen.getByPlaceholderText('Name')).toBeInTheDocument();
+});
+
+test('navigating home after redirect shows characters page', () => {
+  localStorage.clear();
+  render(<App />);
+  fireEvent.click(screen.getByText('Characters'));
+  expect(screen.queryByPlaceholderText('Name')).not.toBeInTheDocument();
+});
