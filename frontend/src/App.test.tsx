@@ -108,3 +108,10 @@ test('navigating home after redirect shows characters page', () => {
   fireEvent.click(screen.getByText('Characters'));
   expect(screen.queryByPlaceholderText('Name')).not.toBeInTheDocument();
 });
+
+test('header and navigation are sticky', () => {
+  render(<App />);
+  const stickyContainer = document.querySelector('.sticky');
+  expect(stickyContainer).toBeInTheDocument();
+  expect(stickyContainer?.className).toContain('top-0');
+});

@@ -14,7 +14,7 @@ interface Props {
 
 const Navbar: FC<Props> = ({ theme }) => (
   <nav
-    className="hidden md:flex md:space-x-4 mb-4"
+    className="sticky top-12 z-20 hidden md:flex md:space-x-4 mb-4"
     role="navigation"
     aria-label="Main"
   >

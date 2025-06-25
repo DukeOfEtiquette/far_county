@@ -14,7 +14,7 @@ interface HeaderProps {
 const Header: FC<HeaderProps> = ({ onClick, theme }) => {
   return (
     <header
-      className={`flex items-center mb-4 border-2 p-2 rounded-md shadow-occult relative ${headerClasses[theme]}`}
+      className={`sticky top-0 z-30 flex items-center mb-4 border-2 p-2 rounded-md shadow-occult relative ${headerClasses[theme]}`}
     >
       <button onClick={onClick} aria-label="Toggle theme" className="mr-2">
         <img
