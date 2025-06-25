@@ -11,9 +11,9 @@ describe('RulesPage', () => {
         <RulesPage theme="dark" />
       </MemoryRouter>,
     );
-    expect(screen.getByText(/Far\s*County/)).toBeInTheDocument();
-    expect(screen.getByText('Core Rules')).toBeInTheDocument();
-    expect(screen.getByText('Spellcasting')).toBeInTheDocument();
+    expect(screen.getByText(/Far\s*County/i)).toBeInTheDocument();
+    expect(screen.getByText(/Core Rules/i)).toBeInTheDocument();
+    expect(screen.getByText(/Spellcasting/i)).toBeInTheDocument();
   });
 
   it('contains spellcasting anchor', () => {

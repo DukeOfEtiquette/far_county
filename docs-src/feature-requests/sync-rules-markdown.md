@@ -26,3 +26,5 @@ None.
 **Evaluation Criteria:**
 - All paragraphs and tables from `far_county_rules.md` (except the spell list) appear on the Rules page.
 - Existing tests continue to pass.
+
+Status: Completed
