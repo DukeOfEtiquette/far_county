@@ -2,7 +2,7 @@ import { useEffect, type FC } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Theme } from '../hooks/useTheme';
 import { textClasses } from '../theme/styles';
-import rulesMarkdown from '../../far_county_rules.md?raw';
+import rulesMarkdown from '../../../far_county_rules.md?raw';
 
 interface Token {
   type:
@@ -25,7 +25,7 @@ const parseRules = (md: string): Token[] => {
   while (i < lines.length) {
     const line = lines[i].trim();
     if (line.startsWith('#')) {
-      const level = line.match(/^#+/)[0].length;
+      const level = line.match(/^#+/)![0].length;
       tokens.push({ type: 'heading', level, text: line.replace(/^#+\s*/, '') });
       i += 1;
       continue;
