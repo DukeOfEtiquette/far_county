@@ -26,3 +26,4 @@ None.
 - Hovering over a stat reveals a breakdown of its calculation.
 - The formula only displays the parts actually used (e.g., just `{stat}` if no modifiers apply).
 - All tests pass.
+Status: Completed

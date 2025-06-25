@@ -5,11 +5,22 @@ import { textClasses } from '../theme/styles';
 afterEach(() => cleanup());
 
 describe('BaseStatList', () => {
-  it('renders stats list', () => {
+  it('renders stats list with tooltip', () => {
     const stats = { Grit: 30 };
-    render(<BaseStatList stats={stats} theme="dark" />);
+    const bonuses = { Grit: 10 };
+    render(<BaseStatList stats={stats} bonuses={bonuses} theme="dark" />);
     expect(screen.getByText('Base Stats')).toBeInTheDocument();
-    expect(screen.getByText('Grit: 30%')).toBeInTheDocument();
+    const label = screen.getByText('Grit');
+    expect(label.title).toBe('30% + 10% = 40%');
+    expect(label.parentElement).toHaveTextContent('Grit: 40%');
+  });
+
+  it('renders stat with no bonus', () => {
+    const stats = { Might: 20 };
+    render(<BaseStatList stats={stats} theme="dark" />);
+    const label = screen.getByText('Might');
+    expect(label.title).toBe('20%');
+    expect(label.parentElement).toHaveTextContent('Might: 20%');
   });
 
   it('shows None when empty', () => {
