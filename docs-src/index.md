@@ -9,3 +9,4 @@ Welcome to the Far County Character Manager docs site. These pages provide an ov
 - [API Documentation](reference/api.md)
 - [Requested Features](requested-features.md)
 - [Spell Search Prefix Matching](feature-requests/spell-search-prefix.md)
+- [Base Stats and Abilities System](feature-requests/base-stats-abilities.md)
