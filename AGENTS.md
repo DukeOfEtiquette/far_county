@@ -54,8 +54,8 @@ Always work with a Test-driven development (TDD) cycle of Red-Green-Refactor. Al
 
 Below are common, repeatable workflows that require certain input and provide the user an expected output. A prompt will begin in natural language requesting a specific workflow for the details provided in the remainder of the prompt.
 
-- When a prompt instructs an agent to provide a "codebase review" or "project review" or "code review" or something similar, follow the Codebase Review Workflow.
-- When a prompt instructs an agent for a **New Feature Request**, follow the New Feature Request Workflow.
+- When a prompt instructs an agent to provide a **codebase review** or **project review** or **code review** or something similar, follow the Codebase Review Workflow.
+- When a prompt instructs an agent for a **new feature request**, follow the New Feature Request Workflow.
 - When a prompt instructs an agent to **implement a feature**, locate the matching request under `docs-src/feature-requests/` and follow the Implement Feature Workflow.
 
 ### New Feature Request Workflow

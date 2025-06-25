@@ -4,6 +4,12 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 ## Pending
 
+<<<<<<< yjzpfp-codex/implement-sticky-header-and-navigation
+=======
+- [Sticky Header and Navigation](feature-requests/sticky-header-navigation.md)
+- [Spell Selector Order](feature-requests/spell-selector-order.md)
+
+>>>>>>> master
 ## Completed
 - [Sticky Header and Navigation](feature-requests/sticky-header-navigation.md)
 
