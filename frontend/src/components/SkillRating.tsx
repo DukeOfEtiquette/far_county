@@ -29,7 +29,10 @@ const SkillRating: FC<Props> = ({ rating, onSave }) => {
   ) : (
     <span
       className="text-gold-400 w-12 text-center cursor-pointer"
-      onClick={() => setEditing(true)}
+      onClick={() => {
+        setValue(String(rating));
+        setEditing(true);
+      }}
     >
       {rating}%
     </span>

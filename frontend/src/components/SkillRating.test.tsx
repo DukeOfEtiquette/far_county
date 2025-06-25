@@ -1,3 +1,4 @@
+import React from 'react';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import SkillRating from './SkillRating';
 
@@ -27,4 +28,19 @@ test('blank input keeps original value', () => {
   fireEvent.change(input, { target: { value: '' } });
   fireEvent.blur(input);
   expect(onSave).toHaveBeenCalledWith(30);
+});
+
+test('reopens with updated value after save', () => {
+  const Wrapper = () => {
+    const [val, setVal] = React.useState(30);
+    return <SkillRating rating={val} onSave={setVal} />;
+  };
+  render(<Wrapper />);
+  fireEvent.click(screen.getByText('30%'));
+  let input = screen.getByDisplayValue('30');
+  fireEvent.change(input, { target: { value: '45' } });
+  fireEvent.blur(input);
+  fireEvent.click(screen.getByText('45%'));
+  input = screen.getByDisplayValue('45');
+  expect(input).toBeInTheDocument();
 });
