@@ -63,39 +63,60 @@ function AppContent() {
     });
   };
 
+  const wrapperClasses = 'fixed top-0 left-0 right-0 z-20';
+
+  const stickyClasses = `container-custom px-4 py-2 space-y-2 backdrop-blur-sm border-b ${
+    theme === 'light'
+      ? 'bg-white/80 border-gray-300'
+      : theme === 'western'
+        ? 'bg-charred/80 border-bronze'
+        : theme === 'eldritch'
+          ? 'bg-purple-900/80 border-green-500'
+          : 'bg-gray-900/80 border-gray-700'
+  }`;
+
   return (
-    <div className="min-h-screen p-4 container-custom">
-      <Header onClick={cycle} theme={theme} />
-      <Navbar theme={theme} />
-      <ErrorBoundary>
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <CharactersPage
-                characters={characters}
-                activeId={activeId}
-                onSelect={setActiveId}
-                onUpdate={updateCharacter}
-                onDelete={deleteCharacter}
-                theme={theme}
-              />
-            }
-          />
-          <Route
-            path="/create"
-            element={<CreatePage onCreate={addCharacter} theme={theme} />}
-          />
-          <Route path="/rules" element={<RulesPage theme={theme} />} />
-          <Route path="/spells" element={<SpellsPage theme={theme} />} />
-          <Route path="/abilities" element={<AbilitiesPage theme={theme} />} />
-          <Route path="/items" element={<ItemsPage theme={theme} />} />
-          <Route path="/classes" element={<ClassesPage theme={theme} />} />
-          <Route path="*" element={<NotFoundPage theme={theme} />} />
-        </Routes>
-      </ErrorBoundary>
-      <ScrollToTop theme={theme} />
-    </div>
+    <>
+      <div className={wrapperClasses}>
+        <div className={stickyClasses}>
+          <Header onClick={cycle} theme={theme} />
+          <Navbar theme={theme} />
+        </div>
+      </div>
+      <div className="min-h-screen pt-40 p-4 container-custom">
+        <ErrorBoundary>
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <CharactersPage
+                  characters={characters}
+                  activeId={activeId}
+                  onSelect={setActiveId}
+                  onUpdate={updateCharacter}
+                  onDelete={deleteCharacter}
+                  theme={theme}
+                />
+              }
+            />
+            <Route
+              path="/create"
+              element={<CreatePage onCreate={addCharacter} theme={theme} />}
+            />
+            <Route path="/rules" element={<RulesPage theme={theme} />} />
+            <Route path="/spells" element={<SpellsPage theme={theme} />} />
+            <Route
+              path="/abilities"
+              element={<AbilitiesPage theme={theme} />}
+            />
+            <Route path="/items" element={<ItemsPage theme={theme} />} />
+            <Route path="/classes" element={<ClassesPage theme={theme} />} />
+            <Route path="*" element={<NotFoundPage theme={theme} />} />
+          </Routes>
+        </ErrorBoundary>
+        <ScrollToTop theme={theme} />
+      </div>
+    </>
   );
 }
 

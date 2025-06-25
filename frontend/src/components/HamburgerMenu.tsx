@@ -36,10 +36,10 @@ const HamburgerMenu: FC<Props> = ({ theme }) => {
         <Menu className="w-6 h-6" />
       </button>
       {open && (
-        <div className="fixed inset-0 z-50 bg-black/50">
+        <div className={`fixed inset-0 z-50 ${bgClasses[theme]} bg-opacity-90`}>
           <div
             ref={ref}
-            className={`absolute right-0 top-0 h-full w-56 p-4 space-y-2 transform transition-transform duration-300 ${bgClasses[theme]} ${textClasses[theme]}`}
+            className={`absolute right-0 top-0 h-full w-56 p-4 space-y-2 transform transition-transform duration-300 ${bgClasses[theme]} ${textClasses[theme]} bg-opacity-95`}
           >
             <button
               onClick={() => setOpen(false)}
