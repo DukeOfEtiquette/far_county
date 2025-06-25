@@ -5,10 +5,8 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 ## Pending
 
 - [Inventory Selector Control Order](feature-requests/inventory-selector-controls-order.md)
-- [Modular Lore Section](feature-requests/modular-lore-section.md)
 - [Spell Selector Order](feature-requests/spell-selector-order.md)
 - [Unified Header and Navigation](feature-requests/unified-header-navigation.md)
-- [Docs Site Dark Mode Default](feature-requests/docs-site-dark-mode-default.md)
 
 ## Completed
 
@@ -19,3 +17,5 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 - [Hover Stat Breakdown](feature-requests/stat-hover-popups.md)
 - [Spell Search Prefix Matching](feature-requests/spell-search-prefix.md)
 - [Sync Rules Page with far_county_rules.md](feature-requests/sync-rules-markdown.md)
+- [Modular Lore Section](feature-requests/modular-lore-section.md)
+- [Docs Site Dark Mode Default](feature-requests/docs-site-dark-mode-default.md)

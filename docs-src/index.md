@@ -9,4 +9,3 @@ Welcome to the Far County Character Manager docs site. These pages provide an ov
 - [API Documentation](reference/api.md)
 - [Feature Requests](feature-requests.md)
 - [Unified Header and Navigation](feature-requests/unified-header-navigation.md)
-- [Docs Site Dark Mode Default](feature-requests/docs-site-dark-mode-default.md)

@@ -1,6 +1,8 @@
 import type { FC } from 'react';
 import { Theme } from '../hooks/useTheme';
-import { textClasses, bgClasses } from '../theme/styles';
+import LoreHeading from './LoreHeading';
+import LoreInput from './LoreInput';
+import LoreList from './LoreList';
 
 interface Props {
   lore: string[];
@@ -18,28 +20,14 @@ const LoreSection: FC<Props> = ({
   theme,
 }) => (
   <div className="space-y-2">
-    <h3 className={`font-bold ${textClasses[theme]}`}>Lore</h3>
-    <div className="flex flex-wrap gap-2">
-      <input
-        className={`flex-1 p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
-        placeholder="Add lore"
-        value={loreInput}
-        onChange={(e) => onLoreInputChange(e.target.value)}
-      />
-      <button
-        onClick={addLore}
-        className={`px-3 py-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
-      >
-        Add
-      </button>
-    </div>
-    {lore.length > 0 && (
-      <ul className={`list-disc list-inside ${textClasses[theme]}`}>
-        {lore.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-    )}
+    <LoreHeading theme={theme} />
+    <LoreInput
+      value={loreInput}
+      onChange={onLoreInputChange}
+      addLore={addLore}
+      theme={theme}
+    />
+    {lore.length > 0 && <LoreList lore={lore} theme={theme} />}
   </div>
 );
 
