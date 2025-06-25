@@ -44,3 +44,18 @@ test('applies theme classes', () => {
     bgClasses.western,
   );
 });
+
+test('renders controls before items', () => {
+  render(
+    <InventorySelector
+      items={[{ name: 'Torch', low: false }]}
+      onChange={() => {}}
+      theme="dark"
+    />,
+  );
+  const controls = screen.getByTestId('mode-select');
+  const item = screen.getByText('Torch');
+  expect(
+    controls.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
+});
