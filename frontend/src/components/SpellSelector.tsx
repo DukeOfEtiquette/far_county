@@ -20,13 +20,13 @@ const SpellSelector: FC<Props> = ({ spells, onChange, theme }) => {
   return (
     <div className="space-y-2">
       <h3 className={`font-bold ${textClasses[theme]}`}>Spells</h3>
-      <SelectedSpells spells={spells} remove={remove} theme={theme} />
       <SpellPicker
         choice={choice}
         setChoice={setChoice}
         add={add}
         theme={theme}
       />
+      <SelectedSpells spells={spells} remove={remove} theme={theme} />
     </div>
   );
 };
