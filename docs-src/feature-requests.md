@@ -5,7 +5,11 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 ## Pending
 
 - [Sticky Header and Navigation](feature-requests/sticky-header-navigation.md)
+<<<<<<< codex/refactor-loresection-component
+- [Modular Lore Section](feature-requests/modular-lore-section.md)
+=======
 - [Spell Selector Order](feature-requests/spell-selector-order.md)
+>>>>>>> master
 
 ## Completed
 
