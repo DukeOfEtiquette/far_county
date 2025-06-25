@@ -8,6 +8,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 - [Inventory Selector Control Order](feature-requests/inventory-selector-controls-order.md)
 - [Modular Lore Section](feature-requests/modular-lore-section.md)
 - [Spell Selector Order](feature-requests/spell-selector-order.md)
+- [Unified Header and Navigation](feature-requests/unified-header-navigation.md)
 
 ## Completed
 
