@@ -65,4 +65,15 @@ describe('Navbar', () => {
     expect(screen.getByLabelText('Create')).toBeInTheDocument();
     expect(screen.getByLabelText('Spells')).toBeInTheDocument();
   });
+
+  it('uses sticky positioning', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <Navbar theme="dark" />
+      </MemoryRouter>,
+    );
+    const nav = container.querySelector('nav') as HTMLElement;
+    expect(nav.className).toContain('sticky');
+    expect(nav.className).toContain('top-16');
+  });
 });

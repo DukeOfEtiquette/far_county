@@ -61,3 +61,14 @@ test('title links to characters page', () => {
   );
   expect(link).toHaveAttribute('href', '/');
 });
+
+test('header uses sticky positioning', () => {
+  const { container } = render(
+    <MemoryRouter>
+      <Header onClick={() => {}} theme="dark" />
+    </MemoryRouter>,
+  );
+  const header = container.querySelector('header') as HTMLElement;
+  expect(header.className).toContain('sticky');
+  expect(header.className).toContain('top-0');
+});
