@@ -13,16 +13,21 @@ Streamlines the onboarding experience by guiding first-time users directly to ch
 None.
 
 **Implementation Details:**
+
 - Use the existing local storage utilities to determine whether any characters exist.
 - Trigger a programmatic navigation to `/create` when the home page loads and the character list is empty.
 - Ensure this redirect is skipped when the user navigates to the home page through the site's navigation links or browser history.
 - Add tests verifying both the redirect on first load and the lack of redirect when navigating home through other means.
 
 **Assumptions:**
+
 - Character data continues to be stored in local storage.
 - Routing logic can differentiate between an initial page load and subsequent navigation events.
 
 **Evaluation Criteria:**
+
 - Visiting the site with no saved characters redirects directly to the Create page.
 - Clicking the Home link or using the browser's back button always shows the Character page, even if empty.
 - All existing tests continue to pass.
+
+Status: Completed

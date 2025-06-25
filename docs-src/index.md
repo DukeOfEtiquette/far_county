@@ -9,7 +9,7 @@ Welcome to the Far County Character Manager docs site. These pages provide an ov
 - [API Documentation](reference/api.md)
 - [Requested Features](requested-features.md)
 - [Sync Rules Page with far_county_rules.md](feature-requests/sync-rules-markdown.md)
-- [First-Time Create Redirect](feature-requests/first-time-create-redirect.md)
+- [First-Time Create Redirect](feature-requests/first-time-create-redirect.md) (Completed)
 - [Spell Search Prefix Matching](feature-requests/spell-search-prefix.md) (Completed)
 - [Base Stats and Abilities System](feature-requests/base-stats-abilities.md) (Completed)
 - [Hover Stat Breakdown](feature-requests/stat-hover-popups.md)
