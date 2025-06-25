@@ -9,23 +9,23 @@ describe('Navbar', () => {
   it('renders all links', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
-        <Navbar theme="dark" />
+        <Navbar theme="dark" onClick={() => {}} />
       </MemoryRouter>,
     );
-    expect(screen.getByText('Characters')).toBeInTheDocument();
+    expect(screen.getByText('Far County')).toBeInTheDocument();
     expect(screen.getByText('Create')).toBeInTheDocument();
     expect(screen.getByText('Classes')).toBeInTheDocument();
     expect(screen.getByText('Spells')).toBeInTheDocument();
     expect(screen.getByText('Rules')).toBeInTheDocument();
   });
 
-  it('highlights Characters on root path', () => {
+  it('highlights Far County on root path', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
-        <Navbar theme="dark" />
+        <Navbar theme="dark" onClick={() => {}} />
       </MemoryRouter>,
     );
-    expect(screen.getByText('Characters').className).toContain('text-white');
+    expect(screen.getByText('Far County').className).toContain('text-white');
     expect(screen.getByText('Create').className).toContain('text-gold');
     expect(screen.getByText('Classes').className).toContain('text-gold');
     expect(screen.getByText('Spells').className).toContain('text-gold');
@@ -34,11 +34,11 @@ describe('Navbar', () => {
   it('highlights Create on /create', () => {
     render(
       <MemoryRouter initialEntries={['/create']}>
-        <Navbar theme="dark" />
+        <Navbar theme="dark" onClick={() => {}} />
       </MemoryRouter>,
     );
     expect(screen.getByText('Create').className).toContain('text-white');
-    expect(screen.getByText('Characters').className).toContain('text-gold');
+    expect(screen.getByText('Far County').className).toContain('text-gold');
     expect(screen.getByText('Classes').className).toContain('text-gold');
     expect(screen.getByText('Spells').className).toContain('text-gold');
   });
@@ -46,10 +46,10 @@ describe('Navbar', () => {
   it('applies theme classes', () => {
     render(
       <MemoryRouter>
-        <Navbar theme="western" />
+        <Navbar theme="western" onClick={() => {}} />
       </MemoryRouter>,
     );
-    expect(screen.getByText('Characters').className).toContain(
+    expect(screen.getByText('Far County').className).toContain(
       textClasses.western,
     );
   });
@@ -57,11 +57,11 @@ describe('Navbar', () => {
   it('sets navigation role and aria labels', () => {
     render(
       <MemoryRouter>
-        <Navbar theme="dark" />
+        <Navbar theme="dark" onClick={() => {}} />
       </MemoryRouter>,
     );
     expect(screen.getByRole('navigation')).toBeInTheDocument();
-    expect(screen.getByLabelText('Characters')).toBeInTheDocument();
+    expect(screen.getByLabelText('Far County')).toBeInTheDocument();
     expect(screen.getByLabelText('Create')).toBeInTheDocument();
     expect(screen.getByLabelText('Spells')).toBeInTheDocument();
   });
@@ -69,7 +69,7 @@ describe('Navbar', () => {
   it('applies background and border', () => {
     render(
       <MemoryRouter>
-        <Navbar theme="dark" />
+        <Navbar theme="dark" onClick={() => {}} />
       </MemoryRouter>,
     );
     const nav = screen.getByRole('navigation');
