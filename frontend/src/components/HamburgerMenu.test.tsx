@@ -39,5 +39,6 @@ describe('HamburgerMenu', () => {
     const menu = screen.getByLabelText('Close menu')
       .parentElement as HTMLDivElement;
     expect(menu.className).toContain('bg-gray-200');
+    expect(menu.className).toContain('bg-opacity-100');
   });
 });
