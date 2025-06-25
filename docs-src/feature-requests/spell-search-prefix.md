@@ -23,3 +23,5 @@ Modify the SpellList filter to split each spell name into words and check that t
 - Searching "or" only returns "Oracle".
 - Searching "bl" returns "Arcane Blast", "Black Speech", and "Demonic Blessing".
 - Other existing search behavior remains unchanged.
+
+Status: Completed
