@@ -31,6 +31,8 @@ export interface Character {
   level: number;
   /** number of sessions played with this character */
   sessions: number;
+  /** stats before class bonuses are applied */
+  baseStats: Record<string, number>;
   skills: Skill[];
   abilities: Ability[];
   inventory: InventoryItem[];

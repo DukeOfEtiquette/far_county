@@ -25,6 +25,7 @@ const makeCharacter = (
   },
   level: 1,
   sessions: 0,
+  baseStats: {},
   skills: [{ name, type: 'Adventuring', rating, success, failure }],
   abilities: [],
   inventory: [],
