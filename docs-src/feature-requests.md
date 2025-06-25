@@ -9,6 +9,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 - [Modular Lore Section](feature-requests/modular-lore-section.md)
 - [Spell Selector Order](feature-requests/spell-selector-order.md)
 - [Unified Header and Navigation](feature-requests/unified-header-navigation.md)
+- [Docs Site Dark Mode Default](feature-requests/docs-site-dark-mode-default.md)
 
 ## Completed
 
