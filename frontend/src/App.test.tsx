@@ -108,3 +108,13 @@ test('navigating home after redirect shows characters page', () => {
   fireEvent.click(screen.getByText('Characters'));
   expect(screen.queryByPlaceholderText('Name')).not.toBeInTheDocument();
 });
+
+test('header and navigation are fixed', () => {
+  render(<App />);
+  const wrapper = document.querySelector('div.fixed');
+  expect(wrapper).toBeInTheDocument();
+  expect(wrapper?.className).toContain('top-0');
+  const inner = wrapper?.querySelector('.container-custom');
+  expect(inner?.className).toContain('border-b');
+  expect(inner?.className).toContain('backdrop-blur');
+});
