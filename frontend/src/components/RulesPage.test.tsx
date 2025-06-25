@@ -5,15 +5,16 @@ import RulesPage from './RulesPage';
 afterEach(() => cleanup());
 
 describe('RulesPage', () => {
-  it('renders rules content', () => {
+  it('renders rules content from markdown', () => {
     render(
       <MemoryRouter>
         <RulesPage theme="dark" />
       </MemoryRouter>,
     );
-    expect(screen.getByText(/Far\s*County/)).toBeInTheDocument();
-    expect(screen.getByText('Core Rules')).toBeInTheDocument();
+    expect(screen.getByText(/core rules/i)).toBeInTheDocument();
     expect(screen.getByText('Spellcasting')).toBeInTheDocument();
+    expect(screen.getByText('Downtime Actions')).toBeInTheDocument();
+    expect(screen.getByText(/This living rules document/i)).toBeInTheDocument();
   });
 
   it('contains spellcasting anchor', () => {

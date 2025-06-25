@@ -1,5 +1,7 @@
 ## Feature Request: Sync Rules Page with far_county_rules.md
 
+Status: Completed
+
 **Background:**
 A comprehensive rules reference was added to the repository as `far_county_rules.md`. The existing Rules page in the application summarizes some sections and omits others. For example, under **Core Rules** the website only displays a single paragraph while the markdown file contains three. The spells section is intentionally absent from the markdown and should remain handled by the existing `SpellTable` component.
 
@@ -13,6 +15,7 @@ Players will have the complete rules available directly in the app, improving us
 None.
 
 **Implementation Details:**
+
 - Import or fetch `far_county_rules.md` during the build.
 - Scrape the markdown text and map each section to the corresponding JSX elements in `RulesPage`.
 - Keep the current component structure; only the text content changes.
@@ -20,9 +23,11 @@ None.
 - Add tests verifying that all sections appear.
 
 **Assumptions:**
+
 - `far_county_rules.md` will be bundled with the frontend assets.
 - The SpellTable component already covers spell information.
 
 **Evaluation Criteria:**
+
 - All paragraphs and tables from `far_county_rules.md` (except the spell list) appear on the Rules page.
 - Existing tests continue to pass.
