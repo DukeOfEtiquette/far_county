@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Theme } from '../hooks/useTheme';
-import { textClasses } from '../theme/styles';
+import { bgClasses, textClasses } from '../theme/styles';
 
 const linkClasses =
   (theme: Theme) =>
@@ -14,7 +14,17 @@ interface Props {
 
 const Navbar: FC<Props> = ({ theme }) => (
   <nav
-    className="hidden md:flex md:space-x-4 mb-4"
+    className={`hidden md:flex md:space-x-4 p-2 rounded-md border ${
+      bgClasses[theme]
+    } ${
+      theme === 'dark'
+        ? 'border-gray-700'
+        : theme === 'western'
+          ? 'border-bronze'
+          : theme === 'eldritch'
+            ? 'border-green-500'
+            : 'border-gray-300'
+    }`}
     role="navigation"
     aria-label="Main"
   >
