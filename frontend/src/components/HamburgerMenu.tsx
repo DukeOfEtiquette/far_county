@@ -49,7 +49,7 @@ const HamburgerMenu: FC<Props> = ({ theme }) => {
               <X className="w-6 h-6" />
             </button>
             <NavLink to="/" className={() => linkClasses(theme)} end>
-              Characters
+              Far County
             </NavLink>
             <NavLink to="/create" className={() => linkClasses(theme)}>
               Create

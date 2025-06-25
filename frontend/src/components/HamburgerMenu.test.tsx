@@ -11,10 +11,10 @@ describe('HamburgerMenu', () => {
     );
     const button = screen.getByLabelText('Open menu');
     fireEvent.click(button);
-    expect(screen.getByText('Characters')).toBeInTheDocument();
+    expect(screen.getByText('Far County')).toBeInTheDocument();
     expect(screen.getByText('Spells')).toBeInTheDocument();
     fireEvent.click(screen.getByText('Create'));
-    expect(screen.queryByText('Characters')).not.toBeInTheDocument();
+    expect(screen.queryByText('Far County')).not.toBeInTheDocument();
   });
 
   it('closes when clicking outside', () => {
@@ -24,9 +24,9 @@ describe('HamburgerMenu', () => {
       </MemoryRouter>,
     );
     fireEvent.click(screen.getByLabelText('Open menu'));
-    expect(screen.getByText('Characters')).toBeInTheDocument();
+    expect(screen.getByText('Far County')).toBeInTheDocument();
     fireEvent.mouseDown(document.body);
-    expect(screen.queryByText('Characters')).not.toBeInTheDocument();
+    expect(screen.queryByText('Far County')).not.toBeInTheDocument();
   });
 
   it('uses light theme styles when provided', () => {
