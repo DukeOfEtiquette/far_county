@@ -21,3 +21,4 @@ Update `SpellSelector.tsx` so `SpellPicker` appears above `SelectedSpells`. Adju
 **Evaluation Criteria:**
 - SpellPicker is displayed first in the SpellSelector.
 - Existing tests continue to pass.
+Status: Completed

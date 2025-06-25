@@ -29,3 +29,18 @@ test('applies theme classes', () => {
   render(<SpellSelector spells={[]} onChange={() => {}} theme="western" />);
   expect(screen.getByText('Spells').className).toContain(textClasses.western);
 });
+
+test('renders picker before selected spells', () => {
+  render(
+    <SpellSelector
+      spells={[SPELLS[0].name]}
+      onChange={() => {}}
+      theme="dark"
+    />,
+  );
+  const picker = screen.getByTestId('spell-select');
+  const listItem = screen.getByRole('listitem');
+  expect(
+    picker.compareDocumentPosition(listItem) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
+});

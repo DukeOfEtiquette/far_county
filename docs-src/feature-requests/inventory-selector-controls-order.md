@@ -21,3 +21,4 @@ Update `InventorySelector.tsx` to move the `AddItemControls` block before `Inven
 **Evaluation Criteria:**
 - `AddItemControls` renders above the list of `InventoryItems`.
 - All existing tests pass after reordering.
+Status: Completed
