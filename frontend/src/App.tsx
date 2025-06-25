@@ -63,15 +63,25 @@ function AppContent() {
     });
   };
 
+  const wrapperClasses = `fixed top-0 left-0 right-0 z-20 p-4 backdrop-blur-sm border-b ${
+    theme === 'light'
+      ? 'bg-white/80 border-gray-300'
+      : theme === 'western'
+        ? 'bg-charred/80 border-bronze'
+        : theme === 'eldritch'
+          ? 'bg-purple-900/80 border-green-500'
+          : 'bg-gray-900/80 border-gray-700'
+  }`;
+
   return (
     <>
-      <div className="fixed top-0 left-0 right-0 z-20 bg-inherit p-4">
+      <div className={wrapperClasses}>
         <div className="container-custom space-y-2">
           <Header onClick={cycle} theme={theme} />
           <Navbar theme={theme} />
         </div>
       </div>
-      <div className="min-h-screen pt-28 p-4 container-custom">
+      <div className="min-h-screen pt-32 p-4 container-custom">
         <ErrorBoundary>
           <Routes>
             <Route

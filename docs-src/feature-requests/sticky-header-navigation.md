@@ -17,6 +17,7 @@ None.
 **Implementation Details:**
 - Update the main layout component to wrap the header and nav elements with sticky positioning.
 - Adjust styles in the Tailwind configuration or component classes to handle offsets and z-index.
+- Add a subtle background and border to the fixed container so underlying content isn't visible while scrolling.
 - Verify behavior in all supported browsers and on mobile.
 
 **Assumptions:**

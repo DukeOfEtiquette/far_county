@@ -114,4 +114,6 @@ test('header and navigation are fixed', () => {
   const fixedContainer = document.querySelector('.fixed');
   expect(fixedContainer).toBeInTheDocument();
   expect(fixedContainer?.className).toContain('top-0');
+  expect(fixedContainer?.className).toContain('border-b');
+  expect(fixedContainer?.className).toContain('backdrop-blur');
 });
