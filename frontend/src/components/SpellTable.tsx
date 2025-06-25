@@ -11,9 +11,14 @@ const SpellTable: FC<Props> = ({ theme }) => {
   const [search, setSearch] = useState('');
   const [asc, setAsc] = useState(true);
   const spells = useMemo(() => {
-    const filtered = SPELLS.filter((s) =>
-      s.name.toLowerCase().includes(search.toLowerCase()),
-    );
+    const query = search.toLowerCase();
+    const filtered = SPELLS.filter((s) => {
+      if (!query) return true;
+      return s.name
+        .toLowerCase()
+        .split(/[\s/]+/)
+        .some((word) => word.startsWith(query));
+    });
     const sorted = [...filtered].sort((a, b) =>
       asc ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name),
     );
