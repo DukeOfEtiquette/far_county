@@ -65,8 +65,10 @@ function AppContent() {
 
   return (
     <div className="min-h-screen p-4 container-custom">
-      <Header onClick={cycle} theme={theme} />
-      <Navbar theme={theme} />
+      <div className="sticky top-0 z-20 space-y-2">
+        <Header onClick={cycle} theme={theme} />
+        <Navbar theme={theme} />
+      </div>
       <ErrorBoundary>
         <Routes>
           <Route
