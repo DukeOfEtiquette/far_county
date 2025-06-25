@@ -92,7 +92,7 @@ test('navigates between routes', () => {
   expect(screen.getByText('Acid Spray')).toBeInTheDocument();
   fireEvent.click(screen.getByText('Classes'));
   expect(screen.getByText('Adventurer')).toBeInTheDocument();
-  fireEvent.click(screen.getByText('Characters'));
+  fireEvent.click(screen.getByText('Far County'));
   expect(screen.getByText(/Hero – Level 1 Adventurer/)).toBeInTheDocument();
 });
 
@@ -105,11 +105,11 @@ test('redirects to create page when no characters exist', () => {
 test('navigating home after redirect shows characters page', () => {
   localStorage.clear();
   render(<App />);
-  fireEvent.click(screen.getByText('Characters'));
+  fireEvent.click(screen.getByText('Far County'));
   expect(screen.queryByPlaceholderText('Name')).not.toBeInTheDocument();
 });
 
-test('header and navigation are fixed', () => {
+test('navigation is fixed', () => {
   render(<App />);
   const wrapper = document.querySelector('div.fixed');
   expect(wrapper).toBeInTheDocument();
