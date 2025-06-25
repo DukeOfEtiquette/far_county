@@ -3,6 +3,6 @@
 The following features have been proposed and are awaiting implementation:
 
 **Note: Spell Search Prefix Matching has been completed.**
-- [Sync Rules Page with far_county_rules.md](feature-requests/sync-rules-markdown.md)
-- [Base Stats and Abilities System](feature-requests/base-stats-abilities.md)
+**Note: Sync Rules Page with far_county_rules.md has been completed.**
 
+- [Base Stats and Abilities System](feature-requests/base-stats-abilities.md)

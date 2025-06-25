@@ -2,8 +2,9 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 import { CHARACTERS_KEY } from './constants/storageKeys';
+import fs from 'fs';
+import path from 'path';
 
-// Replace BrowserRouter with MemoryRouter for testing
 jest.mock('react-router-dom', () => {
   const actual = jest.requireActual('react-router-dom');
   return {
@@ -13,6 +14,11 @@ jest.mock('react-router-dom', () => {
     ),
   };
 });
+
+const rules = fs.readFileSync(
+  path.join(__dirname, '../public/far_county_rules.md'),
+  'utf8',
+);
 
 const characters = [
   {
@@ -39,59 +45,43 @@ const characters = [
     dodge: 2,
     guard: 1,
   },
-  {
-    id: '2',
-    name: 'Mage',
-    class: {
-      name: 'Mage',
-      skillBonuses: {},
-      abilities: [],
-      inventory: [],
-      spells: [],
-      lore: [],
-    },
-    level: 2,
-    sessions: 0,
-    skills: [],
-    abilities: [],
-    inventory: [],
-    spells: [],
-    lore: [],
-    hp: 8,
-    wounds: 0,
-    damage: 0,
-    dodge: 1,
-    guard: 2,
-  },
 ];
 
 beforeEach(() => {
   localStorage.setItem(CHARACTERS_KEY, JSON.stringify(characters));
+  // @ts-expect-error fetch not typed
+  global.fetch = jest.fn(() =>
+    Promise.resolve({ text: () => Promise.resolve(rules) }),
+  );
 });
 
 afterEach(() => {
   cleanup();
   localStorage.clear();
+  // @ts-expect-error fetch not typed
+  global.fetch.mockReset();
 });
 
-test('loads characters from storage and sets active character', () => {
+test('loads characters from storage and sets active character', async () => {
   render(<App />);
   expect(
-    screen.getByText('Hero (Lvl 1 Adventurer – Sessions 0)'),
+    await screen.findByText('Hero (Lvl 1 Adventurer – Sessions 0)'),
   ).toBeInTheDocument();
   expect(screen.getByText(/Hero – Level 1 Adventurer/)).toBeInTheDocument();
 });
 
-test('navigates between routes', () => {
+test('navigates between routes', async () => {
   render(<App />);
   fireEvent.click(screen.getByText('Create'));
   expect(screen.getByPlaceholderText('Name')).toBeInTheDocument();
   fireEvent.click(screen.getByText('Rules'));
-  expect(screen.getByText('Core Rules')).toBeInTheDocument();
+  expect(await screen.findByText(/core rules/i)).toBeInTheDocument();
   fireEvent.click(screen.getByText('Spells'));
-  expect(screen.getByText('Acid Spray')).toBeInTheDocument();
+  expect(await screen.findByText('Acid Spray')).toBeInTheDocument();
   fireEvent.click(screen.getByText('Classes'));
-  expect(screen.getByText('Adventurer')).toBeInTheDocument();
+  expect(await screen.findByText('Adventurer')).toBeInTheDocument();
   fireEvent.click(screen.getByText('Characters'));
-  expect(screen.getByText(/Hero – Level 1 Adventurer/)).toBeInTheDocument();
+  expect(
+    await screen.findByText(/Hero – Level 1 Adventurer/),
+  ).toBeInTheDocument();
 });

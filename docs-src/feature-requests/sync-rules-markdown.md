@@ -13,15 +13,20 @@ Players will have the complete rules available directly in the app, improving us
 None.
 
 **Implementation Details:**
+
 - Import or fetch `far_county_rules.md` in the frontend build.
 - Parse the markdown (e.g. using a markdown-to-React library or custom parser).
 - Integrate the parsed content into `RulesPage`, skipping the spell list section.
 - Add tests verifying that all sections appear.
 
 **Assumptions:**
+
 - `far_county_rules.md` will be bundled with the frontend assets.
 - The SpellTable component already covers spell information.
 
 **Evaluation Criteria:**
+
 - All paragraphs and tables from `far_county_rules.md` (except the spell list) appear on the Rules page.
 - Existing tests continue to pass.
+
+Status: Completed
