@@ -18,7 +18,6 @@ import SpellsPage from './components/SpellsPage';
 import NotFoundPage from './components/NotFoundPage';
 import { Character } from './types';
 import { loadCharacters, saveCharacters } from './utils/storage';
-import Header from './components/Header';
 import ScrollToTop from './components/ScrollToTop';
 import useTheme from './hooks/useTheme';
 
@@ -63,27 +62,12 @@ function AppContent() {
     });
   };
 
-  const wrapperClasses = 'fixed top-0 left-0 right-0 z-20';
-
-  const stickyClasses = `container-custom px-4 py-2 space-y-2 backdrop-blur-sm border-b ${
-    theme === 'light'
-      ? 'bg-white/80 border-gray-300'
-      : theme === 'western'
-        ? 'bg-charred/80 border-bronze'
-        : theme === 'eldritch'
-          ? 'bg-purple-900/80 border-green-500'
-          : 'bg-gray-900/80 border-gray-700'
-  }`;
+  const contentPadding = 'pt-24';
 
   return (
     <>
-      <div className={wrapperClasses}>
-        <div className={stickyClasses}>
-          <Header onClick={cycle} theme={theme} />
-          <Navbar theme={theme} />
-        </div>
-      </div>
-      <div className="min-h-screen pt-40 p-4 container-custom">
+      <Navbar theme={theme} onClick={cycle} />
+      <div className={`min-h-screen ${contentPadding} p-4 container-custom`}>
         <ErrorBoundary>
           <Routes>
             <Route

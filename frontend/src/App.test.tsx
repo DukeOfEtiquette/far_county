@@ -92,7 +92,7 @@ test('navigates between routes', () => {
   expect(screen.getByText('Acid Spray')).toBeInTheDocument();
   fireEvent.click(screen.getByText('Classes'));
   expect(screen.getByText('Adventurer')).toBeInTheDocument();
-  fireEvent.click(screen.getByText('Characters'));
+  fireEvent.click(screen.getByText('Far County'));
   expect(screen.getByText(/Hero – Level 1 Adventurer/)).toBeInTheDocument();
 });
 
@@ -105,7 +105,7 @@ test('redirects to create page when no characters exist', () => {
 test('navigating home after redirect shows characters page', () => {
   localStorage.clear();
   render(<App />);
-  fireEvent.click(screen.getByText('Characters'));
+  fireEvent.click(screen.getByText('Far County'));
   expect(screen.queryByPlaceholderText('Name')).not.toBeInTheDocument();
 });
 
@@ -114,10 +114,9 @@ test('header and navigation are fixed', () => {
   const wrapper = document.querySelector('div.fixed');
   expect(wrapper).toBeInTheDocument();
   expect(wrapper?.className).toContain('top-0');
-  const inner = wrapper?.querySelector('.container-custom');
-  expect(inner?.className).toContain('border-b');
-  expect(inner?.className).toContain('backdrop-blur');
+  expect(wrapper?.className).toContain('border-b');
+  expect(wrapper?.className).toContain('backdrop-blur');
 
   const main = document.querySelector('div.min-h-screen');
-  expect(main?.className).toContain('pt-40');
+  expect(main?.className).toContain('pt-24');
 });
