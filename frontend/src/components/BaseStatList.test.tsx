@@ -5,11 +5,20 @@ import { textClasses } from '../theme/styles';
 afterEach(() => cleanup());
 
 describe('BaseStatList', () => {
-  it('renders stats list', () => {
+  it('renders stats with breakdown', () => {
+    const stats = { Grit: 30 };
+    const bonuses = { Grit: 10 };
+    render(<BaseStatList stats={stats} bonuses={bonuses} theme="dark" />);
+    expect(screen.getByText('Base Stats')).toBeInTheDocument();
+    expect(screen.getByText('Grit: 40%')).toBeInTheDocument();
+    expect(screen.getByText('30% + 10% = 40%')).toBeInTheDocument();
+  });
+
+  it('shows formula without bonus', () => {
     const stats = { Grit: 30 };
     render(<BaseStatList stats={stats} theme="dark" />);
-    expect(screen.getByText('Base Stats')).toBeInTheDocument();
     expect(screen.getByText('Grit: 30%')).toBeInTheDocument();
+    expect(screen.getByText(/^30%$/)).toBeInTheDocument();
   });
 
   it('shows None when empty', () => {
