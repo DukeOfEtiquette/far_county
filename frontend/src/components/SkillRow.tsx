@@ -58,9 +58,9 @@ const SkillRow: FC<Props> = ({
         {skill.name}
         <span
           role="tooltip"
-          className={`absolute left-0 top-full mt-1 ${
+          className={`absolute left-0 bottom-full mb-1 ${
             showTip ? 'block' : 'hidden group-hover:block'
-          } bg-gray-800 text-white text-base rounded p-1 z-10 whitespace-nowrap`}
+          } bg-gray-800 text-white text-base rounded p-1 z-10 whitespace-nowrap pointer-events-none`}
         >
           {tooltip}
         </span>

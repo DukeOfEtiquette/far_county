@@ -42,6 +42,7 @@ test('shows tooltip with formula', () => {
   );
   const tip = screen.getByRole('tooltip');
   expect(tip.textContent).toBe('20 + 5 + 5 = 30');
+  expect(tip.className).toContain('pointer-events-none');
 });
 
 test('applies theme', () => {
@@ -77,4 +78,6 @@ test('clicking name toggles tooltip visibility', () => {
   expect(tip.className).toContain('hidden');
   fireEvent.click(name);
   expect(tip.className).not.toContain('hidden');
+  fireEvent.click(name);
+  expect(tip.className).toContain('hidden');
 });

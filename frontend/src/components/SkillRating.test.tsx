@@ -65,6 +65,7 @@ test('renders tooltip text', () => {
   );
   const tip = screen.getByRole('tooltip');
   expect(tip.textContent).toBe('20 + 10 = 30');
+  expect(tip.className).toContain('pointer-events-none');
 });
 
 test('uses editValue when provided', () => {
