@@ -14,6 +14,13 @@ export const bgClasses: Record<Theme, string> = {
   eldritch: 'bg-purple-900',
 };
 
+export const menuBgClasses: Record<Theme, string> = {
+  dark: 'bg-gray-700 bg-opacity-95',
+  western: 'bg-charred bg-opacity-95',
+  light: 'bg-gray-200 bg-opacity-95',
+  eldritch: 'bg-purple-900 bg-opacity-95',
+};
+
 export const buttonClasses: Record<Theme, string> = {
   dark: 'bg-gray-700 text-white',
   western: 'bg-bronze text-amberlite',

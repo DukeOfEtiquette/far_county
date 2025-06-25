@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, type FC } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { Theme } from '../hooks/useTheme';
-import { textClasses, bgClasses } from '../theme/styles';
+import { textClasses, menuBgClasses } from '../theme/styles';
 
 const linkClasses = (theme: Theme) =>
   `block py-2 px-4 font-bold ${textClasses[theme]}`;
@@ -39,7 +39,7 @@ const HamburgerMenu: FC<Props> = ({ theme }) => {
         <div className="fixed inset-0 z-50 bg-black/50">
           <div
             ref={ref}
-            className={`absolute right-0 top-0 h-full w-56 p-4 space-y-2 transform transition-transform duration-300 ${bgClasses[theme]} ${textClasses[theme]}`}
+            className={`absolute right-0 top-0 h-full w-56 p-4 space-y-2 transform transition-transform duration-300 ${menuBgClasses[theme]} ${textClasses[theme]}`}
           >
             <button
               onClick={() => setOpen(false)}
