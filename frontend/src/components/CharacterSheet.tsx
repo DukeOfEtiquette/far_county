@@ -38,7 +38,7 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
         onIncrement={actions.increment}
         theme={theme}
       />
-      <BaseStatList stats={character.baseStats} theme={theme} />
+      <BaseStatList character={character} theme={theme} />
       <SkillList character={character} onUpdate={onUpdate} theme={theme} />
       <AbilityList abilities={character.abilities} theme={theme} />
       <CharacterAssets
