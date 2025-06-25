@@ -5,7 +5,20 @@ export default {
   moduleNameMapper: {
     '^@src/(.*)$': '<rootDir>/src/$1',
     '^(\\.{1,2}/.*)\\.js$': '$1',
+    '\\.md\\?raw$': '<rootDir>/__mocks__/markdown.ts',
   },
+  transform: {
+    '^.+\\.js$': 'babel-jest',
+    '^.+\\.(ts|tsx)$': [
+      'ts-jest',
+      {
+        useESM: true,
+      },
+    ],
+  },
+  transformIgnorePatterns: [
+    '/node_modules/(?!(react-markdown|remark-gfm|rehype-slug)/)',
+  ],
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   collectCoverage: true,
   coverageDirectory: 'coverage',

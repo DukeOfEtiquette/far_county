@@ -1,4 +1,5 @@
 ## Feature Request: Sync Rules Page with far_county_rules.md
+Status: Completed
 
 **Background:**
 A comprehensive rules reference was added to the repository as `far_county_rules.md`. The existing Rules page in the application summarizes some sections and omits others. For example, under **Core Rules** the website only displays a single paragraph while the markdown file contains three. The spells section is intentionally absent from the markdown and should remain handled by the existing `SpellTable` component.

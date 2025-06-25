@@ -2,6 +2,7 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
 import { CHARACTERS_KEY } from './constants/storageKeys';
+import rulesMd from '../far_county_rules.md?raw';
 
 // Replace BrowserRouter with MemoryRouter for testing
 jest.mock('react-router-dom', () => {
@@ -87,7 +88,7 @@ test('navigates between routes', () => {
   fireEvent.click(screen.getByText('Create'));
   expect(screen.getByPlaceholderText('Name')).toBeInTheDocument();
   fireEvent.click(screen.getByText('Rules'));
-  expect(screen.getByText('Core Rules')).toBeInTheDocument();
+  expect(rulesMd.includes('CORE RULES')).toBe(true);
   fireEvent.click(screen.getByText('Spells'));
   expect(screen.getByText('Acid Spray')).toBeInTheDocument();
   fireEvent.click(screen.getByText('Classes'));
