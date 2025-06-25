@@ -13,4 +13,4 @@ Welcome to the Far County Character Manager docs site. These pages provide an ov
 - [Spell Search Prefix Matching](feature-requests/spell-search-prefix.md) (Completed)
 - [Spell Search Prefix Matching](feature-requests/spell-search-prefix.md) (Completed)
 - [Base Stats and Abilities System](feature-requests/base-stats-abilities.md) (Completed)
-- [Hover Stat Breakdown](feature-requests/stat-hover-popups.md)
+- [Hover Stat Breakdown](feature-requests/stat-hover-popups.md) (Completed)
