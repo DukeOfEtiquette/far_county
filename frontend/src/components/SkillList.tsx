@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import { type FC, useEffect, useState } from 'react';
 import type { Character } from '../types';
 import SkillRow from './SkillRow';
 import { useSkillImprovement } from '../hooks/useSkillImprovement';
@@ -11,6 +11,12 @@ interface Props {
 }
 const SkillList: FC<Props> = ({ character, onUpdate, theme }) => {
   const { update, improve } = useSkillImprovement(character, onUpdate);
+  const [activeTip, setActiveTip] = useState<string | null>(null);
+  useEffect(() => {
+    const hide = () => setActiveTip(null);
+    document.addEventListener('click', hide);
+    return () => document.removeEventListener('click', hide);
+  }, []);
   const save = (name: string, base: number) => {
     const bonus = character.class.skillBonuses[name] ?? 0;
     const skill = character.skills.find((s) => s.name === name);
@@ -36,6 +42,8 @@ const SkillList: FC<Props> = ({ character, onUpdate, theme }) => {
             skill={skill}
             base={base}
             bonus={bonus}
+            activeTip={activeTip}
+            setActiveTip={setActiveTip}
             save={save}
             update={update}
             improve={improve}

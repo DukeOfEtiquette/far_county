@@ -1,4 +1,4 @@
-import { type FC, useEffect, useState } from 'react';
+import { type FC } from 'react';
 import type { Skill } from '../types';
 import SkillRating from './SkillRating';
 import { Theme } from '../hooks/useTheme';
@@ -8,6 +8,8 @@ interface Props {
   skill: Skill;
   base: number;
   bonus: number;
+  activeTip: string | null;
+  setActiveTip: (name: string | null) => void;
   save: (name: string, base: number) => void;
   update: (name: string, field: 'success' | 'failure') => void;
   improve: (name: string) => void;
@@ -18,17 +20,14 @@ const SkillRow: FC<Props> = ({
   skill,
   base,
   bonus,
+  activeTip,
+  setActiveTip,
   save,
   update,
   improve,
   theme,
 }) => {
-  const [showTip, setShowTip] = useState(false);
-  useEffect(() => {
-    const hide = () => setShowTip(false);
-    document.addEventListener('click', hide);
-    return () => document.removeEventListener('click', hide);
-  }, []);
+  const showTip = activeTip === skill.name;
   const improvement = skill.rating - base - bonus;
   const parts = [base];
   if (bonus) parts.push(bonus);
@@ -52,7 +51,7 @@ const SkillRow: FC<Props> = ({
         className={`${textClasses[theme]} w-32 cursor-pointer relative group`}
         onClick={(e) => {
           e.stopPropagation();
-          setShowTip((s) => !s);
+          setActiveTip(showTip ? null : skill.name);
         }}
       >
         {skill.name}
