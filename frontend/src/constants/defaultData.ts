@@ -22,7 +22,12 @@ export const classes: CharacterClass[] = [
   {
     name: 'Mage',
     skillBonuses: {},
-    abilities: [],
+    abilities: [
+      {
+        name: 'Arcane Knowledge',
+        description: 'You have studied the mystic arts.',
+      },
+    ],
     inventory: [],
     spells: [],
     lore: [],
@@ -30,7 +35,12 @@ export const classes: CharacterClass[] = [
   {
     name: 'Rogue',
     skillBonuses: {},
-    abilities: [],
+    abilities: [
+      {
+        name: 'Backstab',
+        description: 'Deal extra damage when striking unseen.',
+      },
+    ],
     inventory: [],
     spells: [],
     lore: [],

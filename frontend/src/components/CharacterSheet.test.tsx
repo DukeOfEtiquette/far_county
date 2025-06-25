@@ -20,6 +20,7 @@ const character: Character = {
   },
   level: 1,
   sessions: 0,
+  baseStats: {},
   skills: [],
   abilities: [],
   inventory: [],

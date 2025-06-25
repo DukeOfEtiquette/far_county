@@ -23,7 +23,11 @@ const SkillRow: FC<Props> = ({ skill, save, update, improve, theme }) => (
     } ${textClasses[theme]}`}
   >
     <span className={`${textClasses[theme]} w-32`}>{skill.name}</span>
-    <SkillRating rating={skill.rating} onSave={(r) => save(skill.name, r)} />
+    <SkillRating
+      rating={skill.rating}
+      onSave={(r) => save(skill.name, r)}
+      theme={theme}
+    />
     <button
       onClick={() => update(skill.name, 'success')}
       className={`px-2 py-1 rounded ${skill.success ? 'bg-green-600' : buttonClasses[theme]}`}

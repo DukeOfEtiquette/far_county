@@ -12,13 +12,18 @@ export const generateCharacter = (
   inventory: InventoryItem[],
 ): Character | null => {
   if (!name) return null;
-  const skills: Skill[] = SKILLS.map((info) => ({
-    name: info.name,
-    type: info.type,
-    rating: (chosen[info.name] ?? 20) + roll(10),
-    success: false,
-    failure: false,
-  }));
+  const baseStats: Record<string, number> = {};
+  const skills: Skill[] = SKILLS.map((info) => {
+    const base = (chosen[info.name] ?? 20) + roll(10);
+    baseStats[info.name] = base;
+    return {
+      name: info.name,
+      type: info.type,
+      rating: base,
+      success: false,
+      failure: false,
+    };
+  });
   const cls = classes.find((c) => c.name === clsName);
   if (!cls) return null;
   Object.entries(cls.skillBonuses).forEach(([skill, bonus]) => {
@@ -27,10 +32,12 @@ export const generateCharacter = (
       existing.rating += bonus;
     } else {
       const type = SKILLS.find((s) => s.name === skill)?.type || 'Saves';
+      const base = 20 + roll(10);
+      baseStats[skill] = base;
       skills.push({
         name: skill,
         type,
-        rating: 20 + roll(10) + bonus,
+        rating: base + bonus,
         success: false,
         failure: false,
       });
@@ -44,6 +51,7 @@ export const generateCharacter = (
     class: cls,
     level: 1,
     sessions: 0,
+    baseStats,
     skills,
     abilities: cls.abilities.map((a) => ({ ...a })),
     inventory: [...cls.inventory, ...inventory],

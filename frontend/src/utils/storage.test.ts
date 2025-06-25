@@ -48,6 +48,7 @@ describe('storage utilities', () => {
     expect(result[0].sessions).toBe(0);
     expect(result[0].wounds).toBe(1);
     expect(result[0].damage).toBe(2);
+    expect(result[0].baseStats).toEqual({});
   });
 
   it('throws on malformed JSON', () => {

@@ -1,11 +1,14 @@
 import { type FC, useState } from 'react';
+import { Theme } from '../hooks/useTheme';
+import { bgClasses, textClasses } from '../theme/styles';
 
 interface Props {
   rating: number;
   onSave: (v: number) => void;
+  theme: Theme;
 }
 
-const SkillRating: FC<Props> = ({ rating, onSave }) => {
+const SkillRating: FC<Props> = ({ rating, onSave, theme }) => {
   const [editing, setEditing] = useState(false);
   const [value, setValue] = useState(String(rating));
 
@@ -17,7 +20,7 @@ const SkillRating: FC<Props> = ({ rating, onSave }) => {
 
   return editing ? (
     <input
-      className="w-12 text-center rounded"
+      className={`w-12 text-center rounded ${bgClasses[theme]} ${textClasses[theme]}`}
       value={value}
       autoFocus
       onChange={(e) => setValue(e.target.value)}
@@ -29,7 +32,10 @@ const SkillRating: FC<Props> = ({ rating, onSave }) => {
   ) : (
     <span
       className="text-gold-400 w-12 text-center cursor-pointer"
-      onClick={() => setEditing(true)}
+      onClick={() => {
+        setValue(String(rating));
+        setEditing(true);
+      }}
     >
       {rating}%
     </span>
