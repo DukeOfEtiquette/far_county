@@ -4,6 +4,15 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 ## Pending
 
+<<<<<<< x8fg8v-codex/implement-sticky-header-and-navigation
+=======
+- [Sticky Header and Navigation](feature-requests/sticky-header-navigation.md)
+- [Inventory Selector Control Order](feature-requests/inventory-selector-controls-order.md)
+- [Modular Lore Section](feature-requests/modular-lore-section.md)
+- [Spell Selector Order](feature-requests/spell-selector-order.md)
+- [Unified Header and Navigation](feature-requests/unified-header-navigation.md)
+
+>>>>>>> master
 ## Completed
 - [Sticky Header and Navigation](feature-requests/sticky-header-navigation.md)
 
