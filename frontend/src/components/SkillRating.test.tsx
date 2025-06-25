@@ -53,3 +53,16 @@ test('applies theme classes', () => {
   expect(input.className).toContain(bgClasses.western);
   expect(input.className).toContain(textClasses.western);
 });
+
+test('renders tooltip text', () => {
+  render(
+    <SkillRating
+      rating={30}
+      onSave={() => {}}
+      theme="dark"
+      tooltip="20 + 10 = 30"
+    />,
+  );
+  const tip = screen.getByRole('tooltip');
+  expect(tip.textContent).toBe('20 + 10 = 30');
+});

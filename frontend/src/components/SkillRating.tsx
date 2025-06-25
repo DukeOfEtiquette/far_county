@@ -6,9 +6,10 @@ interface Props {
   rating: number;
   onSave: (v: number) => void;
   theme: Theme;
+  tooltip?: string;
 }
 
-const SkillRating: FC<Props> = ({ rating, onSave, theme }) => {
+const SkillRating: FC<Props> = ({ rating, onSave, theme, tooltip }) => {
   const [editing, setEditing] = useState(false);
   const [value, setValue] = useState(String(rating));
 
@@ -31,13 +32,21 @@ const SkillRating: FC<Props> = ({ rating, onSave, theme }) => {
     />
   ) : (
     <span
-      className="text-gold-400 w-12 text-center cursor-pointer"
+      className="text-gold-400 w-12 text-center cursor-pointer relative group"
       onClick={() => {
         setValue(String(rating));
         setEditing(true);
       }}
     >
       {rating}%
+      {tooltip && (
+        <span
+          role="tooltip"
+          className="absolute left-0 top-full mt-1 hidden group-hover:block bg-gray-800 text-white text-base rounded p-1 z-10 whitespace-nowrap"
+        >
+          {tooltip}
+        </span>
+      )}
     </span>
   );
 };

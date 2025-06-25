@@ -20,16 +20,22 @@ const SkillList: FC<Props> = ({ character, onUpdate, theme }) => {
     });
   return (
     <div className="space-y-2">
-      {character.skills.map((skill) => (
-        <SkillRow
-          key={skill.name}
-          skill={skill}
-          save={save}
-          update={update}
-          improve={improve}
-          theme={theme}
-        />
-      ))}
+      {character.skills.map((skill) => {
+        const base = character.baseStats[skill.name] ?? 0;
+        const bonus = character.class.skillBonuses[skill.name] ?? 0;
+        return (
+          <SkillRow
+            key={skill.name}
+            skill={skill}
+            base={base}
+            bonus={bonus}
+            save={save}
+            update={update}
+            improve={improve}
+            theme={theme}
+          />
+        );
+      })}
     </div>
   );
 };
