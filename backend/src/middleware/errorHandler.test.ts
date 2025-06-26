@@ -1,6 +1,7 @@
 import express from 'express';
 import request from 'supertest';
 import { errorHandler } from './errorHandler';
+import logger from '../utils/logger';
 
 describe('errorHandler middleware', () => {
   it('catches errors and returns 500', async () => {
@@ -8,7 +9,7 @@ describe('errorHandler middleware', () => {
     app.get('/', () => {
       throw new Error('boom');
     });
-    const errorSpy = jest.spyOn(console, 'error').mockImplementation();
+    const errorSpy = jest.spyOn(logger, 'error').mockImplementation();
     app.use(errorHandler);
 
     const res = await request(app).get('/');

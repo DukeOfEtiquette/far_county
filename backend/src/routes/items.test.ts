@@ -27,6 +27,7 @@ import express from 'express';
 import request from 'supertest';
 import itemsRouter from './items';
 import { errorHandler } from '../middleware/errorHandler';
+import logger from '../utils/logger';
 
 describe('items routes', () => {
   let app: express.Express;
@@ -207,7 +208,7 @@ describe('items routes', () => {
 
   it('GET /items handles prisma error', async () => {
     prismaMock.item.findMany.mockRejectedValueOnce(new Error('db fail'));
-    const errorSpy = jest.spyOn(console, 'error').mockImplementation();
+    const errorSpy = jest.spyOn(logger, 'error').mockImplementation();
 
     const res = await request(app).get('/items');
 
@@ -219,7 +220,7 @@ describe('items routes', () => {
 
   it('POST /items handles prisma error', async () => {
     prismaMock.item.create.mockRejectedValueOnce(new Error('db fail'));
-    const errorSpy = jest.spyOn(console, 'error').mockImplementation();
+    const errorSpy = jest.spyOn(logger, 'error').mockImplementation();
 
     const res = await request(app).post('/items').send({ name: 'oops' });
 
@@ -231,7 +232,7 @@ describe('items routes', () => {
 
   it('GET /items/:id handles prisma error', async () => {
     prismaMock.item.findUnique.mockRejectedValueOnce(new Error('db fail'));
-    const errorSpy = jest.spyOn(console, 'error').mockImplementation();
+    const errorSpy = jest.spyOn(logger, 'error').mockImplementation();
 
     const res = await request(app).get('/items/1');
 
@@ -244,7 +245,7 @@ describe('items routes', () => {
   it('PUT /items/:id handles prisma error', async () => {
     prismaMock.item.findUnique.mockResolvedValueOnce({ id: 1, name: 'old' });
     prismaMock.item.update.mockRejectedValueOnce(new Error('db fail'));
-    const errorSpy = jest.spyOn(console, 'error').mockImplementation();
+    const errorSpy = jest.spyOn(logger, 'error').mockImplementation();
 
     const res = await request(app).put('/items/1').send({ name: 'new' });
 
@@ -257,7 +258,7 @@ describe('items routes', () => {
   it('DELETE /items/:id handles prisma error', async () => {
     prismaMock.item.findUnique.mockResolvedValueOnce({ id: 1, name: 'old' });
     prismaMock.item.delete.mockRejectedValueOnce(new Error('db fail'));
-    const errorSpy = jest.spyOn(console, 'error').mockImplementation();
+    const errorSpy = jest.spyOn(logger, 'error').mockImplementation();
 
     const res = await request(app).delete('/items/1');
 
