@@ -6,6 +6,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 
 - [Character Sheet Ability Management](feature-requests/character-sheet-add-delete-abilities.md)
+- [Blank Name Field on Create Form](feature-requests/name-field-start-blank.md)
 
 ## Completed
 
