@@ -18,6 +18,7 @@ const CreateCharacterForm: FC<Props> = ({ state, theme }) => (
       onRandom={state.randomize}
       onCreate={state.handleCreate}
       theme={theme}
+      showRandom={false}
     />
   </div>
 );
