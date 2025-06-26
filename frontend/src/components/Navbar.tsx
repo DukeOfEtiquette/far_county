@@ -10,7 +10,7 @@ interface Props {
 }
 
 const Navbar: FC<Props> = ({ theme, onClick }) => {
-  const containerClasses = `fixed top-0 left-0 right-0 z-20 container-custom flex items-center px-4 py-2 backdrop-blur-sm border-b ${
+  const containerClasses = `fixed top-0 left-0 right-0 z-20 container-custom flex items-center px-4 py-2 backdrop-blur-sm border-b md:border-none ${
     theme === 'light'
       ? 'bg-white/80 border-gray-300'
       : theme === 'western'
@@ -18,7 +18,7 @@ const Navbar: FC<Props> = ({ theme, onClick }) => {
         : theme === 'eldritch'
           ? 'bg-purple-900/80 border-green-500'
           : 'bg-gray-900/80 border-gray-700'
-  }`;
+  } md:bg-transparent`;
 
   return (
     <div className={containerClasses}>
@@ -42,7 +42,7 @@ const Navbar: FC<Props> = ({ theme, onClick }) => {
         <NavItem to="/abilities" label="Abilities" theme={theme} />
         <NavItem to="/spells" label="Spells" theme={theme} />
         <NavItem to="/rules" label="Rules" theme={theme} />
-        <ThemeToggle onClick={onClick} className="ml-2" />
+        <ThemeToggle onClick={onClick} className="ml-2 md:ml-auto" />
       </nav>
       <ThemeToggle onClick={onClick} className="md:hidden ml-auto" />
     </div>
