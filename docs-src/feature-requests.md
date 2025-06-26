@@ -3,6 +3,7 @@
 Below you'll find feature requests for the Far County Character Manager, organized by status.
 
 ## Pending
+- [Inventory, Spell, and Lore Section Borders](feature-requests/inventory-spell-lore-section-borders.md)
 
 ## Completed
 
