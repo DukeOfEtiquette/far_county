@@ -4,6 +4,8 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 ## Pending
 
+- [Full-Width Create Button](feature-requests/create-button-full-width.md)
+
 ## Completed
 
 - [Unified Header and Navigation](feature-requests/unified-header-navigation.md)
