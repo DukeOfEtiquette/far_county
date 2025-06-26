@@ -64,7 +64,7 @@ When a prompt explicitly requests a **New Feature Request**, follow these steps:
 
 1. Convert the remaining details of that prompt into the template below.
 2. Save it as a new page under `docs-src/feature-requests/`.
-3. Update `docs-src/requested-features.md` accordingly.
+3. Update `docs-src/feature-requests.md` accordingly.
 
 Do not implement the feature itself! Only the `docs-src` project should change as a result of this workflow.
 
@@ -105,7 +105,7 @@ When a user request references a feature file under `docs-src/feature-requests/`
 1. Open and review the specified feature request to understand the design and requirements.
 2. Implement the code changes across the repository, adding documentation and automated tests as needed.
 3. Edit the feature request markdown file and add `Status: Completed` to indicate it has been implemented.
-4. Update `docs-src/requested-features.md` and any index pages to remove or mark the request as completed.
+4. Update `docs-src/feature-requests.md` and any index pages to remove or mark the request as completed.
 5. Ensure `npm test` passes before submitting the pull request.
 
 ### Codebase Review Workflow
