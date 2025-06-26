@@ -4,8 +4,6 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 ## Pending
 
-- [Create Screen Form Reorganization](feature-requests/create-screen-form-reorg.md)
-
 ## Completed
 
 - [Unified Header and Navigation](feature-requests/unified-header-navigation.md)
@@ -23,3 +21,4 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 - [Navbar Background Cleanup](feature-requests/navbar-background-cleanup.md)
 - [Right-Justified Navbar Logo](feature-requests/navbar-logo-right-align.md)
 - [Mobile Hamburger Menu Slide from Left](feature-requests/hamburger-menu-left-slide.md)
+- [Create Screen Form Reorganization](feature-requests/create-screen-form-reorg.md)

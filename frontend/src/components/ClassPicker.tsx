@@ -8,11 +8,18 @@ interface Props {
   classes: CharacterClass[];
   onChange: (c: string) => void;
   theme: Theme;
+  className?: string;
 }
 
-const ClassPicker: FC<Props> = ({ value, classes, onChange, theme }) => (
+const ClassPicker: FC<Props> = ({
+  value,
+  classes,
+  onChange,
+  theme,
+  className,
+}) => (
   <select
-    className={`w-full p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
+    className={`p-2 rounded ${bgClasses[theme]} ${textClasses[theme]} ${className ?? 'w-full'}`}
     value={value}
     onChange={(e) => onChange(e.target.value)}
   >

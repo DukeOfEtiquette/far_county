@@ -35,5 +35,8 @@ describe('CreateCharacterBasics', () => {
     const select = screen.getByDisplayValue(state.clsName) as HTMLSelectElement;
     fireEvent.change(select, { target: { value: classes[1].name } });
     expect(state.setClsName).toHaveBeenCalledWith(classes[1].name);
+
+    fireEvent.click(screen.getByText('Random'));
+    expect(state.randomize).toHaveBeenCalled();
   });
 });
