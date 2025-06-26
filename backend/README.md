@@ -1,9 +1,11 @@
 # API Server v0.0.4
 
 ## Overview
+
 A containerizable Node.js & TypeScript API server exposing a PostgreSQL database with domain-based request whitelisting. Includes OpenAPI documentation, ESLint/Prettier linting, and Jest unit tests.
 
 ## Tech Stack
+
 - **Runtime**: Node.js (LTS)
 - **Framework**: Express + TypeScript
 - **ORM**: Prisma (PostgreSQL)
@@ -15,12 +17,15 @@ A containerizable Node.js & TypeScript API server exposing a PostgreSQL database
 - **Container**: Docker
 
 ## Prerequisites
+
 - Docker
 - Use Node.js 20 with [nvm](https://github.com/nvm-sh/nvm). The `.nvmrc` file pins this version so running `nvm use` automatically selects the correct Node.
 - Yarn or npm for local development
 
 ## Configuration
+
 Copy `.env.example` to `.env` in project root:
+
 ```env
 POSTGRES_USER=user
 POSTGRES_PASSWORD=password
@@ -31,6 +36,7 @@ WHITELISTED_DOMAINS="example.com,api.myapp.com"
 ```
 
 ## Installation & Local Setup
+
 ```bash
 # Run `nvm use` to read `.nvmrc` before installing deps
 # Install deps
@@ -47,16 +53,20 @@ npm run dev
 ```
 
 ## Docker
+
 **Build & Run**
+
 ```bash
 docker-compose up --build
 ```
+
 - **db**: PostgreSQL
 - **app**: API server on `$PORT`
 - **env_file**: both services load variables from `.env`
 - **WHITELISTED_DOMAINS**: passed to the `app` container to restrict allowed hostnames
 
 ## Documentation
+
 - Swagger UI is available at `http://localhost:4000/docs` when the server is running.
 - The default `.env.example` now includes `localhost` in `WHITELISTED_DOMAINS` so the docs are accessible without custom headers.
 - Define routes and schemas in `src/routes` and `src/openapi.yaml`
@@ -65,6 +75,7 @@ docker-compose up --build
   verify all sources stay in sync.
 
 ## Linting
+
 Format and lint the codebase using Prettier:
 
 ```bash
@@ -75,6 +86,7 @@ npm run format
 ```
 
 ## Testing
+
 ```bash
 # Run unit & integration tests
 npm test
@@ -83,6 +95,7 @@ npm run test:watch
 ```
 
 ## Example API Usage
+
 Use `curl` to check the server and exercise the CRUD routes. When using the
 provided `docker-compose` setup, add the `Host` header because
 `WHITELISTED_DOMAINS` defaults to `example.com`.
@@ -118,9 +131,11 @@ If running via `docker-compose`, the default `WHITELISTED_DOMAINS` is
 `localhost` to the whitelist.
 
 ## Whitelist Middleware
+
 Requests are allowed only if `req.hostname` matches one of the `WHITELISTED_DOMAINS`. Implement in `src/middleware/domainWhitelist.ts`.
 
 ## Contributing
+
 1. Fork & branch: `feat/your-feature`
 2. Commit & lint: `npm run lint && npm test`
 3. Open a PR with description and passing CI checks.
@@ -130,4 +145,5 @@ Requests are allowed only if `req.hostname` matches one of the `WHITELISTED_DOMA
 This project is deployed on [Render](https://render.com). Render is configured to automatically build and deploy the Docker containers whenever new commits are pushed to the `master` branch. Ensure your Dockerfile and environment variables (`DATABASE_URL`, `PORT`, `WHITELISTED_DOMAINS`) are up to date in the repository for seamless deployments.
 
 ## License
+
 This project is licensed under the [ISC License](../LICENSE).
