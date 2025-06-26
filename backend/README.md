@@ -32,6 +32,7 @@ WHITELISTED_DOMAINS="example.com,api.myapp.com"
 
 ## Installation & Local Setup
 ```bash
+# Run `nvm use` to read `.nvmrc` before installing deps
 # Install deps
 npm install
 
