@@ -25,7 +25,11 @@ test('creates character and navigates home', () => {
     </MemoryRouter>,
   );
 
-  fireEvent.click(screen.getByText('Random'));
+  fireEvent.change(screen.getByPlaceholderText('Name'), {
+    target: { value: 'Hero' },
+  });
+  fireEvent.click(screen.getAllByText('Random')[0]);
+  fireEvent.click(screen.getAllByText('Random')[1]);
   fireEvent.click(screen.getByText('Create'));
 
   expect(onCreate).toHaveBeenCalled();
