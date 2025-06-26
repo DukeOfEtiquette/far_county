@@ -6,6 +6,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 - [Create Screen Form Reorganization](feature-requests/create-screen-form-reorg.md)
 - [Right-Justified Navbar Logo](feature-requests/navbar-logo-right-align.md)
+- [Mobile Hamburger Menu Slide from Left](feature-requests/hamburger-menu-left-slide.md)
 - [Navbar Background Cleanup](feature-requests/navbar-background-cleanup.md)
 
 ## Completed
