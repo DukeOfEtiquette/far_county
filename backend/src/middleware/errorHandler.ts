@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
+import logger from '../utils/logger';
 
 export function errorHandler(
   err: Error,
@@ -6,7 +7,7 @@ export function errorHandler(
   res: Response,
   _next: NextFunction,
 ) {
-  console.error(err);
+  logger.error(err);
   void _next;
   res.status(500).json({ message: 'Internal server error' });
 }

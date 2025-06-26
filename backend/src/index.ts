@@ -12,6 +12,7 @@ import { domainWhitelist } from './middleware/domainWhitelist';
 import { notFound } from './middleware/notFound';
 import { errorHandler } from './middleware/errorHandler';
 import { initDb, disconnectDb } from './initDb';
+import logger from './utils/logger';
 
 dotenv.config();
 validateEnv();
@@ -45,12 +46,12 @@ function handleSignal() {
   if (server) {
     server.close(() => {
       disconnectDb().catch((err) => {
-        console.error('DB disconnect failed', err);
+        logger.error(err, 'DB disconnect failed');
       });
     });
   } else {
     disconnectDb().catch((err) => {
-      console.error('DB disconnect failed', err);
+      logger.error(err, 'DB disconnect failed');
     });
   }
 }
@@ -62,11 +63,11 @@ if (process.env.NODE_ENV !== 'test') {
   initDb()
     .then(() => {
       server = app.listen(PORT, () => {
-        console.log(`Server running on port ${PORT}`);
+        logger.info(`Server running on port ${PORT}`);
       });
     })
     .catch((err) => {
-      console.error('DB init failed', err);
+      logger.error(err, 'DB init failed');
       process.exit(1);
     });
 }
