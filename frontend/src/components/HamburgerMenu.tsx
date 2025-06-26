@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef, type FC } from 'react';
+import { createPortal } from 'react-dom';
 import { NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { Theme } from '../hooks/useTheme';
-import { textClasses, bgClasses } from '../theme/styles';
+import { textClasses, drawerBgClasses } from '../theme/styles';
 
 const linkClasses = (theme: Theme) =>
   `block py-2 px-4 font-bold ${textClasses[theme]}`;
@@ -35,40 +36,47 @@ const HamburgerMenu: FC<Props> = ({ theme }) => {
       <button onClick={() => setOpen(true)} aria-label="Open menu">
         <Menu className="w-6 h-6" />
       </button>
-      {open && (
-        <div className="fixed inset-0 z-50 bg-black/50">
-          <div
-            ref={ref}
-            className={`absolute left-0 top-0 h-full w-56 p-4 space-y-2 transform transition-transform duration-300 animate-slide-in-left ${bgClasses[theme]} ${textClasses[theme]} bg-opacity-95`}
-          >
-            <button
+      {open &&
+        createPortal(
+          <div className="fixed inset-0 z-50">
+            <div
+              className="absolute inset-0 bg-black/50"
               onClick={() => setOpen(false)}
-              className="ml-auto mb-4"
-              aria-label="Close menu"
+            />
+            <div
+              ref={ref}
+              onClick={(e) => e.stopPropagation()}
+              className={`fixed left-0 top-0 h-full w-56 p-4 space-y-2 transform transition-transform duration-300 animate-slide-in-left ${drawerBgClasses[theme]} ${textClasses[theme]}`}
             >
-              <X className="w-6 h-6" />
-            </button>
-            <NavLink to="/" className={() => linkClasses(theme)} end>
-              Far County
-            </NavLink>
-            <NavLink to="/create" className={() => linkClasses(theme)}>
-              Create
-            </NavLink>
-            <NavLink to="/classes" className={() => linkClasses(theme)}>
-              Classes
-            </NavLink>
-            <NavLink to="/abilities" className={() => linkClasses(theme)}>
-              Abilities
-            </NavLink>
-            <NavLink to="/spells" className={() => linkClasses(theme)}>
-              Spells
-            </NavLink>
-            <NavLink to="/rules" className={() => linkClasses(theme)}>
-              Rules
-            </NavLink>
-          </div>
-        </div>
-      )}
+              <button
+                onClick={() => setOpen(false)}
+                className="ml-auto mb-4"
+                aria-label="Close menu"
+              >
+                <X className="w-6 h-6" />
+              </button>
+              <NavLink to="/" className={() => linkClasses(theme)} end>
+                Far County
+              </NavLink>
+              <NavLink to="/create" className={() => linkClasses(theme)}>
+                Create
+              </NavLink>
+              <NavLink to="/classes" className={() => linkClasses(theme)}>
+                Classes
+              </NavLink>
+              <NavLink to="/abilities" className={() => linkClasses(theme)}>
+                Abilities
+              </NavLink>
+              <NavLink to="/spells" className={() => linkClasses(theme)}>
+                Spells
+              </NavLink>
+              <NavLink to="/rules" className={() => linkClasses(theme)}>
+                Rules
+              </NavLink>
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 };
