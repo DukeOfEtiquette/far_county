@@ -1,21 +1,19 @@
+import { z } from 'zod';
+
+const envSchema = z.object({
+  PORT: z.coerce.number().int().positive(),
+  WHITELISTED_DOMAINS: z.string().nonempty(),
+  DATABASE_URL: z.string().nonempty(),
+});
+
 export function validateEnv() {
-  const errors: string[] = [];
-  const { PORT, WHITELISTED_DOMAINS, DATABASE_URL } = process.env;
+  const result = envSchema.safeParse(process.env);
 
-  if (!PORT || Number.isNaN(parseInt(PORT, 10))) {
-    errors.push('PORT must be a valid number');
-  }
-
-  if (!WHITELISTED_DOMAINS || !WHITELISTED_DOMAINS.trim()) {
-    errors.push('WHITELISTED_DOMAINS is required');
-  }
-
-  if (!DATABASE_URL || !DATABASE_URL.trim()) {
-    errors.push('DATABASE_URL is required');
-  }
-
-  if (errors.length) {
-    console.error('Environment validation failed:\n' + errors.join('\n'));
+  if (!result.success) {
+    const errors = result.error.errors
+      .map((e) => `${e.path.join('.')}: ${e.message}`)
+      .join('\n');
+    console.error('Environment validation failed:\n' + errors);
     process.exit(1);
   }
 }

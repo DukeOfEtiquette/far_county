@@ -26,7 +26,7 @@ describe('validateEnv', () => {
   });
 
   it('exits process on invalid env', () => {
-    delete process.env.PORT;
+    process.env.PORT = 'abc';
     delete process.env.WHITELISTED_DOMAINS;
     delete process.env.DATABASE_URL;
     const exitSpy = jest
