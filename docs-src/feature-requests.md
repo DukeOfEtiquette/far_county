@@ -5,7 +5,6 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 ## Pending
 
 - [Create Screen Form Reorganization](feature-requests/create-screen-form-reorg.md)
-- [Mobile Hamburger Menu Slide from Left](feature-requests/hamburger-menu-left-slide.md)
 
 ## Completed
 
@@ -23,3 +22,4 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 - [Spell Selector Order](feature-requests/spell-selector-order.md)
 - [Navbar Background Cleanup](feature-requests/navbar-background-cleanup.md)
 - [Right-Justified Navbar Logo](feature-requests/navbar-logo-right-align.md)
+- [Mobile Hamburger Menu Slide from Left](feature-requests/hamburger-menu-left-slide.md)
