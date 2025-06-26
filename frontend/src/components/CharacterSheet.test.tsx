@@ -60,12 +60,41 @@ test('adds damage', () => {
   expect(onUpdate).toHaveBeenCalledWith({ ...character, damage: 1 });
 });
 
+test('adds an ability', () => {
+  const onUpdate = jest.fn();
+  render(
+    <CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />,
+  );
+  fireEvent.change(screen.getByPlaceholderText('Ability name'), {
+    target: { value: 'Sneak' },
+  });
+  fireEvent.change(screen.getByPlaceholderText('Description'), {
+    target: { value: 'Desc' },
+  });
+  fireEvent.click(screen.getAllByText('Add')[0]);
+  expect(onUpdate).toHaveBeenCalledWith({
+    ...character,
+    abilities: [{ name: 'Sneak', description: 'Desc' }],
+  });
+});
+
+test('removes an ability', () => {
+  const char: Character = {
+    ...character,
+    abilities: [{ name: 'Jump', description: 'Desc' }],
+  };
+  const onUpdate = jest.fn();
+  render(<CharacterSheet character={char} onUpdate={onUpdate} theme="dark" />);
+  fireEvent.click(screen.getByText('x'));
+  expect(onUpdate).toHaveBeenCalledWith({ ...char, abilities: [] });
+});
+
 test('adds inventory item', () => {
   const onUpdate = jest.fn();
   render(
     <CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />,
   );
-  fireEvent.click(screen.getAllByText('Add')[0]);
+  fireEvent.click(screen.getAllByText('Add')[1]);
   expect(onUpdate).toHaveBeenCalledWith({
     ...character,
     inventory: ['Hand Weapon'],
@@ -99,7 +128,7 @@ test('adds a spell', () => {
   render(
     <CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />,
   );
-  fireEvent.click(screen.getAllByText('Add')[1]);
+  fireEvent.click(screen.getAllByText('Add')[2]);
   expect(onUpdate).toHaveBeenCalledWith({
     ...character,
     spells: ['Acid Spray'],
@@ -122,7 +151,7 @@ test('adds lore', () => {
   fireEvent.change(screen.getByPlaceholderText('Add lore'), {
     target: { value: 'tale' },
   });
-  fireEvent.click(screen.getAllByText('Add')[2]);
+  fireEvent.click(screen.getAllByText('Add')[3]);
   expect(onUpdate).toHaveBeenCalledWith({
     ...character,
     lore: ['tale'],

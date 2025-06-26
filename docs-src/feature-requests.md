@@ -5,7 +5,6 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 ## Pending
 
 
-- [Character Sheet Ability Management](feature-requests/character-sheet-add-delete-abilities.md)
 - [Blank Name Field on Create Form](feature-requests/name-field-start-blank.md)
 - [Export and Import Characters via JSON](feature-requests/characters-json-export-import.md)
 
@@ -18,6 +17,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 - [Sticky Header and Navigation](feature-requests/sticky-header-navigation.md)
 - [Eldritch Theme](feature-requests/eldritch-theme.md)
 - [Base Stats and Abilities System](feature-requests/base-stats-abilities.md)
+- [Character Sheet Ability Management](feature-requests/character-sheet-add-delete-abilities.md)
 - [First-Time Create Redirect](feature-requests/first-time-create-redirect.md)
 - [Hover Stat Breakdown](feature-requests/stat-hover-popups.md)
 - [Spell Search Prefix Matching](feature-requests/spell-search-prefix.md)

@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import { Character } from '../types';
 import SkillList from './SkillList';
-import AbilityList from './AbilityList';
+import AbilitySelector from './AbilitySelector';
 import WoundDamageControls from './WoundDamageControls';
 import SessionCounter from './SessionCounter';
 import { Theme } from '../hooks/useTheme';
@@ -38,7 +38,11 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
         theme={theme}
       />
       <SkillList character={character} onUpdate={onUpdate} theme={theme} />
-      <AbilityList abilities={character.abilities} theme={theme} />
+      <AbilitySelector
+        abilities={character.abilities}
+        onChange={(abs) => onUpdate({ ...character, abilities: abs })}
+        theme={theme}
+      />
       <CharacterAssets
         character={character}
         onUpdate={onUpdate}
