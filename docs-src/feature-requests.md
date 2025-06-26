@@ -4,7 +4,13 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 ## Pending
 
+<<<<<<< codex/reorganize-form-layout-on-create-screen
 - [Create Screen Form Reorganization](feature-requests/create-screen-form-reorg.md)
+=======
+- [Right-Justified Navbar Logo](feature-requests/navbar-logo-right-align.md)
+- [Navbar Background Cleanup](feature-requests/navbar-background-cleanup.md)
+
+>>>>>>> master
 ## Completed
 
 - [Unified Header and Navigation](feature-requests/unified-header-navigation.md)
