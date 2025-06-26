@@ -27,7 +27,8 @@ const AddItemControls: FC<Props> = ({
   add,
   theme,
 }) => (
-  <div className="flex flex-wrap gap-2">
+  <div className="flex flex-wrap items-center gap-2 w-full border border-gray-300 rounded p-2">
+    <AddButton onClick={add} disabled={!canAdd} theme={theme} />
     <AddItemModeSelect mode={mode} setMode={setMode} theme={theme} />
     <AddItemInput
       mode={mode}
@@ -37,7 +38,6 @@ const AddItemControls: FC<Props> = ({
       setText={setText}
       theme={theme}
     />
-    <AddButton onClick={add} disabled={!canAdd} theme={theme} />
   </div>
 );
 

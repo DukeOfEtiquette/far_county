@@ -30,7 +30,7 @@ test('applies theme classes', () => {
   expect(screen.getByText('Spells').className).toContain(textClasses.western);
 });
 
-test('renders picker before selected spells', () => {
+test('renders list before picker', () => {
   render(
     <SpellSelector
       spells={[SPELLS[0].name]}
@@ -41,6 +41,6 @@ test('renders picker before selected spells', () => {
   const picker = screen.getByTestId('spell-select');
   const listItem = screen.getByRole('listitem');
   expect(
-    picker.compareDocumentPosition(listItem) & Node.DOCUMENT_POSITION_FOLLOWING,
+    listItem.compareDocumentPosition(picker) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();
 });

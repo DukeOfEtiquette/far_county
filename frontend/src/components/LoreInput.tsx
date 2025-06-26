@@ -10,19 +10,19 @@ interface Props {
 }
 
 const LoreInput: FC<Props> = ({ value, onChange, addLore, theme }) => (
-  <div className="flex flex-wrap gap-2">
-    <input
-      className={`flex-1 p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
-      placeholder="Add lore"
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-    />
+  <div className="flex flex-wrap items-center gap-2 w-full border border-gray-300 rounded p-2">
     <button
       onClick={addLore}
       className={`px-3 py-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
     >
       Add
     </button>
+    <input
+      className={`flex-1 p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
+      placeholder="Add lore"
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+    />
   </div>
 );
 
