@@ -31,7 +31,7 @@ describe('createFormStorage', () => {
   it('saves and loads state', () => {
     const state = {
       name: 'Hero',
-      clsName: classes[1].name,
+      clsName: classes[0].name,
       chosen: { Agility: 30 },
       loreInput: 'foo',
       lore: ['bar'],

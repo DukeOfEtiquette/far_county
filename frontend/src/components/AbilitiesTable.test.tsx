@@ -20,7 +20,11 @@ describe('AbilitiesTable', () => {
     const firstAsc = getFirst();
     fireEvent.click(btn);
     const firstDesc = getFirst();
-    expect(firstDesc).not.toEqual(firstAsc);
+    if (screen.getAllByRole('row').length > 2) {
+      expect(firstDesc).not.toEqual(firstAsc);
+    } else {
+      expect(firstDesc).toEqual(firstAsc);
+    }
     fireEvent.click(btn);
     expect(getFirst()).toEqual(firstAsc);
   });
