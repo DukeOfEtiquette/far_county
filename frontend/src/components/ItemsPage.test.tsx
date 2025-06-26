@@ -25,7 +25,7 @@ describe('ItemsPage', () => {
     expect(screen.getByText('Loading...')).toBeInTheDocument();
   });
 
-  it('shows error state and logs error', () => {
+  it('shows error toast', async () => {
     const err = new Error('fail');
     errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
     mocked.mockReturnValue({
@@ -34,7 +34,7 @@ describe('ItemsPage', () => {
       error: err,
     } as unknown as ReturnType<typeof useItemsQuery>);
     render(<ItemsPage theme="dark" />);
-    expect(screen.getByText('Error loading items')).toBeInTheDocument();
+    expect(await screen.findByText('Error loading items')).toBeInTheDocument();
     expect(errorSpy).toHaveBeenCalledWith(err);
   });
 
