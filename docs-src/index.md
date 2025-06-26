@@ -8,3 +8,4 @@ Welcome to the Far County Character Manager docs site. These pages provide an ov
 - [State Management](reference/state.md)
 - [API Documentation](reference/api.md)
 - [Feature Requests](feature-requests.md)
+- [Create Screen Form Reorganization](feature-requests/create-screen-form-reorg.md)
