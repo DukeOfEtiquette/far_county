@@ -64,8 +64,7 @@ When a prompt explicitly requests a **New Feature Request**, follow these steps:
 
 1. Convert the remaining details of that prompt into the template below.
 2. Save it as a new page under `docs-src/feature-requests/`.
-3. Link the page from `docs-src/index.md`.
-4. Update `docs-src/requested-features.md` accordingly.
+3. Update `docs-src/requested-features.md` accordingly.
 
 Do not implement the feature itself! Only the `docs-src` project should change as a result of this workflow.
 
