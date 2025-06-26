@@ -5,6 +5,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 ## Pending
 
 - [Right-Justified Navbar Logo](feature-requests/navbar-logo-right-align.md)
+- [Navbar Background Cleanup](feature-requests/navbar-background-cleanup.md)
 
 ## Completed
 
