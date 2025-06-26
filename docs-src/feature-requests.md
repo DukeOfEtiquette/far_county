@@ -3,6 +3,8 @@
 Below you'll find feature requests for the Far County Character Manager, organized by status.
 
 ## Pending
+- [Clear Button on Create Form](feature-requests/create-form-clear-button.md)
+
 
 ## Completed
 
