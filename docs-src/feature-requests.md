@@ -4,6 +4,8 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 ## Pending
 
+- [Navbar Background Cleanup](feature-requests/navbar-background-cleanup.md)
+
 ## Completed
 
 - [Unified Header and Navigation](feature-requests/unified-header-navigation.md)
