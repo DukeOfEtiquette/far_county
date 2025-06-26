@@ -1,4 +1,5 @@
 import { validateEnv } from './validateEnv';
+import logger from './utils/logger';
 
 describe('validateEnv', () => {
   const originalEnv = process.env;
@@ -32,7 +33,7 @@ describe('validateEnv', () => {
     const exitSpy = jest
       .spyOn(process, 'exit')
       .mockImplementation((() => {}) as any);
-    const errorSpy = jest.spyOn(console, 'error').mockImplementation();
+    const errorSpy = jest.spyOn(logger, 'error').mockImplementation();
     validateEnv();
     expect(exitSpy).toHaveBeenCalledWith(1);
     expect(errorSpy).toHaveBeenCalled();

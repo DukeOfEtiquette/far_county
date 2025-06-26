@@ -59,6 +59,22 @@ Use the bump script to update every version string at once:
 node scripts/bump-version.js 1.2.3
 ```
 
+## Versioning
+
+The helper scripts in `scripts/` synchronize version numbers across the
+frontend, backend and documentation. Verify that all files share the same
+version:
+
+```bash
+npm run check-version
+```
+
+To update every version string at once, run:
+
+```bash
+node scripts/bump-version.js <newVersion>
+```
+
 ## Formatting
 
 Run Prettier across both the frontend and backend projects:
