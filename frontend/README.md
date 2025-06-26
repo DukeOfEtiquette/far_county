@@ -13,6 +13,8 @@ This project provides a small React/TypeScript web application for creating and 
 ## Development
 
 ```bash
+# Use the Node version defined in `.nvmrc`
+nvm use
 npm install
 npm run dev
 ```
