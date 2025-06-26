@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Character } from '../types';
-import { loadCharacters, saveCharacters } from '../utils/storage';
+import {
+  loadCharacters,
+  saveCharacters,
+  parseCharacters,
+  exportCharacters,
+} from '../utils/storage';
 
 export default function useCharacters() {
   const [characters, setCharacters] = useState<Character[]>([]);
@@ -35,6 +40,21 @@ export default function useCharacters() {
     });
   };
 
+  const exportAll = () => exportCharacters(characters);
+
+  const importFile = async (file: File) => {
+    try {
+      const text = await file.text();
+      const parsed = parseCharacters(text);
+      setCharacters((prev) => [...prev, ...parsed]);
+      if (!activeId && parsed.length > 0) setActiveId(parsed[0].id);
+      return true;
+    } catch (err) {
+      console.error('Failed to import characters:', err);
+      return false;
+    }
+  };
+
   return {
     characters,
     activeId,
@@ -43,5 +63,7 @@ export default function useCharacters() {
     updateCharacter,
     deleteCharacter,
     setActiveId,
+    exportAll,
+    importFile,
   };
 }

@@ -10,9 +10,23 @@ const linkClasses = (theme: Theme) =>
 
 interface Props {
   theme: Theme;
+  onExport: () => void;
+  onImport: (file: File) => Promise<boolean>;
 }
 
-const HamburgerMenu: FC<Props> = ({ theme }) => {
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+
+const HamburgerMenu: FC<Props> = ({ theme, onExport, onImport }) => {
+  const fileRef = useRef<HTMLInputElement>(null);
+  const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const ok = await onImport(file);
+    if (ok) toast.success('Characters imported');
+    else toast.error('Failed to import characters');
+    e.target.value = '';
+  };
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
@@ -73,6 +87,23 @@ const HamburgerMenu: FC<Props> = ({ theme }) => {
               <NavLink to="/rules" className={() => linkClasses(theme)}>
                 Rules
               </NavLink>
+              <button onClick={onExport} className={linkClasses(theme)}>
+                Export
+              </button>
+              <button
+                onClick={() => fileRef.current?.click()}
+                className={linkClasses(theme)}
+              >
+                Import
+              </button>
+              <input
+                type="file"
+                accept="application/json"
+                ref={fileRef}
+                onChange={handleImport}
+                className="hidden"
+              />
+              <ToastContainer />
             </div>
           </div>,
           document.body,

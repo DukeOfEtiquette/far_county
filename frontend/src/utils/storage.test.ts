@@ -1,4 +1,5 @@
-import { loadCharacters } from './storage';
+import { loadCharacters, parseCharacters, exportCharacters } from './storage';
+import type { Character } from '../types';
 import { CHARACTERS_KEY } from '../constants/storageKeys';
 
 describe('storage utilities', () => {
@@ -54,5 +55,27 @@ describe('storage utilities', () => {
   it('throws on malformed JSON', () => {
     localStorage.setItem(CHARACTERS_KEY, 'not json');
     expect(() => loadCharacters()).toThrow();
+  });
+
+  it('parses characters from raw JSON', () => {
+    const raw = '[{"id":"1","name":"Hero"}]';
+    const result = parseCharacters(raw);
+    expect(result[0].name).toBe('Hero');
+  });
+
+  it('exports characters to file', () => {
+    const anchor = { click: jest.fn() } as unknown as HTMLAnchorElement;
+    jest.spyOn(document, 'createElement').mockReturnValue(anchor);
+    const urlSpy = jest.fn().mockReturnValue('blob:1');
+    const revokeSpy = jest.fn();
+    // @ts-expect-error jsdom does not implement this
+    URL.createObjectURL = urlSpy;
+    // @ts-expect-error jsdom does not implement this
+    URL.revokeObjectURL = revokeSpy;
+    exportCharacters([{ id: '1', name: 'Hero' } as unknown as Character]);
+    expect(anchor.download).toBe('farcounty-characters.json');
+    expect(anchor.click).toHaveBeenCalled();
+    expect(urlSpy).toHaveBeenCalled();
+    expect(revokeSpy).toHaveBeenCalledWith('blob:1');
   });
 });
