@@ -9,7 +9,12 @@ describe('Navbar', () => {
   it('renders all links', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
-        <Navbar theme="dark" onClick={() => {}} />
+        <Navbar
+          theme="dark"
+          onClick={() => {}}
+          onExport={() => {}}
+          onImport={async () => true}
+        />
       </MemoryRouter>,
     );
     expect(screen.getByText('Far County')).toBeInTheDocument();
@@ -17,12 +22,19 @@ describe('Navbar', () => {
     expect(screen.getByText('Classes')).toBeInTheDocument();
     expect(screen.getByText('Spells')).toBeInTheDocument();
     expect(screen.getByText('Rules')).toBeInTheDocument();
+    expect(screen.getByText('Export')).toBeInTheDocument();
+    expect(screen.getByText('Import')).toBeInTheDocument();
   });
 
   it('highlights Far County on root path', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
-        <Navbar theme="dark" onClick={() => {}} />
+        <Navbar
+          theme="dark"
+          onClick={() => {}}
+          onExport={() => {}}
+          onImport={async () => true}
+        />
       </MemoryRouter>,
     );
     expect(screen.getByText('Far County').className).toContain('text-white');
@@ -34,7 +46,12 @@ describe('Navbar', () => {
   it('highlights Create on /create', () => {
     render(
       <MemoryRouter initialEntries={['/create']}>
-        <Navbar theme="dark" onClick={() => {}} />
+        <Navbar
+          theme="dark"
+          onClick={() => {}}
+          onExport={() => {}}
+          onImport={async () => true}
+        />
       </MemoryRouter>,
     );
     expect(screen.getByText('Create').className).toContain('text-white');
@@ -46,7 +63,12 @@ describe('Navbar', () => {
   it('applies theme classes', () => {
     render(
       <MemoryRouter>
-        <Navbar theme="western" onClick={() => {}} />
+        <Navbar
+          theme="western"
+          onClick={() => {}}
+          onExport={() => {}}
+          onImport={async () => true}
+        />
       </MemoryRouter>,
     );
     expect(screen.getByText('Far County').className).toContain(
@@ -57,7 +79,12 @@ describe('Navbar', () => {
   it('sets navigation role and aria labels', () => {
     render(
       <MemoryRouter>
-        <Navbar theme="dark" onClick={() => {}} />
+        <Navbar
+          theme="dark"
+          onClick={() => {}}
+          onExport={() => {}}
+          onImport={async () => true}
+        />
       </MemoryRouter>,
     );
     expect(screen.getByRole('navigation')).toBeInTheDocument();
@@ -69,7 +96,12 @@ describe('Navbar', () => {
   it('applies background and border', () => {
     render(
       <MemoryRouter>
-        <Navbar theme="dark" onClick={() => {}} />
+        <Navbar
+          theme="dark"
+          onClick={() => {}}
+          onExport={() => {}}
+          onImport={async () => true}
+        />
       </MemoryRouter>,
     );
     const nav = screen.getByRole('navigation');
@@ -80,7 +112,12 @@ describe('Navbar', () => {
   it('applies responsive container styles', () => {
     render(
       <MemoryRouter>
-        <Navbar theme="dark" onClick={() => {}} />
+        <Navbar
+          theme="dark"
+          onClick={() => {}}
+          onExport={() => {}}
+          onImport={async () => true}
+        />
       </MemoryRouter>,
     );
     const wrapper = document.querySelector('div.fixed');
@@ -91,7 +128,12 @@ describe('Navbar', () => {
   it('right aligns the logo on desktop', () => {
     render(
       <MemoryRouter>
-        <Navbar theme="dark" onClick={() => {}} />
+        <Navbar
+          theme="dark"
+          onClick={() => {}}
+          onExport={() => {}}
+          onImport={async () => true}
+        />
       </MemoryRouter>,
     );
     const nav = screen.getByRole('navigation');

@@ -6,7 +6,11 @@ describe('HamburgerMenu', () => {
   it('opens and closes when clicking button and link', () => {
     render(
       <MemoryRouter>
-        <HamburgerMenu theme="dark" />
+        <HamburgerMenu
+          theme="dark"
+          onExport={() => {}}
+          onImport={async () => true}
+        />
       </MemoryRouter>,
     );
     const button = screen.getByLabelText('Open menu');
@@ -20,7 +24,11 @@ describe('HamburgerMenu', () => {
   it('closes when clicking outside', () => {
     render(
       <MemoryRouter>
-        <HamburgerMenu theme="dark" />
+        <HamburgerMenu
+          theme="dark"
+          onExport={() => {}}
+          onImport={async () => true}
+        />
       </MemoryRouter>,
     );
     fireEvent.click(screen.getByLabelText('Open menu'));
@@ -32,7 +40,11 @@ describe('HamburgerMenu', () => {
   it('uses light theme styles when provided', () => {
     render(
       <MemoryRouter>
-        <HamburgerMenu theme="light" />
+        <HamburgerMenu
+          theme="light"
+          onExport={() => {}}
+          onImport={async () => true}
+        />
       </MemoryRouter>,
     );
     fireEvent.click(screen.getByLabelText('Open menu'));
@@ -44,7 +56,11 @@ describe('HamburgerMenu', () => {
   it('positions drawer on the left', () => {
     render(
       <MemoryRouter>
-        <HamburgerMenu theme="dark" />
+        <HamburgerMenu
+          theme="dark"
+          onExport={() => {}}
+          onImport={async () => true}
+        />
       </MemoryRouter>,
     );
     fireEvent.click(screen.getByLabelText('Open menu'));

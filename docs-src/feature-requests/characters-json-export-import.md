@@ -27,3 +27,4 @@ None. The feature operates entirely in the client by reading and writing local s
 - Clicking "Export" downloads a JSON file with all characters.
 - Choosing a JSON file with "Import" appends its characters to the current list.
 - Characters successfully transfer from one browser to another using these buttons.
+Status: Completed
