@@ -24,7 +24,7 @@ const Navbar: FC<Props> = ({ theme, onClick }) => {
     <div className={containerClasses}>
       <HamburgerMenu theme={theme} />
       <nav
-        className={`hidden md:flex md:space-x-4 mb-0 p-2 rounded-md border ${bgClasses[theme]} ${
+        className={`hidden md:flex md:gap-4 mb-0 p-2 rounded-md border ${bgClasses[theme]} ${
           theme === 'dark'
             ? 'border-gray-700'
             : theme === 'western'
