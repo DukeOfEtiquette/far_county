@@ -1,3 +1,5 @@
+import logger from './utils/logger';
+
 export function validateEnv() {
   const errors: string[] = [];
   const { PORT, WHITELISTED_DOMAINS, DATABASE_URL } = process.env;
@@ -15,7 +17,7 @@ export function validateEnv() {
   }
 
   if (errors.length) {
-    console.error('Environment validation failed:\n' + errors.join('\n'));
+    logger.error('Environment validation failed:\n' + errors.join('\n'));
     process.exit(1);
   }
 }
