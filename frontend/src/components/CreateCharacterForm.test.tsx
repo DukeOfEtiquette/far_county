@@ -15,6 +15,9 @@ function makeState() {
     setClsName: jest.fn(),
     chosen: {},
     toggle: jest.fn(),
+    abilities: [],
+    addAbility: jest.fn(),
+    removeAbility: jest.fn(),
     loreInput: '',
     setLoreInput: jest.fn(),
     lore: [],
@@ -69,12 +72,15 @@ test('calls callbacks on user actions', () => {
   fireEvent.click(screen.getAllByText('Add')[1]);
   expect(state.setSpells).toHaveBeenCalledWith([SPELLS[0].name]);
 
+  fireEvent.click(screen.getAllByText('Add')[2]);
+  expect(state.addAbility).toHaveBeenCalled();
+
   fireEvent.change(screen.getByPlaceholderText('Add lore'), {
     target: { value: 'History' },
   });
   expect(state.setLoreInput).toHaveBeenCalledWith('History');
 
-  fireEvent.click(screen.getAllByText('Add')[2]);
+  fireEvent.click(screen.getAllByText('Add')[3]);
   expect(state.addLore).toHaveBeenCalled();
 
   fireEvent.click(screen.getAllByText('Random')[0]);

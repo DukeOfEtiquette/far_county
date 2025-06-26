@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import SkillSelector from './SkillSelector';
 import AddItemControls from './AddItemControls';
 import InventoryHeading from './InventoryHeading';
@@ -17,6 +17,9 @@ import useCreateCharacter from '../hooks/useCreateCharacter';
 import { Theme } from '../hooks/useTheme';
 import { textClasses, buttonClasses } from '../theme/styles';
 import { deleteClasses } from '../theme/classes';
+import AbilityPicker from './AbilityPicker';
+import SelectedAbilities from './SelectedAbilities';
+import { ABILITIES } from '../constants/abilities';
 
 interface Props {
   state: ReturnType<typeof useCreateCharacter>;
@@ -26,6 +29,15 @@ interface Props {
 const CreateCharacterOptions: FC<Props> = ({ state, theme }) => {
   const inv = useInventoryState(state.inventory, state.setInventory);
   const [spellChoice, setSpellChoice] = useState(SPELLS[0].name);
+  const abilityOptions = ABILITIES.filter((a) =>
+    a.classes.includes(state.clsName),
+  );
+  const [abilityChoice, setAbilityChoice] = useState(
+    abilityOptions[0]?.name ?? '',
+  );
+  useEffect(() => {
+    setAbilityChoice(abilityOptions[0]?.name ?? '');
+  }, [state.clsName]);
   const addSpell = () => {
     if (!state.spells.includes(spellChoice)) {
       state.setSpells([...state.spells, spellChoice]);
@@ -68,6 +80,13 @@ const CreateCharacterOptions: FC<Props> = ({ state, theme }) => {
           add={addSpell}
           theme={theme}
         />
+        <AbilityPicker
+          options={abilityOptions}
+          choice={abilityChoice}
+          setChoice={setAbilityChoice}
+          add={() => state.addAbility(abilityChoice)}
+          theme={theme}
+        />
         <LoreInput
           value={state.loreInput}
           onChange={state.setLoreInput}
@@ -91,6 +110,15 @@ const CreateCharacterOptions: FC<Props> = ({ state, theme }) => {
         <SelectedSpells
           spells={state.spells}
           remove={removeSpell}
+          theme={theme}
+        />
+      </div>
+
+      <div className="space-y-2 border rounded p-2">
+        <h3 className={`font-bold ${textClasses[theme]}`}>Abilities</h3>
+        <SelectedAbilities
+          abilities={state.abilities}
+          remove={state.removeAbility}
           theme={theme}
         />
       </div>

@@ -25,3 +25,4 @@ None, assuming abilities are stored alongside other character fields.
 - Players can add new abilities and delete existing ones on the Character Sheet.
 - Ability changes persist when reloading the Character Sheet.
 
+Status: Completed

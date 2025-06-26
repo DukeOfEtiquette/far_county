@@ -25,6 +25,7 @@ describe('generateCharacter', () => {
       lore,
       [],
       ['Bow'],
+      [],
     );
     expect(char?.lore).toContain('secret past');
     expect(char?.inventory).toContain('Bow');
@@ -35,18 +36,41 @@ describe('generateCharacter', () => {
     expect(char?.damage).toBe(0);
   });
   it('applies class skill bonuses', () => {
-    const char = generateCharacter('Hero', classes[0].name, {}, [], [], []);
+    const char = generateCharacter('Hero', classes[0].name, {}, [], [], [], []);
     const luck = char?.skills.find((s) => s.name === 'Luck');
     expect(luck?.rating).toBe(36);
   });
 
+  it('adds extra abilities', () => {
+    const char = generateCharacter(
+      'Hero',
+      classes[0].name,
+      {},
+      [],
+      [],
+      [],
+      ['Cheat Death'],
+    );
+    expect(char?.abilities.filter((a) => a.name === 'Cheat Death').length).toBe(
+      2,
+    );
+  });
+
   it('returns null when name is empty', () => {
-    const result = generateCharacter('', classes[0].name, {}, [], [], []);
+    const result = generateCharacter('', classes[0].name, {}, [], [], [], []);
     expect(result).toBeNull();
   });
 
   it('returns null when class is not found', () => {
-    const result = generateCharacter('Hero', 'MissingClass', {}, [], [], []);
+    const result = generateCharacter(
+      'Hero',
+      'MissingClass',
+      {},
+      [],
+      [],
+      [],
+      [],
+    );
     expect(result).toBeNull();
   });
 });
