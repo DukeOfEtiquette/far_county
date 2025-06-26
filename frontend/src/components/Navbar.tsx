@@ -1,15 +1,9 @@
 import type { FC } from 'react';
-import { NavLink } from 'react-router-dom';
-import logoBase64 from '@src/assets/logoBase64';
 import HamburgerMenu from './HamburgerMenu';
+import NavItem from './atoms/NavItem';
+import ThemeToggle from './atoms/ThemeToggle';
 import { Theme } from '../hooks/useTheme';
-import { bgClasses, textClasses } from '../theme/styles';
-
-const linkClasses =
-  (theme: Theme) =>
-  ({ isActive }: { isActive: boolean }) =>
-    `px-3 py-2 rounded font-bold ${isActive ? textClasses[theme] : 'text-gold'}`;
-
+import { bgClasses } from '../theme/styles';
 interface Props {
   theme: Theme;
   onClick: () => void;
@@ -30,9 +24,7 @@ const Navbar: FC<Props> = ({ theme, onClick }) => {
     <div className={containerClasses}>
       <HamburgerMenu theme={theme} />
       <nav
-        className={`hidden md:flex md:space-x-4 mb-0 p-2 rounded-md border ${
-          bgClasses[theme]
-        } ${
+        className={`hidden md:flex md:space-x-4 mb-0 p-2 rounded-md border ${bgClasses[theme]} ${
           theme === 'dark'
             ? 'border-gray-700'
             : theme === 'western'
@@ -44,64 +36,15 @@ const Navbar: FC<Props> = ({ theme, onClick }) => {
         role="navigation"
         aria-label="Main"
       >
-        <NavLink
-          to="/"
-          className={linkClasses(theme)}
-          end
-          aria-label="Far County"
-        >
-          Far County
-        </NavLink>
-        <NavLink
-          to="/create"
-          className={linkClasses(theme)}
-          aria-label="Create"
-        >
-          Create
-        </NavLink>
-        <NavLink
-          to="/classes"
-          className={linkClasses(theme)}
-          aria-label="Classes"
-        >
-          Classes
-        </NavLink>
-        <NavLink
-          to="/abilities"
-          className={linkClasses(theme)}
-          aria-label="Abilities"
-        >
-          Abilities
-        </NavLink>
-        <NavLink
-          to="/spells"
-          className={linkClasses(theme)}
-          aria-label="Spells"
-        >
-          Spells
-        </NavLink>
-        <NavLink to="/rules" className={linkClasses(theme)} aria-label="Rules">
-          Rules
-        </NavLink>
-        <button onClick={onClick} aria-label="Toggle theme" className="ml-2">
-          <img
-            src={`data:image/png;base64,${logoBase64}`}
-            alt="Far County Logo"
-            className="h-8 w-8 cursor-pointer"
-          />
-        </button>
+        <NavItem to="/" label="Far County" theme={theme} end />
+        <NavItem to="/create" label="Create" theme={theme} />
+        <NavItem to="/classes" label="Classes" theme={theme} />
+        <NavItem to="/abilities" label="Abilities" theme={theme} />
+        <NavItem to="/spells" label="Spells" theme={theme} />
+        <NavItem to="/rules" label="Rules" theme={theme} />
+        <ThemeToggle onClick={onClick} className="ml-2" />
       </nav>
-      <button
-        onClick={onClick}
-        aria-label="Toggle theme"
-        className="md:hidden ml-auto"
-      >
-        <img
-          src={`data:image/png;base64,${logoBase64}`}
-          alt="Far County Logo"
-          className="h-8 w-8 cursor-pointer"
-        />
-      </button>
+      <ThemeToggle onClick={onClick} className="md:hidden ml-auto" />
     </div>
   );
 };
