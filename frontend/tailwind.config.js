@@ -46,6 +46,7 @@ export default {
         'pulse-glow': 'pulse-glow 2s ease-in-out infinite alternate',
         float: 'float 6s ease-in-out infinite',
         shimmer: 'shimmer 2s linear infinite',
+        'slide-in-left': 'slide-in-left 0.3s ease-out forwards',
       },
       keyframes: {
         'pulse-glow': {
@@ -59,6 +60,10 @@ export default {
         shimmer: {
           '0%': { transform: 'translateX(-100%)' },
           '100%': { transform: 'translateX(100%)' },
+        },
+        'slide-in-left': {
+          '0%': { transform: 'translateX(-100%)' },
+          '100%': { transform: 'translateX(0)' },
         },
       },
     },

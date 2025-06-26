@@ -39,7 +39,7 @@ const HamburgerMenu: FC<Props> = ({ theme }) => {
         <div className="fixed inset-0 z-50 bg-black/50">
           <div
             ref={ref}
-            className={`absolute right-0 top-0 h-full w-56 p-4 space-y-2 transform transition-transform duration-300 ${bgClasses[theme]} ${textClasses[theme]} bg-opacity-95`}
+            className={`absolute left-0 top-0 h-full w-56 p-4 space-y-2 transform transition-transform duration-300 animate-slide-in-left ${bgClasses[theme]} ${textClasses[theme]} bg-opacity-95`}
           >
             <button
               onClick={() => setOpen(false)}
