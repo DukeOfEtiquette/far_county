@@ -4,7 +4,6 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 ## Pending
 
-
 - [Character Sheet Ability Management](feature-requests/character-sheet-add-delete-abilities.md)
 
 ## Completed
