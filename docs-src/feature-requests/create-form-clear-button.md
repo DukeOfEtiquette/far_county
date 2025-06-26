@@ -28,3 +28,5 @@ None.
 - Clicking Clear restores the form to its initial state and empties inventory, spells, and lore lists.
 - Random and Clear buttons display side by side and together fill the width of the form.
 - The class picker occupies its own row across the full width of the form.
+
+Status: Completed

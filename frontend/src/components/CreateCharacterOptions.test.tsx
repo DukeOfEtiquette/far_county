@@ -24,6 +24,7 @@ describe('CreateCharacterOptions', () => {
     setInventory: jest.fn(),
     randomize: jest.fn(),
     handleCreate: jest.fn(),
+    clearForm: jest.fn(),
   };
 
   it('renders and triggers callbacks', () => {

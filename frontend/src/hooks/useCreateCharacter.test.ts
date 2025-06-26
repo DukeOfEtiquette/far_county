@@ -93,4 +93,23 @@ describe('useCreateCharacter', () => {
       '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[]}',
     );
   });
+
+  it('clears state without creating', () => {
+    const onCreate = jest.fn();
+    const { result } = renderHook(() => useCreateCharacter(onCreate));
+    act(() => {
+      result.current.setName('Hero');
+      result.current.setLoreInput('note');
+      result.current.addLore();
+    });
+    act(() => {
+      result.current.clearForm();
+    });
+    expect(onCreate).not.toHaveBeenCalled();
+    expect(result.current.name).toBe('');
+    expect(result.current.lore).toEqual([]);
+    expect(localStorage.getItem(CREATE_FORM_KEY)).toBe(
+      '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[]}',
+    );
+  });
 });

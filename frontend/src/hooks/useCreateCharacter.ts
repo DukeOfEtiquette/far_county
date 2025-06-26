@@ -75,6 +75,17 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
     setSpells([]);
     setInventory([]);
   };
+
+  const clearForm = () => {
+    clearCreateFormState();
+    setName('');
+    setClsName(classes[0].name);
+    setChosen({});
+    setLoreInput('');
+    setLore([]);
+    setSpells([]);
+    setInventory([]);
+  };
   return {
     name,
     setName,
@@ -92,5 +103,6 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
     setInventory,
     randomize,
     handleCreate,
+    clearForm,
   };
 }

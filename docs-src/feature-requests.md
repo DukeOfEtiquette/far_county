@@ -5,10 +5,11 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 ## Pending
 
 - [Inventory, Spell, and Lore Section Borders](feature-requests/inventory-spell-lore-section-borders.md)
-- [Clear Button on Create Form](feature-requests/create-form-clear-button.md)
 - [Full-Width Create Button](feature-requests/create-button-full-width.md)
 
 ## Completed
+
+- [Clear Button on Create Form](feature-requests/create-form-clear-button.md)
 
 - [Unified Header and Navigation](feature-requests/unified-header-navigation.md)
 - [Sticky Header and Navigation](feature-requests/sticky-header-navigation.md)
