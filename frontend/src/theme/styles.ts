@@ -20,3 +20,10 @@ export const buttonClasses: Record<Theme, string> = {
   light: 'bg-gray-200 text-gray-900',
   eldritch: 'bg-purple-900 text-green-300',
 };
+
+export const drawerBgClasses: Record<Theme, string> = {
+  dark: 'bg-gray-900',
+  western: 'bg-bronze',
+  light: 'bg-white',
+  eldritch: 'bg-purple-800',
+};
