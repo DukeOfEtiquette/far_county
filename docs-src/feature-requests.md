@@ -4,8 +4,6 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 ## Pending
 
-- [Create Screen Form Reorganization](feature-requests/create-screen-form-reorg.md)
-
 ## Completed
 
 - [Unified Header and Navigation](feature-requests/unified-header-navigation.md)
@@ -19,6 +17,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 - [Modular Lore Section](feature-requests/modular-lore-section.md)
 - [Docs Site Dark Mode Default](feature-requests/docs-site-dark-mode-default.md)
 - [Inventory Selector Control Order](feature-requests/inventory-selector-controls-order.md)
+- [Create Screen Form Reorganization](feature-requests/create-screen-form-reorg.md)
 - [Spell Selector Order](feature-requests/spell-selector-order.md)
 - [Navbar Background Cleanup](feature-requests/navbar-background-cleanup.md)
 - [Right-Justified Navbar Logo](feature-requests/navbar-logo-right-align.md)

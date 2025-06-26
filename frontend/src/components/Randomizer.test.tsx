@@ -25,3 +25,27 @@ test('applies theme classes to Random button', () => {
   const btn = screen.getByText('Random') as HTMLElement;
   expect(btn.className).toContain(buttonClasses.western);
 });
+
+test('hides Random button when showRandom is false', () => {
+  render(
+    <Randomizer
+      onRandom={() => {}}
+      onCreate={() => {}}
+      theme="dark"
+      showRandom={false}
+    />,
+  );
+  expect(screen.queryByText('Random')).toBeNull();
+});
+
+test('hides Create button when showCreate is false', () => {
+  render(
+    <Randomizer
+      onRandom={() => {}}
+      onCreate={() => {}}
+      theme="dark"
+      showCreate={false}
+    />,
+  );
+  expect(screen.queryByText('Create')).toBeNull();
+});

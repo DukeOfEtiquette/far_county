@@ -6,22 +6,34 @@ interface Props {
   onRandom: () => void;
   onCreate: () => void;
   theme: Theme;
+  showRandom?: boolean;
+  showCreate?: boolean;
 }
 
-const Randomizer: FC<Props> = ({ onRandom, onCreate, theme }) => (
+const Randomizer: FC<Props> = ({
+  onRandom,
+  onCreate,
+  theme,
+  showRandom = true,
+  showCreate = true,
+}) => (
   <div className="flex flex-wrap gap-2">
-    <button
-      onClick={onRandom}
-      className={`px-4 py-2 rounded ${buttonClasses[theme]}`}
-    >
-      Random
-    </button>
-    <button
-      onClick={onCreate}
-      className="px-4 py-2 bg-gold-500 rounded text-charred font-bold"
-    >
-      Create
-    </button>
+    {showRandom && (
+      <button
+        onClick={onRandom}
+        className={`px-4 py-2 rounded ${buttonClasses[theme]}`}
+      >
+        Random
+      </button>
+    )}
+    {showCreate && (
+      <button
+        onClick={onCreate}
+        className="px-4 py-2 bg-gold-500 rounded text-charred font-bold"
+      >
+        Create
+      </button>
+    )}
   </div>
 );
 
