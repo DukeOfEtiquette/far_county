@@ -10,6 +10,8 @@ Comprehensive project documentation lives in `docs-src` and can be generated wit
 
 Visit [far-county.netlify.app](https://far-county.netlify.app) for the live app and [far-county-docs.netlify.app](https://far-county-docs.netlify.app) for the docs.
 
+Run `nvm use` to activate the Node version defined in `.nvmrc` before installing dependencies in any project.
+
 The **backend** exposes a REST API for persisting data. Start it by following
 `backend/README.md` and the frontend can send HTTP requests to store or load
 characters.

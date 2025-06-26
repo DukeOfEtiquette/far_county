@@ -6,7 +6,7 @@ Use Node.js 20 with nvm:
 nvm install
 nvm use
 ```
-
+Run `nvm use` whenever you open a new shell before installing dependencies.
 Install dependencies and start the dev server:
 
 ```bash
