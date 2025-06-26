@@ -25,6 +25,7 @@ function makeState() {
     setInventory: jest.fn(),
     randomize: jest.fn(),
     handleCreate: jest.fn(),
+    clearForm: jest.fn(),
   };
 }
 
@@ -40,6 +41,7 @@ test('renders subcomponents', () => {
   expect(screen.getByText('Spells')).toBeInTheDocument();
   expect(screen.getByText('Lore')).toBeInTheDocument();
   expect(screen.getByText('Random')).toBeInTheDocument();
+  expect(screen.getByText('Clear')).toBeInTheDocument();
 });
 
 test('calls callbacks on user actions', () => {
@@ -74,6 +76,9 @@ test('calls callbacks on user actions', () => {
 
   fireEvent.click(screen.getByText('Random'));
   expect(state.randomize).toHaveBeenCalled();
+
+  fireEvent.click(screen.getByText('Clear'));
+  expect(state.clearForm).toHaveBeenCalled();
 
   fireEvent.click(screen.getByText('Create'));
   expect(state.handleCreate).toHaveBeenCalled();

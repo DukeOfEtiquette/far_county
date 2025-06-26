@@ -42,6 +42,15 @@ test('form clears after create', () => {
   expect(screen.getByPlaceholderText('Name')).toHaveValue('');
 });
 
+test('clear button resets form', () => {
+  render(<CreateCharacter onCreate={jest.fn()} theme="dark" />);
+  fireEvent.change(screen.getByPlaceholderText('Name'), {
+    target: { value: 'Hero' },
+  });
+  fireEvent.click(screen.getByText('Clear'));
+  expect(screen.getByPlaceholderText('Name')).toHaveValue('');
+});
+
 test('local storage cleared after create', () => {
   const onCreate = jest.fn();
   const { unmount } = render(

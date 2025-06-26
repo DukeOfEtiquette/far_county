@@ -1,10 +1,11 @@
 import type { FC } from 'react';
 import NameInput from './NameInput';
 import ClassPicker from './ClassPicker';
-import Randomizer from './Randomizer';
 import { classes } from '../constants/defaultData';
 import useCreateCharacter from '../hooks/useCreateCharacter';
 import { Theme } from '../hooks/useTheme';
+import { buttonClasses } from '../theme/styles';
+import { deleteClasses } from '../theme/classes';
 
 interface Props {
   state: ReturnType<typeof useCreateCharacter>;
@@ -14,21 +15,27 @@ interface Props {
 const CreateCharacterBasics: FC<Props> = ({ state, theme }) => (
   <>
     <NameInput value={state.name} onChange={state.setName} theme={theme} />
-    <div className="flex flex-wrap gap-2 items-center">
-      <Randomizer
-        onRandom={state.randomize}
-        onCreate={state.handleCreate}
+    <div className="flex gap-2">
+      <button
+        onClick={state.randomize}
+        className={`flex-1 px-4 py-2 rounded ${buttonClasses[theme]}`}
+      >
+        Random
+      </button>
+      <button
+        onClick={state.clearForm}
+        className={`flex-1 px-4 py-2 rounded text-white ${deleteClasses[theme]}`}
+      >
+        Clear
+      </button>
+    </div>
+    <div>
+      <ClassPicker
+        value={state.clsName}
+        classes={classes}
+        onChange={state.setClsName}
         theme={theme}
-        showCreate={false}
       />
-      <div className="flex-1">
-        <ClassPicker
-          value={state.clsName}
-          classes={classes}
-          onChange={state.setClsName}
-          theme={theme}
-        />
-      </div>
     </div>
   </>
 );
