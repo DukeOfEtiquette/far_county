@@ -54,3 +54,32 @@ export const loadCharacters = (): Character[] => {
 export const saveCharacters = (chars: Character[]) => {
   localStorage.setItem(CHARACTERS_KEY, JSON.stringify(chars));
 };
+
+export const exportCharacters = (chars: Character[]) => {
+  const data = JSON.stringify(chars, null, 2);
+  const blob = new Blob([data], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'far-county-characters.json';
+  link.click();
+  URL.revokeObjectURL(url);
+};
+
+export const importCharacters = async (
+  file: File,
+  existing: Character[],
+): Promise<Character[]> => {
+  const text = await file.text();
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    throw new Error('Invalid JSON file');
+  }
+  if (!Array.isArray(parsed)) throw new Error('Invalid JSON file');
+  const combined = [...existing, ...(parsed as unknown[])];
+  saveCharacters(combined as Character[]);
+  const all = loadCharacters();
+  return all.slice(existing.length);
+};

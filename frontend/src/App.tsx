@@ -6,11 +6,12 @@ import ErrorBoundary from './components/ErrorBoundary';
 import AppRoutes from './components/AppRoutes';
 import useTheme from './hooks/useTheme';
 import useCharacters from './hooks/useCharacters';
+import { exportCharacters, importCharacters } from './utils/storage';
 
 function AppContent() {
   const { theme, cycle } = useTheme();
   // prettier-ignore
-  const { characters, activeId, loaded, addCharacter, updateCharacter, deleteCharacter, setActiveId } = useCharacters();
+  const { characters, activeId, loaded, addCharacter, updateCharacter, deleteCharacter, appendCharacters, setActiveId } = useCharacters();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -19,9 +20,20 @@ function AppContent() {
       navigate('/create', { replace: true });
   }, [loaded]);
 
+  const handleExport = () => exportCharacters(characters);
+  const handleImport = async (file: File) => {
+    const imported = await importCharacters(file, characters);
+    appendCharacters(imported);
+  };
+
   return (
     <>
-      <Navbar theme={theme} onClick={cycle} />
+      <Navbar
+        theme={theme}
+        onClick={cycle}
+        onExport={handleExport}
+        onImport={handleImport}
+      />
       <div className="min-h-screen pt-24 p-4 container-custom">
         <ErrorBoundary>
           <AppRoutes

@@ -1,4 +1,10 @@
-import { render, screen, cleanup, within } from '@testing-library/react';
+import {
+  render,
+  screen,
+  cleanup,
+  within,
+  fireEvent,
+} from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Navbar from './Navbar';
 import { bgClasses, textClasses } from '../theme/styles';
@@ -9,7 +15,12 @@ describe('Navbar', () => {
   it('renders all links', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
-        <Navbar theme="dark" onClick={() => {}} />
+        <Navbar
+          theme="dark"
+          onClick={() => {}}
+          onExport={() => {}}
+          onImport={() => {}}
+        />
       </MemoryRouter>,
     );
     expect(screen.getByText('Far County')).toBeInTheDocument();
@@ -22,7 +33,12 @@ describe('Navbar', () => {
   it('highlights Far County on root path', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
-        <Navbar theme="dark" onClick={() => {}} />
+        <Navbar
+          theme="dark"
+          onClick={() => {}}
+          onExport={() => {}}
+          onImport={() => {}}
+        />
       </MemoryRouter>,
     );
     expect(screen.getByText('Far County').className).toContain('text-white');
@@ -34,7 +50,12 @@ describe('Navbar', () => {
   it('highlights Create on /create', () => {
     render(
       <MemoryRouter initialEntries={['/create']}>
-        <Navbar theme="dark" onClick={() => {}} />
+        <Navbar
+          theme="dark"
+          onClick={() => {}}
+          onExport={() => {}}
+          onImport={() => {}}
+        />
       </MemoryRouter>,
     );
     expect(screen.getByText('Create').className).toContain('text-white');
@@ -46,7 +67,12 @@ describe('Navbar', () => {
   it('applies theme classes', () => {
     render(
       <MemoryRouter>
-        <Navbar theme="western" onClick={() => {}} />
+        <Navbar
+          theme="western"
+          onClick={() => {}}
+          onExport={() => {}}
+          onImport={() => {}}
+        />
       </MemoryRouter>,
     );
     expect(screen.getByText('Far County').className).toContain(
@@ -57,7 +83,12 @@ describe('Navbar', () => {
   it('sets navigation role and aria labels', () => {
     render(
       <MemoryRouter>
-        <Navbar theme="dark" onClick={() => {}} />
+        <Navbar
+          theme="dark"
+          onClick={() => {}}
+          onExport={() => {}}
+          onImport={() => {}}
+        />
       </MemoryRouter>,
     );
     expect(screen.getByRole('navigation')).toBeInTheDocument();
@@ -69,7 +100,12 @@ describe('Navbar', () => {
   it('applies background and border', () => {
     render(
       <MemoryRouter>
-        <Navbar theme="dark" onClick={() => {}} />
+        <Navbar
+          theme="dark"
+          onClick={() => {}}
+          onExport={() => {}}
+          onImport={() => {}}
+        />
       </MemoryRouter>,
     );
     const nav = screen.getByRole('navigation');
@@ -80,7 +116,12 @@ describe('Navbar', () => {
   it('applies responsive container styles', () => {
     render(
       <MemoryRouter>
-        <Navbar theme="dark" onClick={() => {}} />
+        <Navbar
+          theme="dark"
+          onClick={() => {}}
+          onExport={() => {}}
+          onImport={() => {}}
+        />
       </MemoryRouter>,
     );
     const wrapper = document.querySelector('div.fixed');
@@ -91,11 +132,50 @@ describe('Navbar', () => {
   it('right aligns the logo on desktop', () => {
     render(
       <MemoryRouter>
-        <Navbar theme="dark" onClick={() => {}} />
+        <Navbar
+          theme="dark"
+          onClick={() => {}}
+          onExport={() => {}}
+          onImport={() => {}}
+        />
       </MemoryRouter>,
     );
     const nav = screen.getByRole('navigation');
     const toggle = within(nav).getByLabelText('Toggle theme');
     expect(toggle.className).toContain('md:ml-auto');
+  });
+
+  it('calls onExport when Export clicked', () => {
+    const onExport = jest.fn();
+    render(
+      <MemoryRouter>
+        <Navbar
+          theme="dark"
+          onClick={() => {}}
+          onExport={onExport}
+          onImport={() => {}}
+        />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByText('Export'));
+    expect(onExport).toHaveBeenCalled();
+  });
+
+  it('calls onImport with selected file', () => {
+    const onImport = jest.fn();
+    render(
+      <MemoryRouter>
+        <Navbar
+          theme="dark"
+          onClick={() => {}}
+          onExport={() => {}}
+          onImport={onImport}
+        />
+      </MemoryRouter>,
+    );
+    const file = new File(['[]'], 'chars.json', { type: 'application/json' });
+    const input = screen.getByTestId('import-input') as HTMLInputElement;
+    fireEvent.change(input, { target: { files: [file] } });
+    expect(onImport).toHaveBeenCalledWith(file);
   });
 });

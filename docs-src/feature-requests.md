@@ -4,14 +4,13 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 ## Pending
 
-
 - [Character Sheet Ability Management](feature-requests/character-sheet-add-delete-abilities.md)
 - [Blank Name Field on Create Form](feature-requests/name-field-start-blank.md)
-- [Export and Import Characters via JSON](feature-requests/characters-json-export-import.md)
 
 ## Completed
 
 - [Clear Button on Create Form](feature-requests/create-form-clear-button.md)
+- [Export and Import Characters via JSON](feature-requests/characters-json-export-import.md)
 - [Inventory, Spell, and Lore Section Borders](feature-requests/inventory-spell-lore-section-borders.md)
 - [Full-Width Create Button](feature-requests/create-button-full-width.md)
 - [Unified Header and Navigation](feature-requests/unified-header-navigation.md)

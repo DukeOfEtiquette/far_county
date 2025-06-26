@@ -10,11 +10,14 @@ const linkClasses = (theme: Theme) =>
 
 interface Props {
   theme: Theme;
+  onExport: () => void;
+  onImport: (file: File) => void;
 }
 
-const HamburgerMenu: FC<Props> = ({ theme }) => {
+const HamburgerMenu: FC<Props> = ({ theme, onExport, onImport }) => {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -73,6 +76,32 @@ const HamburgerMenu: FC<Props> = ({ theme }) => {
               <NavLink to="/rules" className={() => linkClasses(theme)}>
                 Rules
               </NavLink>
+              <button
+                onClick={onExport}
+                className={linkClasses(theme)}
+                aria-label="Export characters"
+              >
+                Export
+              </button>
+              <button
+                onClick={() => inputRef.current?.click()}
+                className={linkClasses(theme)}
+                aria-label="Import characters"
+              >
+                Import
+              </button>
+              <input
+                type="file"
+                accept="application/json"
+                ref={inputRef}
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) onImport(file);
+                  e.target.value = '';
+                }}
+                className="hidden"
+                data-testid="import-input-mobile"
+              />
             </div>
           </div>,
           document.body,

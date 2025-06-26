@@ -35,6 +35,13 @@ export default function useCharacters() {
     });
   };
 
+  const appendCharacters = (chars: Character[]) => {
+    setCharacters((prev) => {
+      if (prev.length === 0 && chars.length > 0) setActiveId(chars[0].id);
+      return [...prev, ...chars];
+    });
+  };
+
   return {
     characters,
     activeId,
@@ -42,6 +49,7 @@ export default function useCharacters() {
     addCharacter,
     updateCharacter,
     deleteCharacter,
+    appendCharacters,
     setActiveId,
   };
 }

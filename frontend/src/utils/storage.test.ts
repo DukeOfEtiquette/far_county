@@ -1,4 +1,9 @@
-import { loadCharacters } from './storage';
+import {
+  loadCharacters,
+  exportCharacters,
+  importCharacters,
+  saveCharacters,
+} from './storage';
 import { CHARACTERS_KEY } from '../constants/storageKeys';
 
 describe('storage utilities', () => {
@@ -54,5 +59,28 @@ describe('storage utilities', () => {
   it('throws on malformed JSON', () => {
     localStorage.setItem(CHARACTERS_KEY, 'not json');
     expect(() => loadCharacters()).toThrow();
+  });
+
+  it('triggers file download when exporting', () => {
+    const spyEl = jest.spyOn(document, 'createElement');
+    const urlObj = URL as unknown as {
+      createObjectURL: jest.Mock;
+      revokeObjectURL: jest.Mock;
+    };
+    urlObj.createObjectURL = jest.fn(() => 'blob:1');
+    urlObj.revokeObjectURL = jest.fn();
+    exportCharacters([]);
+    expect(spyEl).toHaveBeenCalledWith('a');
+    expect(urlObj.createObjectURL).toHaveBeenCalled();
+    expect(urlObj.revokeObjectURL).toHaveBeenCalled();
+  });
+
+  it('imports characters from file and merges with existing', async () => {
+    saveCharacters([]);
+    const file = {
+      text: () => Promise.resolve('[{"id":"x","name":"Bob"}]'),
+    } as File;
+    const result = await importCharacters(file, []);
+    expect(result[0].name).toBe('Bob');
   });
 });

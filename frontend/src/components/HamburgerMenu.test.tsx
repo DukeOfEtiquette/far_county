@@ -6,7 +6,7 @@ describe('HamburgerMenu', () => {
   it('opens and closes when clicking button and link', () => {
     render(
       <MemoryRouter>
-        <HamburgerMenu theme="dark" />
+        <HamburgerMenu theme="dark" onExport={() => {}} onImport={() => {}} />
       </MemoryRouter>,
     );
     const button = screen.getByLabelText('Open menu');
@@ -20,7 +20,7 @@ describe('HamburgerMenu', () => {
   it('closes when clicking outside', () => {
     render(
       <MemoryRouter>
-        <HamburgerMenu theme="dark" />
+        <HamburgerMenu theme="dark" onExport={() => {}} onImport={() => {}} />
       </MemoryRouter>,
     );
     fireEvent.click(screen.getByLabelText('Open menu'));
@@ -32,7 +32,7 @@ describe('HamburgerMenu', () => {
   it('uses light theme styles when provided', () => {
     render(
       <MemoryRouter>
-        <HamburgerMenu theme="light" />
+        <HamburgerMenu theme="light" onExport={() => {}} onImport={() => {}} />
       </MemoryRouter>,
     );
     fireEvent.click(screen.getByLabelText('Open menu'));
@@ -44,7 +44,7 @@ describe('HamburgerMenu', () => {
   it('positions drawer on the left', () => {
     render(
       <MemoryRouter>
-        <HamburgerMenu theme="dark" />
+        <HamburgerMenu theme="dark" onExport={() => {}} onImport={() => {}} />
       </MemoryRouter>,
     );
     fireEvent.click(screen.getByLabelText('Open menu'));
@@ -52,5 +52,17 @@ describe('HamburgerMenu', () => {
       .parentElement as HTMLDivElement;
     expect(menu.className).toContain('left-0');
     expect(menu.className).not.toContain('right-0');
+  });
+
+  it('calls onExport when Export clicked', () => {
+    const onExport = jest.fn();
+    render(
+      <MemoryRouter>
+        <HamburgerMenu theme="dark" onExport={onExport} onImport={() => {}} />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByLabelText('Open menu'));
+    fireEvent.click(screen.getByText('Export'));
+    expect(onExport).toHaveBeenCalled();
   });
 });
