@@ -26,3 +26,4 @@ None.
 **Evaluation Criteria:**
 - Desktop view displays only the Navbar without any extra dark background.
 - Mobile layout continues to function and the background blends seamlessly with the Navbar.
+Status: Completed

@@ -41,4 +41,17 @@ describe('HamburgerMenu', () => {
     expect(menu.className).toContain('bg-gray-200');
     expect(menu.className).toContain('bg-opacity-95');
   });
+
+  it('positions drawer on the left', () => {
+    render(
+      <MemoryRouter>
+        <HamburgerMenu theme="dark" />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByLabelText('Open menu'));
+    const menu = screen.getByLabelText('Close menu')
+      .parentElement as HTMLDivElement;
+    expect(menu.className).toContain('left-0');
+    expect(menu.className).not.toContain('right-0');
+  });
 });
