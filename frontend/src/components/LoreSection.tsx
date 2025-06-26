@@ -21,13 +21,13 @@ const LoreSection: FC<Props> = ({
 }) => (
   <div className="space-y-2">
     <LoreHeading theme={theme} />
+    {lore.length > 0 && <LoreList lore={lore} theme={theme} />}
     <LoreInput
       value={loreInput}
       onChange={onLoreInputChange}
       addLore={addLore}
       theme={theme}
     />
-    {lore.length > 0 && <LoreList lore={lore} theme={theme} />}
   </div>
 );
 

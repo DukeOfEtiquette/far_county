@@ -45,7 +45,7 @@ test('applies theme classes', () => {
   );
 });
 
-test('renders controls before items', () => {
+test('renders items before controls', () => {
   render(
     <InventorySelector
       items={[{ name: 'Torch', low: false }]}
@@ -56,6 +56,6 @@ test('renders controls before items', () => {
   const controls = screen.getByTestId('mode-select');
   const item = screen.getByText('Torch');
   expect(
-    controls.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING,
+    item.compareDocumentPosition(controls) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();
 });

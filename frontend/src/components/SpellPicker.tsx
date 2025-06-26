@@ -11,7 +11,13 @@ interface Props {
 }
 
 const SpellPicker: FC<Props> = ({ choice, setChoice, add, theme }) => (
-  <div className="flex flex-wrap gap-2">
+  <div className="flex flex-wrap gap-2 w-full border border-gray-300 p-2 rounded">
+    <button
+      onClick={add}
+      className={`px-3 py-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
+    >
+      Add
+    </button>
     <select
       data-testid="spell-select"
       className={`flex-1 p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
@@ -24,12 +30,6 @@ const SpellPicker: FC<Props> = ({ choice, setChoice, add, theme }) => (
         </option>
       ))}
     </select>
-    <button
-      onClick={add}
-      className={`px-3 py-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
-    >
-      Add
-    </button>
   </div>
 );
 

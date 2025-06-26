@@ -14,11 +14,7 @@ const CreateCharacterForm: FC<Props> = ({ state, theme }) => (
   <div className="space-y-4">
     <CreateCharacterBasics state={state} theme={theme} />
     <CreateCharacterOptions state={state} theme={theme} />
-    <Randomizer
-      onRandom={state.randomize}
-      onCreate={state.handleCreate}
-      theme={theme}
-    />
+    <Randomizer onCreate={state.handleCreate} />
   </div>
 );
 
