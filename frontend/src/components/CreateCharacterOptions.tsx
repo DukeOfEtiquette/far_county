@@ -37,6 +37,20 @@ const CreateCharacterOptions: FC<Props> = ({ state, theme }) => {
   return (
     <>
       <div className="space-y-2 border rounded p-2">
+        <div className="flex gap-2">
+          <button
+            onClick={state.randomizeOptions}
+            className={`flex-1 px-4 py-2 rounded ${buttonClasses[theme]}`}
+          >
+            Random
+          </button>
+          <button
+            onClick={state.clearOptions}
+            className={`flex-1 px-4 py-2 rounded text-white ${deleteClasses[theme]}`}
+          >
+            Clear
+          </button>
+        </div>
         <AddItemControls
           mode={inv.mode}
           tool={inv.tool}
@@ -60,20 +74,6 @@ const CreateCharacterOptions: FC<Props> = ({ state, theme }) => {
           addLore={state.addLore}
           theme={theme}
         />
-        <div className="flex gap-2">
-          <button
-            onClick={state.randomizeOptions}
-            className={`flex-1 px-4 py-2 rounded ${buttonClasses[theme]}`}
-          >
-            Random
-          </button>
-          <button
-            onClick={state.clearOptions}
-            className={`flex-1 px-4 py-2 rounded text-white ${deleteClasses[theme]}`}
-          >
-            Clear
-          </button>
-        </div>
       </div>
 
       <div className="space-y-2 border rounded p-2">
