@@ -1,0 +1,27 @@
+## Feature Request: Character Sheet Ability Management
+
+**Background:**
+After a character has been created, players may gain new abilities or lose existing ones during play. The current Character Sheet only displays starting abilities with no way to modify them afterward.
+
+**Design Changes:**
+- Add controls on the Character Sheet to add and remove abilities, matching the interface used for Inventory, Spells, and Lore.
+- Display the list of current abilities in a bordered section with an add form and delete buttons for each entry.
+
+**Impact:**
+Allows characters to evolve over time by keeping their ability list accurate. Aligns ability management with other character sheet sections for a consistent user experience.
+
+**API Changes:**
+None, assuming abilities are stored alongside other character fields.
+
+**Implementation Details:**
+- Create an `AbilitySelector` component similar to `InventorySelector` that manages an array of abilities in state.
+- Update the Character Sheet to render this component and persist ability changes to local storage or the backend.
+
+**Assumptions:**
+- Abilities are simple string entries without additional metadata.
+- Existing storage utilities can persist the updated ability list.
+
+**Evaluation Criteria:**
+- Players can add new abilities and delete existing ones on the Character Sheet.
+- Ability changes persist when reloading the Character Sheet.
+
