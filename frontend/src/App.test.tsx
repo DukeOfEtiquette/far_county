@@ -41,9 +41,9 @@ const characters = [
   },
   {
     id: '2',
-    name: 'Mage',
+    name: 'Sidekick',
     class: {
-      name: 'Mage',
+      name: 'Adventurer',
       skillBonuses: {},
       abilities: [],
       inventory: [],

@@ -19,30 +19,4 @@ export const classes: CharacterClass[] = [
     spells: [],
     lore: [],
   },
-  {
-    name: 'Mage',
-    skillBonuses: {},
-    abilities: [
-      {
-        name: 'Arcane Knowledge',
-        description: 'You have studied the mystic arts.',
-      },
-    ],
-    inventory: [],
-    spells: [],
-    lore: [],
-  },
-  {
-    name: 'Rogue',
-    skillBonuses: {},
-    abilities: [
-      {
-        name: 'Backstab',
-        description: 'Deal extra damage when striking unseen.',
-      },
-    ],
-    inventory: [],
-    spells: [],
-    lore: [],
-  },
 ];

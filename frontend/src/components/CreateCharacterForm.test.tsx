@@ -56,9 +56,9 @@ test('calls callbacks on user actions', () => {
   expect(state.setName).toHaveBeenCalledWith('Hero');
 
   fireEvent.change(screen.getByDisplayValue('Adventurer'), {
-    target: { value: 'Mage' },
+    target: { value: 'Adventurer' },
   });
-  expect(state.setClsName).toHaveBeenCalledWith('Mage');
+  expect(state.setClsName).toHaveBeenCalledWith('Adventurer');
 
   fireEvent.click(screen.getAllByText('60')[0]);
   expect(state.toggle).toHaveBeenCalledWith(baseSkills[0], 60);

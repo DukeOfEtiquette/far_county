@@ -35,9 +35,9 @@ const characters: Character[] = [
   },
   {
     id: '2',
-    name: 'Mage',
+    name: 'Sidekick',
     class: {
-      name: 'Mage',
+      name: 'Adventurer',
       skillBonuses: {},
       abilities: [],
       inventory: [],
@@ -77,7 +77,7 @@ describe('CharacterList', () => {
 
     render(<Wrapper />);
     const first = screen.getByText('Hero (Lvl 1 Adventurer – Sessions 0)');
-    const second = screen.getByText('Mage (Lvl 2 Mage – Sessions 0)');
+    const second = screen.getByText('Sidekick (Lvl 2 Adventurer – Sessions 0)');
     expect(first.className).toContain('bg-gray-700');
     expect(second.className).toContain('bg-gray-900');
   });
@@ -93,7 +93,9 @@ describe('CharacterList', () => {
         theme="dark"
       />,
     );
-    fireEvent.click(screen.getByText('Mage (Lvl 2 Mage – Sessions 0)'));
+    fireEvent.click(
+      screen.getByText('Sidekick (Lvl 2 Adventurer – Sessions 0)'),
+    );
     expect(onSelect).toHaveBeenCalledWith('2');
   });
 

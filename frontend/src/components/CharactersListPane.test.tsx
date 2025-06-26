@@ -7,7 +7,7 @@ afterEach(() => cleanup());
 describe('CharactersListPane', () => {
   const characters = [
     baseCharacter,
-    { ...baseCharacter, id: '2', name: 'Mage' },
+    { ...baseCharacter, id: '2', name: 'Sidekick' },
   ];
 
   it('renders characters and calls handlers', () => {
@@ -22,7 +22,9 @@ describe('CharactersListPane', () => {
         theme="dark"
       />,
     );
-    fireEvent.click(screen.getByText('Mage (Lvl 1 Adventurer – Sessions 0)'));
+    fireEvent.click(
+      screen.getByText('Sidekick (Lvl 1 Adventurer – Sessions 0)'),
+    );
     expect(onSelect).toHaveBeenCalledWith('2');
     fireEvent.click(screen.getAllByText('Delete')[0]);
     expect(onDelete).toHaveBeenCalledWith('1');

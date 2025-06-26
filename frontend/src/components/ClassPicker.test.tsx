@@ -15,7 +15,7 @@ const classes: CharacterClass[] = [
     lore: [],
   },
   {
-    name: 'Mage',
+    name: 'Adventurer',
     skillBonuses: {},
     abilities: [],
     inventory: [],
@@ -35,9 +35,9 @@ test('calls onChange when selection changes', () => {
     />,
   );
   fireEvent.change(screen.getByDisplayValue('Fighter'), {
-    target: { value: 'Mage' },
+    target: { value: 'Adventurer' },
   });
-  expect(onChange).toHaveBeenCalledWith('Mage');
+  expect(onChange).toHaveBeenCalledWith('Adventurer');
 });
 
 test('applies theme classes', () => {

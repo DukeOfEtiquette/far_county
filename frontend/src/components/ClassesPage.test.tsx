@@ -7,8 +7,7 @@ afterEach(() => cleanup());
 test('renders class info', () => {
   render(<ClassesPage theme="dark" />);
   expect(screen.getByText('Adventurer')).toBeInTheDocument();
-  expect(screen.getByText('Mage')).toBeInTheDocument();
-  expect(screen.getByText('Rogue')).toBeInTheDocument();
+  // only Adventurer class should be present
   // ability from Adventurer class
   expect(screen.getByText('Cheat Death')).toBeInTheDocument();
   // should include the Spells section heading
