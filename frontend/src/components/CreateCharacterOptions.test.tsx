@@ -22,8 +22,11 @@ describe('CreateCharacterOptions', () => {
     setSpells: jest.fn(),
     inventory: [],
     setInventory: jest.fn(),
-    randomize: jest.fn(),
+    randomizeStats: jest.fn(),
+    randomizeOptions: jest.fn(),
     handleCreate: jest.fn(),
+    clearOptions: jest.fn(),
+    clearStats: jest.fn(),
     clearForm: jest.fn(),
   };
 
@@ -40,7 +43,7 @@ describe('CreateCharacterOptions', () => {
     expect(state.addLore).toHaveBeenCalled();
 
     const bordered = document.querySelectorAll('div.border.rounded');
-    expect(bordered.length).toBe(4);
+    expect(bordered.length).toBe(5);
   });
 
   it('applies theme classes to instructions', () => {

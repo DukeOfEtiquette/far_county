@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { Character, InventoryItem } from '../types';
 import { baseSkills, classes } from '../constants/defaultData';
 import { COMBAT_TOOLS } from '../constants/combatTools';
-import { RANDOM_NAMES, SUNDRY_OPTIONS } from '../constants/randomData';
+import { SUNDRY_OPTIONS } from '../constants/randomData';
+import { SPELLS } from '../constants/spells';
 import { generateCharacter } from '../utils/generateCharacter';
 import {
   loadCreateFormState,
@@ -33,20 +34,32 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
     });
   }, [name, clsName, chosen, loreInput, lore, spells, inventory]);
 
-  const randomize = () => {
-    setName(RANDOM_NAMES[Math.floor(Math.random() * RANDOM_NAMES.length)]);
+  const randomizeStats = () => {
     const s = shuffle(baseSkills);
     const picks: Record<string, number> = {};
     s.slice(0, 2).forEach((k) => (picks[k] = 60));
     s.slice(2, 4).forEach((k) => (picks[k] = 50));
     s.slice(4, 6).forEach((k) => (picks[k] = 40));
     setChosen(picks);
+  };
+
+  const randomizeOptions = () => {
     const tool = COMBAT_TOOLS[Math.floor(Math.random() * COMBAT_TOOLS.length)];
     const count = Math.floor(Math.random() * 6);
     const sundries = shuffle(SUNDRY_OPTIONS)
       .slice(0, count)
       .map((n) => ({ name: n, low: false }));
     setInventory([tool, ...sundries]);
+    const randomSpells = shuffle(SPELLS)
+      .slice(0, 3)
+      .map((s) => s.name);
+    setSpells(randomSpells);
+    setLore([]);
+    setLoreInput('');
+  };
+
+  const clearStats = () => {
+    setChosen({});
   };
   const toggle = (skill: string, v: number) =>
     setChosen((p) => ({ ...p, [skill]: p[skill] === v ? 20 : v }));
@@ -76,15 +89,19 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
     setInventory([]);
   };
 
+  const clearOptions = () => {
+    setLoreInput('');
+    setLore([]);
+    setSpells([]);
+    setInventory([]);
+  };
+
   const clearForm = () => {
     clearCreateFormState();
     setName('');
     setClsName(classes[0].name);
     setChosen({});
-    setLoreInput('');
-    setLore([]);
-    setSpells([]);
-    setInventory([]);
+    clearOptions();
   };
   return {
     name,
@@ -101,8 +118,11 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
     setSpells,
     inventory,
     setInventory,
-    randomize,
+    randomizeStats,
+    randomizeOptions,
+    clearStats,
     handleCreate,
+    clearOptions,
     clearForm,
   };
 }

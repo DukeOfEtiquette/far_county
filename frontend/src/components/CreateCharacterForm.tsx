@@ -15,7 +15,7 @@ const CreateCharacterForm: FC<Props> = ({ state, theme }) => (
     <CreateCharacterBasics state={state} theme={theme} />
     <CreateCharacterOptions state={state} theme={theme} />
     <Randomizer
-      onRandom={state.randomize}
+      onRandom={state.randomizeStats}
       onCreate={state.handleCreate}
       theme={theme}
       showRandom={false}

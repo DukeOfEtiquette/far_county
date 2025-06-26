@@ -1,16 +1,21 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import CreateCharacter from './CreateCharacter';
 import { CREATE_FORM_KEY } from '../constants/storageKeys';
+import { MAX_INVENTORY_ITEMS } from '../constants/limits';
 
 afterEach(() => {
   cleanup();
   localStorage.clear();
 });
 
-test('random button generates a character', () => {
+test('random buttons generate a character', () => {
   const onCreate = jest.fn();
   render(<CreateCharacter onCreate={onCreate} theme="dark" />);
-  fireEvent.click(screen.getByText('Random'));
+  fireEvent.change(screen.getByPlaceholderText('Name'), {
+    target: { value: 'Hero' },
+  });
+  fireEvent.click(screen.getAllByText('Random')[0]);
+  fireEvent.click(screen.getAllByText('Random')[1]);
   fireEvent.click(screen.getByText('Create'));
   expect(onCreate).toHaveBeenCalled();
   const char = onCreate.mock.calls[0][0];
@@ -42,13 +47,16 @@ test('form clears after create', () => {
   expect(screen.getByPlaceholderText('Name')).toHaveValue('');
 });
 
-test('clear button resets form', () => {
+test('clear buttons reset sections', () => {
   render(<CreateCharacter onCreate={jest.fn()} theme="dark" />);
-  fireEvent.change(screen.getByPlaceholderText('Name'), {
-    target: { value: 'Hero' },
-  });
-  fireEvent.click(screen.getByText('Clear'));
-  expect(screen.getByPlaceholderText('Name')).toHaveValue('');
+  fireEvent.click(screen.getAllByText('Add')[0]);
+  expect(
+    screen.getByText(`Inventory (1/${MAX_INVENTORY_ITEMS})`),
+  ).toBeInTheDocument();
+  fireEvent.click(screen.getAllByText('Clear')[0]);
+  expect(
+    screen.getByText(`Inventory (0/${MAX_INVENTORY_ITEMS})`),
+  ).toBeInTheDocument();
 });
 
 test('local storage cleared after create', () => {

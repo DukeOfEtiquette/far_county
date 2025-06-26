@@ -23,8 +23,11 @@ function makeState() {
     setSpells: jest.fn(),
     inventory: [],
     setInventory: jest.fn(),
-    randomize: jest.fn(),
+    randomizeStats: jest.fn(),
+    randomizeOptions: jest.fn(),
     handleCreate: jest.fn(),
+    clearOptions: jest.fn(),
+    clearStats: jest.fn(),
     clearForm: jest.fn(),
   };
 }
@@ -40,8 +43,8 @@ test('renders subcomponents', () => {
   ).toBeInTheDocument();
   expect(screen.getByText('Spells')).toBeInTheDocument();
   expect(screen.getByText('Lore')).toBeInTheDocument();
-  expect(screen.getByText('Random')).toBeInTheDocument();
-  expect(screen.getByText('Clear')).toBeInTheDocument();
+  expect(screen.getAllByText('Random').length).toBe(2);
+  expect(screen.getAllByText('Clear').length).toBe(2);
 });
 
 test('calls callbacks on user actions', () => {
@@ -74,11 +77,17 @@ test('calls callbacks on user actions', () => {
   fireEvent.click(screen.getAllByText('Add')[2]);
   expect(state.addLore).toHaveBeenCalled();
 
-  fireEvent.click(screen.getByText('Random'));
-  expect(state.randomize).toHaveBeenCalled();
+  fireEvent.click(screen.getAllByText('Random')[0]);
+  expect(state.randomizeOptions).toHaveBeenCalled();
 
-  fireEvent.click(screen.getByText('Clear'));
-  expect(state.clearForm).toHaveBeenCalled();
+  fireEvent.click(screen.getAllByText('Clear')[0]);
+  expect(state.clearOptions).toHaveBeenCalled();
+
+  fireEvent.click(screen.getAllByText('Random')[1]);
+  expect(state.randomizeStats).toHaveBeenCalled();
+
+  fireEvent.click(screen.getAllByText('Clear')[1]);
+  expect(state.clearStats).toHaveBeenCalled();
 
   fireEvent.click(screen.getByText('Create'));
   expect(state.handleCreate).toHaveBeenCalled();

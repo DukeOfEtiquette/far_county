@@ -15,7 +15,8 @@ import { MAX_INVENTORY_ITEMS } from '../constants/limits';
 import { baseSkills } from '../constants/defaultData';
 import useCreateCharacter from '../hooks/useCreateCharacter';
 import { Theme } from '../hooks/useTheme';
-import { textClasses } from '../theme/styles';
+import { textClasses, buttonClasses } from '../theme/styles';
+import { deleteClasses } from '../theme/classes';
 
 interface Props {
   state: ReturnType<typeof useCreateCharacter>;
@@ -36,6 +37,20 @@ const CreateCharacterOptions: FC<Props> = ({ state, theme }) => {
   return (
     <>
       <div className="space-y-2 border rounded p-2">
+        <div className="flex gap-2">
+          <button
+            onClick={state.randomizeOptions}
+            className={`flex-1 px-4 py-2 rounded ${buttonClasses[theme]}`}
+          >
+            Random
+          </button>
+          <button
+            onClick={state.clearOptions}
+            className={`flex-1 px-4 py-2 rounded text-white ${deleteClasses[theme]}`}
+          >
+            Clear
+          </button>
+        </div>
         <AddItemControls
           mode={inv.mode}
           tool={inv.tool}
@@ -85,15 +100,31 @@ const CreateCharacterOptions: FC<Props> = ({ state, theme }) => {
         {state.lore.length > 0 && <LoreList lore={state.lore} theme={theme} />}
       </div>
 
-      <p className={`${textClasses[theme]}`}>
-        Pick 2 skills at 60, 2 at 50, 2 at 40
-      </p>
-      <SkillSelector
-        skills={baseSkills}
-        selected={state.chosen}
-        onToggle={state.toggle}
-        theme={theme}
-      />
+      <div className="space-y-2 border rounded p-2">
+        <div className="flex gap-2">
+          <button
+            onClick={state.randomizeStats}
+            className={`flex-1 px-4 py-2 rounded ${buttonClasses[theme]}`}
+          >
+            Random
+          </button>
+          <button
+            onClick={state.clearStats}
+            className={`flex-1 px-4 py-2 rounded text-white ${deleteClasses[theme]}`}
+          >
+            Clear
+          </button>
+        </div>
+        <p className={`${textClasses[theme]}`}>
+          Pick 2 skills at 60, 2 at 50, 2 at 40
+        </p>
+        <SkillSelector
+          skills={baseSkills}
+          selected={state.chosen}
+          onToggle={state.toggle}
+          theme={theme}
+        />
+      </div>
     </>
   );
 };

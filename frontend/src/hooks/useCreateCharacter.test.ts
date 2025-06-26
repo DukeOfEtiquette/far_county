@@ -2,7 +2,8 @@ import { renderHook, act } from '@testing-library/react';
 import useCreateCharacter from './useCreateCharacter';
 import { baseSkills, classes } from '../constants/defaultData';
 import { COMBAT_TOOLS } from '../constants/combatTools';
-import { RANDOM_NAMES, SUNDRY_OPTIONS } from '../constants/randomData';
+import { SUNDRY_OPTIONS } from '../constants/randomData';
+import { SPELLS } from '../constants/spells';
 import * as gen from '../utils/generateCharacter';
 import * as random from '../utils/random';
 import type { Character } from '../types';
@@ -17,14 +18,14 @@ afterEach(() => {
 });
 
 describe('useCreateCharacter', () => {
-  it('randomizes values deterministically', () => {
+  it('randomizes stats and options deterministically', () => {
     jest.spyOn(Math, 'random').mockReturnValue(0.5);
     jest.spyOn(random, 'shuffle').mockImplementation((a) => [...a]);
     const { result } = renderHook(() => useCreateCharacter(jest.fn()));
     act(() => {
-      result.current.randomize();
+      result.current.randomizeStats();
+      result.current.randomizeOptions();
     });
-    expect(result.current.name).toBe(RANDOM_NAMES[5]);
     expect(result.current.chosen).toEqual({
       [baseSkills[0]]: 60,
       [baseSkills[1]]: 60,
@@ -38,6 +39,11 @@ describe('useCreateCharacter', () => {
       { name: SUNDRY_OPTIONS[0], low: false },
       { name: SUNDRY_OPTIONS[1], low: false },
       { name: SUNDRY_OPTIONS[2], low: false },
+    ]);
+    expect(result.current.spells).toEqual([
+      SPELLS[0].name,
+      SPELLS[1].name,
+      SPELLS[2].name,
     ]);
   });
 
