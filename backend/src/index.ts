@@ -42,17 +42,22 @@ app.use('/items', itemsRouter);
 app.use(notFound);
 app.use(errorHandler);
 
-function handleSignal() {
-  if (server) {
-    server.close(() => {
-      disconnectDb().catch((err) => {
-        logger.error(err, 'DB disconnect failed');
+async function handleSignal() {
+  try {
+    if (server) {
+      await new Promise<void>((resolve, reject) => {
+        server!.close((err?: Error) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve();
+          }
+        });
       });
-    });
-  } else {
-    disconnectDb().catch((err) => {
-      logger.error(err, 'DB disconnect failed');
-    });
+    }
+    await disconnectDb();
+  } catch (err) {
+    logger.error(err, 'DB disconnect failed');
   }
 }
 
