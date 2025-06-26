@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Character, InventoryItem } from '../types';
 import { baseSkills, classes } from '../constants/defaultData';
 import { COMBAT_TOOLS } from '../constants/combatTools';
-import { SUNDRY_OPTIONS } from '../constants/randomData';
+import { RANDOM_NAMES, SUNDRY_OPTIONS } from '../constants/randomData';
 import { SPELLS } from '../constants/spells';
 import { generateCharacter } from '../utils/generateCharacter';
 import {
@@ -44,6 +44,10 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
   };
 
   const randomizeOptions = () => {
+    if (!name) {
+      const n = RANDOM_NAMES[Math.floor(Math.random() * RANDOM_NAMES.length)];
+      setName(n);
+    }
     const tool = COMBAT_TOOLS[Math.floor(Math.random() * COMBAT_TOOLS.length)];
     const count = Math.floor(Math.random() * 6);
     const sundries = shuffle(SUNDRY_OPTIONS)

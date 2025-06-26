@@ -2,7 +2,7 @@ import { renderHook, act } from '@testing-library/react';
 import useCreateCharacter from './useCreateCharacter';
 import { baseSkills, classes } from '../constants/defaultData';
 import { COMBAT_TOOLS } from '../constants/combatTools';
-import { SUNDRY_OPTIONS } from '../constants/randomData';
+import { RANDOM_NAMES, SUNDRY_OPTIONS } from '../constants/randomData';
 import { SPELLS } from '../constants/spells';
 import * as gen from '../utils/generateCharacter';
 import * as random from '../utils/random';
@@ -45,6 +45,27 @@ describe('useCreateCharacter', () => {
       SPELLS[1].name,
       SPELLS[2].name,
     ]);
+  });
+
+  it('fills name when randomizing options and name is blank', () => {
+    jest.spyOn(Math, 'random').mockReturnValue(0.5);
+    const { result } = renderHook(() => useCreateCharacter(jest.fn()));
+    act(() => {
+      result.current.randomizeOptions();
+    });
+    expect(result.current.name).toBe(RANDOM_NAMES[5]);
+  });
+
+  it('preserves name when randomizing options if already set', () => {
+    jest.spyOn(Math, 'random').mockReturnValue(0.5);
+    const { result } = renderHook(() => useCreateCharacter(jest.fn()));
+    act(() => {
+      result.current.setName('Hero');
+    });
+    act(() => {
+      result.current.randomizeOptions();
+    });
+    expect(result.current.name).toBe('Hero');
   });
 
   it('toggles skill values', () => {
