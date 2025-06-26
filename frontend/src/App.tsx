@@ -1,102 +1,38 @@
-import { useEffect, useState } from 'react';
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  useNavigate,
-  useLocation,
-} from 'react-router-dom';
-import ErrorBoundary from './components/ErrorBoundary';
-import CharactersPage from './components/CharactersPage';
-import CreatePage from './components/CreatePage';
+import { BrowserRouter, useNavigate, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 import Navbar from './components/Navbar';
-import RulesPage from './components/RulesPage';
-import ClassesPage from './components/ClassesPage';
-import AbilitiesPage from './components/AbilitiesPage';
-import ItemsPage from './components/ItemsPage';
-import SpellsPage from './components/SpellsPage';
-import NotFoundPage from './components/NotFoundPage';
-import { Character } from './types';
-import { loadCharacters, saveCharacters } from './utils/storage';
 import ScrollToTop from './components/ScrollToTop';
+import ErrorBoundary from './components/ErrorBoundary';
+import AppRoutes from './components/AppRoutes';
 import useTheme from './hooks/useTheme';
+import useCharacters from './hooks/useCharacters';
 
 function AppContent() {
-  const [characters, setCharacters] = useState<Character[]>([]);
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const [loaded, setLoaded] = useState(false);
   const { theme, cycle } = useTheme();
+  // prettier-ignore
+  const { characters, activeId, loaded, addCharacter, updateCharacter, deleteCharacter, setActiveId } = useCharacters();
   const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
-    const chars = loadCharacters();
-    setCharacters(chars);
-    if (chars.length > 0) setActiveId(chars[0].id);
-    setLoaded(true);
-    if (chars.length === 0 && location.pathname === '/') {
+    if (loaded && !characters.length && location.pathname === '/')
       navigate('/create', { replace: true });
-    }
-  }, []);
-
-  useEffect(() => {
-    if (loaded) {
-      saveCharacters(characters);
-    }
-  }, [characters, loaded]);
-
-  const addCharacter = (c: Character) => {
-    setCharacters((prev) => [...prev, c]);
-    setActiveId(c.id);
-  };
-
-  const updateCharacter = (c: Character) => {
-    setCharacters((prev) => prev.map((ch) => (ch.id === c.id ? c : ch)));
-  };
-
-  const deleteCharacter = (id: string) => {
-    setCharacters((prev) => {
-      const filtered = prev.filter((c) => c.id !== id);
-      if (activeId === id) setActiveId(filtered[0]?.id ?? null);
-      return filtered;
-    });
-  };
-
-  const contentPadding = 'pt-24';
+  }, [loaded]);
 
   return (
     <>
       <Navbar theme={theme} onClick={cycle} />
-      <div className={`min-h-screen ${contentPadding} p-4 container-custom`}>
+      <div className="min-h-screen pt-24 p-4 container-custom">
         <ErrorBoundary>
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <CharactersPage
-                  characters={characters}
-                  activeId={activeId}
-                  onSelect={setActiveId}
-                  onUpdate={updateCharacter}
-                  onDelete={deleteCharacter}
-                  theme={theme}
-                />
-              }
-            />
-            <Route
-              path="/create"
-              element={<CreatePage onCreate={addCharacter} theme={theme} />}
-            />
-            <Route path="/rules" element={<RulesPage theme={theme} />} />
-            <Route path="/spells" element={<SpellsPage theme={theme} />} />
-            <Route
-              path="/abilities"
-              element={<AbilitiesPage theme={theme} />}
-            />
-            <Route path="/items" element={<ItemsPage theme={theme} />} />
-            <Route path="/classes" element={<ClassesPage theme={theme} />} />
-            <Route path="*" element={<NotFoundPage theme={theme} />} />
-          </Routes>
+          <AppRoutes
+            theme={theme}
+            characters={characters}
+            activeId={activeId}
+            addCharacter={addCharacter}
+            updateCharacter={updateCharacter}
+            deleteCharacter={deleteCharacter}
+            setActiveId={setActiveId}
+          />
         </ErrorBoundary>
         <ScrollToTop theme={theme} />
       </div>
@@ -104,12 +40,10 @@ function AppContent() {
   );
 }
 
-function App() {
+export default function App() {
   return (
     <BrowserRouter>
       <AppContent />
     </BrowserRouter>
   );
 }
-
-export default App;
