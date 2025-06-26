@@ -38,6 +38,9 @@ describe('CreateCharacterOptions', () => {
     fireEvent.click(screen.getAllByText('Add')[2]);
     expect(state.setLoreInput).toHaveBeenCalledWith('note');
     expect(state.addLore).toHaveBeenCalled();
+
+    const bordered = document.querySelectorAll('div.border.rounded');
+    expect(bordered.length).toBe(4);
   });
 
   it('applies theme classes to instructions', () => {

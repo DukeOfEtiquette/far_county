@@ -61,23 +61,29 @@ const CreateCharacterOptions: FC<Props> = ({ state, theme }) => {
         />
       </div>
 
-      <InventoryHeading count={state.inventory.length} theme={theme} />
-      <InventoryItems
-        items={state.inventory}
-        remove={inv.remove}
-        toggleLow={inv.toggleLow}
-        theme={theme}
-      />
+      <div className="space-y-2 border rounded p-2">
+        <InventoryHeading count={state.inventory.length} theme={theme} />
+        <InventoryItems
+          items={state.inventory}
+          remove={inv.remove}
+          toggleLow={inv.toggleLow}
+          theme={theme}
+        />
+      </div>
 
-      <h3 className={`font-bold ${textClasses[theme]}`}>Spells</h3>
-      <SelectedSpells
-        spells={state.spells}
-        remove={removeSpell}
-        theme={theme}
-      />
+      <div className="space-y-2 border rounded p-2">
+        <h3 className={`font-bold ${textClasses[theme]}`}>Spells</h3>
+        <SelectedSpells
+          spells={state.spells}
+          remove={removeSpell}
+          theme={theme}
+        />
+      </div>
 
-      <LoreHeading theme={theme} />
-      {state.lore.length > 0 && <LoreList lore={state.lore} theme={theme} />}
+      <div className="space-y-2 border rounded p-2">
+        <LoreHeading theme={theme} />
+        {state.lore.length > 0 && <LoreList lore={state.lore} theme={theme} />}
+      </div>
 
       <p className={`${textClasses[theme]}`}>
         Pick 2 skills at 60, 2 at 50, 2 at 40

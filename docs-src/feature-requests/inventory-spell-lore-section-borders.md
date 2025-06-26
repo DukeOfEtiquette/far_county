@@ -24,3 +24,4 @@ The border and padding classes are identical to those used for the Add controls 
 **Evaluation Criteria:**
 - Inventory, Spells, and Lore sections each appear in a bordered box.
 - All unit tests continue to pass after the layout changes.
+Status: Completed

@@ -29,7 +29,9 @@ const Randomizer: FC<Props> = ({
     {showCreate && (
       <button
         onClick={onCreate}
-        className="px-4 py-2 bg-gold-500 rounded text-charred font-bold"
+        className={`px-4 py-2 bg-gold-500 rounded text-charred font-bold${
+          showCreate && !showRandom ? ' w-full' : ''
+        }`}
       >
         Create
       </button>
