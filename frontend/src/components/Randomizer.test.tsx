@@ -49,3 +49,22 @@ test('hides Create button when showCreate is false', () => {
   );
   expect(screen.queryByText('Create')).toBeNull();
 });
+
+test('create button spans full width when only create shown', () => {
+  render(
+    <Randomizer
+      onRandom={() => {}}
+      onCreate={() => {}}
+      theme="dark"
+      showRandom={false}
+    />,
+  );
+  const btn = screen.getByText('Create') as HTMLElement;
+  expect(btn.className).toContain('w-full');
+});
+
+test('create button normal width when random also shown', () => {
+  render(<Randomizer onRandom={() => {}} onCreate={() => {}} theme="dark" />);
+  const btn = screen.getByText('Create') as HTMLElement;
+  expect(btn.className).not.toContain('w-full');
+});

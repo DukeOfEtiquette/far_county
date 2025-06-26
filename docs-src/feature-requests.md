@@ -4,9 +4,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 ## Pending
 
-- [Inventory, Spell, and Lore Section Borders](feature-requests/inventory-spell-lore-section-borders.md)
 - [Clear Button on Create Form](feature-requests/create-form-clear-button.md)
-- [Full-Width Create Button](feature-requests/create-button-full-width.md)
 
 ## Completed
 
@@ -26,3 +24,5 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 - [Navbar Background Cleanup](feature-requests/navbar-background-cleanup.md)
 - [Right-Justified Navbar Logo](feature-requests/navbar-logo-right-align.md)
 - [Mobile Hamburger Menu Slide from Left](feature-requests/hamburger-menu-left-slide.md)
+- [Inventory, Spell, and Lore Section Borders](feature-requests/inventory-spell-lore-section-borders.md)
+- [Full-Width Create Button](feature-requests/create-button-full-width.md)
