@@ -1,5 +1,6 @@
 import express from 'express';
 import dotenv from 'dotenv';
+import { validateEnv } from './validateEnv';
 import swaggerUi from 'swagger-ui-express';
 import YAML from 'yamljs';
 import path from 'path';
@@ -14,6 +15,7 @@ import { initDb, disconnectDb } from './initDb';
 import logger from './utils/logger';
 
 dotenv.config();
+validateEnv();
 export const app = express();
 export let server: Server | undefined;
 const PORT = process.env.PORT || 4000;

@@ -11,11 +11,17 @@ describe('signal handling', () => {
   beforeEach(() => {
     jest.resetModules();
     disconnectDb = require('./initDb').disconnectDb;
+    process.env.PORT = '4000';
+    process.env.WHITELISTED_DOMAINS = '127.0.0.1';
+    process.env.DATABASE_URL = 'postgres://user:pass@db:5432/db';
   });
 
   afterEach(() => {
     process.removeAllListeners('SIGINT');
     process.removeAllListeners('SIGTERM');
+    delete process.env.PORT;
+    delete process.env.WHITELISTED_DOMAINS;
+    delete process.env.DATABASE_URL;
     jest.clearAllMocks();
   });
 

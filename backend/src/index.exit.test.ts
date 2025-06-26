@@ -12,10 +12,14 @@ let listenSpy: SpyInstance;
 
 describe('server startup failure', () => {
   const originalEnv = process.env.NODE_ENV;
+  const originalPort = process.env.PORT;
 
   beforeEach(() => {
     jest.resetModules();
     process.env.NODE_ENV = 'production';
+    process.env.PORT = '4000';
+    process.env.WHITELISTED_DOMAINS = '127.0.0.1';
+    process.env.DATABASE_URL = 'postgres://user:pass@db:5432/db';
     initDb = require('./initDb').initDb;
     listenSpy = jest
       .spyOn(express.application as any, 'listen')
@@ -24,6 +28,13 @@ describe('server startup failure', () => {
 
   afterEach(() => {
     process.env.NODE_ENV = originalEnv;
+    if (originalPort === undefined) {
+      delete process.env.PORT;
+    } else {
+      process.env.PORT = originalPort;
+    }
+    delete process.env.WHITELISTED_DOMAINS;
+    delete process.env.DATABASE_URL;
     listenSpy.mockRestore();
     jest.clearAllMocks();
   });

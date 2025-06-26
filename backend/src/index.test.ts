@@ -1,7 +1,21 @@
 import request from 'supertest';
-import { app } from './index';
+
+let app: import('express').Application;
 
 describe('API server', () => {
+  beforeEach(async () => {
+    jest.resetModules();
+    process.env.PORT = '4000';
+    process.env.WHITELISTED_DOMAINS = '127.0.0.1';
+    process.env.DATABASE_URL = 'postgres://user:pass@db:5432/db';
+    const mod = await import('./index');
+    app = mod.app;
+  });
+
+  afterEach(() => {
+    jest.resetModules();
+  });
+
   it('health endpoint works', async () => {
     const res = await request(app).get('/health');
     expect(res.status).toBe(200);
