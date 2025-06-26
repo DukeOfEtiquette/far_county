@@ -1,4 +1,4 @@
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Navbar from './Navbar';
 import { bgClasses, textClasses } from '../theme/styles';
@@ -75,5 +75,27 @@ describe('Navbar', () => {
     const nav = screen.getByRole('navigation');
     expect(nav.className).toContain(bgClasses.dark);
     expect(nav.className).toContain('border-gray-700');
+  });
+
+  it('applies responsive container styles', () => {
+    render(
+      <MemoryRouter>
+        <Navbar theme="dark" onClick={() => {}} />
+      </MemoryRouter>,
+    );
+    const wrapper = document.querySelector('div.fixed');
+    expect(wrapper?.className).toContain('md:bg-transparent');
+    expect(wrapper?.className).toContain('md:border-none');
+  });
+
+  it('right aligns the logo on desktop', () => {
+    render(
+      <MemoryRouter>
+        <Navbar theme="dark" onClick={() => {}} />
+      </MemoryRouter>,
+    );
+    const nav = screen.getByRole('navigation');
+    const toggle = within(nav).getByLabelText('Toggle theme');
+    expect(toggle.className).toContain('md:ml-auto');
   });
 });
