@@ -38,8 +38,7 @@ describe('HamburgerMenu', () => {
     fireEvent.click(screen.getByLabelText('Open menu'));
     const menu = screen.getByLabelText('Close menu')
       .parentElement as HTMLDivElement;
-    expect(menu.className).toContain('bg-gray-200');
-    expect(menu.className).toContain('bg-opacity-95');
+    expect(menu.className).toContain('bg-white');
   });
 
   it('positions drawer on the left', () => {
