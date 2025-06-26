@@ -4,9 +4,8 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 ## Pending
 
-- [Create Screen Form Reorganization](feature-requests/create-screen-form-reorg.md)
-
 ## Completed
+- [Create Screen Form Reorganization](feature-requests/create-screen-form-reorg.md)
 
 - [Unified Header and Navigation](feature-requests/unified-header-navigation.md)
 - [Sticky Header and Navigation](feature-requests/sticky-header-navigation.md)

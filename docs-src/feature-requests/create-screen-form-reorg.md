@@ -27,3 +27,5 @@ None.
 - The Random button appears next to the class selector without altering its width.
 - Inventory, Spells, and Lore display their add controls together with lists underneath.
 - The Stats block is positioned at the bottom.
+
+Status: Completed
