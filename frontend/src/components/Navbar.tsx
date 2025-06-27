@@ -22,7 +22,6 @@ const Navbar: FC<Props> = ({ theme, onClick, onExport, onImport }) => {
     if (!file) return;
     const ok = await onImport(file);
     if (ok) toast.success('Characters imported');
-    else toast.error('Failed to import characters');
     e.target.value = '';
   };
   const containerClasses = `fixed top-0 left-0 right-0 z-20 container-custom flex items-center px-4 py-2 backdrop-blur-sm border-b md:border-none ${
