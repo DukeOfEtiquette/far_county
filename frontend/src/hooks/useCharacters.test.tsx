@@ -83,6 +83,8 @@ describe('useCharacters import', () => {
     await act(async () => {
       await result.current.importFile(file);
     });
-    expect(await screen.findByText('Failed to import characters')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Failed to import characters'),
+    ).toBeInTheDocument();
   });
 });

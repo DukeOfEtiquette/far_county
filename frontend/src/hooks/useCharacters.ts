@@ -65,7 +65,7 @@ export default function useCharacters() {
       if (!activeId && imported.length > 0) setActiveId(imported[0].id);
       navigate('/');
       return true;
-    } catch (err) {
+    } catch {
       toast.error('Failed to import characters');
       return false;
     }
