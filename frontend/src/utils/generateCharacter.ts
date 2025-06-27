@@ -3,6 +3,7 @@ import { classes } from '@src/constants/defaultData';
 import { ABILITIES } from '@src/constants/abilities';
 import { SKILLS } from '@src/constants/skills';
 import { roll } from './random';
+import { uuid } from './uuid';
 
 export const generateCharacter = (
   name: string,
@@ -48,7 +49,7 @@ export const generateCharacter = (
   const brawling = skills.find((s) => s.name === 'Brawling')!.rating;
   const agility = skills.find((s) => s.name === 'Agility')!.rating;
   return {
-    id: crypto.randomUUID(),
+    id: uuid(),
     name,
     class: cls,
     level: 1,

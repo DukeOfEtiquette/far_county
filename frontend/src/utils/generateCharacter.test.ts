@@ -1,6 +1,7 @@
 import { generateCharacter } from './generateCharacter';
 import { classes } from '@src/constants/defaultData';
 import * as random from './random';
+import * as uuidMod from './uuid';
 
 describe('generateCharacter', () => {
   beforeEach(() => {
@@ -8,7 +9,7 @@ describe('generateCharacter', () => {
       .spyOn(random, 'roll')
       .mockImplementation((s) => Math.floor(0.5 * s) + 1);
     jest
-      .spyOn(globalThis.crypto, 'randomUUID')
+      .spyOn(uuidMod, 'uuid')
       .mockReturnValue('00000000-0000-0000-0000-000000000000');
   });
 
