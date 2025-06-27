@@ -1,4 +1,9 @@
-import { loadCharacters, parseCharacters, exportCharacters } from './storage';
+import {
+  loadCharacters,
+  parseCharacters,
+  exportCharacters,
+  normalizeCharacter,
+} from './storage';
 import type { Character } from '@src/types';
 import { CHARACTERS_KEY } from '@src/constants/storageKeys';
 
@@ -50,6 +55,39 @@ describe('storage utilities', () => {
     expect(result[0].wounds).toBe(1);
     expect(result[0].damage).toBe(2);
     expect(result[0].baseStats).toEqual({});
+  });
+
+  it('normalizes partial character data', () => {
+    const partial = {
+      id: '1',
+      name: 'Hero',
+      class: 'Adventurer',
+      level: 1,
+      skills: [],
+      hp: 10,
+      wounds: 1,
+      damage: 2,
+      dodge: 2,
+      guard: 1,
+    } as Partial<Character>;
+
+    const result = normalizeCharacter(partial);
+    expect(result.class).toEqual({
+      name: 'Adventurer',
+      skillBonuses: {},
+      abilities: [],
+      inventory: [],
+      spells: [],
+      lore: [],
+    });
+    expect(result.abilities).toEqual([]);
+    expect(result.inventory).toEqual([]);
+    expect(result.spells).toEqual([]);
+    expect(result.lore).toEqual([]);
+    expect(result.sessions).toBe(0);
+    expect(result.wounds).toBe(1);
+    expect(result.damage).toBe(2);
+    expect(result.baseStats).toEqual({});
   });
 
   it('clears invalid data and returns empty array on malformed JSON', () => {
