@@ -1,8 +1,8 @@
-import { type FC, useEffect } from 'react';
+import { type FC } from 'react';
 import useItemsQuery, { type Item } from '@src/hooks/useItemsQuery';
+import useApiError from '@src/hooks/useApiError';
 import { Theme } from '@src/hooks/useTheme';
 import { textClasses, bgClasses } from '@src/theme/styles';
-import { toast } from 'react-toastify';
 
 interface Props {
   theme: Theme;
@@ -10,13 +10,7 @@ interface Props {
 
 const ItemsPage: FC<Props> = ({ theme }) => {
   const { data, isLoading, error } = useItemsQuery();
-
-  useEffect(() => {
-    if (error) {
-      toast.error('Error loading items');
-      console.error(error);
-    }
-  }, [error]);
+  useApiError(error, 'Error loading items');
 
   if (isLoading) return <div>Loading...</div>;
   if (error) return null;
