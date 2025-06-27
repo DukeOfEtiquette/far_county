@@ -15,7 +15,6 @@ interface Props {
 }
 
 import { toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
 
 const HamburgerMenu: FC<Props> = ({ theme, onExport, onImport }) => {
   const fileRef = useRef<HTMLInputElement>(null);
