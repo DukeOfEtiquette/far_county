@@ -10,7 +10,7 @@ import useCharacters from './hooks/useCharacters';
 function AppContent() {
   const { theme, cycle } = useTheme();
   // prettier-ignore
-  const { characters, activeId, loaded, addCharacter, updateCharacter, deleteCharacter, setActiveId } = useCharacters();
+  const { characters, activeId, loaded, addCharacter, updateCharacter, deleteCharacter, setActiveId, exportAll, importFile } = useCharacters();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -21,7 +21,12 @@ function AppContent() {
 
   return (
     <>
-      <Navbar theme={theme} onClick={cycle} />
+      <Navbar
+        theme={theme}
+        onClick={cycle}
+        onExport={exportAll}
+        onImport={importFile}
+      />
       <div className="min-h-screen pt-24 p-4 container-custom">
         <ErrorBoundary>
           <AppRoutes
