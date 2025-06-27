@@ -1,14 +1,41 @@
 const fs = require('fs');
 const path = require('path');
+const yaml = require('js-yaml');
+const acorn = require('acorn');
 
 function getVersionFromPackage(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8')).version;
 }
 
 function getVersionFromVersionTs(file) {
-  const content = fs.readFileSync(file, 'utf8');
-  const match = content.match(/APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
-  return match ? match[1] : null;
+  try {
+    const content = fs.readFileSync(file, 'utf8');
+    const ast = acorn.parse(content, {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+    });
+    for (const node of ast.body) {
+      if (
+        node.type === 'ExportNamedDeclaration' &&
+        node.declaration &&
+        node.declaration.type === 'VariableDeclaration'
+      ) {
+        for (const decl of node.declaration.declarations) {
+          if (
+            decl.id.type === 'Identifier' &&
+            decl.id.name === 'APP_VERSION' &&
+            decl.init &&
+            decl.init.type === 'Literal'
+          ) {
+            return String(decl.init.value);
+          }
+        }
+      }
+    }
+  } catch (err) {
+    console.error(`Failed to parse ${file}:`, err);
+  }
+  return null;
 }
 
 function getVersionFromReadme(file) {
@@ -18,15 +45,38 @@ function getVersionFromReadme(file) {
 }
 
 function getVersionFromOpenApi(file) {
-  const content = fs.readFileSync(file, 'utf8');
-  const match = content.match(/info:[\s\S]*?version:\s*(\d+\.\d+\.\d+)/m);
-  return match ? match[1] : null;
+  try {
+    const content = fs.readFileSync(file, 'utf8');
+    const doc = yaml.load(content);
+    if (doc && doc.info && doc.info.version) {
+      return String(doc.info.version);
+    }
+  } catch (err) {
+    console.error(`Failed to parse YAML ${file}:`, err);
+  }
+  return null;
 }
 
 function getVersionFromVersionJs(file) {
-  const content = fs.readFileSync(file, 'utf8');
-  const match = content.match(/APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
-  return match ? match[1] : null;
+  try {
+    const content = fs.readFileSync(file, 'utf8');
+    const ast = acorn.parse(content, { ecmaVersion: 'latest' });
+    for (const node of ast.body) {
+      if (
+        node.type === 'ExpressionStatement' &&
+        node.expression.type === 'AssignmentExpression' &&
+        node.expression.left.type === 'MemberExpression' &&
+        node.expression.left.object.name === 'window' &&
+        node.expression.left.property.name === 'APP_VERSION' &&
+        node.expression.right.type === 'Literal'
+      ) {
+        return String(node.expression.right.value);
+      }
+    }
+  } catch (err) {
+    console.error(`Failed to parse ${file}:`, err);
+  }
+  return null;
 }
 
 const root = path.resolve(__dirname, '..');

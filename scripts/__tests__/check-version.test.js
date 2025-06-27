@@ -75,7 +75,13 @@ describe('check-version script', () => {
     const result = spawnSync(
       'node',
       [path.join(tmp, 'scripts/check-version.js')],
-      { encoding: 'utf8' },
+      {
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          NODE_PATH: path.resolve(__dirname, '../../node_modules'),
+        },
+      },
     );
     expect(result.status).toBe(0);
     expect(result.stdout).toMatch(/All versions match/);
@@ -90,7 +96,13 @@ describe('check-version script', () => {
     const result = spawnSync(
       'node',
       [path.join(tmp, 'scripts/check-version.js')],
-      { encoding: 'utf8' },
+      {
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          NODE_PATH: path.resolve(__dirname, '../../node_modules'),
+        },
+      },
     );
     expect(result.status).not.toBe(0);
     expect(result.stderr + result.stdout).toMatch(/Version mismatch detected/);
@@ -106,7 +118,13 @@ describe('check-version script', () => {
     const result = spawnSync(
       'node',
       [path.join(tmp, 'scripts/check-version.js')],
-      { encoding: 'utf8' },
+      {
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          NODE_PATH: path.resolve(__dirname, '../../node_modules'),
+        },
+      },
     );
     expect(result.status).not.toBe(0);
     expect(result.stderr + result.stdout).toMatch(/Version mismatch detected/);
@@ -122,7 +140,13 @@ describe('check-version script', () => {
     const result = spawnSync(
       'node',
       [path.join(tmp, 'scripts/check-version.js')],
-      { encoding: 'utf8' },
+      {
+        encoding: 'utf8',
+        env: {
+          ...process.env,
+          NODE_PATH: path.resolve(__dirname, '../../node_modules'),
+        },
+      },
     );
     expect(result.status).not.toBe(0);
     expect(result.stderr + result.stdout).toMatch(/Version mismatch detected/);
