@@ -53,3 +53,6 @@ venv.bak/
 .memex/secrets
 .memex/temp
 docs/
+
+# Ignore compiled JS files in frontend
+frontend/src/**/*.js
