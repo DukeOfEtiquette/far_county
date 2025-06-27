@@ -1,5 +1,4 @@
 interface PrismaMock {
-  $executeRaw: jest.Mock;
   item: {
     count: jest.Mock;
     create: jest.Mock;
@@ -10,7 +9,6 @@ let prismaMock: PrismaMock;
 
 jest.mock('@prisma/client', () => {
   prismaMock = {
-    $executeRaw: jest.fn(),
     item: {
       count: jest.fn(),
       create: jest.fn(),
@@ -26,10 +24,11 @@ describe('initDb', () => {
     jest.clearAllMocks();
   });
 
-  it('executes Item table creation query', async () => {
+  it('checks existing items', async () => {
     prismaMock.item.count.mockResolvedValueOnce(1);
     await initDb();
-    expect(prismaMock.$executeRaw).toHaveBeenCalled();
+    expect(prismaMock.item.count).toHaveBeenCalled();
+    expect(prismaMock.item.create).not.toHaveBeenCalled();
   });
 
   it('inserts default item when table is empty', async () => {

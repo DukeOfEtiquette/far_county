@@ -42,15 +42,17 @@ WHITELISTED_DOMAINS="example.com,api.myapp.com"
 # Install deps
 npm install
 
-# Generate Prisma client & run migrations
+# Generate Prisma client and apply migrations
 npx prisma generate
-npx prisma migrate dev --name init
+npx prisma migrate deploy
 # Populate the database with seed data
 npx prisma db seed
 
 # Start dev server
 npm run dev
 ```
+
+Use `npx prisma migrate dev` during development to create new migrations.
 
 ## Docker
 
