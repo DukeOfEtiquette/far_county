@@ -21,6 +21,7 @@ export let server: Server | undefined;
 const PORT = process.env.PORT || 4000;
 const allowed = (process.env.WHITELISTED_DOMAINS || '')
   .split(',')
+  .map((d) => d.trim().toLowerCase())
   .filter(Boolean);
 
 app.use(express.json());
