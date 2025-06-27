@@ -2,6 +2,7 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import CharacterSheet from './CharacterSheet';
 import { textClasses } from '../theme/styles';
 import type { Character } from '../types';
+import { ABILITIES } from '../constants/abilities';
 
 afterEach(() => {
   cleanup();
@@ -60,12 +61,39 @@ test('adds damage', () => {
   expect(onUpdate).toHaveBeenCalledWith({ ...character, damage: 1 });
 });
 
-test('adds inventory item', () => {
+test('adds an ability', () => {
   const onUpdate = jest.fn();
   render(
     <CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />,
   );
   fireEvent.click(screen.getAllByText('Add')[0]);
+  expect(onUpdate).toHaveBeenCalledWith({
+    ...character,
+    abilities: [
+      { name: ABILITIES[0].name, description: ABILITIES[0].description },
+    ],
+  });
+});
+
+test('removes an ability', () => {
+  const char: Character = {
+    ...character,
+    abilities: [
+      { name: ABILITIES[0].name, description: ABILITIES[0].description },
+    ],
+  };
+  const onUpdate = jest.fn();
+  render(<CharacterSheet character={char} onUpdate={onUpdate} theme="dark" />);
+  fireEvent.click(screen.getByText('x'));
+  expect(onUpdate).toHaveBeenCalledWith({ ...char, abilities: [] });
+});
+
+test('adds inventory item', () => {
+  const onUpdate = jest.fn();
+  render(
+    <CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />,
+  );
+  fireEvent.click(screen.getAllByText('Add')[1]);
   expect(onUpdate).toHaveBeenCalledWith({
     ...character,
     inventory: ['Hand Weapon'],
@@ -99,7 +127,7 @@ test('adds a spell', () => {
   render(
     <CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />,
   );
-  fireEvent.click(screen.getAllByText('Add')[1]);
+  fireEvent.click(screen.getAllByText('Add')[2]);
   expect(onUpdate).toHaveBeenCalledWith({
     ...character,
     spells: ['Acid Spray'],
@@ -122,7 +150,7 @@ test('adds lore', () => {
   fireEvent.change(screen.getByPlaceholderText('Add lore'), {
     target: { value: 'tale' },
   });
-  fireEvent.click(screen.getAllByText('Add')[2]);
+  fireEvent.click(screen.getAllByText('Add')[3]);
   expect(onUpdate).toHaveBeenCalledWith({
     ...character,
     lore: ['tale'],

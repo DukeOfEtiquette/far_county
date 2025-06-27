@@ -88,6 +88,19 @@ describe('useCreateCharacter', () => {
     expect(result.current.loreInput).toBe('');
   });
 
+  it('adds and removes abilities', () => {
+    const { result } = renderHook(() => useCreateCharacter(jest.fn()));
+    act(() => {
+      result.current.addAbility('Cheat Death');
+      result.current.addAbility('Cheat Death');
+    });
+    expect(result.current.abilities).toEqual(['Cheat Death', 'Cheat Death']);
+    act(() => {
+      result.current.removeAbility(0);
+    });
+    expect(result.current.abilities).toEqual(['Cheat Death']);
+  });
+
   it('creates character and resets state', () => {
     const onCreate = jest.fn();
     const char = {
@@ -117,7 +130,7 @@ describe('useCreateCharacter', () => {
     expect(onCreate).toHaveBeenCalledWith(char);
     expect(result.current.name).toBe('');
     expect(localStorage.getItem(CREATE_FORM_KEY)).toBe(
-      '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[]}',
+      '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[],"abilities":[]}',
     );
   });
 
@@ -136,7 +149,7 @@ describe('useCreateCharacter', () => {
     expect(result.current.name).toBe('');
     expect(result.current.lore).toEqual([]);
     expect(localStorage.getItem(CREATE_FORM_KEY)).toBe(
-      '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[]}',
+      '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[],"abilities":[]}',
     );
   });
 });

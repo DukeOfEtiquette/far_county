@@ -1,5 +1,6 @@
 import { Character, Skill, InventoryItem } from '../types';
 import { classes } from '../constants/defaultData';
+import { ABILITIES } from '../constants/abilities';
 import { SKILLS } from '../constants/skills';
 import { roll } from './random';
 
@@ -10,6 +11,7 @@ export const generateCharacter = (
   lore: string[],
   spells: string[],
   inventory: InventoryItem[],
+  abilities: string[],
 ): Character | null => {
   if (!name) return null;
   const baseStats: Record<string, number> = {};
@@ -53,7 +55,13 @@ export const generateCharacter = (
     sessions: 0,
     baseStats,
     skills,
-    abilities: cls.abilities.map((a) => ({ ...a })),
+    abilities: [
+      ...cls.abilities.map((a) => ({ ...a })),
+      ...abilities.map((name) => {
+        const info = ABILITIES.find((a) => a.name === name);
+        return { name, description: info ? info.description : '' };
+      }),
+    ],
     inventory: [...cls.inventory, ...inventory],
     spells: [...cls.spells, ...spells],
     lore: [...cls.lore, ...lore],

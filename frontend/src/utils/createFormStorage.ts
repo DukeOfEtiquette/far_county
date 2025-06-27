@@ -10,6 +10,7 @@ export interface CreateFormState {
   lore: string[];
   spells: string[];
   inventory: InventoryItem[];
+  abilities: string[];
 }
 
 const emptyState = (): CreateFormState => ({
@@ -20,6 +21,7 @@ const emptyState = (): CreateFormState => ({
   lore: [],
   spells: [],
   inventory: [],
+  abilities: [],
 });
 
 export const loadCreateFormState = (): CreateFormState => {
@@ -35,6 +37,7 @@ export const loadCreateFormState = (): CreateFormState => {
       lore: parsed.lore ?? [],
       spells: parsed.spells ?? [],
       inventory: parsed.inventory ?? [],
+      abilities: parsed.abilities ?? [],
     };
   } catch (err) {
     console.error('Failed to parse create form from localStorage:', err);

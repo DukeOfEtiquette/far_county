@@ -14,6 +14,9 @@ describe('CreateCharacterOptions', () => {
     setClsName: jest.fn(),
     chosen: {},
     toggle: jest.fn(),
+    abilities: [],
+    addAbility: jest.fn(),
+    removeAbility: jest.fn(),
     loreInput: '',
     setLoreInput: jest.fn(),
     lore: [],
@@ -39,11 +42,13 @@ describe('CreateCharacterOptions', () => {
       target: { value: 'note' },
     });
     fireEvent.click(screen.getAllByText('Add')[2]);
+    expect(state.addAbility).toHaveBeenCalled();
+    fireEvent.click(screen.getAllByText('Add')[3]);
     expect(state.setLoreInput).toHaveBeenCalledWith('note');
     expect(state.addLore).toHaveBeenCalled();
 
     const bordered = document.querySelectorAll('div.border.rounded');
-    expect(bordered.length).toBe(5);
+    expect(bordered.length).toBe(6);
   });
 
   it('applies theme classes to instructions', () => {
