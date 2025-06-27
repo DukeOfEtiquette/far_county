@@ -5,7 +5,7 @@ import { textClasses } from '@src/theme/styles';
 
 test('applies active style', () => {
   render(
-    <MemoryRouter initialEntries={["/"]}>
+    <MemoryRouter initialEntries={['/']}>
       <NavItem to="/" label="Home" theme="dark" end />
     </MemoryRouter>,
   );
@@ -14,7 +14,7 @@ test('applies active style', () => {
 
 test('renders inactive style when not active', () => {
   render(
-    <MemoryRouter initialEntries={["/create"]}>
+    <MemoryRouter initialEntries={['/create']}>
       <NavItem to="/" label="Home" theme="dark" end />
     </MemoryRouter>,
   );
