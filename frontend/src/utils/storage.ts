@@ -47,7 +47,8 @@ export const loadCharacters = (): Character[] => {
     });
   } catch (err) {
     console.error('Failed to parse characters from localStorage:', err);
-    throw err;
+    localStorage.removeItem(CHARACTERS_KEY);
+    return [];
   }
 };
 

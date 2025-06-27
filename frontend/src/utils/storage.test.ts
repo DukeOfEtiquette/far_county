@@ -52,9 +52,10 @@ describe('storage utilities', () => {
     expect(result[0].baseStats).toEqual({});
   });
 
-  it('throws on malformed JSON', () => {
+  it('clears invalid data and returns empty array on malformed JSON', () => {
     localStorage.setItem(CHARACTERS_KEY, 'not json');
-    expect(() => loadCharacters()).toThrow();
+    expect(loadCharacters()).toEqual([]);
+    expect(localStorage.getItem(CHARACTERS_KEY)).toBeNull();
   });
 
   it('parses characters from raw JSON', () => {
