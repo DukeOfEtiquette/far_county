@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import { Character } from '../types';
 import {
   loadCharacters,
@@ -65,7 +66,7 @@ export default function useCharacters() {
       navigate('/');
       return true;
     } catch (err) {
-      console.error('Failed to import characters:', err);
+      toast.error('Failed to import characters');
       return false;
     }
   };
