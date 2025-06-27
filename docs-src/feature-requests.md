@@ -3,6 +3,10 @@
 Below you'll find feature requests for the Far County Character Manager, organized by status.
 
 ## Pending
+
+- [Experienced Adventurer Class](feature-requests/experienced-adventurer-class.md)
+- [Skulk Class](feature-requests/skulk-class.md)
+
 ## Completed
 
 - [Character Sheet Ability Management](feature-requests/character-sheet-add-delete-abilities.md)

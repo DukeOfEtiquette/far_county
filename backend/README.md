@@ -42,15 +42,17 @@ WHITELISTED_DOMAINS="example.com,api.myapp.com"
 # Install deps
 npm install
 
-# Generate Prisma client & run migrations
+# Generate Prisma client and apply migrations
 npx prisma generate
-npx prisma migrate dev --name init
+npx prisma migrate deploy
 # Populate the database with seed data
 npx prisma db seed
 
 # Start dev server
 npm run dev
 ```
+
+Use `npx prisma migrate dev` during development to create new migrations.
 
 ## Docker
 
@@ -132,7 +134,10 @@ If running via `docker-compose`, the default `WHITELISTED_DOMAINS` is
 
 ## Whitelist Middleware
 
-Requests are allowed only if `req.hostname` matches one of the `WHITELISTED_DOMAINS`. Implement in `src/middleware/domainWhitelist.ts`.
+Requests are allowed only if the request hostname matches one of the
+`WHITELISTED_DOMAINS`. The middleware first checks the `X-Forwarded-Host`
+header—commonly set by reverse proxies—and falls back to `req.hostname` if that
+header is missing. Implemented in `src/middleware/domainWhitelist.ts`.
 
 ## Contributing
 
