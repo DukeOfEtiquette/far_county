@@ -63,6 +63,10 @@ async function handleSignal() {
 
 process.on('SIGTERM', handleSignal);
 process.on('SIGINT', handleSignal);
+process.on('unhandledRejection', (err) => {
+  logger.error(err);
+  handleSignal();
+});
 
 if (process.env.NODE_ENV !== 'test') {
   initDb()
