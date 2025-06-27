@@ -39,4 +39,20 @@ describe('useItemsQuery', () => {
     const { result } = renderHook(() => useItemsQuery(), { wrapper });
     await waitFor(() => expect(result.current.status).toBe('error'));
   });
+
+  it('prepends base URL from env', async () => {
+    const original = process.env.VITE_API_BASE_URL;
+    process.env.VITE_API_BASE_URL = 'http://api.test';
+
+    (globalThis.fetch as jest.Mock) = jest.fn().mockResolvedValue({
+      ok: true,
+      json: async () => [],
+    });
+
+    renderHook(() => useItemsQuery(), { wrapper });
+    await waitFor(() => expect(globalThis.fetch).toHaveBeenCalled());
+    expect(globalThis.fetch).toHaveBeenCalledWith('http://api.test/items');
+
+    process.env.VITE_API_BASE_URL = original;
+  });
 });

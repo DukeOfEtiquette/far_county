@@ -6,6 +6,7 @@ Use Node.js 20 with nvm:
 nvm install
 nvm use
 ```
+
 Run `nvm use` whenever you open a new shell before installing dependencies.
 Install dependencies and start the dev server:
 
@@ -16,6 +17,11 @@ npm run dev
 ```
 
 The site is served at `http://localhost:5173`.
+
+### API Base URL
+
+Set `VITE_API_BASE_URL` to prepend a base path to API requests. Leave it unset
+to call the backend on the same origin.
 
 ## Testing
 
