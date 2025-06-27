@@ -1,5 +1,7 @@
-import { renderHook, act } from '@testing-library/react';
+import { renderHook, act, screen } from '@testing-library/react';
 import useCharacters from './useCharacters';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const mockNavigate = jest.fn();
 
@@ -65,5 +67,24 @@ describe('useCharacters import', () => {
     });
     expect(result.current.characters).toHaveLength(1);
     expect(result.current.characters[0].name).toBe('Hero');
+  });
+
+  it('shows error toast when import fails', async () => {
+    const { result } = renderHook(() => useCharacters(), {
+      wrapper: ({ children }) => (
+        <>
+          {children}
+          <ToastContainer />
+        </>
+      ),
+    });
+    await act(async () => {}); // allow load effect
+    const file = { text: async () => 'not json' } as unknown as File;
+    await act(async () => {
+      await result.current.importFile(file);
+    });
+    expect(
+      await screen.findByText('Failed to import characters'),
+    ).toBeInTheDocument();
   });
 });

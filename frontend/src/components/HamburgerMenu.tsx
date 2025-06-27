@@ -14,7 +14,7 @@ interface Props {
   onImport: (file: File) => Promise<boolean>;
 }
 
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 const HamburgerMenu: FC<Props> = ({ theme, onExport, onImport }) => {
@@ -24,7 +24,6 @@ const HamburgerMenu: FC<Props> = ({ theme, onExport, onImport }) => {
     if (!file) return;
     const ok = await onImport(file);
     if (ok) toast.success('Characters imported');
-    else toast.error('Failed to import characters');
     e.target.value = '';
   };
   const [open, setOpen] = useState(false);
@@ -103,7 +102,6 @@ const HamburgerMenu: FC<Props> = ({ theme, onExport, onImport }) => {
                 onChange={handleImport}
                 className="hidden"
               />
-              <ToastContainer />
             </div>
           </div>,
           document.body,
