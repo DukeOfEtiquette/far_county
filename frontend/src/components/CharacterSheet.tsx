@@ -2,6 +2,7 @@ import type { FC } from 'react';
 import { Character } from '../types';
 import SkillList from './SkillList';
 import AbilitySelector from './AbilitySelector';
+import { ABILITIES } from '../constants/abilities';
 import WoundDamageControls from './WoundDamageControls';
 import SessionCounter from './SessionCounter';
 import { Theme } from '../hooks/useTheme';
@@ -17,6 +18,9 @@ interface Props {
 
 const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
   const actions = useCharacterActions(character, onUpdate);
+  const abilityOptions = ABILITIES.filter((a) =>
+    a.classes.includes(character.class.name),
+  );
   return (
     <div className="space-y-4">
       <CharacterHeading character={character} theme={theme} />
@@ -40,6 +44,7 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
       <SkillList character={character} onUpdate={onUpdate} theme={theme} />
       <AbilitySelector
         abilities={character.abilities}
+        options={abilityOptions}
         onChange={(abs) => onUpdate({ ...character, abilities: abs })}
         theme={theme}
       />

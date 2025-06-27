@@ -1,25 +1,31 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { Ability } from '../types';
+import type { AbilityInfo } from '../types/abilityInfo';
 
 export default function useAbilityState(
   abilities: Ability[],
   onChange: (abilities: Ability[]) => void,
+  options: AbilityInfo[],
 ) {
-  const [name, setName] = useState('');
-  const [description, setDescription] = useState('');
+  const [choice, setChoice] = useState(options[0]?.name ?? '');
+
+  useEffect(() => {
+    setChoice(options[0]?.name ?? '');
+  }, [options]);
 
   const add = () => {
-    const n = name.trim();
-    const d = description.trim();
-    if (!n || !d) return;
-    onChange([...abilities, { name: n, description: d }]);
-    setName('');
-    setDescription('');
+    if (!choice) return;
+    const info = options.find((o) => o.name === choice);
+    if (!info) return;
+    onChange([
+      ...abilities,
+      { name: info.name, description: info.description },
+    ]);
   };
 
   const remove = (idx: number) => {
     onChange(abilities.filter((_, i) => i !== idx));
   };
 
-  return { name, setName, description, setDescription, add, remove };
+  return { choice, setChoice, add, remove };
 }

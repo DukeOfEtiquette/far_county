@@ -2,6 +2,7 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import CharacterSheet from './CharacterSheet';
 import { textClasses } from '../theme/styles';
 import type { Character } from '../types';
+import { ABILITIES } from '../constants/abilities';
 
 afterEach(() => {
   cleanup();
@@ -65,23 +66,21 @@ test('adds an ability', () => {
   render(
     <CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />,
   );
-  fireEvent.change(screen.getByLabelText('Ability name'), {
-    target: { value: 'Leap' },
-  });
-  fireEvent.change(screen.getByLabelText('Ability description'), {
-    target: { value: 'Jump high' },
-  });
   fireEvent.click(screen.getAllByText('Add')[0]);
   expect(onUpdate).toHaveBeenCalledWith({
     ...character,
-    abilities: [{ name: 'Leap', description: 'Jump high' }],
+    abilities: [
+      { name: ABILITIES[0].name, description: ABILITIES[0].description },
+    ],
   });
 });
 
 test('removes an ability', () => {
   const char: Character = {
     ...character,
-    abilities: [{ name: 'Leap', description: 'Jump high' }],
+    abilities: [
+      { name: ABILITIES[0].name, description: ABILITIES[0].description },
+    ],
   };
   const onUpdate = jest.fn();
   render(<CharacterSheet character={char} onUpdate={onUpdate} theme="dark" />);
