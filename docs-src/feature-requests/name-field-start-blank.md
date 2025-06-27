@@ -24,3 +24,6 @@ None.
 **Evaluation Criteria:**
 - When opening the Create form, the Name field is blank.
 - Clicking the "Random" button fills the Name field with a generated value.
+
+
+Status: Canceled
