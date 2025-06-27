@@ -1,8 +1,15 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Character } from '../types';
-import { loadCharacters, saveCharacters } from '../utils/storage';
+import {
+  loadCharacters,
+  saveCharacters,
+  parseCharacters,
+  exportCharacters,
+} from '../utils/storage';
 
 export default function useCharacters() {
+  const navigate = useNavigate();
   const [characters, setCharacters] = useState<Character[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -35,6 +42,34 @@ export default function useCharacters() {
     });
   };
 
+  const exportAll = () => exportCharacters(characters);
+
+  const importFile = async (file: File) => {
+    try {
+      const text = await file.text();
+      const parsed = parseCharacters(text);
+      let imported: Character[] = [];
+      setCharacters((prev) => {
+        const ids = new Set(prev.map((c) => c.id));
+        imported = parsed.map((c) => {
+          let id = c.id;
+          while (!id || ids.has(id)) {
+            id = crypto.randomUUID();
+          }
+          ids.add(id);
+          return { ...c, id };
+        });
+        return [...prev, ...imported];
+      });
+      if (!activeId && imported.length > 0) setActiveId(imported[0].id);
+      navigate('/');
+      return true;
+    } catch (err) {
+      console.error('Failed to import characters:', err);
+      return false;
+    }
+  };
+
   return {
     characters,
     activeId,
@@ -43,5 +78,7 @@ export default function useCharacters() {
     updateCharacter,
     deleteCharacter,
     setActiveId,
+    exportAll,
+    importFile,
   };
 }
