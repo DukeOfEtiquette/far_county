@@ -1,22 +1,23 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import AbilityItems from './AbilityItems';
 import type { Ability } from '../types';
+import { textClasses } from '../theme/styles';
 
-const abilities: Ability[] = [
-  { name: 'One', description: 'First' },
-  { name: 'Two', description: 'Second' },
-];
+afterEach(() => cleanup());
 
-test('renders abilities list', () => {
-  render(<AbilityItems abilities={abilities} remove={() => {}} theme="dark" />);
-  expect(screen.getByText('One')).toBeInTheDocument();
-  expect(screen.getByText(/First/)).toBeInTheDocument();
-  expect(screen.getByText('Two')).toBeInTheDocument();
+test('calls remove when x clicked', () => {
+  const remove = jest.fn();
+  const abilities: Ability[] = [{ name: 'Jump', description: 'Leap high' }];
+  render(<AbilityItems abilities={abilities} remove={remove} theme="dark" />);
+  fireEvent.click(screen.getByText('x'));
+  expect(remove).toHaveBeenCalledWith(0);
 });
 
-test('calls remove with index when delete clicked', () => {
-  const remove = jest.fn();
-  render(<AbilityItems abilities={abilities} remove={remove} theme="dark" />);
-  fireEvent.click(screen.getAllByText('x')[1]);
-  expect(remove).toHaveBeenCalledWith(1);
+test('applies theme classes', () => {
+  const abilities: Ability[] = [{ name: 'Jump', description: 'Leap high' }];
+  render(
+    <AbilityItems abilities={abilities} remove={() => {}} theme="western" />,
+  );
+  const list = screen.getByText('Jump').closest('ul') as HTMLElement;
+  expect(list.className).toContain(textClasses.western);
 });

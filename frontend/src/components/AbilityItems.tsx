@@ -14,7 +14,7 @@ const AbilityItems: FC<Props> = ({ abilities, remove, theme }) => (
     {abilities.length > 0 && (
       <ul className={`list-disc list-inside ${textClasses[theme]}`}>
         {abilities.map((ab, i) => (
-          <li key={i} className="mb-1">
+          <li key={ab.name} className="mb-1">
             <span className="font-semibold">{ab.name}</span>: {ab.description}{' '}
             <button onClick={() => remove(i)} className="ml-1 text-red-500">
               x
