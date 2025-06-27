@@ -29,4 +29,23 @@ describe('domainWhitelist middleware', () => {
     expect(res.status).toBe(403);
     expect(res.body).toEqual({ message: 'Forbidden' });
   });
+
+  it('uses X-Forwarded-Host when provided', async () => {
+    const app = createApp();
+    const res = await request(app)
+      .get('/')
+      .set('Host', 'bad.com')
+      .set('X-Forwarded-Host', 'allowed.com');
+    expect(res.status).toBe(200);
+  });
+
+  it('rejects when X-Forwarded-Host is not whitelisted', async () => {
+    const app = createApp();
+    const res = await request(app)
+      .get('/')
+      .set('Host', 'allowed.com')
+      .set('X-Forwarded-Host', 'bad.com');
+    expect(res.status).toBe(403);
+    expect(res.body).toEqual({ message: 'Forbidden' });
+  });
 });

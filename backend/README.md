@@ -132,7 +132,10 @@ If running via `docker-compose`, the default `WHITELISTED_DOMAINS` is
 
 ## Whitelist Middleware
 
-Requests are allowed only if `req.hostname` matches one of the `WHITELISTED_DOMAINS`. Implement in `src/middleware/domainWhitelist.ts`.
+Requests are allowed only if the request hostname matches one of the
+`WHITELISTED_DOMAINS`. The middleware first checks the `X-Forwarded-Host`
+header—commonly set by reverse proxies—and falls back to `req.hostname` if that
+header is missing. Implemented in `src/middleware/domainWhitelist.ts`.
 
 ## Contributing
 
