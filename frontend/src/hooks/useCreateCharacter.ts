@@ -1,16 +1,16 @@
 import { useState, useEffect } from 'react';
 import { Character, InventoryItem } from '@src/types';
-import { baseSkills, classes } from '@src/constants/defaultData';
-import { COMBAT_TOOLS } from '@src/constants/combatTools';
-import { RANDOM_NAMES, SUNDRY_OPTIONS } from '@src/constants/randomData';
-import { SPELLS } from '@src/constants/spells';
+import { classes } from '@src/constants/defaultData';
 import { generateCharacter } from '@src/utils/generateCharacter';
 import {
   loadCreateFormState,
   saveCreateFormState,
   clearCreateFormState,
 } from '@src/utils/createFormStorage';
-import { shuffle } from '@src/utils/random';
+import {
+  generateRandomStats,
+  generateRandomOptions,
+} from '@src/utils/createCharacterRandom';
 
 export default function useCreateCharacter(onCreate: (c: Character) => void) {
   const i = loadCreateFormState();
@@ -37,29 +37,18 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
   }, [name, clsName, chosen, loreInput, lore, spells, inventory, abilities]);
 
   const randomizeStats = () => {
-    const s = shuffle(baseSkills);
-    const picks: Record<string, number> = {};
-    s.slice(0, 2).forEach((k) => (picks[k] = 60));
-    s.slice(2, 4).forEach((k) => (picks[k] = 50));
-    s.slice(4, 6).forEach((k) => (picks[k] = 40));
-    setChosen(picks);
+    setChosen(generateRandomStats());
   };
 
   const randomizeOptions = () => {
-    if (!name) {
-      const n = RANDOM_NAMES[Math.floor(Math.random() * RANDOM_NAMES.length)];
-      setName(n);
-    }
-    const tool = COMBAT_TOOLS[Math.floor(Math.random() * COMBAT_TOOLS.length)];
-    const count = Math.floor(Math.random() * 6);
-    const sundries = shuffle(SUNDRY_OPTIONS)
-      .slice(0, count)
-      .map((n) => ({ name: n, low: false }));
-    setInventory([tool, ...sundries]);
-    const randomSpells = shuffle(SPELLS)
-      .slice(0, 3)
-      .map((s) => s.name);
-    setSpells(randomSpells);
+    const {
+      name: newName,
+      inventory: inv,
+      spells: s,
+    } = generateRandomOptions(name);
+    if (!name) setName(newName);
+    setInventory(inv);
+    setSpells(s);
     setLore([]);
     setLoreInput('');
   };
