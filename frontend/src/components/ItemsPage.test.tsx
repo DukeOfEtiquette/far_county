@@ -1,4 +1,5 @@
 import { render, screen, cleanup } from '@testing-library/react';
+import { ToastContainer } from 'react-toastify';
 import ItemsPage from './ItemsPage';
 import { bgClasses, textClasses } from '@src/theme/styles';
 import useItemsQuery from '@src/hooks/useItemsQuery';
@@ -21,7 +22,12 @@ describe('ItemsPage', () => {
       isLoading: true,
       error: null,
     } as unknown as ReturnType<typeof useItemsQuery>);
-    render(<ItemsPage theme="dark" />);
+    render(
+      <>
+        <ItemsPage theme="dark" />
+        <ToastContainer />
+      </>,
+    );
     expect(screen.getByText('Loading...')).toBeInTheDocument();
   });
 
@@ -33,7 +39,12 @@ describe('ItemsPage', () => {
       isLoading: false,
       error: err,
     } as unknown as ReturnType<typeof useItemsQuery>);
-    render(<ItemsPage theme="dark" />);
+    render(
+      <>
+        <ItemsPage theme="dark" />
+        <ToastContainer />
+      </>,
+    );
     expect(await screen.findByText('Error loading items')).toBeInTheDocument();
     expect(errorSpy).toHaveBeenCalledWith(err);
   });
@@ -44,7 +55,12 @@ describe('ItemsPage', () => {
       isLoading: false,
       error: null,
     } as unknown as ReturnType<typeof useItemsQuery>);
-    render(<ItemsPage theme="western" />);
+    render(
+      <>
+        <ItemsPage theme="western" />
+        <ToastContainer />
+      </>,
+    );
     const item = screen.getByText('Sword');
     expect(item).toBeInTheDocument();
     expect(item.className).toContain(bgClasses.western);

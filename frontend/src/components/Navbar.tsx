@@ -11,8 +11,7 @@ interface Props {
   onImport: (file: File) => Promise<boolean>;
 }
 
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { toast } from 'react-toastify';
 import { useRef } from 'react';
 
 const Navbar: FC<Props> = ({ theme, onClick, onExport, onImport }) => {
@@ -79,7 +78,6 @@ const Navbar: FC<Props> = ({ theme, onClick, onExport, onImport }) => {
         onChange={handleImport}
         className="hidden"
       />
-      <ToastContainer />
       <ThemeToggle onClick={onClick} className="md:hidden ml-auto" />
     </div>
   );

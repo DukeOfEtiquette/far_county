@@ -2,8 +2,7 @@ import { type FC, useEffect } from 'react';
 import useItemsQuery, { type Item } from '@src/hooks/useItemsQuery';
 import { Theme } from '@src/hooks/useTheme';
 import { textClasses, bgClasses } from '@src/theme/styles';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { toast } from 'react-toastify';
 
 interface Props {
   theme: Theme;
@@ -20,7 +19,7 @@ const ItemsPage: FC<Props> = ({ theme }) => {
   }, [error]);
 
   if (isLoading) return <div>Loading...</div>;
-  if (error) return <ToastContainer />;
+  if (error) return null;
 
   return (
     <>
@@ -31,7 +30,6 @@ const ItemsPage: FC<Props> = ({ theme }) => {
           </li>
         ))}
       </ul>
-      <ToastContainer />
     </>
   );
 };
