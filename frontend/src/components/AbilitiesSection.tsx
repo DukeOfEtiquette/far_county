@@ -5,7 +5,7 @@ import { textClasses } from '@src/theme/styles';
 
 interface Props {
   abilities: string[];
-  remove: (name: string) => void;
+  remove: (idx: number) => void;
   theme: Theme;
 }
 
