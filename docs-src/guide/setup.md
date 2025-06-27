@@ -19,11 +19,21 @@ The site is served at `http://localhost:5173`.
 
 ## Testing
 
+Install dependencies in both the frontend and backend before running the tests:
+
+```bash
+cd frontend && npm install
+cd ../backend && npm install
+cd ..
+```
+
 Run all linters and tests from the repository root:
 
 ```bash
 npm test
 ```
+
+`npm test` executes ESLint and unit tests across both projects.
 
 To lint without running tests:
 
