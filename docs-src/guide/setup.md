@@ -17,6 +17,15 @@ npm run dev
 
 The site is served at `http://localhost:5173`.
 
+Set `VITE_API_BASE_URL` in a `.env` file if the frontend should send
+requests to a remote backend:
+
+```bash
+VITE_API_BASE_URL=http://localhost:3000
+```
+
+When not defined, requests default to the current origin.
+
 ## Testing
 
 Install dependencies in both the frontend and backend before running the tests:
