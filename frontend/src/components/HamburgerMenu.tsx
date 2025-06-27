@@ -4,6 +4,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { Theme } from '@src/hooks/useTheme';
 import { textClasses, drawerBgClasses } from '@src/theme/styles';
+import useFileImport from '@src/hooks/useFileImport';
 
 const linkClasses = (theme: Theme) =>
   `block py-2 px-4 font-bold ${textClasses[theme]}`;
@@ -14,18 +15,8 @@ interface Props {
   onImport: (file: File) => Promise<boolean>;
 }
 
-import { toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-
 const HamburgerMenu: FC<Props> = ({ theme, onExport, onImport }) => {
-  const fileRef = useRef<HTMLInputElement>(null);
-  const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const ok = await onImport(file);
-    if (ok) toast.success('Characters imported');
-    e.target.value = '';
-  };
+  const { fileRef, handleImport, openFileDialog } = useFileImport(onImport);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
@@ -90,7 +81,7 @@ const HamburgerMenu: FC<Props> = ({ theme, onExport, onImport }) => {
                 Export
               </button>
               <button
-                onClick={() => fileRef.current?.click()}
+                onClick={openFileDialog}
                 className={linkClasses(theme)}
               >
                 Import

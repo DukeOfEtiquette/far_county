@@ -1,9 +1,9 @@
 import type { FC } from 'react';
 import HamburgerMenu from './HamburgerMenu';
-import NavItem from './atoms/NavItem';
 import ThemeToggle from './atoms/ThemeToggle';
+import NavbarLinks from './NavbarLinks';
 import { Theme } from '@src/hooks/useTheme';
-import { bgClasses } from '@src/theme/styles';
+import useFileImport from '@src/hooks/useFileImport';
 interface Props {
   theme: Theme;
   onClick: () => void;
@@ -11,20 +11,11 @@ interface Props {
   onImport: (file: File) => Promise<boolean>;
 }
 
-import { ToastContainer, toast } from 'react-toastify';
+import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { useRef } from 'react';
 
-const Navbar: FC<Props> = ({ theme, onClick, onExport, onImport }) => {
-  const fileRef = useRef<HTMLInputElement>(null);
-  const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const ok = await onImport(file);
-    if (ok) toast.success('Characters imported');
-    e.target.value = '';
-  };
-  const containerClasses = `fixed top-0 left-0 right-0 z-20 container-custom flex items-center px-4 py-2 backdrop-blur-sm border-b md:border-none ${
+const getContainerClasses = (theme: Theme) =>
+  `fixed top-0 left-0 right-0 z-20 container-custom flex items-center px-4 py-2 backdrop-blur-sm border-b md:border-none ${
     theme === 'light'
       ? 'bg-white/80 border-gray-300'
       : theme === 'western'
@@ -34,44 +25,19 @@ const Navbar: FC<Props> = ({ theme, onClick, onExport, onImport }) => {
           : 'bg-gray-900/80 border-gray-700'
   } md:bg-transparent`;
 
+const Navbar: FC<Props> = ({ theme, onClick, onExport, onImport }) => {
+  const { fileRef, handleImport, openFileDialog } = useFileImport(onImport);
+  const containerClasses = getContainerClasses(theme);
+
   return (
     <div className={containerClasses}>
       <HamburgerMenu theme={theme} onExport={onExport} onImport={onImport} />
-      <nav
-        className={`hidden md:flex md:gap-4 mb-0 p-2 rounded-md border ${bgClasses[theme]} ${
-          theme === 'dark'
-            ? 'border-gray-700'
-            : theme === 'western'
-              ? 'border-bronze'
-              : theme === 'eldritch'
-                ? 'border-green-500'
-                : 'border-gray-300'
-        } flex-1`}
-        role="navigation"
-        aria-label="Main"
-      >
-        <NavItem to="/" label="Far County" theme={theme} end />
-        <NavItem to="/create" label="Create" theme={theme} />
-        <NavItem to="/classes" label="Classes" theme={theme} />
-        <NavItem to="/abilities" label="Abilities" theme={theme} />
-        <NavItem to="/spells" label="Spells" theme={theme} />
-        <NavItem to="/rules" label="Rules" theme={theme} />
-        <button
-          onClick={onExport}
-          className="px-3 py-2 rounded font-bold text-gold"
-          aria-label="Export characters"
-        >
-          Export
-        </button>
-        <button
-          onClick={() => fileRef.current?.click()}
-          className="px-3 py-2 rounded font-bold text-gold"
-          aria-label="Import characters"
-        >
-          Import
-        </button>
-        <ThemeToggle onClick={onClick} className="ml-2 md:ml-auto" />
-      </nav>
+      <NavbarLinks
+        theme={theme}
+        onClick={onClick}
+        onExport={onExport}
+        onImport={openFileDialog}
+      />
       <input
         type="file"
         accept="application/json"
