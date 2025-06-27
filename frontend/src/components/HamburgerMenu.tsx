@@ -1,12 +1,9 @@
 import { useState, useEffect, useRef, type FC } from 'react';
-import { createPortal } from 'react-dom';
-import { NavLink, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import { Theme } from '@src/hooks/useTheme';
-import { textClasses, drawerBgClasses } from '@src/theme/styles';
-
-const linkClasses = (theme: Theme) =>
-  `block py-2 px-4 font-bold ${textClasses[theme]}`;
+import useCharacterImport from '@src/hooks/useCharacterImport';
+import HamburgerDrawer from './HamburgerDrawer';
 
 interface Props {
   theme: Theme;
@@ -14,17 +11,9 @@ interface Props {
   onImport: (file: File) => Promise<boolean>;
 }
 
-import { toast } from 'react-toastify';
-
 const HamburgerMenu: FC<Props> = ({ theme, onExport, onImport }) => {
-  const fileRef = useRef<HTMLInputElement>(null);
-  const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const ok = await onImport(file);
-    if (ok) toast.success('Characters imported');
-    e.target.value = '';
-  };
+  const { fileRef, handleImport, openFileDialog } =
+    useCharacterImport(onImport);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
@@ -48,63 +37,17 @@ const HamburgerMenu: FC<Props> = ({ theme, onExport, onImport }) => {
       <button onClick={() => setOpen(true)} aria-label="Open menu">
         <Menu className="w-6 h-6" />
       </button>
-      {open &&
-        createPortal(
-          <div className="fixed inset-0 z-50">
-            <div
-              className="absolute inset-0 bg-black/50"
-              onClick={() => setOpen(false)}
-            />
-            <div
-              ref={ref}
-              onClick={(e) => e.stopPropagation()}
-              className={`fixed left-0 top-0 h-full w-56 p-4 space-y-2 transform transition-transform duration-300 animate-slide-in-left ${drawerBgClasses[theme]} ${textClasses[theme]}`}
-            >
-              <button
-                onClick={() => setOpen(false)}
-                className="ml-auto mb-4"
-                aria-label="Close menu"
-              >
-                <X className="w-6 h-6" />
-              </button>
-              <NavLink to="/" className={() => linkClasses(theme)} end>
-                Far County
-              </NavLink>
-              <NavLink to="/create" className={() => linkClasses(theme)}>
-                Create
-              </NavLink>
-              <NavLink to="/classes" className={() => linkClasses(theme)}>
-                Classes
-              </NavLink>
-              <NavLink to="/abilities" className={() => linkClasses(theme)}>
-                Abilities
-              </NavLink>
-              <NavLink to="/spells" className={() => linkClasses(theme)}>
-                Spells
-              </NavLink>
-              <NavLink to="/rules" className={() => linkClasses(theme)}>
-                Rules
-              </NavLink>
-              <button onClick={onExport} className={linkClasses(theme)}>
-                Export
-              </button>
-              <button
-                onClick={() => fileRef.current?.click()}
-                className={linkClasses(theme)}
-              >
-                Import
-              </button>
-              <input
-                type="file"
-                accept="application/json"
-                ref={fileRef}
-                onChange={handleImport}
-                className="hidden"
-              />
-            </div>
-          </div>,
-          document.body,
-        )}
+      {open && (
+        <HamburgerDrawer
+          theme={theme}
+          refEl={ref}
+          fileRef={fileRef}
+          onImport={handleImport}
+          onExport={onExport}
+          onClose={() => setOpen(false)}
+          openFile={openFileDialog}
+        />
+      )}
     </div>
   );
 };
