@@ -55,10 +55,7 @@ const HamburgerMenu: FC<Props> = ({ theme, onExport, onImport }) => {
               className={`fixed left-0 top-0 h-full w-56 p-4 space-y-2 transform transition-transform duration-300 animate-slide-in-left ${drawerBgClasses[theme]} ${textClasses[theme]}`}
             >
               <button
-                onClick={() => setOpen(false)}
-                className="ml-auto mb-4"
-                aria-label="Close menu"
-              >
+              <button onClick={openFileDialog} className={linkClasses(theme)}>
                 <X className="w-6 h-6" />
               </button>
               <NavLink to="/" className={() => linkClasses(theme)} end>
