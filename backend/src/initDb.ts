@@ -1,12 +1,10 @@
 import { PrismaClient } from '@prisma/client';
+import { seedDefaultItem } from '@src/utils/seedDefaultItem';
 
 export const prisma = new PrismaClient();
 
 export async function initDb() {
-  const count = await prisma.item.count();
-  if (count === 0) {
-    await prisma.item.create({ data: { name: 'Example Item' } });
-  }
+  await seedDefaultItem(prisma);
 }
 
 export function disconnectDb() {
