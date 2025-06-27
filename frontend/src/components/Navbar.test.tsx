@@ -1,13 +1,3 @@
-const mockNavigate = jest.fn();
-
-jest.mock('react-router-dom', () => {
-  const actual = jest.requireActual('react-router-dom');
-  return {
-    ...actual,
-    useNavigate: () => mockNavigate,
-  };
-});
-
 import {
   render,
   screen,
@@ -21,7 +11,6 @@ import { bgClasses, textClasses } from '../theme/styles';
 
 afterEach(() => {
   cleanup();
-  mockNavigate.mockReset();
 });
 
 describe('Navbar', () => {
@@ -160,14 +149,15 @@ describe('Navbar', () => {
     expect(toggle.className).toContain('md:ml-auto');
   });
 
-  it('navigates home after importing file', async () => {
+  it('calls onImport when file selected', async () => {
+    const onImport = jest.fn().mockResolvedValue(true);
     render(
       <MemoryRouter>
         <Navbar
           theme="dark"
           onClick={() => {}}
           onExport={() => {}}
-          onImport={async () => true}
+          onImport={onImport}
         />
       </MemoryRouter>,
     );
@@ -177,6 +167,6 @@ describe('Navbar', () => {
     const file = new File(['[]'], 'chars.json', { type: 'application/json' });
     fireEvent.change(input, { target: { files: [file] } });
     await Promise.resolve();
-    expect(mockNavigate).toHaveBeenCalledWith('/');
+    expect(onImport).toHaveBeenCalledWith(file);
   });
 });

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Character } from '../types';
 import {
   loadCharacters,
@@ -8,6 +9,7 @@ import {
 } from '../utils/storage';
 
 export default function useCharacters() {
+  const navigate = useNavigate();
   const [characters, setCharacters] = useState<Character[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -60,6 +62,7 @@ export default function useCharacters() {
         return [...prev, ...imported];
       });
       if (!activeId && imported.length > 0) setActiveId(imported[0].id);
+      navigate('/');
       return true;
     } catch (err) {
       console.error('Failed to import characters:', err);

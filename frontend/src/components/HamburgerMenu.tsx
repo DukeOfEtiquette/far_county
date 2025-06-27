@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, type FC } from 'react';
 import { createPortal } from 'react-dom';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { Theme } from '../hooks/useTheme';
 import { textClasses, drawerBgClasses } from '../theme/styles';
@@ -19,14 +19,12 @@ import 'react-toastify/dist/ReactToastify.css';
 
 const HamburgerMenu: FC<Props> = ({ theme, onExport, onImport }) => {
   const fileRef = useRef<HTMLInputElement>(null);
-  const navigate = useNavigate();
   const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     const ok = await onImport(file);
     if (ok) toast.success('Characters imported');
     else toast.error('Failed to import characters');
-    if (ok) navigate('/');
     e.target.value = '';
   };
   const [open, setOpen] = useState(false);
