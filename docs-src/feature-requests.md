@@ -3,9 +3,6 @@
 Below you'll find feature requests for the Far County Character Manager, organized by status.
 
 ## Pending
-
-- [Blank Name Field on Create Form](feature-requests/name-field-start-blank.md)
-
 ## Completed
 
 - [Character Sheet Ability Management](feature-requests/character-sheet-add-delete-abilities.md)
@@ -31,3 +28,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 - [Mobile Hamburger Menu Slide from Left](feature-requests/hamburger-menu-left-slide.md)
 - [Inventory, Spell, and Lore Section Borders](feature-requests/inventory-spell-lore-section-borders.md)
 - [Full-Width Create Button](feature-requests/create-button-full-width.md)
+
+## Canceled
+
+- [Blank Name Field on Create Form](feature-requests/name-field-start-blank.md)
