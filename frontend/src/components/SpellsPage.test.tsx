@@ -1,7 +1,7 @@
 import { render, screen, cleanup } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import SpellsPage from './SpellsPage';
-import { textClasses } from '../theme/styles';
+import { textClasses } from '@src/theme/styles';
 
 afterEach(() => cleanup());
 

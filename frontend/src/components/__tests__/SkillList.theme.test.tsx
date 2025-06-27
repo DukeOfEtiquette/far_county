@@ -1,7 +1,7 @@
 import { render, screen, cleanup } from '@testing-library/react';
-import SkillList from '../SkillList';
-import { bgClasses, buttonClasses } from '../../theme/styles';
-import { baseCharacter } from '../testUtils/testData';
+import SkillList from '@src/components/SkillList';
+import { bgClasses, buttonClasses } from '@src/theme/styles';
+import { baseCharacter } from '@src/components/testUtils/testData';
 
 afterEach(() => cleanup());
 

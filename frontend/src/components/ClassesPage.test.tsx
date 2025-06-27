@@ -1,6 +1,6 @@
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import ClassesPage from './ClassesPage';
-import useTheme from '../hooks/useTheme';
+import useTheme from '@src/hooks/useTheme';
 
 afterEach(() => cleanup());
 

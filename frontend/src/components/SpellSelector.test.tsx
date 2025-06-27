@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import SpellSelector from './SpellSelector';
-import { textClasses } from '../theme/styles';
-import { SPELLS } from '../constants/spells';
+import { textClasses } from '@src/theme/styles';
+import { SPELLS } from '@src/constants/spells';
 
 afterEach(() => cleanup());
 

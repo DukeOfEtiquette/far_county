@@ -1,8 +1,8 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import CharacterSheet from './CharacterSheet';
-import { textClasses } from '../theme/styles';
-import type { Character } from '../types';
-import { ABILITIES } from '../constants/abilities';
+import { textClasses } from '@src/theme/styles';
+import type { Character } from '@src/types';
+import { ABILITIES } from '@src/constants/abilities';
 
 afterEach(() => {
   cleanup();

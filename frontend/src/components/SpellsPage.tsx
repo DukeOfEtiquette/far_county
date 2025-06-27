@@ -1,8 +1,8 @@
 import type { FC } from 'react';
 import { Link } from 'react-router-dom';
 import SpellTable from './SpellTable';
-import { Theme } from '../hooks/useTheme';
-import { textClasses } from '../theme/styles';
+import { Theme } from '@src/hooks/useTheme';
+import { textClasses } from '@src/theme/styles';
 
 interface Props {
   theme: Theme;

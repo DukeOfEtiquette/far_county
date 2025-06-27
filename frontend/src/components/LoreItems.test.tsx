@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import LoreItems from './LoreItems';
-import { textClasses } from '../theme/styles';
+import { textClasses } from '@src/theme/styles';
 
 test('calls remove when x clicked', () => {
   const remove = jest.fn();

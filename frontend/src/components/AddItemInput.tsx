@@ -1,7 +1,7 @@
 import type { FC } from 'react';
-import { COMBAT_TOOLS } from '../constants/combatTools';
-import { Theme } from '../hooks/useTheme';
-import { bgClasses, textClasses } from '../theme/styles';
+import { COMBAT_TOOLS } from '@src/constants/combatTools';
+import { Theme } from '@src/hooks/useTheme';
+import { bgClasses, textClasses } from '@src/theme/styles';
 
 interface Props {
   mode: 'combat' | 'sundry';

@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import SelectedAbilities from './SelectedAbilities';
-import { textClasses } from '../theme/styles';
+import { textClasses } from '@src/theme/styles';
 
 const abilities = ['Cheat Death'];
 

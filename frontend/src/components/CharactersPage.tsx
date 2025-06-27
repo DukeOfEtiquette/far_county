@@ -1,8 +1,8 @@
 import type { FC } from 'react';
 import CharactersListPane from './CharactersListPane';
 import CharacterDetailPane from './CharacterDetailPane';
-import { Character } from '../types';
-import { Theme } from '../hooks/useTheme';
+import { Character } from '@src/types';
+import { Theme } from '@src/hooks/useTheme';
 
 interface Props {
   characters: Character[];

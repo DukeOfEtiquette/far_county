@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
-import SkillList from '../SkillList';
-import type { Character } from '../../types';
-import { baseCharacter } from '../testUtils/testData';
+import SkillList from '@src/components/SkillList';
+import type { Character } from '@src/types';
+import { baseCharacter } from '@src/components/testUtils/testData';
 
 afterEach(() => {
   cleanup();

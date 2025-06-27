@@ -1,6 +1,6 @@
 import type { FC } from 'react';
-import { Theme } from '../hooks/useTheme';
-import { buttonClasses } from '../theme/styles';
+import { Theme } from '@src/hooks/useTheme';
+import { buttonClasses } from '@src/theme/styles';
 
 interface Props {
   onRandom: () => void;

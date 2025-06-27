@@ -1,9 +1,9 @@
 import type { FC } from 'react';
-import { classes } from '../constants/defaultData';
+import { classes } from '@src/constants/defaultData';
 import AbilityList from './AbilityList';
 import SpellList from './SpellList';
-import { Theme } from '../hooks/useTheme';
-import { classCardClasses } from '../theme/components';
+import { Theme } from '@src/hooks/useTheme';
+import { classCardClasses } from '@src/theme/components';
 
 interface Props {
   theme: Theme;

@@ -1,4 +1,4 @@
-import type { Character } from '../../types';
+import type { Character } from '@src/types';
 
 export const baseCharacter: Character = {
   id: '1',

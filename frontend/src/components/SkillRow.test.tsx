@@ -1,9 +1,9 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { useState } from 'react';
 import SkillRow from './SkillRow';
-import { bgClasses } from '../theme/styles';
-import type { Skill } from '../types';
-import type { Theme } from '../hooks/useTheme';
+import { bgClasses } from '@src/theme/styles';
+import type { Skill } from '@src/types';
+import type { Theme } from '@src/hooks/useTheme';
 
 const skill: Skill = {
   name: 'Stealth',

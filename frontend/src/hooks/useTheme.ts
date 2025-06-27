@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { THEME_KEY } from '../constants/storageKeys';
+import { THEME_KEY } from '@src/constants/storageKeys';
 
 export type Theme = 'dark' | 'western' | 'light' | 'eldritch';
 

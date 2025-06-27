@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import WoundDamageControls from './WoundDamageControls';
-import { textClasses } from '../theme/styles';
+import { textClasses } from '@src/theme/styles';
 
 test('calls handlers on button click', () => {
   const healWound = jest.fn();

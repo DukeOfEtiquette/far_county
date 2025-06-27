@@ -1,7 +1,7 @@
 import type { FC } from 'react';
-import type { AbilityInfo } from '../types/abilityInfo';
-import { Theme } from '../hooks/useTheme';
-import { bgClasses, textClasses } from '../theme/styles';
+import type { AbilityInfo } from '@src/types/abilityInfo';
+import { Theme } from '@src/hooks/useTheme';
+import { bgClasses, textClasses } from '@src/theme/styles';
 
 interface Props {
   options: AbilityInfo[];

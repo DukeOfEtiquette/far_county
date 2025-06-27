@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { asyncHandler } from '../utils/asyncHandler';
-import { prisma } from '../initDb';
+import { asyncHandler } from '@src/utils/asyncHandler';
+import { prisma } from '@src/initDb';
 import { validateItemId } from './validateItemId';
 const router = Router();
 

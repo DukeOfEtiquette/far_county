@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { COMBAT_TOOLS } from '../constants/combatTools';
-import { MAX_INVENTORY_ITEMS } from '../constants/limits';
-import { InventoryItem } from '../types';
+import { COMBAT_TOOLS } from '@src/constants/combatTools';
+import { MAX_INVENTORY_ITEMS } from '@src/constants/limits';
+import { InventoryItem } from '@src/types';
 
 export default function useInventoryState(
   items: InventoryItem[],

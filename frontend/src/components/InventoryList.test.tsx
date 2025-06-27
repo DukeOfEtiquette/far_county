@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import InventoryList from './InventoryList';
-import { textClasses } from '../theme/styles';
+import { textClasses } from '@src/theme/styles';
 
 describe('InventoryList', () => {
   it('renders inventory items with theme classes', () => {

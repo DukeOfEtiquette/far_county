@@ -1,5 +1,5 @@
-import { Character } from '../types';
-import { roll } from '../utils/random';
+import { Character } from '@src/types';
+import { roll } from '@src/utils/random';
 
 export const useSkillImprovement = (
   character: Character,

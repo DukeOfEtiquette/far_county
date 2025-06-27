@@ -1,8 +1,8 @@
 import type { FC } from 'react';
 import CreateCharacter from './CreateCharacter';
-import { Character } from '../types';
+import { Character } from '@src/types';
 import { useNavigate } from 'react-router-dom';
-import { Theme } from '../hooks/useTheme';
+import { Theme } from '@src/hooks/useTheme';
 
 interface Props {
   onCreate: (c: Character) => void;

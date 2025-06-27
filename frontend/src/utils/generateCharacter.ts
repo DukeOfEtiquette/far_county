@@ -1,7 +1,7 @@
-import { Character, Skill, InventoryItem } from '../types';
-import { classes } from '../constants/defaultData';
-import { ABILITIES } from '../constants/abilities';
-import { SKILLS } from '../constants/skills';
+import { Character, Skill, InventoryItem } from '@src/types';
+import { classes } from '@src/constants/defaultData';
+import { ABILITIES } from '@src/constants/abilities';
+import { SKILLS } from '@src/constants/skills';
 import { roll } from './random';
 
 export const generateCharacter = (

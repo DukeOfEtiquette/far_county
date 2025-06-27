@@ -1,7 +1,7 @@
 import type { FC } from 'react';
-import type { Character } from '../types';
-import { Theme } from '../hooks/useTheme';
-import { textClasses } from '../theme/styles';
+import type { Character } from '@src/types';
+import { Theme } from '@src/hooks/useTheme';
+import { textClasses } from '@src/theme/styles';
 
 interface Props {
   character: Character;

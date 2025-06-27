@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { Theme } from '../hooks/useTheme';
+import { Theme } from '@src/hooks/useTheme';
 import LoreHeading from './LoreHeading';
 import LoreInput from './LoreInput';
 import LoreList from './LoreList';

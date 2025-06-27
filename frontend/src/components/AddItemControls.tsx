@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { Theme } from '../hooks/useTheme';
+import { Theme } from '@src/hooks/useTheme';
 import AddItemModeSelect from './AddItemModeSelect';
 import AddItemInput from './AddItemInput';
 import AddButton from './AddButton';

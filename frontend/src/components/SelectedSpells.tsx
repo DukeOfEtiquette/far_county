@@ -1,7 +1,7 @@
 import type { FC } from 'react';
-import { SPELLS } from '../constants/spells';
-import { Theme } from '../hooks/useTheme';
-import { textClasses } from '../theme/styles';
+import { SPELLS } from '@src/constants/spells';
+import { Theme } from '@src/hooks/useTheme';
+import { textClasses } from '@src/theme/styles';
 
 interface Props {
   spells: string[];

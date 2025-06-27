@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import InventoryHeading from './InventoryHeading';
-import { textClasses } from '../theme/styles';
-import { MAX_INVENTORY_ITEMS } from '../constants/limits';
+import { textClasses } from '@src/theme/styles';
+import { MAX_INVENTORY_ITEMS } from '@src/constants/limits';
 
 test('displays count', () => {
   render(<InventoryHeading count={3} theme="dark" />);

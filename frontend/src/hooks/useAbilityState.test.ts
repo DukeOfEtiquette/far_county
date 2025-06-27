@@ -1,7 +1,7 @@
 import { renderHook, act } from '@testing-library/react';
 import useAbilityState from './useAbilityState';
-import type { Ability } from '../types';
-import { ABILITIES } from '../constants/abilities';
+import type { Ability } from '@src/types';
+import { ABILITIES } from '@src/constants/abilities';
 
 afterEach(() => {
   jest.restoreAllMocks();

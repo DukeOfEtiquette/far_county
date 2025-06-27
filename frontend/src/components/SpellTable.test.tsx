@@ -1,6 +1,6 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import SpellTable from './SpellTable';
-import { bgClasses, textClasses } from '../theme/styles';
+import { bgClasses, textClasses } from '@src/theme/styles';
 
 afterEach(() => cleanup());
 

@@ -1,7 +1,7 @@
 import type { FC } from 'react';
-import { Theme } from '../hooks/useTheme';
-import { textClasses } from '../theme/styles';
-import { MAX_INVENTORY_ITEMS } from '../constants/limits';
+import { Theme } from '@src/hooks/useTheme';
+import { textClasses } from '@src/theme/styles';
+import { MAX_INVENTORY_ITEMS } from '@src/constants/limits';
 
 interface Props {
   count: number;

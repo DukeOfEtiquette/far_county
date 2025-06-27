@@ -1,6 +1,6 @@
 import type { FC } from 'react';
-import { Theme } from '../hooks/useTheme';
-import useLoreState from '../hooks/useLoreState';
+import { Theme } from '@src/hooks/useTheme';
+import useLoreState from '@src/hooks/useLoreState';
 import LoreHeading from './LoreHeading';
 import LoreInput from './LoreInput';
 import LoreItems from './LoreItems';

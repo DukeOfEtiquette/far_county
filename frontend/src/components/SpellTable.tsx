@@ -1,7 +1,7 @@
 import { type FC, useMemo, useState } from 'react';
-import { SPELLS } from '../constants/spells';
-import { Theme } from '../hooks/useTheme';
-import { bgClasses, textClasses } from '../theme/styles';
+import { SPELLS } from '@src/constants/spells';
+import { Theme } from '@src/hooks/useTheme';
+import { bgClasses, textClasses } from '@src/theme/styles';
 
 interface Props {
   theme: Theme;

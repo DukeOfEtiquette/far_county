@@ -2,8 +2,8 @@ import type { FC } from 'react';
 import InventorySelector from './InventorySelector';
 import SpellSelector from './SpellSelector';
 import LoreSelector from './LoreSelector';
-import { Character } from '../types';
-import { Theme } from '../hooks/useTheme';
+import { Character } from '@src/types';
+import { Theme } from '@src/hooks/useTheme';
 
 interface Props {
   character: Character;

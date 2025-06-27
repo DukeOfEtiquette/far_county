@@ -1,9 +1,9 @@
 import type { FC } from 'react';
 import NameInput from './NameInput';
 import ClassPicker from './ClassPicker';
-import { classes } from '../constants/defaultData';
-import useCreateCharacter from '../hooks/useCreateCharacter';
-import { Theme } from '../hooks/useTheme';
+import { classes } from '@src/constants/defaultData';
+import useCreateCharacter from '@src/hooks/useCreateCharacter';
+import { Theme } from '@src/hooks/useTheme';
 
 interface Props {
   state: ReturnType<typeof useCreateCharacter>;

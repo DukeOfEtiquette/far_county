@@ -26,8 +26,8 @@ jest.mock('../initDb', () => {
 import express from 'express';
 import request from 'supertest';
 import itemsRouter from './items';
-import { errorHandler } from '../middleware/errorHandler';
-import logger from '../utils/logger';
+import { errorHandler } from '@src/middleware/errorHandler';
+import logger from '@src/utils/logger';
 
 describe('items routes', () => {
   let app: express.Express;

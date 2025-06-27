@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import LoreSection from './LoreSection';
-import { textClasses } from '../theme/styles';
+import { textClasses } from '@src/theme/styles';
 
 describe('LoreSection', () => {
   it('applies theme classes', () => {

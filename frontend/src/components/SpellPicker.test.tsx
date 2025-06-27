@@ -1,7 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import SpellPicker from './SpellPicker';
-import { bgClasses } from '../theme/styles';
-import { SPELLS } from '../constants/spells';
+import { bgClasses } from '@src/theme/styles';
+import { SPELLS } from '@src/constants/spells';
 
 test('calls add when button clicked', () => {
   const add = jest.fn();

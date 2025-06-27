@@ -1,7 +1,7 @@
 import { Routes } from 'react-router-dom';
 import getRoutes from './getRoutes';
-import { Character } from '../types';
-import { Theme } from '../hooks/useTheme';
+import { Character } from '@src/types';
+import { Theme } from '@src/hooks/useTheme';
 
 type Props = {
   theme: Theme;

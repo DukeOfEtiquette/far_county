@@ -7,8 +7,8 @@ import AbilitiesPage from './AbilitiesPage';
 import ItemsPage from './ItemsPage';
 import SpellsPage from './SpellsPage';
 import NotFoundPage from './NotFoundPage';
-import { Character } from '../types';
-import { Theme } from '../hooks/useTheme';
+import { Character } from '@src/types';
+import { Theme } from '@src/hooks/useTheme';
 
 export default function getRoutes(
   theme: Theme,

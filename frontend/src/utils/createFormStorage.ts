@@ -1,6 +1,6 @@
-import { classes } from '../constants/defaultData';
-import type { InventoryItem } from '../types';
-import { CREATE_FORM_KEY } from '../constants/storageKeys';
+import { classes } from '@src/constants/defaultData';
+import type { InventoryItem } from '@src/types';
+import { CREATE_FORM_KEY } from '@src/constants/storageKeys';
 
 export interface CreateFormState {
   name: string;

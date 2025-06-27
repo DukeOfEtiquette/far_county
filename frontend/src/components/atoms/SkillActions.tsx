@@ -1,6 +1,6 @@
 import type { FC } from 'react';
-import { buttonClasses } from '../../theme/styles';
-import type { Theme } from '../../hooks/useTheme';
+import { buttonClasses } from '@src/theme/styles';
+import type { Theme } from '@src/hooks/useTheme';
 
 interface Props {
   name: string;

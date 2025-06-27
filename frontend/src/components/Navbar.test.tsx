@@ -7,7 +7,7 @@ import {
 } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Navbar from './Navbar';
-import { bgClasses, textClasses } from '../theme/styles';
+import { bgClasses, textClasses } from '@src/theme/styles';
 
 afterEach(() => {
   cleanup();

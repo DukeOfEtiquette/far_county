@@ -1,7 +1,7 @@
 import type { FC } from 'react';
-import { ABILITIES } from '../constants/abilities';
-import { Theme } from '../hooks/useTheme';
-import { textClasses } from '../theme/styles';
+import { ABILITIES } from '@src/constants/abilities';
+import { Theme } from '@src/hooks/useTheme';
+import { textClasses } from '@src/theme/styles';
 
 interface Props {
   abilities: string[];

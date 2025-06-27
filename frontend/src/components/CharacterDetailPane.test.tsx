@@ -1,7 +1,7 @@
 import { render, screen, cleanup } from '@testing-library/react';
 import CharacterDetailPane from './CharacterDetailPane';
 import { baseCharacter } from './testUtils/testData';
-import { textClasses } from '../theme/styles';
+import { textClasses } from '@src/theme/styles';
 
 jest.mock('./CharacterSheet', () => ({
   __esModule: true,

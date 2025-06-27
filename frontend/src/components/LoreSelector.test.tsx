@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import LoreSelector from './LoreSelector';
-import { textClasses } from '../theme/styles';
+import { textClasses } from '@src/theme/styles';
 
 const lore = ['story'];
 

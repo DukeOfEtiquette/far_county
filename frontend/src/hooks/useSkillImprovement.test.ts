@@ -1,7 +1,7 @@
 import { renderHook, act } from '@testing-library/react';
 import { useSkillImprovement } from './useSkillImprovement';
-import type { Character } from '../types';
-import * as random from '../utils/random';
+import type { Character } from '@src/types';
+import * as random from '@src/utils/random';
 
 afterEach(() => {
   jest.restoreAllMocks();

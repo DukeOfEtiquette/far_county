@@ -1,7 +1,7 @@
 import { useEffect, useState, type FC } from 'react';
 import { ArrowUp } from 'lucide-react';
-import { Theme } from '../hooks/useTheme';
-import { bgClasses, textClasses } from '../theme/styles';
+import { Theme } from '@src/hooks/useTheme';
+import { bgClasses, textClasses } from '@src/theme/styles';
 
 interface Props {
   theme: Theme;

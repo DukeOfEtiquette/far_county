@@ -1,7 +1,7 @@
 import { render, screen, cleanup } from '@testing-library/react';
 import AbilityList from './AbilityList';
-import type { Ability } from '../types';
-import { textClasses } from '../theme/styles';
+import type { Ability } from '@src/types';
+import { textClasses } from '@src/theme/styles';
 
 afterEach(() => cleanup());
 
