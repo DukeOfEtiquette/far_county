@@ -1,9 +1,28 @@
-import { render, screen, cleanup, within } from '@testing-library/react';
+const mockNavigate = jest.fn();
+
+jest.mock('react-router-dom', () => {
+  const actual = jest.requireActual('react-router-dom');
+  return {
+    ...actual,
+    useNavigate: () => mockNavigate,
+  };
+});
+
+import {
+  render,
+  screen,
+  cleanup,
+  within,
+  fireEvent,
+} from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Navbar from './Navbar';
 import { bgClasses, textClasses } from '../theme/styles';
 
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  mockNavigate.mockReset();
+});
 
 describe('Navbar', () => {
   it('renders all links', () => {
@@ -139,5 +158,25 @@ describe('Navbar', () => {
     const nav = screen.getByRole('navigation');
     const toggle = within(nav).getByLabelText('Toggle theme');
     expect(toggle.className).toContain('md:ml-auto');
+  });
+
+  it('navigates home after importing file', async () => {
+    render(
+      <MemoryRouter>
+        <Navbar
+          theme="dark"
+          onClick={() => {}}
+          onExport={() => {}}
+          onImport={async () => true}
+        />
+      </MemoryRouter>,
+    );
+    const input = document.querySelector(
+      'input[type="file"]',
+    ) as HTMLInputElement;
+    const file = new File(['[]'], 'chars.json', { type: 'application/json' });
+    fireEvent.change(input, { target: { files: [file] } });
+    await Promise.resolve();
+    expect(mockNavigate).toHaveBeenCalledWith('/');
   });
 });

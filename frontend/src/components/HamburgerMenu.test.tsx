@@ -1,8 +1,22 @@
+const mockNavigate = jest.fn();
+
+jest.mock('react-router-dom', () => {
+  const actual = jest.requireActual('react-router-dom');
+  return {
+    ...actual,
+    useNavigate: () => mockNavigate,
+  };
+});
+
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import HamburgerMenu from './HamburgerMenu';
 
 describe('HamburgerMenu', () => {
+  afterEach(() => {
+    mockNavigate.mockReset();
+  });
+
   it('opens and closes when clicking button and link', () => {
     render(
       <MemoryRouter>
@@ -68,5 +82,25 @@ describe('HamburgerMenu', () => {
       .parentElement as HTMLDivElement;
     expect(menu.className).toContain('left-0');
     expect(menu.className).not.toContain('right-0');
+  });
+
+  it('navigates home after importing file', async () => {
+    render(
+      <MemoryRouter>
+        <HamburgerMenu
+          theme="dark"
+          onExport={() => {}}
+          onImport={async () => true}
+        />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByLabelText('Open menu'));
+    const input = document.querySelector(
+      'input[type="file"]',
+    ) as HTMLInputElement;
+    const file = new File(['[]'], 'chars.json', { type: 'application/json' });
+    fireEvent.change(input, { target: { files: [file] } });
+    await Promise.resolve();
+    expect(mockNavigate).toHaveBeenCalledWith('/');
   });
 });
