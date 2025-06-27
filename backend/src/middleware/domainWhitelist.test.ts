@@ -16,6 +16,18 @@ describe('domainWhitelist middleware', () => {
     expect(res.status).toBe(200);
   });
 
+  it('allows host regardless of case', async () => {
+    const app = createApp();
+    const res = await request(app).get('/').set('Host', 'ALLOWED.COM');
+    expect(res.status).toBe(200);
+  });
+
+  it('allows host with port number', async () => {
+    const app = createApp();
+    const res = await request(app).get('/').set('Host', 'allowed.com:8080');
+    expect(res.status).toBe(200);
+  });
+
   it('rejects non-whitelisted host', async () => {
     const app = createApp();
     const res = await request(app).get('/').set('Host', 'bad.com');
@@ -39,6 +51,15 @@ describe('domainWhitelist middleware', () => {
     expect(res.status).toBe(200);
   });
 
+  it('allows X-Forwarded-Host with port number', async () => {
+    const app = createApp();
+    const res = await request(app)
+      .get('/')
+      .set('Host', 'bad.com')
+      .set('X-Forwarded-Host', 'allowed.com:3000');
+    expect(res.status).toBe(200);
+  });
+
   it('rejects when X-Forwarded-Host is not whitelisted', async () => {
     const app = createApp();
     const res = await request(app)
@@ -47,5 +68,14 @@ describe('domainWhitelist middleware', () => {
       .set('X-Forwarded-Host', 'bad.com');
     expect(res.status).toBe(403);
     expect(res.body).toEqual({ message: 'Forbidden' });
+  });
+
+  it('allows X-Forwarded-Host regardless of case', async () => {
+    const app = createApp();
+    const res = await request(app)
+      .get('/')
+      .set('Host', 'bad.com')
+      .set('X-Forwarded-Host', 'ALLOWED.COM');
+    expect(res.status).toBe(200);
   });
 });
