@@ -1,11 +1,11 @@
 import type { FC } from 'react';
-import { Character } from '../types';
-import { Theme } from '../hooks/useTheme';
+import { Character } from '@src/types';
+import { Theme } from '@src/hooks/useTheme';
 import {
   activeClasses,
   inactiveClasses,
   deleteClasses,
-} from '../theme/classes';
+} from '@src/theme/classes';
 
 interface Props {
   characters: Character[];

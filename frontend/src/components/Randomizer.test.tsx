@@ -1,6 +1,6 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import Randomizer from './Randomizer';
-import { buttonClasses } from '../theme/styles';
+import { buttonClasses } from '@src/theme/styles';
 
 afterEach(() => cleanup());
 

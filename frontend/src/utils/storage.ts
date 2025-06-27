@@ -1,6 +1,6 @@
-import { Character } from '../types';
-import { SKILLS } from '../constants/skills';
-import { CHARACTERS_KEY } from '../constants/storageKeys';
+import { Character } from '@src/types';
+import { SKILLS } from '@src/constants/skills';
+import { CHARACTERS_KEY } from '@src/constants/storageKeys';
 
 export const loadCharacters = (): Character[] => {
   const raw = localStorage.getItem(CHARACTERS_KEY);

@@ -1,5 +1,5 @@
 import { generateCharacter } from './generateCharacter';
-import { classes } from '../constants/defaultData';
+import { classes } from '@src/constants/defaultData';
 import * as random from './random';
 
 describe('generateCharacter', () => {

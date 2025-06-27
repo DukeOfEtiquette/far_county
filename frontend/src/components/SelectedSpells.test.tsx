@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import SelectedSpells from './SelectedSpells';
-import { textClasses } from '../theme/styles';
+import { textClasses } from '@src/theme/styles';
 
 const spells = ['Acid Spray'];
 

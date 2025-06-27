@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import CreateCharacter from './CreateCharacter';
-import { CREATE_FORM_KEY } from '../constants/storageKeys';
-import { MAX_INVENTORY_ITEMS } from '../constants/limits';
+import { CREATE_FORM_KEY } from '@src/constants/storageKeys';
+import { MAX_INVENTORY_ITEMS } from '@src/constants/limits';
 
 afterEach(() => {
   cleanup();

@@ -1,6 +1,6 @@
 import { render, screen, cleanup } from '@testing-library/react';
 import BaseStatList from './BaseStatList';
-import { textClasses } from '../theme/styles';
+import { textClasses } from '@src/theme/styles';
 import { baseCharacter } from './testUtils/testData';
 
 afterEach(() => cleanup());

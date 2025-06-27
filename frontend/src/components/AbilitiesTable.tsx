@@ -1,7 +1,7 @@
 import { type FC, useMemo, useState } from 'react';
-import { ABILITIES } from '../constants/abilities';
-import { Theme } from '../hooks/useTheme';
-import { bgClasses, textClasses } from '../theme/styles';
+import { ABILITIES } from '@src/constants/abilities';
+import { Theme } from '@src/hooks/useTheme';
+import { bgClasses, textClasses } from '@src/theme/styles';
 
 interface Props {
   theme: Theme;

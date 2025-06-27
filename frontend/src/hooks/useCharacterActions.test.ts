@@ -1,6 +1,6 @@
 import { renderHook, act } from '@testing-library/react';
 import useCharacterActions from './useCharacterActions';
-import type { Character } from '../types';
+import type { Character } from '@src/types';
 
 const makeCharacter = (overrides: Partial<Character> = {}): Character => ({
   id: '1',

@@ -1,8 +1,8 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import CreateCharacterOptions from './CreateCharacterOptions';
-import { baseSkills } from '../constants/defaultData';
-import { textClasses } from '../theme/styles';
-import useCreateCharacter from '../hooks/useCreateCharacter';
+import { baseSkills } from '@src/constants/defaultData';
+import { textClasses } from '@src/theme/styles';
+import useCreateCharacter from '@src/hooks/useCreateCharacter';
 
 afterEach(() => cleanup());
 

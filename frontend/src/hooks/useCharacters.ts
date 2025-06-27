@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { Character } from '../types';
+import { Character } from '@src/types';
 import {
   loadCharacters,
   saveCharacters,
   parseCharacters,
   exportCharacters,
-} from '../utils/storage';
+} from '@src/utils/storage';
 
 export default function useCharacters() {
   const navigate = useNavigate();

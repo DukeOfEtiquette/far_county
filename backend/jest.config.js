@@ -4,6 +4,9 @@ module.exports = {
   testPathIgnorePatterns: ['/dist/'],
   collectCoverage: true,
   coverageDirectory: 'coverage',
+  moduleNameMapper: {
+    '^@src/(.*)$': '<rootDir>/src/$1',
+  },
   coverageThreshold: {
     global: {
       branches: 75,

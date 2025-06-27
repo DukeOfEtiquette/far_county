@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import CharacterAssets from './CharacterAssets';
-import type { Character } from '../types';
+import type { Character } from '@src/types';
 
 const character: Character = {
   id: '1',

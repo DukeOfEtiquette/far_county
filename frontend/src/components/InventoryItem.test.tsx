@@ -1,8 +1,8 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import InventoryItem from './InventoryItem';
-import { bgClasses, textClasses } from '../theme/styles';
-import type { InventoryItem as Item } from '../types';
-import type { Theme } from '../hooks/useTheme';
+import { bgClasses, textClasses } from '@src/theme/styles';
+import type { InventoryItem as Item } from '@src/types';
+import type { Theme } from '@src/hooks/useTheme';
 
 const renderItem = (
   item: Item,

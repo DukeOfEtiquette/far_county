@@ -1,11 +1,11 @@
 import type { FC } from 'react';
-import { InventoryItem } from '../types';
-import { Theme } from '../hooks/useTheme';
+import { InventoryItem } from '@src/types';
+import { Theme } from '@src/hooks/useTheme';
 import InventoryItems from './InventoryItems';
 import AddItemControls from './AddItemControls';
 import InventoryHeading from './InventoryHeading';
-import useInventoryState from '../hooks/useInventoryState';
-import { MAX_INVENTORY_ITEMS } from '../constants/limits';
+import useInventoryState from '@src/hooks/useInventoryState';
+import { MAX_INVENTORY_ITEMS } from '@src/constants/limits';
 
 interface Props {
   items: InventoryItem[];

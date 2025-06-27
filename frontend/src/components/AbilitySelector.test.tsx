@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import AbilitySelector from './AbilitySelector';
-import { textClasses } from '../theme/styles';
-import { ABILITIES } from '../constants/abilities';
+import { textClasses } from '@src/theme/styles';
+import { ABILITIES } from '@src/constants/abilities';
 
 afterEach(() => cleanup());
 

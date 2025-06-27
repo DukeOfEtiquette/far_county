@@ -9,8 +9,8 @@ jest.mock('react-router-dom', () => {
   const actual = jest.requireActual('react-router-dom');
   return { ...actual, useNavigate: () => mockNavigate };
 });
-import type { Character } from '../types';
-import { CHARACTERS_KEY } from '../constants/storageKeys';
+import type { Character } from '@src/types';
+import { CHARACTERS_KEY } from '@src/constants/storageKeys';
 
 const makeCharacter = (id: string, name = 'Hero'): Character => ({
   id,

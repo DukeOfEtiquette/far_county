@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import AddItemControls from './AddItemControls';
-import { bgClasses } from '../theme/styles';
-import { COMBAT_TOOLS } from '../constants/combatTools';
+import { bgClasses } from '@src/theme/styles';
+import { COMBAT_TOOLS } from '@src/constants/combatTools';
 
 afterEach(() => cleanup());
 

@@ -1,6 +1,6 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import SkillSelector from './SkillSelector';
-import { textClasses } from '../theme/styles';
+import { textClasses } from '@src/theme/styles';
 
 afterEach(() => cleanup());
 

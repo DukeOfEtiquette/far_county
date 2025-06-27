@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import SessionCounter from './SessionCounter';
-import { textClasses } from '../theme/styles';
+import { textClasses } from '@src/theme/styles';
 
 test('clicking button triggers increment', () => {
   const inc = jest.fn();

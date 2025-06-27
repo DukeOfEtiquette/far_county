@@ -1,7 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import AbilityPicker from './AbilityPicker';
-import { bgClasses } from '../theme/styles';
-import { ABILITIES } from '../constants/abilities';
+import { bgClasses } from '@src/theme/styles';
+import { ABILITIES } from '@src/constants/abilities';
 
 const options = ABILITIES.slice(0, 1);
 

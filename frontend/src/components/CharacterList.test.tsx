@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import CharacterList from './CharacterList';
-import type { Character } from '../types';
-import useTheme from '../hooks/useTheme';
+import type { Character } from '@src/types';
+import useTheme from '@src/hooks/useTheme';
 
 afterEach(() => {
   cleanup();

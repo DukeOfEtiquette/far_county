@@ -1,8 +1,8 @@
 import type { FC } from 'react';
-import { RULES_TOKENS } from '../../constants/rulesTokens';
-import RulesHeading from '../atoms/RulesHeading';
-import RulesParagraph from '../atoms/RulesParagraph';
-import RulesList from '../atoms/RulesList';
+import { RULES_TOKENS } from '@src/constants/rulesTokens';
+import RulesHeading from '@src/components/atoms/RulesHeading';
+import RulesParagraph from '@src/components/atoms/RulesParagraph';
+import RulesList from '@src/components/atoms/RulesList';
 import BonusTable from './BonusTable';
 import MonsterTable from './MonsterTable';
 import MonsterRareTable from './MonsterRareTable';

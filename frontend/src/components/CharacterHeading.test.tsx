@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import CharacterHeading from './CharacterHeading';
-import { textClasses } from '../theme/styles';
-import type { Character } from '../types';
+import { textClasses } from '@src/theme/styles';
+import type { Character } from '@src/types';
 
 const character = {
   id: '1',

@@ -1,8 +1,8 @@
 import { type FC, useEffect, useState } from 'react';
-import type { Character } from '../types';
+import type { Character } from '@src/types';
 import SkillRow from './SkillRow';
-import { useSkillImprovement } from '../hooks/useSkillImprovement';
-import { Theme } from '../hooks/useTheme';
+import { useSkillImprovement } from '@src/hooks/useSkillImprovement';
+import { Theme } from '@src/hooks/useTheme';
 
 interface Props {
   character: Character;

@@ -1,6 +1,6 @@
 import { renderHook, act } from '@testing-library/react';
 import useTheme from './useTheme';
-import { THEME_KEY } from '../constants/storageKeys';
+import { THEME_KEY } from '@src/constants/storageKeys';
 
 describe('useTheme', () => {
   beforeEach(() => {

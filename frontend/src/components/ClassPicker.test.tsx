@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import ClassPicker from './ClassPicker';
-import type { CharacterClass } from '../types';
-import { bgClasses, textClasses } from '../theme/styles';
+import type { CharacterClass } from '@src/types';
+import { bgClasses, textClasses } from '@src/theme/styles';
 
 afterEach(() => cleanup());
 

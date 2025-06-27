@@ -1,8 +1,8 @@
 import { render, screen, cleanup } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import App from '../App';
+import App from '@src/App';
 import NotFoundPage from './NotFoundPage';
-import { textClasses } from '../theme/styles';
+import { textClasses } from '@src/theme/styles';
 
 jest.mock('react-router-dom', () => {
   const actual = jest.requireActual('react-router-dom');

@@ -1,7 +1,7 @@
 import type { FC } from 'react';
-import { InventoryItem as Item } from '../types';
-import { Theme } from '../hooks/useTheme';
-import { bgClasses, textClasses } from '../theme/styles';
+import { InventoryItem as Item } from '@src/types';
+import { Theme } from '@src/hooks/useTheme';
+import { bgClasses, textClasses } from '@src/theme/styles';
 
 interface Props {
   item: Item;

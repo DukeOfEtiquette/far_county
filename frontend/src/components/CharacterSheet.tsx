@@ -1,13 +1,13 @@
 import type { FC } from 'react';
-import { Character } from '../types';
+import { Character } from '@src/types';
 import SkillList from './SkillList';
 import AbilitySelector from './AbilitySelector';
-import { ABILITIES } from '../constants/abilities';
+import { ABILITIES } from '@src/constants/abilities';
 import WoundDamageControls from './WoundDamageControls';
 import SessionCounter from './SessionCounter';
-import { Theme } from '../hooks/useTheme';
+import { Theme } from '@src/hooks/useTheme';
 import CharacterHeading from './CharacterHeading';
-import useCharacterActions from '../hooks/useCharacterActions';
+import useCharacterActions from '@src/hooks/useCharacterActions';
 import CharacterAssets from './CharacterAssets';
 
 interface Props {

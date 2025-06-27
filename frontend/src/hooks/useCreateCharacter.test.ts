@@ -1,13 +1,13 @@
 import { renderHook, act } from '@testing-library/react';
 import useCreateCharacter from './useCreateCharacter';
-import { baseSkills, classes } from '../constants/defaultData';
-import { COMBAT_TOOLS } from '../constants/combatTools';
-import { RANDOM_NAMES, SUNDRY_OPTIONS } from '../constants/randomData';
-import { SPELLS } from '../constants/spells';
-import * as gen from '../utils/generateCharacter';
-import * as random from '../utils/random';
-import type { Character } from '../types';
-import { CREATE_FORM_KEY } from '../constants/storageKeys';
+import { baseSkills, classes } from '@src/constants/defaultData';
+import { COMBAT_TOOLS } from '@src/constants/combatTools';
+import { RANDOM_NAMES, SUNDRY_OPTIONS } from '@src/constants/randomData';
+import { SPELLS } from '@src/constants/spells';
+import * as gen from '@src/utils/generateCharacter';
+import * as random from '@src/utils/random';
+import type { Character } from '@src/types';
+import { CREATE_FORM_KEY } from '@src/constants/storageKeys';
 
 beforeEach(() => {
   localStorage.clear();

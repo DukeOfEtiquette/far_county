@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import AddItemInput from './AddItemInput';
-import { bgClasses } from '../theme/styles';
-import { COMBAT_TOOLS } from '../constants/combatTools';
+import { bgClasses } from '@src/theme/styles';
+import { COMBAT_TOOLS } from '@src/constants/combatTools';
 
 test('renders select in combat mode', () => {
   render(

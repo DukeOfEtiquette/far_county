@@ -9,17 +9,17 @@ import SelectedSpells from './SelectedSpells';
 import LoreInput from './LoreInput';
 import LoreHeading from './LoreHeading';
 import LoreList from './LoreList';
-import useInventoryState from '../hooks/useInventoryState';
-import { SPELLS } from '../constants/spells';
-import { MAX_INVENTORY_ITEMS } from '../constants/limits';
-import { baseSkills } from '../constants/defaultData';
-import useCreateCharacter from '../hooks/useCreateCharacter';
-import { Theme } from '../hooks/useTheme';
-import { textClasses, buttonClasses } from '../theme/styles';
-import { deleteClasses } from '../theme/classes';
+import useInventoryState from '@src/hooks/useInventoryState';
+import { SPELLS } from '@src/constants/spells';
+import { MAX_INVENTORY_ITEMS } from '@src/constants/limits';
+import { baseSkills } from '@src/constants/defaultData';
+import useCreateCharacter from '@src/hooks/useCreateCharacter';
+import { Theme } from '@src/hooks/useTheme';
+import { textClasses, buttonClasses } from '@src/theme/styles';
+import { deleteClasses } from '@src/theme/classes';
 import AbilityPicker from './AbilityPicker';
 import SelectedAbilities from './SelectedAbilities';
-import { ABILITIES } from '../constants/abilities';
+import { ABILITIES } from '@src/constants/abilities';
 
 interface Props {
   state: ReturnType<typeof useCreateCharacter>;

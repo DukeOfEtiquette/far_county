@@ -1,8 +1,8 @@
 import { useEffect, type FC } from 'react';
 import { useLocation } from 'react-router-dom';
 import RulesContent from './molecules/RulesContent';
-import { Theme } from '../hooks/useTheme';
-import { textClasses } from '../theme/styles';
+import { Theme } from '@src/hooks/useTheme';
+import { textClasses } from '@src/theme/styles';
 
 interface Props {
   theme: Theme;

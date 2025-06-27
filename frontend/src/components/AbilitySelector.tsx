@@ -1,11 +1,11 @@
 import type { FC } from 'react';
-import type { Ability } from '../types';
-import { Theme } from '../hooks/useTheme';
+import type { Ability } from '@src/types';
+import { Theme } from '@src/hooks/useTheme';
 import AbilityPicker from './AbilityPicker';
 import AbilityItems from './AbilityItems';
-import useAbilityState from '../hooks/useAbilityState';
-import type { AbilityInfo } from '../types/abilityInfo';
-import { textClasses } from '../theme/styles';
+import useAbilityState from '@src/hooks/useAbilityState';
+import type { AbilityInfo } from '@src/types/abilityInfo';
+import { textClasses } from '@src/theme/styles';
 
 interface Props {
   abilities: Ability[];

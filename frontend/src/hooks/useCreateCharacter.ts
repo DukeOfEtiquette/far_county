@@ -1,16 +1,16 @@
 import { useState, useEffect } from 'react';
-import { Character, InventoryItem } from '../types';
-import { baseSkills, classes } from '../constants/defaultData';
-import { COMBAT_TOOLS } from '../constants/combatTools';
-import { RANDOM_NAMES, SUNDRY_OPTIONS } from '../constants/randomData';
-import { SPELLS } from '../constants/spells';
-import { generateCharacter } from '../utils/generateCharacter';
+import { Character, InventoryItem } from '@src/types';
+import { baseSkills, classes } from '@src/constants/defaultData';
+import { COMBAT_TOOLS } from '@src/constants/combatTools';
+import { RANDOM_NAMES, SUNDRY_OPTIONS } from '@src/constants/randomData';
+import { SPELLS } from '@src/constants/spells';
+import { generateCharacter } from '@src/utils/generateCharacter';
 import {
   loadCreateFormState,
   saveCreateFormState,
   clearCreateFormState,
-} from '../utils/createFormStorage';
-import { shuffle } from '../utils/random';
+} from '@src/utils/createFormStorage';
+import { shuffle } from '@src/utils/random';
 
 export default function useCreateCharacter(onCreate: (c: Character) => void) {
   const i = loadCreateFormState();

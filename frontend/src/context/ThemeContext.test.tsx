@@ -1,6 +1,6 @@
 import { render, fireEvent } from '@testing-library/react';
 import { ThemeProvider, useThemeContext } from './ThemeContext';
-import { THEME_KEY } from '../constants/storageKeys';
+import { THEME_KEY } from '@src/constants/storageKeys';
 
 function TestButton() {
   const { theme, cycle } = useThemeContext();

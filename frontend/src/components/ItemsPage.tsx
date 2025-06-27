@@ -1,7 +1,7 @@
 import { type FC, useEffect } from 'react';
-import useItemsQuery, { type Item } from '../hooks/useItemsQuery';
-import { Theme } from '../hooks/useTheme';
-import { textClasses, bgClasses } from '../theme/styles';
+import useItemsQuery, { type Item } from '@src/hooks/useItemsQuery';
+import { Theme } from '@src/hooks/useTheme';
+import { textClasses, bgClasses } from '@src/theme/styles';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 

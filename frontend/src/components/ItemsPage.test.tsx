@@ -1,7 +1,7 @@
 import { render, screen, cleanup } from '@testing-library/react';
 import ItemsPage from './ItemsPage';
-import { bgClasses, textClasses } from '../theme/styles';
-import useItemsQuery from '../hooks/useItemsQuery';
+import { bgClasses, textClasses } from '@src/theme/styles';
+import useItemsQuery from '@src/hooks/useItemsQuery';
 
 jest.mock('../hooks/useItemsQuery');
 

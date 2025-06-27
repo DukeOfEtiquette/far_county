@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import LoreInput from './LoreInput';
-import { bgClasses, textClasses } from '../theme/styles';
+import { bgClasses, textClasses } from '@src/theme/styles';
 
 test('calls addLore on click', () => {
   const addLore = jest.fn();

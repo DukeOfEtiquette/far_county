@@ -1,4 +1,4 @@
-import { Character } from '../types';
+import { Character } from '@src/types';
 
 export default function useCharacterActions(
   character: Character,

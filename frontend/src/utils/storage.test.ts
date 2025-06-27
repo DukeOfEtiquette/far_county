@@ -1,6 +1,6 @@
 import { loadCharacters, parseCharacters, exportCharacters } from './storage';
-import type { Character } from '../types';
-import { CHARACTERS_KEY } from '../constants/storageKeys';
+import type { Character } from '@src/types';
+import { CHARACTERS_KEY } from '@src/constants/storageKeys';
 
 describe('storage utilities', () => {
   beforeEach(() => {

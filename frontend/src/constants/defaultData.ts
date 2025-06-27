@@ -2,7 +2,7 @@ import { BASE_SKILL_NAMES } from './skills';
 
 export const baseSkills = BASE_SKILL_NAMES;
 
-import type { CharacterClass } from '../types';
+import type { CharacterClass } from '@src/types';
 
 export const classes: CharacterClass[] = [
   {

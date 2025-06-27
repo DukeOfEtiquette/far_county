@@ -1,5 +1,5 @@
 import { classes } from './defaultData';
-import type { AbilityInfo } from '../types';
+import type { AbilityInfo } from '@src/types';
 
 export const ABILITIES: AbilityInfo[] = (() => {
   const map = new Map<string, AbilityInfo>();

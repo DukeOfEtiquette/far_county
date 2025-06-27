@@ -1,4 +1,4 @@
-import type { SkillType } from '../constants/skills';
+import type { SkillType } from '@src/constants/skills';
 
 export interface Skill {
   name: string;

@@ -3,8 +3,8 @@ import {
   saveCreateFormState,
   clearCreateFormState,
 } from './createFormStorage';
-import { classes } from '../constants/defaultData';
-import { CREATE_FORM_KEY } from '../constants/storageKeys';
+import { classes } from '@src/constants/defaultData';
+import { CREATE_FORM_KEY } from '@src/constants/storageKeys';
 
 beforeEach(() => {
   localStorage.clear();

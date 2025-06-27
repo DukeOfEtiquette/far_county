@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import AddItemModeSelect from './AddItemModeSelect';
-import { bgClasses } from '../theme/styles';
+import { bgClasses } from '@src/theme/styles';
 
 test('calls setMode on change', () => {
   const setMode = jest.fn();

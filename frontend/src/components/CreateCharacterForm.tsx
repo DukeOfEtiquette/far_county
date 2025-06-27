@@ -2,8 +2,8 @@ import type { FC } from 'react';
 import Randomizer from './Randomizer';
 import CreateCharacterBasics from './CreateCharacterBasics';
 import CreateCharacterOptions from './CreateCharacterOptions';
-import useCreateCharacter from '../hooks/useCreateCharacter';
-import { Theme } from '../hooks/useTheme';
+import useCreateCharacter from '@src/hooks/useCreateCharacter';
+import { Theme } from '@src/hooks/useTheme';
 
 interface Props {
   state: ReturnType<typeof useCreateCharacter>;

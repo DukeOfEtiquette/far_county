@@ -1,6 +1,6 @@
 import { render, screen, cleanup } from '@testing-library/react';
 import SpellList from './SpellList';
-import { textClasses } from '../theme/styles';
+import { textClasses } from '@src/theme/styles';
 
 afterEach(() => cleanup());
 

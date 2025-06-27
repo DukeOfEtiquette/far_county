@@ -1,9 +1,9 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import CreateCharacterForm from './CreateCharacterForm';
-import { COMBAT_TOOLS } from '../constants/combatTools';
-import { MAX_INVENTORY_ITEMS } from '../constants/limits';
-import { SPELLS } from '../constants/spells';
-import { baseSkills } from '../constants/defaultData';
+import { COMBAT_TOOLS } from '@src/constants/combatTools';
+import { MAX_INVENTORY_ITEMS } from '@src/constants/limits';
+import { SPELLS } from '@src/constants/spells';
+import { baseSkills } from '@src/constants/defaultData';
 
 afterEach(() => cleanup());
 

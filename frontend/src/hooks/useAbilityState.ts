@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import type { Ability } from '../types';
-import type { AbilityInfo } from '../types/abilityInfo';
+import type { Ability } from '@src/types';
+import type { AbilityInfo } from '@src/types/abilityInfo';
 
 export default function useAbilityState(
   abilities: Ability[],

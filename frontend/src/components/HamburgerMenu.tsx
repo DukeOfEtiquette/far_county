@@ -2,8 +2,8 @@ import { useState, useEffect, useRef, type FC } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { Theme } from '../hooks/useTheme';
-import { textClasses, drawerBgClasses } from '../theme/styles';
+import { Theme } from '@src/hooks/useTheme';
+import { textClasses, drawerBgClasses } from '@src/theme/styles';
 
 const linkClasses = (theme: Theme) =>
   `block py-2 px-4 font-bold ${textClasses[theme]}`;

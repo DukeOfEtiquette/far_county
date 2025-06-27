@@ -2,8 +2,8 @@ import type { FC } from 'react';
 import HamburgerMenu from './HamburgerMenu';
 import NavItem from './atoms/NavItem';
 import ThemeToggle from './atoms/ThemeToggle';
-import { Theme } from '../hooks/useTheme';
-import { bgClasses } from '../theme/styles';
+import { Theme } from '@src/hooks/useTheme';
+import { bgClasses } from '@src/theme/styles';
 interface Props {
   theme: Theme;
   onClick: () => void;

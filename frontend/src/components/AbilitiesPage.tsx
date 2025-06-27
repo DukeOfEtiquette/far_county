@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import AbilitiesTable from './AbilitiesTable';
-import { Theme } from '../hooks/useTheme';
-import { textClasses } from '../theme/styles';
+import { Theme } from '@src/hooks/useTheme';
+import { textClasses } from '@src/theme/styles';
 
 interface Props {
   theme: Theme;

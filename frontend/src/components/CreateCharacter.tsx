@@ -1,7 +1,7 @@
 import type { FC } from 'react';
-import { Character } from '../types';
-import useCreateCharacter from '../hooks/useCreateCharacter';
-import { Theme } from '../hooks/useTheme';
+import { Character } from '@src/types';
+import useCreateCharacter from '@src/hooks/useCreateCharacter';
+import { Theme } from '@src/hooks/useTheme';
 import CreateCharacterForm from './CreateCharacterForm';
 
 interface Props {

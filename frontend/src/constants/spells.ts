@@ -1,4 +1,4 @@
-import type { Spell } from '../types';
+import type { Spell } from '@src/types';
 
 export const SPELLS: Spell[] = [
   {

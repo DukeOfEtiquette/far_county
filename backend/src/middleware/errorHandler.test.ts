@@ -1,7 +1,7 @@
 import express from 'express';
 import request from 'supertest';
 import { errorHandler } from './errorHandler';
-import logger from '../utils/logger';
+import logger from '@src/utils/logger';
 
 describe('errorHandler middleware', () => {
   it('catches errors and returns 500', async () => {

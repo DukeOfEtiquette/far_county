@@ -1,8 +1,8 @@
 import { renderHook, act } from '@testing-library/react';
 import useInventoryState from './useInventoryState';
-import { COMBAT_TOOLS } from '../constants/combatTools';
-import { MAX_INVENTORY_ITEMS } from '../constants/limits';
-import type { InventoryItem } from '../types';
+import { COMBAT_TOOLS } from '@src/constants/combatTools';
+import { MAX_INVENTORY_ITEMS } from '@src/constants/limits';
+import type { InventoryItem } from '@src/types';
 
 afterEach(() => {
   jest.restoreAllMocks();

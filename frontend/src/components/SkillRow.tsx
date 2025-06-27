@@ -1,10 +1,10 @@
 import type { FC } from 'react';
-import type { Skill } from '../types';
+import type { Skill } from '@src/types';
 import SkillRating from './SkillRating';
 import SkillName from './atoms/SkillName';
 import SkillActions from './atoms/SkillActions';
-import { Theme } from '../hooks/useTheme';
-import { textClasses, bgClasses } from '../theme/styles';
+import { Theme } from '@src/hooks/useTheme';
+import { textClasses, bgClasses } from '@src/theme/styles';
 
 interface Props {
   skill: Skill;

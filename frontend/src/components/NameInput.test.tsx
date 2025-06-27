@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import NameInput from './NameInput';
-import { bgClasses } from '../theme/styles';
+import { bgClasses } from '@src/theme/styles';
 
 describe('NameInput', () => {
   it('applies theme classes', () => {
