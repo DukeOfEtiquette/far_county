@@ -37,7 +37,7 @@ const CreateCharacterOptions: FC<Props> = ({ state, theme }) => {
   );
   useEffect(() => {
     setAbilityChoice(abilityOptions[0]?.name ?? '');
-  }, [state.clsName]);
+  }, [state.clsName, abilityOptions]);
   const addSpell = () => {
     if (!state.spells.includes(spellChoice)) {
       state.setSpells([...state.spells, spellChoice]);
