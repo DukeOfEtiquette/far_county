@@ -69,7 +69,7 @@ describe('storage utilities', () => {
       damage: 2,
       dodge: 2,
       guard: 1,
-    } as Partial<Character>;
+    } as unknown as Partial<Character>;
 
     const result = normalizeCharacter(partial);
     expect(result.class).toEqual({
