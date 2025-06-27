@@ -3,9 +3,10 @@ import request from 'supertest';
 import { domainWhitelist } from './domainWhitelist';
 
 describe('domainWhitelist middleware', () => {
-  const createApp = () => {
+  const createApp = (domains: string[] = ['allowed.com']) => {
+    const allowed = domains.map((d) => d.trim().toLowerCase());
     const app = express();
-    app.use(domainWhitelist(['allowed.com']));
+    app.use(domainWhitelist(allowed));
     app.get('/', (_req, res) => res.send('ok'));
     return app;
   };
@@ -19,6 +20,18 @@ describe('domainWhitelist middleware', () => {
   it('allows host regardless of case', async () => {
     const app = createApp();
     const res = await request(app).get('/').set('Host', 'ALLOWED.COM');
+    expect(res.status).toBe(200);
+  });
+
+  it('handles uppercase domains in allowed list', async () => {
+    const app = createApp(['ALLOWED.COM']);
+    const res = await request(app).get('/').set('Host', 'allowed.com');
+    expect(res.status).toBe(200);
+  });
+
+  it('handles space padded domains in allowed list', async () => {
+    const app = createApp(['  allowed.com  ']);
+    const res = await request(app).get('/').set('Host', 'allowed.com');
     expect(res.status).toBe(200);
   });
 
