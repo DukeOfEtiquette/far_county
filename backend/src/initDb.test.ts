@@ -1,3 +1,9 @@
+jest.mock('@src/utils/seedDefaultItem', () => ({
+  seedDefaultItem: jest.fn(),
+}));
+
+const { seedDefaultItem } = require('@src/utils/seedDefaultItem');
+
 interface PrismaMock {
   item: {
     count: jest.Mock;
@@ -17,25 +23,15 @@ jest.mock('@prisma/client', () => {
   return { PrismaClient: jest.fn(() => prismaMock) };
 });
 
-import { initDb } from './initDb';
+import { prisma, initDb } from './initDb';
 
 describe('initDb', () => {
   beforeEach(() => {
     jest.clearAllMocks();
   });
 
-  it('checks existing items', async () => {
-    prismaMock.item.count.mockResolvedValueOnce(1);
+  it('delegates to seedDefaultItem with prisma', async () => {
     await initDb();
-    expect(prismaMock.item.count).toHaveBeenCalled();
-    expect(prismaMock.item.create).not.toHaveBeenCalled();
-  });
-
-  it('inserts default item when table is empty', async () => {
-    prismaMock.item.count.mockResolvedValueOnce(0);
-    await initDb();
-    expect(prismaMock.item.create).toHaveBeenCalledWith({
-      data: { name: 'Example Item' },
-    });
+    expect(seedDefaultItem).toHaveBeenCalledWith(prisma);
   });
 });
