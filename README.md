@@ -26,13 +26,22 @@ characters.
 
 ## Testing
 
-Run the linter and test suites for both projects from the repository root:
+Install dependencies in both projects and run the linter and test suites from the repository root:
+
+```bash
+cd frontend && npm install
+cd ../backend && npm install
+cd ..
+```
+
+Then execute the tests:
 
 ```bash
 npm test
 ```
 
-This executes `npm run lint && npm test` inside `frontend` and then in `backend`.
+`npm test` runs ESLint and unit tests across `frontend` and `backend`.
+It is equivalent to running `npm run lint && npm test` inside `frontend` and then inside `backend`.
 Run just the linters without tests:
 
 ```bash
