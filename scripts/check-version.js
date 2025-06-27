@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const yaml = require('js-yaml');
+const yaml = require('yaml');
 const acorn = require('acorn');
 
 function getVersionFromPackage(file) {
@@ -47,7 +47,7 @@ function getVersionFromReadme(file) {
 function getVersionFromOpenApi(file) {
   try {
     const content = fs.readFileSync(file, 'utf8');
-    const doc = yaml.load(content);
+    const doc = yaml.parse(content);
     if (doc && doc.info && doc.info.version) {
       return String(doc.info.version);
     }
