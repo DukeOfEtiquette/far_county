@@ -6,7 +6,7 @@ import useCreateCharacter from '../hooks/useCreateCharacter';
 afterEach(() => cleanup());
 
 describe('CreateCharacterBasics', () => {
-  const state: ReturnType<typeof useCreateCharacter> = {
+  const state = {
     name: 'Hero',
     setName: jest.fn(),
     clsName: classes[0].name,
@@ -30,7 +30,7 @@ describe('CreateCharacterBasics', () => {
     clearOptions: jest.fn(),
     clearStats: jest.fn(),
     clearForm: jest.fn(),
-  };
+  } as unknown as ReturnType<typeof useCreateCharacter>;
 
   it('renders values and calls change handlers', () => {
     render(<CreateCharacterBasics state={state} theme="dark" />);
