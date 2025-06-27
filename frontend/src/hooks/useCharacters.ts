@@ -46,8 +46,20 @@ export default function useCharacters() {
     try {
       const text = await file.text();
       const parsed = parseCharacters(text);
-      setCharacters((prev) => [...prev, ...parsed]);
-      if (!activeId && parsed.length > 0) setActiveId(parsed[0].id);
+      let imported: Character[] = [];
+      setCharacters((prev) => {
+        const ids = new Set(prev.map((c) => c.id));
+        imported = parsed.map((c) => {
+          let id = c.id;
+          while (!id || ids.has(id)) {
+            id = crypto.randomUUID();
+          }
+          ids.add(id);
+          return { ...c, id };
+        });
+        return [...prev, ...imported];
+      });
+      if (!activeId && imported.length > 0) setActiveId(imported[0].id);
       return true;
     } catch (err) {
       console.error('Failed to import characters:', err);
