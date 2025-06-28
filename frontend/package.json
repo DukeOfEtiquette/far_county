@@ -10,6 +10,7 @@
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "test": "npm run check-version && jest --coverage",
+    "test:e2e": "playwright test",
     "format": "prettier --write .",
     "check-version": "node ../scripts/check-version.js"
   },
@@ -40,6 +41,7 @@
     "eslint": "^9.29.0",
     "eslint-plugin-prettier": "^5.5.0",
     "eslint-plugin-react": "^7.37.5",
+    "@playwright/test": "^1.53.1",
     "identity-obj-proxy": "^3.0.0",
     "jest": "^30.0.3",
     "jest-environment-jsdom": "^30.0.2",
