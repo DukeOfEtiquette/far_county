@@ -2,46 +2,28 @@ import { renderHook, act } from '@testing-library/react';
 import { useSkillImprovement } from './useSkillImprovement';
 import type { Character } from '@src/types';
 import * as random from '@src/utils/random';
+import { makeCharacter } from '@src/test-utils/makeCharacter';
 
 afterEach(() => {
   jest.restoreAllMocks();
 });
 
-const makeCharacter = (
+const createCharacter = (
   rating = 30,
   success = false,
   failure = false,
   name = 'Stealth',
-): Character => ({
-  id: '1',
-  name: 'Hero',
-  class: {
-    name: 'Adventurer',
-    skillBonuses: {},
-    abilities: [],
-    inventory: [],
-    spells: [],
-    lore: [],
-  },
-  level: 1,
-  sessions: 0,
-  baseStats: {},
-  skills: [{ name, type: 'Adventuring', rating, success, failure }],
-  abilities: [],
-  inventory: [],
-  spells: [],
-  lore: [],
-  hp: 8,
-  wounds: 0,
-  damage: 0,
-  dodge: 2,
-  guard: 1,
-});
+): Character =>
+  makeCharacter({
+    skills: [{ name, type: 'Adventuring', rating, success, failure }],
+    dodge: 2,
+    guard: 1,
+  });
 
 describe('useSkillImprovement', () => {
   it('toggles success flag', () => {
     const onUpdate = jest.fn();
-    const character = makeCharacter();
+    const character = createCharacter();
     const { result } = renderHook(() =>
       useSkillImprovement(character, onUpdate),
     );
@@ -54,7 +36,7 @@ describe('useSkillImprovement', () => {
 
   it('improves rating based on roll', () => {
     const onUpdate = jest.fn();
-    const character = makeCharacter(50, true, true);
+    const character = createCharacter(50, true, true);
     jest
       .spyOn(random, 'roll')
       .mockImplementationOnce((s) => Math.floor(0.4 * s) + 1);
@@ -78,7 +60,7 @@ describe('useSkillImprovement', () => {
 
   it('caps rating at 90', () => {
     const onUpdate = jest.fn();
-    const character = makeCharacter(88, true, true);
+    const character = createCharacter(88, true, true);
     jest
       .spyOn(random, 'roll')
       .mockImplementationOnce((s) => Math.floor(0.99 * s) + 1);
@@ -102,7 +84,7 @@ describe('useSkillImprovement', () => {
 
   it("doesn't improve when only success is true", () => {
     const onUpdate = jest.fn();
-    const character = makeCharacter(30, true, false, 'SkillName');
+    const character = createCharacter(30, true, false, 'SkillName');
     const { result } = renderHook(() =>
       useSkillImprovement(character, onUpdate),
     );

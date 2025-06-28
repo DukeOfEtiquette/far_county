@@ -9,34 +9,8 @@ jest.mock('react-router-dom', () => {
   const actual = jest.requireActual('react-router-dom');
   return { ...actual, useNavigate: () => mockNavigate };
 });
-import type { Character } from '@src/types';
 import { CHARACTERS_KEY } from '@src/constants/storageKeys';
-
-const makeCharacter = (id: string, name = 'Hero'): Character => ({
-  id,
-  name,
-  class: {
-    name: 'Adventurer',
-    skillBonuses: {},
-    abilities: [],
-    inventory: [],
-    spells: [],
-    lore: [],
-  },
-  level: 1,
-  sessions: 0,
-  baseStats: {},
-  skills: [],
-  abilities: [],
-  inventory: [],
-  spells: [],
-  lore: [],
-  hp: 8,
-  wounds: 0,
-  damage: 0,
-  dodge: 0,
-  guard: 0,
-});
+import { makeCharacter } from '@src/test-utils/makeCharacter';
 
 beforeEach(() => {
   localStorage.clear();
@@ -48,7 +22,10 @@ afterEach(() => {
 
 describe('useCharacters import', () => {
   it('assigns unique ids to imported characters and navigates home', async () => {
-    localStorage.setItem(CHARACTERS_KEY, JSON.stringify([makeCharacter('1')]));
+    localStorage.setItem(
+      CHARACTERS_KEY,
+      JSON.stringify([makeCharacter({ id: '1' })]),
+    );
     const { result } = renderHook(() => useCharacters());
     await act(async () => {}); // allow load effect
     const file = {

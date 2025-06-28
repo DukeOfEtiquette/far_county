@@ -1,33 +1,6 @@
 import { renderHook, act } from '@testing-library/react';
 import useCharacterActions from './useCharacterActions';
-import type { Character } from '@src/types';
-
-const makeCharacter = (overrides: Partial<Character> = {}): Character => ({
-  id: '1',
-  name: 'Hero',
-  class: {
-    name: 'Adventurer',
-    skillBonuses: {},
-    abilities: [],
-    inventory: [],
-    spells: [],
-    lore: [],
-  },
-  level: 1,
-  sessions: 0,
-  baseStats: {},
-  skills: [],
-  abilities: [],
-  inventory: [],
-  spells: [],
-  lore: [],
-  hp: 8,
-  wounds: 0,
-  damage: 0,
-  dodge: 0,
-  guard: 0,
-  ...overrides,
-});
+import { makeCharacter } from '@src/test-utils/makeCharacter';
 
 afterEach(() => {
   jest.restoreAllMocks();
