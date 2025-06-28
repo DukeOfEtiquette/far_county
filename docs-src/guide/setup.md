@@ -41,6 +41,17 @@ npm test
 
 `npm test` executes ESLint and unit tests across both projects.
 
+### End-to-End Tests
+
+Run the Playwright tests from the `frontend` directory:
+
+```bash
+cd frontend
+npm run test:e2e
+```
+
+This command starts the dev server and verifies navigation between pages.
+
 To lint without running tests:
 
 ```bash
