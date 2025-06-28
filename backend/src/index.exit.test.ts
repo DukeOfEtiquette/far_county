@@ -1,7 +1,6 @@
 import { jest } from '@jest/globals';
 import express from 'express';
 import type { Server } from 'http';
-import type { SpyInstance } from 'jest-mock';
 
 jest.mock('./initDb', () => ({
   initDb: jest.fn(),
@@ -10,7 +9,7 @@ jest.mock('./initDb', () => ({
 
 let initDb: jest.Mock;
 let disconnectDb: jest.Mock;
-let listenSpy: SpyInstance;
+let listenSpy: jest.SpiedFunction<any>;
 
 describe('server startup failure', () => {
   const originalEnv = process.env.NODE_ENV;
