@@ -30,6 +30,18 @@ npm run dev
 See [backend/README.md](backend/README.md) for full instructions. The frontend
 can then send HTTP requests to store or load characters.
 
+### API Base URL
+
+The frontend uses the `VITE_API_BASE_URL` environment variable to prefix all API
+requests. Leave it unset to send requests to the same origin as the site.
+
+Run the development server with a custom API location like so:
+
+```bash
+cd frontend
+VITE_API_BASE_URL=http://localhost:4000 npm run dev
+```
+
 
 ## Features
 
