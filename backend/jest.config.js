@@ -1,6 +1,9 @@
 module.exports = {
   preset: 'ts-jest',
   testEnvironment: 'node',
+  globalSetup: './jest.globalSetup.js',
+  globalTeardown: './jest.globalTeardown.js',
+  testTimeout: 30000,
   testPathIgnorePatterns: ['/dist/'],
   collectCoverage: true,
   coverageDirectory: 'coverage',
