@@ -7,10 +7,7 @@ import {
   saveCreateFormState,
   clearCreateFormState,
 } from '@src/utils/createFormStorage';
-import {
-  generateRandomStats,
-  generateRandomOptions,
-} from '@src/utils/createCharacterRandom';
+import useCharacterRandom from './useCharacterRandom';
 
 export default function useCreateCharacter(onCreate: (c: Character) => void) {
   const i = loadCreateFormState();
@@ -36,22 +33,15 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
     });
   }, [name, clsName, chosen, loreInput, lore, spells, inventory, abilities]);
 
-  const randomizeStats = () => {
-    setChosen(generateRandomStats());
-  };
-
-  const randomizeOptions = () => {
-    const {
-      name: newName,
-      inventory: inv,
-      spells: s,
-    } = generateRandomOptions(name);
-    if (!name) setName(newName);
-    setInventory(inv);
-    setSpells(s);
-    setLore([]);
-    setLoreInput('');
-  };
+  const { randomizeStats, randomizeOptions } = useCharacterRandom(
+    name,
+    setName,
+    setChosen,
+    setLore,
+    setLoreInput,
+    setSpells,
+    setInventory,
+  );
 
   const clearStats = () => {
     setChosen({});
