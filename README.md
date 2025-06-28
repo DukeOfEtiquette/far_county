@@ -12,9 +12,23 @@ Visit [far-county.netlify.app](https://far-county.netlify.app) for the live app 
 
 Run `nvm use` to activate the Node version defined in `.nvmrc` before installing dependencies in any project.
 
-The **backend** exposes a REST API for persisting data. Start it by following
-`backend/README.md` and the frontend can send HTTP requests to store or load
-characters.
+
+The **backend** exposes a REST API for persisting data.
+
+## Backend Setup
+
+From the `backend` directory copy `.env.example` to `.env`, deploy the
+database schema with `npx prisma migrate deploy`, and start the server:
+
+```bash
+cd backend
+cp .env.example .env
+npx prisma migrate deploy
+npm run dev
+```
+
+See [backend/README.md](backend/README.md) for full instructions. The frontend
+can then send HTTP requests to store or load characters.
 
 
 ## Features
