@@ -1,7 +1,9 @@
-import { type FC, useMemo, useState } from 'react';
-import { SPELLS } from '@src/constants/spells';
+import { type FC, useState } from 'react';
 import { Theme } from '@src/hooks/useTheme';
-import { bgClasses, textClasses } from '@src/theme/styles';
+import { textClasses } from '@src/theme/styles';
+import TableControls from './TableControls';
+import SpellRow from './SpellRow';
+import { useSpellSearch } from './useSpellSearch';
 
 interface Props {
   theme: Theme;
@@ -10,36 +12,17 @@ interface Props {
 const SpellTable: FC<Props> = ({ theme }) => {
   const [search, setSearch] = useState('');
   const [asc, setAsc] = useState(true);
-  const spells = useMemo(() => {
-    const query = search.toLowerCase();
-    const filtered = SPELLS.filter((s) => {
-      if (!query) return true;
-      return s.name
-        .toLowerCase()
-        .split(/[\s/]+/)
-        .some((word) => word.startsWith(query));
-    });
-    const sorted = [...filtered].sort((a, b) =>
-      asc ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name),
-    );
-    return sorted;
-  }, [search, asc]);
+  const spells = useSpellSearch(search, asc);
   return (
     <div className="space-y-2">
-      <div className="flex flex-wrap gap-2">
-        <input
-          className={`flex-1 p-2 rounded border ${bgClasses[theme]} ${textClasses[theme]}`}
-          placeholder="Filter spells"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-        <button
-          className={`px-3 py-2 rounded border ${bgClasses[theme]} ${textClasses[theme]}`}
-          onClick={() => setAsc(!asc)}
-        >
-          {asc ? 'A-Z' : 'Z-A'}
-        </button>
-      </div>
+      <TableControls
+        search={search}
+        onSearch={setSearch}
+        asc={asc}
+        toggleAsc={() => setAsc(!asc)}
+        placeholder="Filter spells"
+        theme={theme}
+      />
       <table className={`w-full border ${textClasses[theme]}`}>
         <thead>
           <tr className="border-b">
@@ -51,10 +34,7 @@ const SpellTable: FC<Props> = ({ theme }) => {
         </thead>
         <tbody>
           {spells.map((sp) => (
-            <tr key={sp.name} className="border-b">
-              <td className="p-2 font-semibold">{sp.name}</td>
-              <td className="p-2">{sp.description}</td>
-            </tr>
+            <SpellRow key={sp.name} spell={sp} />
           ))}
         </tbody>
       </table>
