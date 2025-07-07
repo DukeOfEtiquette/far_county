@@ -11,8 +11,17 @@ import useCharacters from './hooks/useCharacters';
 
 function AppContent() {
   const { theme, cycle } = useTheme();
-  // prettier-ignore
-  const { characters, activeId, loaded, addCharacter, updateCharacter, deleteCharacter, setActiveId, exportAll, importFile } = useCharacters();
+  const {
+    characters,
+    activeId,
+    loaded,
+    addCharacter,
+    updateCharacter,
+    deleteCharacter,
+    setActiveId,
+    exportAll,
+    importFile,
+  } = useCharacters();
   const navigate = useNavigate();
   const location = useLocation();
 
