@@ -3,7 +3,7 @@ import { Theme } from '@src/hooks/useTheme';
 import { textClasses } from '@src/theme/styles';
 import TableControls from './TableControls';
 import SpellRow from './SpellRow';
-import { useSpellSearch } from './useSpellSearch';
+import { useSpellSearch } from '../hooks/useSpellSearch';
 
 interface Props {
   theme: Theme;

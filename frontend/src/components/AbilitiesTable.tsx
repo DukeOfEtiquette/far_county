@@ -3,7 +3,7 @@ import { Theme } from '@src/hooks/useTheme';
 import { textClasses } from '@src/theme/styles';
 import TableControls from './TableControls';
 import AbilityRow from './AbilityRow';
-import { useAbilitySearch } from './useAbilitySearch';
+import { useAbilitySearch } from '../hooks/useAbilitySearch';
 
 interface Props {
   theme: Theme;
