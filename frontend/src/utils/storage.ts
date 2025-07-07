@@ -28,11 +28,20 @@ export const normalizeCharacter = (c: Partial<Character>): Character => {
     sessions: typeof c.sessions === 'number' ? c.sessions : 0,
     wounds: typeof c.wounds === 'number' ? c.wounds : 0,
     damage: typeof c.damage === 'number' ? c.damage : 0,
-    baseStats: c.baseStats ?? {},
-    skills: (c.skills || []).map((s) => ({
-      ...s,
-      type: s.type ?? SKILLS.find((d) => d.name === s.name)?.type ?? 'Saves',
-    })),
+    baseStats: Object.fromEntries(
+      Object.entries(c.baseStats ?? {}).map(([k, v]) => [
+        k === 'Marksmanship' ? 'Shooting' : k,
+        v,
+      ]),
+    ),
+    skills: (c.skills || []).map((s) => {
+      const name = s.name === 'Marksmanship' ? 'Shooting' : s.name;
+      return {
+        ...s,
+        name,
+        type: s.type ?? SKILLS.find((d) => d.name === name)?.type ?? 'Saves',
+      };
+    }),
     abilities: c.abilities ?? [...(cls.abilities || [])],
     inventory: c.inventory ?? [...(cls.inventory || [])],
     spells: c.spells ?? [...(cls.spells || [])],

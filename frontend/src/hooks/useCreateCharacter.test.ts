@@ -34,8 +34,9 @@ describe('useCreateCharacter', () => {
       [baseSkills[4]]: 40,
       [baseSkills[5]]: 40,
     });
+    const index = Math.floor(0.5 * COMBAT_TOOLS.length);
     expect(result.current.inventory).toEqual([
-      COMBAT_TOOLS[3],
+      COMBAT_TOOLS[index],
       { name: SUNDRY_OPTIONS[0], low: false },
       { name: SUNDRY_OPTIONS[1], low: false },
       { name: SUNDRY_OPTIONS[2], low: false },
