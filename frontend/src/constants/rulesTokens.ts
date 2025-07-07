@@ -211,7 +211,7 @@ export const RULES_TOKENS: Token[] = [
       'Tinkering',
       'Combat',
       'Brawling',
-      'Marksmanship',
+      'Shooting',
     ],
   },
   {
