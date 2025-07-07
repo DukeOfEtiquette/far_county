@@ -56,9 +56,8 @@ jobs:
         working-directory: frontend
       - run: npm run test
         working-directory: frontend
-      - uses: microsoft/playwright-github-action@v1
-        with:
-          with-deps: true
+      - run: npx playwright install --with-deps
+        working-directory: frontend
       - run: npm run test:e2e
         working-directory: frontend
 
