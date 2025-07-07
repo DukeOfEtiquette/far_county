@@ -2,6 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import InventorySection from './InventorySection';
 import { textClasses } from '@src/theme/styles';
 import type { InventoryItem } from '@src/types';
+import { MAX_INVENTORY_ITEMS } from '@src/constants/limits';
 
 const items: InventoryItem[] = ['Bow', { name: 'Torch', low: false }];
 
@@ -36,4 +37,18 @@ it('applies theme classes', () => {
   );
   const heading = screen.getByText(/Inventory/);
   expect(heading.className).toContain(textClasses.western);
+});
+
+it('shows red border when over capacity', () => {
+  render(
+    <InventorySection
+      items={Array(MAX_INVENTORY_ITEMS + 1).fill('Bow')}
+      count={MAX_INVENTORY_ITEMS + 1}
+      remove={() => {}}
+      toggleLow={() => {}}
+      theme="dark"
+    />,
+  );
+  const heading = screen.getByText(/Inventory/);
+  expect(heading.parentElement?.className).toContain('border-red-500');
 });

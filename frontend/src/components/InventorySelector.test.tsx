@@ -2,6 +2,7 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import InventorySelector from './InventorySelector';
 import { bgClasses } from '@src/theme/styles';
 import { COMBAT_TOOLS } from '@src/constants/combatTools';
+import { MAX_INVENTORY_ITEMS } from '@src/constants/limits';
 
 afterEach(() => cleanup());
 
@@ -58,4 +59,16 @@ test('renders controls before items', () => {
   expect(
     controls.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();
+});
+
+test('border turns red when over capacity', () => {
+  render(
+    <InventorySelector
+      items={Array(MAX_INVENTORY_ITEMS + 1).fill('Bow')}
+      onChange={() => {}}
+      theme="dark"
+    />,
+  );
+  const heading = screen.getByText(/Inventory/);
+  expect(heading.parentElement?.className).toContain('border-red-500');
 });

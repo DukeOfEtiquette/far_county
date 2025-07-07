@@ -5,7 +5,7 @@ import { textClasses } from '@src/theme/styles';
 describe('InventoryList', () => {
   it('renders inventory items with theme classes', () => {
     render(<InventoryList items={['Bow']} theme="western" />);
-    const list = screen.getByText('Bow').closest('ul') as HTMLElement;
+    const list = screen.getByText('Bow').closest('ol') as HTMLElement;
     expect(list.className).toContain(textClasses.western);
   });
 });
