@@ -4,7 +4,14 @@ import fs from 'fs';
 const character = {
   id: '1',
   name: 'Tester',
-  class: { name: 'Adventurer', skillBonuses: {}, abilities: [], inventory: [], spells: [], lore: [] },
+  class: {
+    name: 'Adventurer',
+    skillBonuses: {},
+    abilities: [],
+    inventory: [],
+    spells: [],
+    lore: [],
+  },
   level: 1,
   sessions: 0,
   skills: [],
@@ -20,9 +27,12 @@ const character = {
 };
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(([c]) => {
-    localStorage.setItem('farcounty-characters', JSON.stringify([c]));
-  }, [character]);
+  await page.addInitScript(
+    ([c]) => {
+      localStorage.setItem('farcounty-characters', JSON.stringify([c]));
+    },
+    [character],
+  );
 });
 
 test('export and import characters', async ({ page }) => {
