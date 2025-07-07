@@ -12,5 +12,5 @@ test('renders logo image', () => {
   render(<ThemeToggle onClick={() => {}} className="foo" />);
   const img = screen.getByAltText('Far County Logo');
   expect(img).toBeInTheDocument();
-  expect(img.getAttribute('src')).toContain('data:image/png;base64');
+  expect(img.getAttribute('src')).toBe('/logo.png');
 });
