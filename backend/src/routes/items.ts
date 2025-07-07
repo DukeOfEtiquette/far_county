@@ -2,6 +2,11 @@ import { Router } from 'express';
 import { asyncHandler } from '@src/utils/asyncHandler';
 import { prisma } from '@src/initDb';
 import { validateItemId } from './validateItemId';
+import { z } from 'zod';
+
+const schema = z.object({
+  name: z.string().refine((v) => v.trim().length > 0),
+});
 const router = Router();
 
 router.get(
@@ -15,10 +20,11 @@ router.get(
 router.post(
   '/',
   asyncHandler(async (req, res) => {
-    const { name } = req.body;
-    if (typeof name !== 'string' || !name.trim()) {
+    const result = schema.safeParse(req.body);
+    if (!result.success) {
       return res.status(400).end();
     }
+    const { name } = result.data;
     const item = await prisma.item.create({ data: { name } });
     res.status(201).json(item);
   }),
@@ -44,10 +50,11 @@ router.put(
     if (!existing) {
       return res.status(404).end();
     }
-    const { name } = req.body;
-    if (typeof name !== 'string' || !name.trim()) {
+    const result = schema.safeParse(req.body);
+    if (!result.success) {
       return res.status(400).end();
     }
+    const { name } = result.data;
     const item = await prisma.item.update({ where: { id }, data: { name } });
     res.json(item);
   }),
