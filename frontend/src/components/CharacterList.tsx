@@ -1,4 +1,5 @@
 import type { FC } from 'react';
+import { Link } from 'react-router-dom';
 import { Character } from '@src/types';
 import { Theme } from '@src/hooks/useTheme';
 import {
@@ -23,6 +24,15 @@ const CharacterList: FC<Props> = ({
   theme,
 }) => (
   <div className="space-y-2">
+    <div className="hidden md:flex">
+      <Link
+        to="/create"
+        aria-label="Create character"
+        className={`flex-1 p-2 rounded-lg text-center ${inactiveClasses[theme]}`}
+      >
+        Create
+      </Link>
+    </div>
     {characters.map((c) => (
       <div key={c.id} className="flex">
         <button

@@ -1,4 +1,5 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import CharacterList from './CharacterList';
 import type { Character } from '@src/types';
 import useTheme from '@src/hooks/useTheme';
@@ -67,13 +68,15 @@ describe('CharacterList', () => {
     function Wrapper() {
       const { theme } = useTheme();
       return (
-        <CharacterList
-          characters={characters}
-          activeId="1"
-          onSelect={() => {}}
-          onDelete={() => {}}
-          theme={theme}
-        />
+        <MemoryRouter>
+          <CharacterList
+            characters={characters}
+            activeId="1"
+            onSelect={() => {}}
+            onDelete={() => {}}
+            theme={theme}
+          />
+        </MemoryRouter>
       );
     }
 
@@ -87,13 +90,15 @@ describe('CharacterList', () => {
   it('calls onSelect when clicked', () => {
     const onSelect = jest.fn();
     render(
-      <CharacterList
-        characters={characters}
-        activeId={null}
-        onSelect={onSelect}
-        onDelete={() => {}}
-        theme="dark"
-      />,
+      <MemoryRouter>
+        <CharacterList
+          characters={characters}
+          activeId={null}
+          onSelect={onSelect}
+          onDelete={() => {}}
+          theme="dark"
+        />
+      </MemoryRouter>,
     );
     fireEvent.click(
       screen.getByText('Sidekick (Lvl 2 Adventurer – Sessions 0)'),
@@ -104,15 +109,34 @@ describe('CharacterList', () => {
   it('calls onDelete when Delete clicked', () => {
     const onDelete = jest.fn();
     render(
-      <CharacterList
-        characters={characters}
-        activeId={null}
-        onSelect={() => {}}
-        onDelete={onDelete}
-        theme="dark"
-      />,
+      <MemoryRouter>
+        <CharacterList
+          characters={characters}
+          activeId={null}
+          onSelect={() => {}}
+          onDelete={onDelete}
+          theme="dark"
+        />
+      </MemoryRouter>,
     );
     fireEvent.click(screen.getAllByText('Delete')[0]);
     expect(onDelete).toHaveBeenCalledWith('1');
+  });
+
+  it('shows create link on desktop', () => {
+    render(
+      <MemoryRouter>
+        <CharacterList
+          characters={characters}
+          activeId={null}
+          onSelect={() => {}}
+          onDelete={() => {}}
+          theme="dark"
+        />
+      </MemoryRouter>,
+    );
+    const link = screen.getByLabelText('Create character');
+    expect(link).toHaveAttribute('href', '/create');
+    expect(link.parentElement?.className).toContain('hidden md:flex');
   });
 });
