@@ -75,6 +75,21 @@ describe('items routes', () => {
     expect(prismaMock.item.create).not.toHaveBeenCalled();
   });
 
+  it('POST /items rejects non-string name', async () => {
+    const res = await request(app).post('/items').send({ name: 123 });
+    expect(res.status).toBe(400);
+    expect(prismaMock.item.create).not.toHaveBeenCalled();
+  });
+
+  it('POST /items accepts name with surrounding spaces', async () => {
+    prismaMock.item.create.mockResolvedValueOnce({ id: 3, name: '  ok  ' });
+
+    const res = await request(app).post('/items').send({ name: '  ok  ' });
+    expect(res.status).toBe(201);
+    expect(res.body).toEqual({ id: 3, name: '  ok  ' });
+    expect(prismaMock.item.create).toHaveBeenCalledWith({ data: { name: '  ok  ' } });
+  });
+
   it('GET /items/:id returns item', async () => {
     prismaMock.item.findUnique.mockResolvedValueOnce({ id: 1, name: 'one' });
 
