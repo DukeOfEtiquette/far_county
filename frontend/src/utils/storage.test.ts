@@ -102,6 +102,28 @@ describe('storage utilities', () => {
     expect(result[0].name).toBe('Hero');
   });
 
+  it('renames Marksmanship skill to Shooting', () => {
+    const partial = {
+      id: '1',
+      name: 'Hero',
+      skills: [
+        {
+          name: 'Marksmanship',
+          type: 'Combat',
+          rating: 50,
+          success: false,
+          failure: false,
+        },
+      ],
+      hp: 8,
+      dodge: 0,
+      guard: 0,
+    } as unknown as Partial<Character>;
+
+    const result = normalizeCharacter(partial);
+    expect(result.skills[0].name).toBe('Shooting');
+  });
+
   it('exports characters to file', () => {
     const anchor = { click: jest.fn() } as unknown as HTMLAnchorElement;
     jest.spyOn(document, 'createElement').mockReturnValue(anchor);
