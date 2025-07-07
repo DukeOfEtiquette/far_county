@@ -90,6 +90,8 @@ npm run format
 ## Testing
 
 ```bash
+# Install dependencies if you haven't already
+npm install
 # Run unit & integration tests
 npm test
 # Watch mode
