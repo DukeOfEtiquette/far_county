@@ -48,7 +48,7 @@ test('adds a wound', () => {
   render(
     <CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />,
   );
-  fireEvent.click(screen.getByText('+1 Wound'));
+  fireEvent.click(screen.getByLabelText('Add Wound'));
   expect(onUpdate).toHaveBeenCalledWith({ ...character, wounds: 1 });
 });
 
@@ -57,7 +57,7 @@ test('adds damage', () => {
   render(
     <CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />,
   );
-  fireEvent.click(screen.getByText('+1 Damage'));
+  fireEvent.click(screen.getByLabelText('Add Damage'));
   expect(onUpdate).toHaveBeenCalledWith({ ...character, damage: 1 });
 });
 

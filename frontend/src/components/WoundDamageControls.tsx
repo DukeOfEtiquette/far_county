@@ -32,31 +32,41 @@ const WoundDamageControls: FC<Props> = ({
       HP: {hp - wounds - damage}/{hp} | Wounds: {wounds} | Damage: {damage} |
       Dodge: {dodge} | Guard: {guard}
     </p>
-    <div className="flex flex-wrap items-center gap-2">
-      <button
-        onClick={onHealWound}
-        className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
-      >
-        -1 Wound
-      </button>
-      <button
-        onClick={onAddWound}
-        className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
-      >
-        +1 Wound
-      </button>
-      <button
-        onClick={onHealDamage}
-        className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
-      >
-        -1 Damage
-      </button>
-      <button
-        onClick={onAddDamage}
-        className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
-      >
-        +1 Damage
-      </button>
+    <div className="flex flex-col sm:flex-row gap-4">
+      <div className="flex items-center gap-2">
+        <span className={textClasses[theme]}>Wound</span>
+        <button
+          aria-label="Heal Wound"
+          onClick={onHealWound}
+          className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
+        >
+          -
+        </button>
+        <button
+          aria-label="Add Wound"
+          onClick={onAddWound}
+          className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
+        >
+          +
+        </button>
+      </div>
+      <div className="flex items-center gap-2">
+        <span className={textClasses[theme]}>Damage</span>
+        <button
+          aria-label="Heal Damage"
+          onClick={onHealDamage}
+          className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
+        >
+          -
+        </button>
+        <button
+          aria-label="Add Damage"
+          onClick={onAddDamage}
+          className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
+        >
+          +
+        </button>
+      </div>
     </div>
   </>
 );

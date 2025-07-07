@@ -21,13 +21,15 @@ test('calls handlers on button click', () => {
       theme="dark"
     />,
   );
-  fireEvent.click(screen.getByText('+1 Wound'));
+  expect(screen.getByText('Wound')).toBeInTheDocument();
+  expect(screen.getByText('Damage')).toBeInTheDocument();
+  fireEvent.click(screen.getByLabelText('Add Wound'));
   expect(addWound).toHaveBeenCalled();
-  fireEvent.click(screen.getByText('-1 Wound'));
+  fireEvent.click(screen.getByLabelText('Heal Wound'));
   expect(healWound).toHaveBeenCalled();
-  fireEvent.click(screen.getByText('+1 Damage'));
+  fireEvent.click(screen.getByLabelText('Add Damage'));
   expect(addDamage).toHaveBeenCalled();
-  fireEvent.click(screen.getByText('-1 Damage'));
+  fireEvent.click(screen.getByLabelText('Heal Damage'));
   expect(healDamage).toHaveBeenCalled();
 });
 
