@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { COMBAT_TOOLS } from '@src/constants/combatTools';
-import { MAX_INVENTORY_ITEMS } from '@src/constants/limits';
 import { InventoryItem } from '@src/types';
 
 export default function useInventoryState(
@@ -12,7 +11,6 @@ export default function useInventoryState(
   const [text, setText] = useState('');
 
   const add = () => {
-    if (items.length >= MAX_INVENTORY_ITEMS) return;
     if (mode === 'combat') {
       onChange([...items, tool]);
     } else {

@@ -56,3 +56,10 @@ it('renders container borders', () => {
   const wrapper = document.querySelector('div.border.rounded');
   expect(wrapper).toBeInTheDocument();
 });
+
+it('add button stays enabled with full inventory', () => {
+  const fullState = { ...state, inventory: Array(10).fill('Bow') };
+  const fullInv = { ...inv };
+  render(<OptionsControls state={fullState} inv={fullInv} theme="dark" />);
+  expect(screen.getByTestId('add-button')).not.toBeDisabled();
+});
