@@ -19,3 +19,22 @@ describe('uuid fallback', () => {
     );
   });
 });
+
+describe('uuid native', () => {
+  const original = globalThis.crypto.randomUUID;
+
+  beforeEach(() => {
+    globalThis.crypto.randomUUID = jest
+      .fn()
+      .mockReturnValue('123e4567-e89b-12d3-a456-426614174000');
+  });
+
+  afterEach(() => {
+    globalThis.crypto.randomUUID = original;
+  });
+
+  it('uses crypto.randomUUID when available', () => {
+    const id = uuid();
+    expect(id).toBe('123e4567-e89b-12d3-a456-426614174000');
+  });
+});
