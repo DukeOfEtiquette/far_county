@@ -1,7 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { useState } from 'react';
 import SkillRow from './SkillRow';
-import { bgClasses } from '@src/theme/styles';
+import { bgClasses, skillLightBgClasses } from '@src/theme/styles';
 import type { Skill } from '@src/types';
 import type { Theme } from '@src/hooks/useTheme';
 
@@ -9,6 +9,14 @@ const skill: Skill = {
   name: 'Stealth',
   type: 'Adventuring',
   rating: 30,
+  success: false,
+  failure: false,
+};
+
+const saveSkill: Skill = {
+  name: 'Grit',
+  type: 'Saves',
+  rating: 20,
   success: false,
   failure: false,
 };
@@ -55,7 +63,15 @@ test('applies theme', () => {
     <Wrapper skill={skill} base={30} bonus={0} theme="western" />,
   );
   const div = container.firstChild as HTMLElement;
-  expect(div.className).toContain(bgClasses.western);
+  expect(div.className).toContain(skillLightBgClasses.western);
+});
+
+test('uses dark background for save skills', () => {
+  const { container } = render(
+    <Wrapper skill={saveSkill} base={20} bonus={0} theme="dark" />,
+  );
+  const div = container.firstChild as HTMLElement;
+  expect(div.className).toContain(bgClasses.dark);
 });
 
 test('clicking name toggles tooltip visibility', () => {

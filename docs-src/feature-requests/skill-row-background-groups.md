@@ -32,3 +32,5 @@ None.
 - Brawling and Shooting display a lighter background than the save-related skills.
 - Stealth, Bushcraft, Medicine, and Tinkering also use the light background.
 - Styles are theme‑aware and tests confirm the grouping under all themes.
+
+Status: Completed
