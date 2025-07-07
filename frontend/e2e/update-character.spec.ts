@@ -1,0 +1,38 @@
+import { test, expect } from '@playwright/test';
+
+const character = {
+  id: '1',
+  name: 'Tester',
+  class: { name: 'Adventurer', skillBonuses: {}, abilities: [], inventory: [], spells: [], lore: [] },
+  level: 1,
+  sessions: 0,
+  skills: [],
+  abilities: [],
+  inventory: [],
+  spells: [],
+  lore: [],
+  hp: 10,
+  wounds: 0,
+  damage: 0,
+  dodge: 1,
+  guard: 1,
+};
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(([c]) => {
+    localStorage.setItem('farcounty-characters', JSON.stringify([c]));
+  }, [character]);
+});
+
+test('update abilities and inventory', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-testid="ability-select"] + button').click();
+  const charsAfterAbility = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('farcounty-characters') || '[]'),
+  );
+  expect(charsAfterAbility[0].abilities[0].name).toBe('Cheat Death');
+  await page.getByTestId('add-button').click();
+  await expect(
+    page.locator('ul li').filter({ hasText: 'Hand Weapon' })
+  ).toBeVisible();
+});
