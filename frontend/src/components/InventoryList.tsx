@@ -14,7 +14,7 @@ const InventoryList: FC<Props> = ({ items, theme }) => (
       Inventory
     </h3>
     {items.length > 0 ? (
-      <ul className={`list-disc list-inside ${textClasses[theme]}`}>
+      <ol className={`list-decimal list-inside ${textClasses[theme]}`}>
         {items.map((it) => (
           <li key={typeof it === 'string' ? it : it.name}>
             {typeof it === 'string'
@@ -22,7 +22,7 @@ const InventoryList: FC<Props> = ({ items, theme }) => (
               : `${it.name}${it.low ? ' (Low)' : ''}`}
           </li>
         ))}
-      </ul>
+      </ol>
     ) : (
       <p className={textClasses[theme]}>None</p>
     )}

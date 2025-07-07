@@ -5,7 +5,6 @@ import SpellAbilityPickers from './SpellAbilityPickers';
 import OptionsButtons from './OptionsButtons';
 import useInventoryState from '@src/hooks/useInventoryState';
 import useCreateCharacter from '@src/hooks/useCreateCharacter';
-import { MAX_INVENTORY_ITEMS } from '@src/constants/limits';
 import { Theme } from '@src/hooks/useTheme';
 
 interface Props {
@@ -25,7 +24,7 @@ const OptionsControls: FC<Props> = ({ state, inv, theme }) => (
       mode={inv.mode}
       tool={inv.tool}
       text={inv.text}
-      canAdd={state.inventory.length < MAX_INVENTORY_ITEMS}
+      canAdd={true}
       setMode={inv.setMode}
       setTool={inv.setTool}
       setText={inv.setText}
