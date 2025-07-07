@@ -21,13 +21,15 @@ test('calls handlers on button click', () => {
       theme="dark"
     />,
   );
-  fireEvent.click(screen.getByText('+1 Wound'));
+  const plusButtons = screen.getAllByText('+');
+  const minusButtons = screen.getAllByText('-');
+  fireEvent.click(plusButtons[0]);
   expect(addWound).toHaveBeenCalled();
-  fireEvent.click(screen.getByText('-1 Wound'));
+  fireEvent.click(minusButtons[0]);
   expect(healWound).toHaveBeenCalled();
-  fireEvent.click(screen.getByText('+1 Damage'));
+  fireEvent.click(plusButtons[1]);
   expect(addDamage).toHaveBeenCalled();
-  fireEvent.click(screen.getByText('-1 Damage'));
+  fireEvent.click(minusButtons[1]);
   expect(healDamage).toHaveBeenCalled();
 });
 
