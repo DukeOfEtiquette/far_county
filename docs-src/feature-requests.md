@@ -7,6 +7,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 - [Experienced Adventurer Class](feature-requests/experienced-adventurer-class.md)
 - [Skulk Class](feature-requests/skulk-class.md)
 - [Skill Row Background Groups](feature-requests/skill-row-background-groups.md)
+- [Wound and Damage Widgets](feature-requests/wound-damage-widget.md)
 
 ## Completed
 
