@@ -27,12 +27,18 @@ const character: Character = {
   damage: 0,
   dodge: 2,
   guard: 1,
+  spellPower: 2,
 };
 
 test('calls onUpdate for inventory change', () => {
   const onUpdate = jest.fn();
   render(
-    <CharacterAssets character={character} onUpdate={onUpdate} theme="dark" />,
+    <CharacterAssets
+      character={character}
+      onUpdate={onUpdate}
+      spellPowerTip="2 + 0 = 2"
+      theme="dark"
+    />,
   );
   fireEvent.click(screen.getAllByText('Add')[0]);
   expect(onUpdate).toHaveBeenCalled();
@@ -41,7 +47,14 @@ test('calls onUpdate for inventory change', () => {
 test('updates lore when adding and removing', () => {
   const onUpdate = jest.fn();
   const char: Character = { ...character, lore: ['old'] };
-  render(<CharacterAssets character={char} onUpdate={onUpdate} theme="dark" />);
+  render(
+    <CharacterAssets
+      character={char}
+      onUpdate={onUpdate}
+      spellPowerTip="2 + 0 = 2"
+      theme="dark"
+    />,
+  );
   fireEvent.click(screen.getByText('x'));
   expect(onUpdate).toHaveBeenCalledWith({ ...char, lore: [] });
 

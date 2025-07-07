@@ -28,6 +28,7 @@ const character = {
   damage: 0,
   dodge: 2,
   guard: 1,
+  spellPower: 2,
 } as Character;
 
 test('renders character info', () => {

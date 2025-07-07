@@ -27,5 +27,6 @@ export const makeCharacter = (
   damage: 0,
   dodge: 0,
   guard: 0,
+  spellPower: 2,
   ...overrides,
 });

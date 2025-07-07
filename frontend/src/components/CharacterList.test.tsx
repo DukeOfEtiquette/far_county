@@ -34,6 +34,7 @@ const characters: Character[] = [
     damage: 0,
     dodge: 2,
     guard: 1,
+    spellPower: 2,
   },
   {
     id: '2',
@@ -60,6 +61,7 @@ const characters: Character[] = [
     damage: 0,
     dodge: 1,
     guard: 2,
+    spellPower: 2,
   },
 ];
 

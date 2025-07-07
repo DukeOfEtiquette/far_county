@@ -35,6 +35,8 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
     character.skills.find((s) => s.name === 'Agility')?.rating ?? 0;
   const brawling =
     character.skills.find((s) => s.name === 'Brawling')?.rating ?? 0;
+  const discipline =
+    character.skills.find((s) => s.name === 'Discipline')?.rating ?? 0;
   const hpTip = getSkillTooltip(
     8,
     skillBonus(grit),
@@ -49,6 +51,11 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
     0,
     skillBonus(brawling),
     calculateGuard(character.skills),
+  );
+  const spellPowerTip = getSkillTooltip(
+    2,
+    skillBonus(discipline),
+    character.spellPower,
   );
   return (
     <div className="space-y-4">
@@ -83,6 +90,7 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
       <CharacterAssets
         character={character}
         onUpdate={onUpdate}
+        spellPowerTip={spellPowerTip}
         theme={theme}
       />
       <WeaponBonuses theme={theme} />

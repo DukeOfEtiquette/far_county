@@ -3,6 +3,7 @@ import {
   calculateHp,
   calculateDodge,
   calculateGuard,
+  calculateSpellPower,
 } from './derivedStats';
 import type { Skill } from '../types';
 
@@ -16,7 +17,7 @@ describe('skill bonus utilities', () => {
   const makeSkills = (
     overrides: Partial<Record<string, number>> = {},
   ): Skill[] => {
-    const names = ['Grit', 'Agility', 'Brawling'] as const;
+    const names = ['Grit', 'Agility', 'Brawling', 'Discipline'] as const;
     return names.map((n) => ({
       name: n,
       type: 'Saves',
@@ -39,5 +40,10 @@ describe('skill bonus utilities', () => {
   it('calculates guard using brawling bonus', () => {
     const skills = makeSkills({ Brawling: 29 });
     expect(calculateGuard(skills)).toBe(2);
+  });
+
+  it('calculates spell power using discipline bonus', () => {
+    const skills = makeSkills({ Discipline: 69 });
+    expect(calculateSpellPower(skills)).toBe(8);
   });
 });
