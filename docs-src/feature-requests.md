@@ -8,6 +8,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 - [Skulk Class](feature-requests/skulk-class.md)
 - [Weapon Profiles](feature-requests/weapon-profiles.md)
 - [Skill Bonuses](feature-requests/skill-bonuses.md)
+- [Character List Border and Create Shortcut](feature-requests/character-list-border-create-button.md)
 
 ## Completed
 
