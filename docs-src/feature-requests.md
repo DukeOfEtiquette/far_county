@@ -6,6 +6,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 - [Experienced Adventurer Class](feature-requests/experienced-adventurer-class.md)
 - [Skulk Class](feature-requests/skulk-class.md)
+- [Character Notes](feature-requests/character-notes.md)
 
 ## Completed
 
