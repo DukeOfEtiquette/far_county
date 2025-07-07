@@ -54,12 +54,12 @@ describe('useInventoryState', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
-  it(`respects the ${MAX_INVENTORY_ITEMS} item limit`, () => {
+  it(`allows exceeding the ${MAX_INVENTORY_ITEMS} item limit`, () => {
     const items = Array(MAX_INVENTORY_ITEMS).fill('Bow');
     const onChange = jest.fn();
     const { result } = renderHook(() => useInventoryState(items, onChange));
     act(() => result.current.add());
-    expect(onChange).not.toHaveBeenCalled();
+    expect(onChange).toHaveBeenCalledWith([...items, COMBAT_TOOLS[0]]);
   });
 
   it('ignores blank sundry input', () => {
