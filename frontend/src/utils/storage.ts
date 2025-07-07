@@ -46,6 +46,7 @@ export const normalizeCharacter = (c: Partial<Character>): Character => {
     inventory: c.inventory ?? [...(cls.inventory || [])],
     spells: c.spells ?? [...(cls.spells || [])],
     lore: c.lore ?? [...(cls.lore || [])],
+    notes: c.notes ?? [],
   } as Character;
 };
 
