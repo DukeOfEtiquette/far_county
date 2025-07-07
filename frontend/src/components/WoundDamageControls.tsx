@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 import { Theme } from '@src/hooks/useTheme';
-import { textClasses, buttonClasses } from '@src/theme/styles';
+import { textClasses, buttonClasses, lightBgClasses } from '@src/theme/styles';
 
 interface Props {
   hp: number;
@@ -72,7 +72,9 @@ const WoundDamageControls: FC<Props> = ({
       </span>
     </p>
     <div className="flex flex-col sm:flex-row gap-4">
-      <div className="flex items-center gap-2 border rounded px-2 py-1 w-fit">
+      <div
+        className={`flex items-center gap-2 rounded px-2 py-1 w-fit ${lightBgClasses[theme]}`}
+      >
         <button
           onClick={onHealWound}
           className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
@@ -87,7 +89,9 @@ const WoundDamageControls: FC<Props> = ({
           +
         </button>
       </div>
-      <div className="flex items-center gap-2 border rounded px-2 py-1 w-fit">
+      <div
+        className={`flex items-center gap-2 rounded px-2 py-1 w-fit ${lightBgClasses[theme]}`}
+      >
         <button
           onClick={onHealDamage}
           className={`px-2 py-1 rounded ${buttonClasses[theme]}`}
