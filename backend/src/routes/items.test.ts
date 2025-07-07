@@ -87,7 +87,9 @@ describe('items routes', () => {
     const res = await request(app).post('/items').send({ name: '  ok  ' });
     expect(res.status).toBe(201);
     expect(res.body).toEqual({ id: 3, name: '  ok  ' });
-    expect(prismaMock.item.create).toHaveBeenCalledWith({ data: { name: '  ok  ' } });
+    expect(prismaMock.item.create).toHaveBeenCalledWith({
+      data: { name: '  ok  ' },
+    });
   });
 
   it('GET /items/:id returns item', async () => {

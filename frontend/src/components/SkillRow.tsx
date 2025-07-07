@@ -29,6 +29,15 @@ const SkillRow: FC<Props> = ({
 }) => {
   const showTip = activeTip === skill.name;
   const tooltip = getSkillTooltip(base, bonus, skill.rating);
+  const lightSkills = [
+    'Brawling',
+    'Shooting',
+    'Stealth',
+    'Bushcraft',
+    'Medicine',
+    'Tinkering',
+  ];
+  const light = lightSkills.includes(skill.name);
 
   return (
     <SkillRowContent
@@ -41,6 +50,7 @@ const SkillRow: FC<Props> = ({
       update={update}
       improve={improve}
       theme={theme}
+      light={light}
     />
   );
 };
