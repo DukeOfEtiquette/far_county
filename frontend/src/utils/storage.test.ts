@@ -46,7 +46,9 @@ describe('storage utilities', () => {
       inventory: [],
       spells: [],
       lore: [],
+      notes: [],
     });
+    expect(result[0].notes).toEqual([]);
     expect(result[0].abilities).toEqual([]);
     expect(result[0].inventory).toEqual([]);
     expect(result[0].spells).toEqual([]);
@@ -79,11 +81,13 @@ describe('storage utilities', () => {
       inventory: [],
       spells: [],
       lore: [],
+      notes: [],
     });
     expect(result.abilities).toEqual([]);
     expect(result.inventory).toEqual([]);
     expect(result.spells).toEqual([]);
     expect(result.lore).toEqual([]);
+    expect(result.notes).toEqual([]);
     expect(result.sessions).toBe(0);
     expect(result.wounds).toBe(1);
     expect(result.damage).toBe(2);

@@ -2,6 +2,7 @@ import type { FC } from 'react';
 import InventorySelector from './InventorySelector';
 import SpellSelector from './SpellSelector';
 import LoreSelector from './LoreSelector';
+import NotesSection from './NotesSection';
 import { Character } from '@src/types';
 import { Theme } from '@src/hooks/useTheme';
 
@@ -26,6 +27,11 @@ const CharacterAssets: FC<Props> = ({ character, onUpdate, theme }) => (
     <LoreSelector
       lore={character.lore}
       onChange={(l) => onUpdate({ ...character, lore: l })}
+      theme={theme}
+    />
+    <NotesSection
+      notes={character.notes}
+      onChange={(n) => onUpdate({ ...character, notes: n })}
       theme={theme}
     />
   </>

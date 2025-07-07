@@ -15,6 +15,12 @@ export interface SundryItem {
 
 export type InventoryItem = string | SundryItem;
 
+export interface Note {
+  id: string;
+  title: string;
+  content: string;
+}
+
 export interface CharacterClass {
   name: string;
   skillBonuses: Record<string, number>;
@@ -38,6 +44,7 @@ export interface Character {
   inventory: InventoryItem[];
   spells: string[];
   lore: string[];
+  notes: Note[];
   hp: number;
   /** total number of wounds the character has taken */
   wounds: number;

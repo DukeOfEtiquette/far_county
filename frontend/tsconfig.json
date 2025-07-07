@@ -20,7 +20,7 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "types": ["@testing-library/jest-dom", "jest", "node"]
+    "types": ["@testing-library/jest-dom", "jest", "node", "react-quill"]
   },
   "include": ["src"],
   "files": ["src/types/global.d.ts", "src/vite-env.d.ts"],

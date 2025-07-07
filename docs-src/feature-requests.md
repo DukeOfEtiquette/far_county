@@ -6,7 +6,6 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 - [Experienced Adventurer Class](feature-requests/experienced-adventurer-class.md)
 - [Skulk Class](feature-requests/skulk-class.md)
-- [Character Notes](feature-requests/character-notes.md)
 
 ## Completed
 
@@ -19,6 +18,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 - [Sticky Header and Navigation](feature-requests/sticky-header-navigation.md)
 - [Eldritch Theme](feature-requests/eldritch-theme.md)
 - [Skill Row Background Groups](feature-requests/skill-row-background-groups.md)
+- [Character Notes](feature-requests/character-notes.md)
 - [Base Stats and Abilities System](feature-requests/base-stats-abilities.md)
 - [First-Time Create Redirect](feature-requests/first-time-create-redirect.md)
 - [Hover Stat Breakdown](feature-requests/stat-hover-popups.md)

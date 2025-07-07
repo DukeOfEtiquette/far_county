@@ -21,6 +21,7 @@ const character: Character = {
   inventory: [],
   spells: [],
   lore: [],
+  notes: [],
   hp: 8,
   wounds: 0,
   damage: 0,
@@ -50,4 +51,16 @@ test('updates lore when adding and removing', () => {
   });
   fireEvent.click(screen.getAllByText('Add')[2]);
   expect(onUpdate).toHaveBeenCalledWith({ ...char, lore: ['old', 'new'] });
+});
+
+test('adds a note', () => {
+  const onUpdate = jest.fn();
+  render(
+    <CharacterAssets character={character} onUpdate={onUpdate} theme="dark" />,
+  );
+  fireEvent.change(screen.getByPlaceholderText('Title'), {
+    target: { value: 'N' },
+  });
+  fireEvent.click(screen.getByText('Add Note'));
+  expect(onUpdate).toHaveBeenCalled();
 });

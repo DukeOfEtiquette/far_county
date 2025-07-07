@@ -27,6 +27,7 @@ describe('SkillList state toggling', () => {
   test('clicking S when active toggles it off', () => {
     const character: Character = {
       ...baseCharacter,
+      notes: [],
       skills: [
         { ...baseCharacter.skills[0], success: true },
         baseCharacter.skills[1],
@@ -58,6 +59,7 @@ describe('SkillList state toggling', () => {
   test('clicking F when active toggles it off', () => {
     const character: Character = {
       ...baseCharacter,
+      notes: [],
       skills: [
         baseCharacter.skills[0],
         { ...baseCharacter.skills[1], failure: true },

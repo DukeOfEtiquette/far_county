@@ -21,6 +21,7 @@ export const makeCharacter = (
   inventory: [],
   spells: [],
   lore: [],
+  notes: [],
   hp: 8,
   wounds: 0,
   damage: 0,

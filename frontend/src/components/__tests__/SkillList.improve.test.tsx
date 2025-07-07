@@ -13,6 +13,7 @@ describe('SkillList improvement logic', () => {
   test('improveSkill updates rating based on mocked roll', () => {
     const character: Character = {
       ...baseCharacter,
+      notes: [],
       skills: [
         {
           name: 'Stealth',

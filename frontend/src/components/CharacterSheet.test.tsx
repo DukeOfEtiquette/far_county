@@ -27,6 +27,7 @@ const character: Character = {
   inventory: [],
   spells: [],
   lore: [],
+  notes: [],
   hp: 8,
   wounds: 0,
   damage: 0,
@@ -81,6 +82,7 @@ test('removes an ability', () => {
     abilities: [
       { name: ABILITIES[0].name, description: ABILITIES[0].description },
     ],
+    notes: [],
   };
   const onUpdate = jest.fn();
   render(<CharacterSheet character={char} onUpdate={onUpdate} theme="dark" />);
@@ -101,7 +103,7 @@ test('adds inventory item', () => {
 });
 
 test('removes inventory item', () => {
-  const char: Character = { ...character, inventory: ['Bow'] };
+  const char: Character = { ...character, inventory: ['Bow'], notes: [] };
   const onUpdate = jest.fn();
   render(<CharacterSheet character={char} onUpdate={onUpdate} theme="dark" />);
   fireEvent.click(screen.getByText('x'));
@@ -135,7 +137,7 @@ test('adds a spell', () => {
 });
 
 test('removes a spell', () => {
-  const char: Character = { ...character, spells: ['Acid Spray'] };
+  const char: Character = { ...character, spells: ['Acid Spray'], notes: [] };
   const onUpdate = jest.fn();
   render(<CharacterSheet character={char} onUpdate={onUpdate} theme="dark" />);
   fireEvent.click(screen.getByText('x'));
@@ -158,7 +160,7 @@ test('adds lore', () => {
 });
 
 test('removes lore', () => {
-  const char: Character = { ...character, lore: ['old'] };
+  const char: Character = { ...character, lore: ['old'], notes: [] };
   const onUpdate = jest.fn();
   render(<CharacterSheet character={char} onUpdate={onUpdate} theme="dark" />);
   fireEvent.click(screen.getByText('x'));
