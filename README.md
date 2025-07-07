@@ -22,6 +22,7 @@ database schema with `npx prisma migrate deploy`, and start the server:
 
 ```bash
 cd backend
+npm install
 cp .env.example .env
 npx prisma migrate deploy
 npm run dev
@@ -33,12 +34,16 @@ can then send HTTP requests to store or load characters.
 ### API Base URL
 
 The frontend uses the `VITE_API_BASE_URL` environment variable to prefix all API
-requests. Leave it unset to send requests to the same origin as the site.
+requests. Copy `frontend/.env.example` to `frontend/.env` and set
+`VITE_API_BASE_URL` if the API runs on a different origin. Leave it unset to send
+requests to the same origin as the site.
 
 Run the development server with a custom API location like so:
 
 ```bash
 cd frontend
+npm install
+cp .env.example .env # optional
 VITE_API_BASE_URL=http://localhost:4000 npm run dev
 ```
 
