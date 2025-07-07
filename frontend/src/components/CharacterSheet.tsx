@@ -10,6 +10,7 @@ import CharacterHeading from './CharacterHeading';
 import useCharacterActions from '@src/hooks/useCharacterActions';
 import CharacterAssets from './CharacterAssets';
 import NotesSection from './NotesSection';
+import WeaponBonuses from './WeaponBonuses';
 
 interface Props {
   character: Character;
@@ -59,6 +60,7 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
         onChange={(n) => onUpdate({ ...character, notes: n })}
         theme={theme}
       />
+      <WeaponBonuses theme={theme} />
     </div>
   );
 };

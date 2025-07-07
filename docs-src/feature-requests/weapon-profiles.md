@@ -1,4 +1,5 @@
 ## Feature Request: Weapon Profiles
+Status: Completed
 
 **Background:**
 Currently, characters have no standardized way to track weapon bonuses at different ranges. This request introduces Weapon Profiles so players can quickly reference the Point Blank, Close, and Distant bonuses for each weapon.
