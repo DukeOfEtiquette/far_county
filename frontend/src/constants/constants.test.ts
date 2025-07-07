@@ -5,8 +5,10 @@ import { RANDOM_NAMES, SUNDRY_OPTIONS } from '@src/constants/randomData';
 import { SKILLS, BASE_SKILL_NAMES } from '@src/constants/skills';
 import { SPELLS } from '@src/constants/spells';
 import { RULES_TOKENS } from '@src/constants/rulesTokens';
+import { WEAPON_PROFILES } from '@src/constants/weaponProfiles';
 import type { AbilityInfo, CharacterClass, Spell } from '@src/types';
 import type { SkillInfo } from '@src/constants/skills';
+import type { WeaponProfile } from '@src/types';
 
 describe('constants integrity', () => {
   const hasUniqueNames = <T extends { name: string }>(
@@ -90,6 +92,20 @@ describe('constants integrity', () => {
       }),
     );
     hasUniqueNames(SPELLS as unknown as { name: string }[]);
+  });
+
+  it('WEAPON_PROFILES conforms to WeaponProfile[]', () => {
+    expect(WEAPON_PROFILES.length).toBeGreaterThan(0);
+    const profile: WeaponProfile = WEAPON_PROFILES[0];
+    expect(profile).toEqual(
+      expect.objectContaining({
+        name: expect.any(String),
+        pointBlank: expect.anything(),
+        close: expect.anything(),
+        distant: expect.anything(),
+      }),
+    );
+    hasUniqueNames(WEAPON_PROFILES as unknown as { name: string }[]);
   });
 
   it('RULES_TOKENS representative entry has expected structure', () => {

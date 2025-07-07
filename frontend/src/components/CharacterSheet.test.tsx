@@ -177,3 +177,10 @@ test('applies theme classes', () => {
   const heading = container.querySelector('h2') as HTMLElement;
   expect(heading.className).toContain(textClasses.western);
 });
+
+test('renders weapon bonuses section', () => {
+  render(
+    <CharacterSheet character={character} onUpdate={() => {}} theme="dark" />,
+  );
+  expect(screen.getByText('Weapon Bonuses')).toBeInTheDocument();
+});

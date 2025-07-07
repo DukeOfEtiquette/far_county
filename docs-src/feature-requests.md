@@ -36,6 +36,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 - [Mobile Hamburger Menu Slide from Left](feature-requests/hamburger-menu-left-slide.md)
 - [Skill Bonuses](feature-requests/skill-bonuses.md)
 - [Wound and Damage Widgets](feature-requests/wound-damage-widget.md)
+- [Weapon Profiles](feature-requests/weapon-profiles.md)
 
 ## Canceled
 

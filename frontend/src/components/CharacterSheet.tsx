@@ -17,6 +17,7 @@ import {
   calculateGuard,
 } from '@src/utils/derivedStats';
 import { getSkillTooltip } from './getSkillTooltip';
+import WeaponBonuses from './WeaponBonuses';
 
 interface Props {
   character: Character;
@@ -89,6 +90,7 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
         onChange={(n) => onUpdate({ ...character, notes: n })}
         theme={theme}
       />
+      <WeaponBonuses theme={theme} />
     </div>
   );
 };
