@@ -38,7 +38,7 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
   const hpTip = getSkillTooltip(
     8,
     skillBonus(grit),
-    calculateHp(character.skills),
+    calculateHp(character.skills, character.sessions),
   );
   const dodgeTip = getSkillTooltip(
     0,

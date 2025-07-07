@@ -38,7 +38,7 @@ themselves in a dynamic fictional world.
 Each character belongs to an class that has been unlocked during the
 campaign. Classes provide a bonus to certain Skills, and also a list of Advances
 that can be chosen to improve the character’s powers. Players may choose one
-new Advance for their character at the end of every session.
+Set your maximum Hit Protection (HP) to 8+[Grit Bonus]+[Sessions]. Set Dodge to [Agility
 The campaign begins with just one Class unlocked:
 Adventurer
  Class Skill Bonus: +10% Luck

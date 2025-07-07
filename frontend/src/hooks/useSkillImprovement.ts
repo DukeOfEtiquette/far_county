@@ -18,7 +18,7 @@ export const useSkillImprovement = (
       ...character,
       skills,
       hp: skills.some((s) => s.name === 'Grit')
-        ? calculateHp(skills)
+        ? calculateHp(skills, character.sessions)
         : character.hp,
       dodge: skills.some((s) => s.name === 'Agility')
         ? calculateDodge(skills)
@@ -48,7 +48,7 @@ export const useSkillImprovement = (
         ...character,
         skills,
         hp: skills.some((s) => s.name === 'Grit')
-          ? calculateHp(skills)
+          ? calculateHp(skills, character.sessions)
           : character.hp,
         dodge: skills.some((s) => s.name === 'Agility')
           ? calculateDodge(skills)

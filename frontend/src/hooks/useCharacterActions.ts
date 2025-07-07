@@ -7,7 +7,7 @@ export default function useCharacterActions(
 ) {
   const increment = () => {
     const sessions = character.sessions + 1;
-    const hp = calculateHp(character.skills);
+    const hp = calculateHp(character.skills, sessions);
     onUpdate({ ...character, sessions, hp });
   };
 
