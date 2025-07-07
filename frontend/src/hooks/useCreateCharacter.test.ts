@@ -122,6 +122,7 @@ describe('useCreateCharacter', () => {
       damage: 0,
       guard: 0,
       dodge: 0,
+      spellPower: 2,
     };
     jest.spyOn(gen, 'generateCharacter').mockReturnValue(char as Character);
     const { result } = renderHook(() => useCreateCharacter(onCreate));

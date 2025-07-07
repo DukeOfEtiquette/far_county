@@ -47,6 +47,7 @@ export interface Character {
   damage: number;
   dodge: number;
   guard: number;
+  spellPower: number;
 }
 
 export interface Ability {

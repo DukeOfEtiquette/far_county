@@ -27,6 +27,7 @@ const character: Character = {
   damage: 0,
   dodge: 2,
   guard: 1,
+  spellPower: 2,
 };
 
 test('calls onUpdate for inventory change', () => {
@@ -36,6 +37,7 @@ test('calls onUpdate for inventory change', () => {
   );
   fireEvent.click(screen.getAllByText('Add')[0]);
   expect(onUpdate).toHaveBeenCalled();
+  expect(screen.getByText('Spell Power: 2')).toBeInTheDocument();
 });
 
 test('updates lore when adding and removing', () => {
