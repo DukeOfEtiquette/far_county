@@ -53,7 +53,7 @@ test('clear buttons reset sections', () => {
   expect(
     screen.getByText(`Inventory (1/${MAX_INVENTORY_ITEMS})`),
   ).toBeInTheDocument();
-  fireEvent.click(screen.getAllByText('Clear')[0]);
+  fireEvent.click(screen.getAllByText('Clear')[1]);
   expect(
     screen.getByText(`Inventory (0/${MAX_INVENTORY_ITEMS})`),
   ).toBeInTheDocument();

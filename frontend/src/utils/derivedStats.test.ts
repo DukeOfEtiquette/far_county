@@ -27,9 +27,9 @@ describe('skill bonus utilities', () => {
     }));
   };
 
-  it('calculates hp using grit bonus', () => {
+  it('calculates hp using grit bonus and sessions', () => {
     const skills = makeSkills({ Grit: 43 });
-    expect(calculateHp(skills)).toBe(8 + 4);
+    expect(calculateHp(skills, 3)).toBe(8 + 4 + 3);
   });
 
   it('calculates dodge using agility bonus', () => {

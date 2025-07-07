@@ -84,16 +84,16 @@ test('calls callbacks on user actions', () => {
   expect(state.addLore).toHaveBeenCalled();
 
   fireEvent.click(screen.getAllByText('Random')[0]);
-  expect(state.randomizeOptions).toHaveBeenCalled();
-
-  fireEvent.click(screen.getAllByText('Clear')[0]);
-  expect(state.clearOptions).toHaveBeenCalled();
-
-  fireEvent.click(screen.getAllByText('Random')[1]);
   expect(state.randomizeStats).toHaveBeenCalled();
 
-  fireEvent.click(screen.getAllByText('Clear')[1]);
+  fireEvent.click(screen.getAllByText('Clear')[0]);
   expect(state.clearStats).toHaveBeenCalled();
+
+  fireEvent.click(screen.getAllByText('Random')[1]);
+  expect(state.randomizeOptions).toHaveBeenCalled();
+
+  fireEvent.click(screen.getAllByText('Clear')[1]);
+  expect(state.clearOptions).toHaveBeenCalled();
 
   fireEvent.click(screen.getByText('Create'));
   expect(state.handleCreate).toHaveBeenCalled();

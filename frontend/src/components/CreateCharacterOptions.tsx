@@ -7,7 +7,6 @@ import InventorySection from './InventorySection';
 import SpellsSection from './SpellsSection';
 import AbilitiesSection from './AbilitiesSection';
 import LoreSection from './LoreSection';
-import SkillSection from './SkillSection';
 
 interface Props {
   state: ReturnType<typeof useCreateCharacter>;
@@ -35,13 +34,6 @@ const CreateCharacterOptions: FC<Props> = ({ state, theme }) => {
         theme={theme}
       />
       <LoreSection lore={state.lore} theme={theme} />
-      <SkillSection
-        chosen={state.chosen}
-        toggle={state.toggle}
-        randomizeStats={state.randomizeStats}
-        clearStats={state.clearStats}
-        theme={theme}
-      />
     </>
   );
 };

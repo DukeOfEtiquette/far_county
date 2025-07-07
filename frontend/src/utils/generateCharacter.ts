@@ -71,7 +71,7 @@ export const generateCharacter = (
     spells: [...cls.spells, ...spells],
     lore: [...cls.lore, ...lore],
     notes: [],
-    hp: calculateHp(skills),
+    hp: calculateHp(skills, 0),
     wounds: 0,
     damage: 0,
     guard: calculateGuard(skills),

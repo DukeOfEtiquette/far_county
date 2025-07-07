@@ -42,7 +42,7 @@ test('increments sessions count and hp', () => {
     <CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />,
   );
   fireEvent.click(screen.getByRole('button', { name: '+1' }));
-  expect(onUpdate).toHaveBeenCalledWith({ ...character, sessions: 1, hp: 8 });
+  expect(onUpdate).toHaveBeenCalledWith({ ...character, sessions: 1, hp: 9 });
 });
 
 test('adds a wound', () => {

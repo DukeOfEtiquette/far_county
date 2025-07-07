@@ -37,7 +37,7 @@ const SkillList: FC<Props> = ({ character, onUpdate, theme }) => {
       baseStats: { ...character.baseStats, [name]: base },
       skills,
       hp: skills.some((s) => s.name === 'Grit')
-        ? calculateHp(skills)
+        ? calculateHp(skills, character.sessions)
         : character.hp,
       dodge: skills.some((s) => s.name === 'Agility')
         ? calculateDodge(skills)
