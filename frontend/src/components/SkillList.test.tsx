@@ -1,6 +1,6 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import SkillList from './SkillList';
-import { bgClasses } from '@src/theme/styles';
+import { lightBgClasses } from '@src/theme/styles';
 import { baseCharacter } from './testUtils/testData';
 
 afterEach(() => cleanup());
@@ -48,7 +48,7 @@ describe('SkillList', () => {
     );
     const rows = container.querySelectorAll('div.flex');
     rows.forEach((row) => {
-      expect(row.className).toContain(bgClasses.western);
+      expect(row.className).toContain(lightBgClasses.western);
     });
   });
 });

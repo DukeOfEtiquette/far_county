@@ -1,7 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { useState } from 'react';
 import SkillRow from './SkillRow';
-import { bgClasses } from '@src/theme/styles';
+import { lightBgClasses } from '@src/theme/styles';
 import type { Skill } from '@src/types';
 import type { Theme } from '@src/hooks/useTheme';
 
@@ -55,7 +55,7 @@ test('applies theme', () => {
     <Wrapper skill={skill} base={30} bonus={0} theme="western" />,
   );
   const div = container.firstChild as HTMLElement;
-  expect(div.className).toContain(bgClasses.western);
+  expect(div.className).toContain(lightBgClasses.western);
 });
 
 test('clicking name toggles tooltip visibility', () => {

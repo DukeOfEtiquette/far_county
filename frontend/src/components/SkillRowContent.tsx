@@ -16,6 +16,7 @@ interface Props {
   update: (name: string, field: 'success' | 'failure') => void;
   improve: (name: string) => void;
   theme: Theme;
+  light?: boolean;
 }
 
 const SkillRowContent: FC<Props> = ({
@@ -28,8 +29,9 @@ const SkillRowContent: FC<Props> = ({
   update,
   improve,
   theme,
+  light,
 }) => (
-  <SkillRowContainer theme={theme}>
+  <SkillRowContainer theme={theme} light={light}>
     <SkillName
       name={skill.name}
       showTip={showTip}
