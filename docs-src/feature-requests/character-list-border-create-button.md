@@ -1,4 +1,5 @@
 ## Feature Request: Character List Border and Create Shortcut
+Status: Completed
 
 **Background:**
 The home screen displays all saved characters in a simple unadorned list. On larger screens the list blends into the rest of the page, and creating a new character requires navigating to the separate Create page via the navbar.
