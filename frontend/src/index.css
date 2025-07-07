@@ -31,7 +31,7 @@ html.dark body {
 }
 
 html.western body {
-  background-color: #1e1409;
+  background: linear-gradient(135deg, #5c4328 0%, #1e1409 100%);
   color: #f5deb3;
 }
 
