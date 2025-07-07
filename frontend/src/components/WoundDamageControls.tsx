@@ -1,6 +1,7 @@
 import type { FC } from 'react';
 import { Theme } from '@src/hooks/useTheme';
 import { textClasses, buttonClasses } from '@src/theme/styles';
+import StatValue from './atoms/StatValue';
 
 interface Props {
   hp: number;
@@ -8,6 +9,9 @@ interface Props {
   damage: number;
   dodge: number;
   guard: number;
+  gritBonus: number;
+  agilityBonus: number;
+  brawlingBonus: number;
   onAddWound: () => void;
   onHealWound: () => void;
   onAddDamage: () => void;
@@ -21,6 +25,9 @@ const WoundDamageControls: FC<Props> = ({
   damage,
   dodge,
   guard,
+  gritBonus,
+  agilityBonus,
+  brawlingBonus,
   onAddWound,
   onHealWound,
   onAddDamage,
@@ -29,8 +36,11 @@ const WoundDamageControls: FC<Props> = ({
 }) => (
   <>
     <p className={textClasses[theme]}>
-      HP: {hp - wounds - damage}/{hp} | Wounds: {wounds} | Damage: {damage} |
-      Dodge: {dodge} | Guard: {guard}
+      HP: {hp - wounds - damage}/
+      <StatValue value={hp} base={8} bonus={gritBonus} /> | Wounds: {wounds} |
+      Damage: {damage} | Dodge:{' '}
+      <StatValue value={dodge} base={0} bonus={agilityBonus} /> | Guard:{' '}
+      <StatValue value={guard} base={0} bonus={brawlingBonus} />
     </p>
     <div className="flex flex-col sm:flex-row gap-4">
       <div className="flex items-center gap-2 border rounded px-2 py-1">

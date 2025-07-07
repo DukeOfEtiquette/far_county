@@ -30,3 +30,4 @@ None expected. Bonuses can be calculated on the client using existing skill data
 - Derived stats update automatically as skills change.
 - Hovering or tapping HP, Dodge, or Guard shows the base value plus the associated skill bonus.
 - Documentation and automated tests cover bonus calculations and UI updates.
+Status: Completed

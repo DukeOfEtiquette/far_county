@@ -1,5 +1,6 @@
 import { Character } from '@src/types';
 import { roll } from '@src/utils/random';
+import { applyDerivedStats } from '@src/utils/derivedStats';
 
 export const useSkillImprovement = (
   character: Character,
@@ -27,7 +28,7 @@ export const useSkillImprovement = (
       };
     });
     if (updated) {
-      onUpdate({ ...character, skills });
+      onUpdate(applyDerivedStats({ ...character, skills }));
     }
   };
 

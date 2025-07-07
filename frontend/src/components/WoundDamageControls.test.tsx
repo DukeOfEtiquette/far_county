@@ -14,6 +14,9 @@ test('calls handlers on button click', () => {
       damage={0}
       dodge={2}
       guard={1}
+      gritBonus={0}
+      agilityBonus={2}
+      brawlingBonus={1}
       onAddWound={addWound}
       onHealWound={healWound}
       onAddDamage={addDamage}
@@ -41,6 +44,9 @@ test('applies theme', () => {
       damage={0}
       dodge={2}
       guard={1}
+      gritBonus={0}
+      agilityBonus={2}
+      brawlingBonus={1}
       onAddWound={() => {}}
       onHealWound={() => {}}
       onAddDamage={() => {}}
@@ -50,4 +56,28 @@ test('applies theme', () => {
   );
   const p = container.querySelector('p') as HTMLElement;
   expect(p.className).toContain(textClasses.western);
+});
+
+test('shows tooltips with formulas', () => {
+  render(
+    <WoundDamageControls
+      hp={9}
+      wounds={0}
+      damage={0}
+      dodge={3}
+      guard={1}
+      gritBonus={1}
+      agilityBonus={3}
+      brawlingBonus={1}
+      onAddWound={() => {}}
+      onHealWound={() => {}}
+      onAddDamage={() => {}}
+      onHealDamage={() => {}}
+      theme="dark"
+    />,
+  );
+  const tooltips = screen.getAllByRole('tooltip').map((t) => t.textContent);
+  expect(tooltips).toContain('8 + 1 = 9');
+  expect(tooltips).toContain('0 + 3 = 3');
+  expect(tooltips).toContain('0 + 1 = 1');
 });

@@ -4,6 +4,7 @@ import { ABILITIES } from '@src/constants/abilities';
 import { SKILLS } from '@src/constants/skills';
 import { roll } from './random';
 import { uuid } from './uuid';
+import { skillBonus } from './skillBonus';
 
 export const generateCharacter = (
   name: string,
@@ -48,6 +49,7 @@ export const generateCharacter = (
   });
   const brawling = skills.find((s) => s.name === 'Brawling')!.rating;
   const agility = skills.find((s) => s.name === 'Agility')!.rating;
+  const grit = skills.find((s) => s.name === 'Grit')!.rating;
   return {
     id: uuid(),
     name,
@@ -67,10 +69,10 @@ export const generateCharacter = (
     spells: [...cls.spells, ...spells],
     lore: [...cls.lore, ...lore],
     notes: [],
-    hp: 8,
+    hp: 8 + skillBonus(grit),
     wounds: 0,
     damage: 0,
-    guard: Math.floor(brawling / 10),
-    dodge: Math.floor(agility / 10),
+    guard: skillBonus(brawling),
+    dodge: skillBonus(agility),
   };
 };

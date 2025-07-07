@@ -10,6 +10,7 @@ import CharacterHeading from './CharacterHeading';
 import useCharacterActions from '@src/hooks/useCharacterActions';
 import CharacterAssets from './CharacterAssets';
 import NotesSection from './NotesSection';
+import { skillBonus } from '@src/utils/skillBonus';
 
 interface Props {
   character: Character;
@@ -22,6 +23,14 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
   const abilityOptions = ABILITIES.filter((a) =>
     a.classes.includes(character.class.name),
   );
+  const grit = character.skills.find((s) => s.name === 'Grit')?.rating ?? 0;
+  const agility =
+    character.skills.find((s) => s.name === 'Agility')?.rating ?? 0;
+  const brawling =
+    character.skills.find((s) => s.name === 'Brawling')?.rating ?? 0;
+  const gritBonus = skillBonus(grit);
+  const agilityBonus = skillBonus(agility);
+  const brawlingBonus = skillBonus(brawling);
   return (
     <div className="space-y-4">
       <CharacterHeading character={character} theme={theme} />
@@ -31,6 +40,9 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
         damage={character.damage}
         dodge={character.dodge}
         guard={character.guard}
+        gritBonus={gritBonus}
+        agilityBonus={agilityBonus}
+        brawlingBonus={brawlingBonus}
         onAddWound={actions.addWound}
         onHealWound={actions.healWound}
         onAddDamage={actions.addDamage}

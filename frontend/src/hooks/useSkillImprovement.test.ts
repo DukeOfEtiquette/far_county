@@ -58,6 +58,60 @@ describe('useSkillImprovement', () => {
     });
   });
 
+  it('updates derived stats when improving agility', () => {
+    const onUpdate = jest.fn();
+    const character = makeCharacter({
+      skills: [
+        {
+          name: 'Agility',
+          type: 'Saves',
+          rating: 30,
+          success: true,
+          failure: true,
+        },
+        {
+          name: 'Grit',
+          type: 'Saves',
+          rating: 20,
+          success: false,
+          failure: false,
+        },
+        {
+          name: 'Brawling',
+          type: 'Combat',
+          rating: 10,
+          success: false,
+          failure: false,
+        },
+      ],
+      dodge: 3,
+      guard: 1,
+      hp: 10,
+    });
+    jest.spyOn(random, 'roll').mockReturnValueOnce(2);
+    const { result } = renderHook(() =>
+      useSkillImprovement(character, onUpdate),
+    );
+    act(() => result.current.improve('Agility'));
+    expect(onUpdate).toHaveBeenCalledWith({
+      ...character,
+      skills: [
+        {
+          name: 'Agility',
+          type: 'Saves',
+          rating: 32,
+          success: false,
+          failure: false,
+        },
+        character.skills[1],
+        character.skills[2],
+      ],
+      hp: 10,
+      dodge: 3,
+      guard: 1,
+    });
+  });
+
   it('caps rating at 90', () => {
     const onUpdate = jest.fn();
     const character = createCharacter(88, true, true);
