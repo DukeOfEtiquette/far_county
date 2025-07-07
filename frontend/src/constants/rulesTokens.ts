@@ -117,7 +117,7 @@ export const RULES_TOKENS: Token[] = [
   },
   {
     type: 'p',
-    text: "Set your maximum Hit Protection (HP) to 8+[Grit Bonus]. Set Dodge to [Agility Bonus] and Guard to [Brawling Bonus]. Record your weapons' Bonus Hits.",
+    text: "Set your maximum Hit Protection (HP) to 8+[Grit Bonus]+[Sessions]. Set Dodge to [Agility Bonus] and Guard to [Brawling Bonus]. Record your weapons' Bonus Hits.",
   },
   {
     type: 'heading',
