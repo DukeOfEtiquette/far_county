@@ -17,7 +17,9 @@ class MockPrismaClient {
   $disconnect = jest.fn(async () => undefined);
 }
 
-jest.mock('@prisma/client', () => ({ PrismaClient: jest.fn(() => new MockPrismaClient()) }));
+jest.mock('@prisma/client', () => ({
+  PrismaClient: jest.fn(() => new MockPrismaClient()),
+}));
 
 describe('seed script', () => {
   beforeEach(() => {
