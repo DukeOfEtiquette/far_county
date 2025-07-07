@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import WoundDamageControls from './WoundDamageControls';
-import { textClasses } from '@src/theme/styles';
+import { textClasses, lightBgClasses } from '@src/theme/styles';
 
 test('calls handlers on button click', () => {
   const healWound = jest.fn();
@@ -50,4 +50,6 @@ test('applies theme', () => {
   );
   const p = container.querySelector('p') as HTMLElement;
   expect(p.className).toContain(textClasses.western);
+  const div = container.querySelector('div.w-fit') as HTMLElement;
+  expect(div.className).toContain(lightBgClasses.western);
 });
