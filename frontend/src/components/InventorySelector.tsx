@@ -26,8 +26,11 @@ const InventorySelector: FC<Props> = ({ items, onChange, theme }) => {
     toggleLow,
   } = useInventoryState(items, onChange);
 
+  const borderColor =
+    items.length > MAX_INVENTORY_ITEMS ? 'border-red-500' : '';
+
   return (
-    <div className="space-y-2 border rounded p-2">
+    <div className={`space-y-2 border rounded p-2 ${borderColor}`}>
       <InventoryHeading count={items.length} theme={theme} />
       <AddItemControls
         mode={mode}

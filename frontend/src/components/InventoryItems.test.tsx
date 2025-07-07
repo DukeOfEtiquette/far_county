@@ -41,6 +41,6 @@ test('applies theme classes', () => {
       theme="western"
     />,
   );
-  const list = screen.getByText('Bow').closest('ul') as HTMLElement;
+  const list = screen.getByText('Bow').closest('ol') as HTMLElement;
   expect(list.className).toContain(textClasses.western);
 });

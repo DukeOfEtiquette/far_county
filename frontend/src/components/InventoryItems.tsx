@@ -14,7 +14,7 @@ interface Props {
 const InventoryItems: FC<Props> = ({ items, remove, toggleLow, theme }) => (
   <>
     {items.length > 0 && (
-      <ul className={`list-disc list-inside ${textClasses[theme]}`}>
+      <ol className={`list-decimal list-inside ${textClasses[theme]}`}>
         {items.map((it, i) => (
           <InventoryItem
             key={i}
@@ -25,7 +25,7 @@ const InventoryItems: FC<Props> = ({ items, remove, toggleLow, theme }) => (
             theme={theme}
           />
         ))}
-      </ul>
+      </ol>
     )}
   </>
 );
