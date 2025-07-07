@@ -6,7 +6,6 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 - [Experienced Adventurer Class](feature-requests/experienced-adventurer-class.md)
 - [Skulk Class](feature-requests/skulk-class.md)
-- [Character List Border and Create Shortcut](feature-requests/character-list-border-create-button.md)
 
 ## Completed
 
@@ -15,6 +14,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 - [Clear Button on Create Form](feature-requests/create-form-clear-button.md)
 - [Inventory, Spell, and Lore Section Borders](feature-requests/inventory-spell-lore-section-borders.md)
 - [Full-Width Create Button](feature-requests/create-button-full-width.md)
+- [Character List Border and Create Shortcut](feature-requests/character-list-border-create-button.md)
 - [Unified Header and Navigation](feature-requests/unified-header-navigation.md)
 - [Sticky Header and Navigation](feature-requests/sticky-header-navigation.md)
 - [Character Notes](feature-requests/character-notes.md)

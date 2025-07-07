@@ -1,4 +1,5 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import CharacterList from './CharacterList';
 import type { Character } from '@src/types';
 import useTheme from '@src/hooks/useTheme';
@@ -114,5 +115,23 @@ describe('CharacterList', () => {
     );
     fireEvent.click(screen.getAllByText('Delete')[0]);
     expect(onDelete).toHaveBeenCalledWith('1');
+  });
+
+  it('renders create shortcut when enabled', () => {
+    render(
+      <MemoryRouter>
+        <CharacterList
+          characters={characters}
+          activeId={null}
+          onSelect={() => {}}
+          onDelete={() => {}}
+          theme="dark"
+          showCreateShortcut
+        />
+      </MemoryRouter>,
+    );
+    const link = screen.getByLabelText('Create character') as HTMLAnchorElement;
+    expect(link.getAttribute('href')).toBe('/create');
+    expect(link.parentElement?.className).toContain('hidden md:flex');
   });
 });

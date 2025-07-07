@@ -26,3 +26,5 @@ None.
 **Evaluation Criteria:**
 - The character list appears inside a bordered container.
 - A Create/"+" button shows as the first list item on desktop and links to `/create`.
+
+Status: Completed

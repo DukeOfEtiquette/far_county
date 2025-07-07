@@ -18,13 +18,14 @@ const CharactersListPane: FC<Props> = ({
   onDelete,
   theme,
 }) => (
-  <div className="md:col-span-1 space-y-4">
+  <div className="md:col-span-1 space-y-4 border rounded p-2">
     <CharacterList
       characters={characters}
       activeId={activeId}
       onSelect={onSelect}
       onDelete={onDelete}
       theme={theme}
+      showCreateShortcut
     />
   </div>
 );

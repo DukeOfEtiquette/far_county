@@ -1,4 +1,5 @@
 import type { FC } from 'react';
+import { Link } from 'react-router-dom';
 import { Character } from '@src/types';
 import { Theme } from '@src/hooks/useTheme';
 import {
@@ -13,6 +14,7 @@ interface Props {
   onSelect: (id: string) => void;
   onDelete: (id: string) => void;
   theme: Theme;
+  showCreateShortcut?: boolean;
 }
 
 const CharacterList: FC<Props> = ({
@@ -21,8 +23,20 @@ const CharacterList: FC<Props> = ({
   onSelect,
   onDelete,
   theme,
+  showCreateShortcut = false,
 }) => (
   <div className="space-y-2">
+    {showCreateShortcut && (
+      <div className="hidden md:flex">
+        <Link
+          to="/create"
+          aria-label="Create character"
+          className={`flex-1 text-center p-2 rounded-lg ${inactiveClasses[theme]}`}
+        >
+          Create
+        </Link>
+      </div>
+    )}
     {characters.map((c) => (
       <div key={c.id} className="flex">
         <button
