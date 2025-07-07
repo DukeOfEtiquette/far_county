@@ -7,7 +7,14 @@ afterEach(() => cleanup());
 
 test('adds a spell', () => {
   const onChange = jest.fn();
-  render(<SpellSelector spells={[]} onChange={onChange} theme="dark" />);
+  render(
+    <SpellSelector
+      spells={[]}
+      onChange={onChange}
+      spellPower={2}
+      theme="dark"
+    />,
+  );
   fireEvent.click(screen.getByText('Add'));
   expect(onChange).toHaveBeenCalledWith([SPELLS[0].name]);
 });
@@ -18,6 +25,7 @@ test('removes a spell', () => {
     <SpellSelector
       spells={[SPELLS[0].name]}
       onChange={onChange}
+      spellPower={2}
       theme="dark"
     />,
   );
@@ -26,7 +34,14 @@ test('removes a spell', () => {
 });
 
 test('applies theme classes', () => {
-  render(<SpellSelector spells={[]} onChange={() => {}} theme="western" />);
+  render(
+    <SpellSelector
+      spells={[]}
+      onChange={() => {}}
+      spellPower={2}
+      theme="western"
+    />,
+  );
   expect(screen.getByText('Spells').className).toContain(textClasses.western);
 });
 
@@ -35,6 +50,7 @@ test('renders picker before selected spells', () => {
     <SpellSelector
       spells={[SPELLS[0].name]}
       onChange={() => {}}
+      spellPower={2}
       theme="dark"
     />,
   );
@@ -43,4 +59,16 @@ test('renders picker before selected spells', () => {
   expect(
     picker.compareDocumentPosition(listItem) & Node.DOCUMENT_POSITION_FOLLOWING,
   ).toBeTruthy();
+});
+
+test('shows spell power value', () => {
+  render(
+    <SpellSelector
+      spells={[]}
+      onChange={() => {}}
+      spellPower={5}
+      theme="dark"
+    />,
+  );
+  expect(screen.getByText('Spell Power: 5')).toBeInTheDocument();
 });

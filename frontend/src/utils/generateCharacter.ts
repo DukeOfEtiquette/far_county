@@ -4,7 +4,12 @@ import { ABILITIES } from '@src/constants/abilities';
 import { SKILLS } from '@src/constants/skills';
 import { roll } from './random';
 import { uuid } from './uuid';
-import { calculateHp, calculateDodge, calculateGuard } from './derivedStats';
+import {
+  calculateHp,
+  calculateDodge,
+  calculateGuard,
+  calculateSpellPower,
+} from './derivedStats';
 
 export const generateCharacter = (
   name: string,
@@ -71,5 +76,6 @@ export const generateCharacter = (
     damage: 0,
     guard: calculateGuard(skills),
     dodge: calculateDodge(skills),
+    spellPower: calculateSpellPower(skills),
   };
 };

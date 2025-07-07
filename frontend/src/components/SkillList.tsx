@@ -7,6 +7,7 @@ import {
   calculateHp,
   calculateDodge,
   calculateGuard,
+  calculateSpellPower,
 } from '@src/utils/derivedStats';
 
 interface Props {
@@ -44,6 +45,9 @@ const SkillList: FC<Props> = ({ character, onUpdate, theme }) => {
       guard: skills.some((s) => s.name === 'Brawling')
         ? calculateGuard(skills)
         : character.guard,
+      spellPower: skills.some((s) => s.name === 'Discipline')
+        ? calculateSpellPower(skills)
+        : character.spellPower,
     });
   };
   return (

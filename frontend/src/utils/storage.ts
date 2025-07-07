@@ -1,5 +1,6 @@
 import { Character } from '@src/types';
 import { SKILLS } from '@src/constants/skills';
+import { calculateSpellPower } from './derivedStats';
 import { CHARACTERS_KEY } from '@src/constants/storageKeys';
 
 export const normalizeCharacter = (c: Partial<Character>): Character => {
@@ -22,6 +23,15 @@ export const normalizeCharacter = (c: Partial<Character>): Character => {
           lore: [],
         });
 
+  const skills = (c.skills || []).map((s) => {
+    const name = s.name === 'Marksmanship' ? 'Shooting' : s.name;
+    return {
+      ...s,
+      name,
+      type: s.type ?? SKILLS.find((d) => d.name === name)?.type ?? 'Saves',
+    };
+  });
+
   return {
     ...c,
     class: cls,
@@ -34,19 +44,17 @@ export const normalizeCharacter = (c: Partial<Character>): Character => {
         v,
       ]),
     ),
-    skills: (c.skills || []).map((s) => {
-      const name = s.name === 'Marksmanship' ? 'Shooting' : s.name;
-      return {
-        ...s,
-        name,
-        type: s.type ?? SKILLS.find((d) => d.name === name)?.type ?? 'Saves',
-      };
-    }),
+    skills,
     abilities: c.abilities ?? [...(cls.abilities || [])],
     inventory: c.inventory ?? [...(cls.inventory || [])],
     spells: c.spells ?? [...(cls.spells || [])],
     lore: c.lore ?? [...(cls.lore || [])],
     notes: c.notes ?? [],
+    spellPower:
+      typeof (c as Partial<Character> & { spellPower?: number }).spellPower ===
+      'number'
+        ? (c as Partial<Character> & { spellPower?: number }).spellPower!
+        : calculateSpellPower(skills),
   } as Character;
 };
 
