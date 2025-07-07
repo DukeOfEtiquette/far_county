@@ -22,3 +22,5 @@ Rename the skill identifier, migrate existing data, and update tests to expect t
 **Evaluation Criteria:**
 - "Shooting" appears everywhere "Marksmanship" once did.
 - No data is lost during migration and all tests pass.
+
+Status: Completed

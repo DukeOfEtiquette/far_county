@@ -6,7 +6,6 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 - [Experienced Adventurer Class](feature-requests/experienced-adventurer-class.md)
 - [Skulk Class](feature-requests/skulk-class.md)
-- [Rename Marksmanship to Shooting](feature-requests/rename-marksmanship-to-shooting.md)
 
 ## Completed
 
@@ -28,6 +27,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 - [Inventory Selector Control Order](feature-requests/inventory-selector-controls-order.md)
 - [Create Screen Form Reorganization](feature-requests/create-screen-form-reorg.md)
 - [Spell Selector Order](feature-requests/spell-selector-order.md)
+- [Rename Marksmanship to Shooting](feature-requests/rename-marksmanship-to-shooting.md)
 - [Navbar Background Cleanup](feature-requests/navbar-background-cleanup.md)
 - [Right-Justified Navbar Logo](feature-requests/navbar-logo-right-align.md)
 - [Mobile Hamburger Menu Slide from Left](feature-requests/hamburger-menu-left-slide.md)
