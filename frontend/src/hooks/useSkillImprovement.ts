@@ -1,5 +1,10 @@
 import { Character } from '@src/types';
 import { roll } from '@src/utils/random';
+import {
+  calculateHp,
+  calculateDodge,
+  calculateGuard,
+} from '@src/utils/derivedStats';
 
 export const useSkillImprovement = (
   character: Character,
@@ -9,7 +14,19 @@ export const useSkillImprovement = (
     const skills = character.skills.map((s) =>
       s.name === name ? { ...s, [field]: !s[field] } : s,
     );
-    onUpdate({ ...character, skills });
+    onUpdate({
+      ...character,
+      skills,
+      hp: skills.some((s) => s.name === 'Grit')
+        ? calculateHp(skills)
+        : character.hp,
+      dodge: skills.some((s) => s.name === 'Agility')
+        ? calculateDodge(skills)
+        : character.dodge,
+      guard: skills.some((s) => s.name === 'Brawling')
+        ? calculateGuard(skills)
+        : character.guard,
+    });
   };
 
   const improve = (name: string) => {
@@ -27,7 +44,19 @@ export const useSkillImprovement = (
       };
     });
     if (updated) {
-      onUpdate({ ...character, skills });
+      onUpdate({
+        ...character,
+        skills,
+        hp: skills.some((s) => s.name === 'Grit')
+          ? calculateHp(skills)
+          : character.hp,
+        dodge: skills.some((s) => s.name === 'Agility')
+          ? calculateDodge(skills)
+          : character.dodge,
+        guard: skills.some((s) => s.name === 'Brawling')
+          ? calculateGuard(skills)
+          : character.guard,
+      });
     }
   };
 

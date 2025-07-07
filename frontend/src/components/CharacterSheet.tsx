@@ -10,6 +10,13 @@ import CharacterHeading from './CharacterHeading';
 import useCharacterActions from '@src/hooks/useCharacterActions';
 import CharacterAssets from './CharacterAssets';
 import NotesSection from './NotesSection';
+import {
+  skillBonus,
+  calculateHp,
+  calculateDodge,
+  calculateGuard,
+} from '@src/utils/derivedStats';
+import { getSkillTooltip } from './getSkillTooltip';
 import WeaponBonuses from './WeaponBonuses';
 
 interface Props {
@@ -23,6 +30,26 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
   const abilityOptions = ABILITIES.filter((a) =>
     a.classes.includes(character.class.name),
   );
+  const grit = character.skills.find((s) => s.name === 'Grit')?.rating ?? 0;
+  const agility =
+    character.skills.find((s) => s.name === 'Agility')?.rating ?? 0;
+  const brawling =
+    character.skills.find((s) => s.name === 'Brawling')?.rating ?? 0;
+  const hpTip = getSkillTooltip(
+    8,
+    skillBonus(grit),
+    calculateHp(character.skills),
+  );
+  const dodgeTip = getSkillTooltip(
+    0,
+    skillBonus(agility),
+    calculateDodge(character.skills),
+  );
+  const guardTip = getSkillTooltip(
+    0,
+    skillBonus(brawling),
+    calculateGuard(character.skills),
+  );
   return (
     <div className="space-y-4">
       <CharacterHeading character={character} theme={theme} />
@@ -32,6 +59,9 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
         damage={character.damage}
         dodge={character.dodge}
         guard={character.guard}
+        hpTip={hpTip}
+        dodgeTip={dodgeTip}
+        guardTip={guardTip}
         onAddWound={actions.addWound}
         onHealWound={actions.healWound}
         onAddDamage={actions.addDamage}

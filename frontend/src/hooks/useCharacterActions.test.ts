@@ -14,7 +14,7 @@ describe('useCharacterActions', () => {
       useCharacterActions(character, onUpdate),
     );
     act(() => result.current.increment());
-    expect(onUpdate).toHaveBeenCalledWith({ ...character, sessions: 1, hp: 9 });
+    expect(onUpdate).toHaveBeenCalledWith({ ...character, sessions: 1, hp: 8 });
   });
 
   it('adds a wound', () => {

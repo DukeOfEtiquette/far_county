@@ -8,6 +8,9 @@ interface Props {
   damage: number;
   dodge: number;
   guard: number;
+  hpTip?: string;
+  dodgeTip?: string;
+  guardTip?: string;
   onAddWound: () => void;
   onHealWound: () => void;
   onAddDamage: () => void;
@@ -21,6 +24,9 @@ const WoundDamageControls: FC<Props> = ({
   damage,
   dodge,
   guard,
+  hpTip,
+  dodgeTip,
+  guardTip,
   onAddWound,
   onHealWound,
   onAddDamage,
@@ -29,8 +35,41 @@ const WoundDamageControls: FC<Props> = ({
 }) => (
   <>
     <p className={textClasses[theme]}>
-      HP: {hp - wounds - damage}/{hp} | Wounds: {wounds} | Damage: {damage} |
-      Dodge: {dodge} | Guard: {guard}
+      <span className="relative group cursor-pointer">
+        HP: {hp - wounds - damage}/{hp}
+        {hpTip && (
+          <span
+            role="tooltip"
+            className="absolute left-0 bottom-full mb-1 hidden group-hover:block bg-gray-800 text-white text-sm rounded p-1 z-10 whitespace-nowrap"
+          >
+            {hpTip}
+          </span>
+        )}
+      </span>{' '}
+      | Wounds: {wounds} | Damage: {damage} |{' '}
+      <span className="relative group cursor-pointer">
+        Dodge: {dodge}
+        {dodgeTip && (
+          <span
+            role="tooltip"
+            className="absolute left-0 bottom-full mb-1 hidden group-hover:block bg-gray-800 text-white text-sm rounded p-1 z-10 whitespace-nowrap"
+          >
+            {dodgeTip}
+          </span>
+        )}
+      </span>{' '}
+      |{' '}
+      <span className="relative group cursor-pointer">
+        Guard: {guard}
+        {guardTip && (
+          <span
+            role="tooltip"
+            className="absolute left-0 bottom-full mb-1 hidden group-hover:block bg-gray-800 text-white text-sm rounded p-1 z-10 whitespace-nowrap"
+          >
+            {guardTip}
+          </span>
+        )}
+      </span>
     </p>
     <div className="flex flex-col sm:flex-row gap-4">
       <div className="flex items-center gap-2 border rounded px-2 py-1 w-fit">
