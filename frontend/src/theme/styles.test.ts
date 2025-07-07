@@ -17,7 +17,7 @@ describe('theme style classes', () => {
     expect(textClasses.western).toBe('text-amberlite');
     expect(bgClasses.western).toBe('bg-charred');
     expect(lightBgClasses.western).toBe('bg-bronze');
-    expect(buttonClasses.western).toBe('bg-bronze text-amberlite');
+    expect(buttonClasses.western).toBe('bg-charred text-amberlite');
   });
 
   it('maps light theme classes', () => {

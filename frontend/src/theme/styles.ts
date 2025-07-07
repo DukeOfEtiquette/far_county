@@ -23,7 +23,7 @@ export const lightBgClasses: Record<Theme, string> = {
 
 export const buttonClasses: Record<Theme, string> = {
   dark: 'bg-gray-700 text-white',
-  western: 'bg-bronze text-amberlite',
+  western: 'bg-charred text-amberlite',
   light: 'bg-gray-200 text-gray-900',
   eldritch: 'bg-purple-900 text-green-300',
 };
