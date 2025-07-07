@@ -6,10 +6,10 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 - [Experienced Adventurer Class](feature-requests/experienced-adventurer-class.md)
 - [Skulk Class](feature-requests/skulk-class.md)
-- [Character List Border and Create Shortcut](feature-requests/character-list-border-create-button.md)
 
 ## Completed
 
+- [Character List Border and Create Shortcut](feature-requests/character-list-border-create-button.md)
 - [Character Sheet Ability Management](feature-requests/character-sheet-add-delete-abilities.md)
 - [Export and Import Characters via JSON](feature-requests/characters-json-export-import.md)
 - [Clear Button on Create Form](feature-requests/create-form-clear-button.md)

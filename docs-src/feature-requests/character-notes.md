@@ -29,3 +29,5 @@ This feature lets players document their characters' adventures directly within 
 - Users can create and edit rich text notes for each character.
 - Notes persist between sessions and appear when the character is loaded.
 - Formatting options (headings, bold, italic, underline, strikethrough) work as expected.
+
+Status: Completed
