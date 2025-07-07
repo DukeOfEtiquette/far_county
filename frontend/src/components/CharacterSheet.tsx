@@ -9,6 +9,7 @@ import { Theme } from '@src/hooks/useTheme';
 import CharacterHeading from './CharacterHeading';
 import useCharacterActions from '@src/hooks/useCharacterActions';
 import CharacterAssets from './CharacterAssets';
+import NotesSection from './NotesSection';
 
 interface Props {
   character: Character;
@@ -51,6 +52,11 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
       <CharacterAssets
         character={character}
         onUpdate={onUpdate}
+        theme={theme}
+      />
+      <NotesSection
+        notes={character.notes}
+        onChange={(n) => onUpdate({ ...character, notes: n })}
         theme={theme}
       />
     </div>

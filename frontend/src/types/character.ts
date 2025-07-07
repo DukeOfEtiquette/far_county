@@ -1,4 +1,5 @@
 import type { SkillType } from '@src/constants/skills';
+import type { Note } from './note';
 
 export interface Skill {
   name: string;
@@ -38,6 +39,7 @@ export interface Character {
   inventory: InventoryItem[];
   spells: string[];
   lore: string[];
+  notes: Note[];
   hp: number;
   /** total number of wounds the character has taken */
   wounds: number;

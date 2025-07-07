@@ -66,6 +66,7 @@ export const generateCharacter = (
     inventory: [...cls.inventory, ...inventory],
     spells: [...cls.spells, ...spells],
     lore: [...cls.lore, ...lore],
+    notes: [],
     hp: 8,
     wounds: 0,
     damage: 0,

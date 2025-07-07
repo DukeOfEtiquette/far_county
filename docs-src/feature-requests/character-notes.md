@@ -1,4 +1,5 @@
 ## Feature Request: Character Notes
+Status: Completed
 
 **Background:**
 Players want to record session notes for their characters. Currently the application saves stats and abilities but has no built-in place to track what happens during play.
