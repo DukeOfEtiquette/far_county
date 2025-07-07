@@ -26,3 +26,4 @@ None.
 **Evaluation Criteria:**
 - Two widgets labeled "Wound" and "Damage" each provide `+` and `-` controls.
 - Tests confirm that clicking these controls invokes the correct callbacks.
+Status: Completed
