@@ -18,7 +18,7 @@ const SpellSelector: FC<Props> = ({ spells, onChange, theme }) => {
   };
   const remove = (name: string) => onChange(spells.filter((s) => s !== name));
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 border rounded p-2">
       <h3 className={`font-bold ${textClasses[theme]}`}>Spells</h3>
       <SpellPicker
         choice={choice}
