@@ -2,19 +2,43 @@ export const uuid = (): string => {
   if (typeof globalThis.crypto?.randomUUID === 'function') {
     return globalThis.crypto.randomUUID();
   }
-  // Polyfill: generate RFC 4122 version 4 UUID
-  let uuid = '',
-    i = 0;
-  for (i = 0; i < 36; i += 1) {
-    if (i === 8 || i === 13 || i === 18 || i === 23) {
-      uuid += '-';
-    } else if (i === 14) {
-      uuid += '4';
-    } else {
-      const r = (Math.random() * 16) | 0; // 0..15
-      const v = i === 19 ? (r & 0x3) | 0x8 : r;
-      uuid += v.toString(16);
-    }
+  // Polyfill: generate RFC 4122 version 4 UUID using crypto.getRandomValues
+  const bytes = new Uint8Array(16);
+  if (typeof globalThis.crypto?.getRandomValues === 'function') {
+    globalThis.crypto.getRandomValues(bytes);
+  } else {
+    throw new Error('crypto.getRandomValues is not available');
   }
-  return uuid;
+
+  // Set version 4 & variant bits
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+
+  const byteToHex: string[] = [];
+  for (let i = 0; i < 256; i += 1) {
+    byteToHex[i] = (i + 0x100).toString(16).slice(1);
+  }
+
+  return (
+    byteToHex[bytes[0]] +
+    byteToHex[bytes[1]] +
+    byteToHex[bytes[2]] +
+    byteToHex[bytes[3]] +
+    '-' +
+    byteToHex[bytes[4]] +
+    byteToHex[bytes[5]] +
+    '-' +
+    byteToHex[bytes[6]] +
+    byteToHex[bytes[7]] +
+    '-' +
+    byteToHex[bytes[8]] +
+    byteToHex[bytes[9]] +
+    '-' +
+    byteToHex[bytes[10]] +
+    byteToHex[bytes[11]] +
+    byteToHex[bytes[12]] +
+    byteToHex[bytes[13]] +
+    byteToHex[bytes[14]] +
+    byteToHex[bytes[15]]
+  );
 };
