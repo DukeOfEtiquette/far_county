@@ -1,4 +1,6 @@
 import type { FC } from 'react';
+import { Link } from 'react-router-dom';
+import { Plus } from 'lucide-react';
 import { Character } from '@src/types';
 import { Theme } from '@src/hooks/useTheme';
 import {
@@ -6,6 +8,7 @@ import {
   inactiveClasses,
   deleteClasses,
 } from '@src/theme/classes';
+import { buttonClasses } from '@src/theme/styles';
 
 interface Props {
   characters: Character[];
@@ -23,6 +26,14 @@ const CharacterList: FC<Props> = ({
   theme,
 }) => (
   <div className="space-y-2">
+    <Link
+      to="/create"
+      aria-label="Create character"
+      className={`hidden md:flex items-center gap-1 px-2 py-2 rounded-lg ${buttonClasses[theme]}`}
+    >
+      <Plus className="w-4 h-4" />
+      <span>Create</span>
+    </Link>
     {characters.map((c) => (
       <div key={c.id} className="flex">
         <button

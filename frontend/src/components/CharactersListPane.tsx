@@ -18,7 +18,17 @@ const CharactersListPane: FC<Props> = ({
   onDelete,
   theme,
 }) => (
-  <div className="md:col-span-1 space-y-4">
+  <div
+    className={`md:col-span-1 space-y-4 border p-2 rounded ${
+      theme === 'dark'
+        ? 'border-gray-700'
+        : theme === 'western'
+          ? 'border-bronze'
+          : theme === 'eldritch'
+            ? 'border-green-500'
+            : 'border-gray-300'
+    }`}
+  >
     <CharacterList
       characters={characters}
       activeId={activeId}
