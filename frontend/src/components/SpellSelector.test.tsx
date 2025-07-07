@@ -42,7 +42,7 @@ test('applies theme classes', () => {
       theme="western"
     />,
   );
-  expect(screen.getByText('Spells').className).toContain(textClasses.western);
+  expect(screen.getByText(/Spells -/).className).toContain(textClasses.western);
 });
 
 test('renders picker before selected spells', () => {
@@ -70,5 +70,5 @@ test('shows spell power value', () => {
       theme="dark"
     />,
   );
-  expect(screen.getByText('Spell Power: 5')).toBeInTheDocument();
+  expect(screen.getByText(/Power 5/)).toBeInTheDocument();
 });

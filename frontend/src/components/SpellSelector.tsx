@@ -27,10 +27,10 @@ const SpellSelector: FC<Props> = ({
   const remove = (name: string) => onChange(spells.filter((s) => s !== name));
   return (
     <div className="space-y-2 border rounded p-2">
-      <h3 className={`font-bold ${textClasses[theme]}`}>Spells</h3>
-      <p className={textClasses[theme]}>
+      <h3 className={`font-bold ${textClasses[theme]}`}>
+        Spells -{' '}
         <span className="relative group cursor-pointer">
-          Spell Power: {spellPower}
+          Power {spellPower}
           {spellPowerTip && (
             <span
               role="tooltip"
@@ -40,7 +40,7 @@ const SpellSelector: FC<Props> = ({
             </span>
           )}
         </span>
-      </p>
+      </h3>
       <SpellPicker
         choice={choice}
         setChoice={setChoice}
