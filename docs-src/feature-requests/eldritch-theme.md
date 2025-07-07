@@ -25,10 +25,12 @@ export const headerClasses: Record<Theme, string> = {
 ```
 
 **Assumptions:**
+
 - Tailwind provides the required purple and green colors.
 - Existing theme toggle logic supports another entry without major changes.
 
 **Evaluation Criteria:**
+
 - Eldritch theme appears in the rotation when clicking the logo.
 - All tests continue to pass after theme integration.
 

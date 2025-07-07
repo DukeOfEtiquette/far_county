@@ -4,6 +4,7 @@
 Players currently select boosted values for six skills by choosing the 60/50/40 options twice each. These bonuses are merged with any class-specific Favored Stat Bonuses, such as +10% Luck for Adventurers. As more classes are added with different Favored Stat bonuses, the system needs a clear separation between "base stats" (the initial rolled values including the 60/50/40 selections) and the Favored Stat Bonus granted by a class.
 
 **Design Changes:**
+
 - Introduce a distinct "base stats" field that stores the values chosen during character creation.
 - Keep Favored Stat Bonuses as a separate modifier that stacks on top of base stats.
 - Allow classes to grant multiple Favored Stat bonuses (e.g., +10% Luck, +20% Grit, +5% Might).
@@ -17,16 +18,19 @@ Clarifies how class bonuses interact with rolled stats and enables new classes t
 Add new data structures for base stats, favored stat bonuses, and abilities. Expose endpoints for listing abilities and retrieving which classes start with them.
 
 **Implementation Details:**
+
 - Update character generation logic to store rolled values as base stats before applying class modifiers.
 - Display base stats and class bonuses separately on the character sheet.
 - Design the Abilities Table with sortable headers and filters, mirroring the existing SpellTable implementation.
 - Seed initial abilities and map them to starting classes in the database or static data files.
 
 **Assumptions:**
+
 - Existing stat fields can be expanded to distinguish base stats from class bonuses.
 - The SpellTable component can be reused or extended for the Abilities page.
 
 **Evaluation Criteria:**
+
 - Players can roll and view base stats independent of class bonuses.
 - Selecting a class correctly stacks Favored Stat Bonuses on top of base stats.
 - The Abilities page lists all abilities with sortable columns and filters by class or effect.

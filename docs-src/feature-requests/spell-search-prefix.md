@@ -16,10 +16,12 @@ None.
 Modify the SpellList filter to split each spell name into words and check that the query is a prefix of one of those words. Add unit tests that verify the new search behavior.
 
 **Assumptions:**
+
 - Spell names are composed of space- or slash-separated words.
 - Search remains case-insensitive.
 
 **Evaluation Criteria:**
+
 - Searching "or" only returns "Oracle".
 - Searching "bl" returns "Arcane Blast", "Black Speech", and "Demonic Blessing".
 - Other existing search behavior remains unchanged.

@@ -5,6 +5,7 @@ The Create character form currently wraps the add controls for inventory items, 
 
 **Design Changes:**
 Wrap each of the following header and list pairs in their own bordered box matching the style of the existing Add controls:
+
 - `InventoryHeading` and `InventoryItems`
 - `Spells` heading and `SelectedSpells`
 - `LoreHeading` and `LoreList`
@@ -22,6 +23,7 @@ Update `CreateCharacterOptions.tsx` so each pair of header and list elements is 
 The border and padding classes are identical to those used for the Add controls container.
 
 **Evaluation Criteria:**
+
 - Inventory, Spells, and Lore sections each appear in a bordered box.
 - All unit tests continue to pass after the layout changes.
-Status: Completed
+  Status: Completed

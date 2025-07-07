@@ -4,6 +4,7 @@
 The game currently lacks a stealth-focused class that expands available spells and abilities. Introducing the **Skulk** class will provide players with new options for sneaking, deception, and hit‑and‑run tactics.
 
 **Design Changes:**
+
 - Add "Skulk" to the list of playable classes with Favored Abilities of **Stealth +10%** and **Agility +5%**.
 - Define the following Improvements and Abilities for the class:
   - **Shadowstep** – Grants the `shadowstep` spell. Repeating this Improvement allows an additional daily use.
@@ -22,21 +23,25 @@ The game currently lacks a stealth-focused class that expands available spells a
 Adds a stealth class with unique spells and improvements, expanding character diversity and new gameplay strategies.
 
 **API Changes:**
+
 - Update class data structures to include the Skulk and its improvements.
 - Extend spell data with the new Skulk‑only spells.
 - Modify ability handling so repeated selections of Stealthy and Agile stack separately from Favored bonuses.
 
 **Implementation Details:**
+
 - Create entries in the class, ability, and spell tables for Skulk.
 - Update the logic that calculates skill totals to show Favored bonuses and Improvement bonuses separately in tooltips.
 - Implement the Spellcraft ability so it randomly selects one spell from its list and displays it in both the Abilities and Spells sections.
 - Add tests covering the new stacking rules and Spellcraft functionality.
 
 **Assumptions:**
+
 - Existing systems for classes, spells, and abilities support adding new entries.
 - Tooltips can display multiple bonus sources without significant redesign.
 
 **Evaluation Criteria:**
+
 - Players can create a Skulk and see the correct Favored bonuses.
 - Selecting Stealthy or Agile updates skill totals and shows stacked bonuses in tooltips.
 - Spellcraft chooses a spell at random, lists it under Abilities as "Spellcraft (Spell Name)", and adds the spell to the character's spells.

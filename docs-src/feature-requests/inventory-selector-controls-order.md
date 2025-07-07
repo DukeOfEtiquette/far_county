@@ -16,9 +16,11 @@ None.
 Update `InventorySelector.tsx` to move the `AddItemControls` block before `InventoryItems`. Adjust associated tests to reflect the new DOM order.
 
 **Assumptions:**
+
 - Only the render order changes; `AddItemControls` retains existing props and behavior.
 
 **Evaluation Criteria:**
+
 - `AddItemControls` renders above the list of `InventoryItems`.
 - All existing tests pass after reordering.
-Status: Completed
+  Status: Completed

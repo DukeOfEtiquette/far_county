@@ -16,9 +16,11 @@ None.
 Update `SpellSelector.tsx` so `SpellPicker` appears above `SelectedSpells`. Adjust unit tests to reflect the new layout.
 
 **Assumptions:**
+
 - The individual SpellPicker and SelectedSpells components do not change.
 
 **Evaluation Criteria:**
+
 - SpellPicker is displayed first in the SpellSelector.
 - Existing tests continue to pass.
-Status: Completed
+  Status: Completed
