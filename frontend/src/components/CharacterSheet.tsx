@@ -85,12 +85,12 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
         onUpdate={onUpdate}
         theme={theme}
       />
+      <WeaponBonuses theme={theme} />
       <NotesSection
         notes={character.notes}
         onChange={(n) => onUpdate({ ...character, notes: n })}
         theme={theme}
       />
-      <WeaponBonuses theme={theme} />
     </div>
   );
 };
