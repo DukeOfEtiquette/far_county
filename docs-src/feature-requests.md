@@ -7,6 +7,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 - [Experienced Adventurer Class](feature-requests/experienced-adventurer-class.md)
 - [Skulk Class](feature-requests/skulk-class.md)
 - [Weapon Profiles](feature-requests/weapon-profiles.md)
+- [Skill Bonuses](feature-requests/skill-bonuses.md)
 
 ## Completed
 
