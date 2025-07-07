@@ -8,6 +8,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 - [Skulk Class](feature-requests/skulk-class.md)
 - [Character Notes](feature-requests/character-notes.md)
 - [Weapon Profiles](feature-requests/weapon-profiles.md)
+- [Skill Bonuses](feature-requests/skill-bonuses.md)
 
 ## Completed
 
