@@ -1,4 +1,5 @@
 import { Character } from '@src/types';
+import { calculateHp } from '@src/utils/derivedStats';
 
 export default function useCharacterActions(
   character: Character,
@@ -6,7 +7,7 @@ export default function useCharacterActions(
 ) {
   const increment = () => {
     const sessions = character.sessions + 1;
-    const hp = Math.min(25, 8 + sessions);
+    const hp = calculateHp(character.skills);
     onUpdate({ ...character, sessions, hp });
   };
 

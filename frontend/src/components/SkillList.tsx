@@ -3,6 +3,11 @@ import type { Character } from '@src/types';
 import SkillRow from './SkillRow';
 import { useSkillImprovement } from '@src/hooks/useSkillImprovement';
 import { Theme } from '@src/hooks/useTheme';
+import {
+  calculateHp,
+  calculateDodge,
+  calculateGuard,
+} from '@src/utils/derivedStats';
 
 interface Props {
   character: Character;
@@ -23,12 +28,22 @@ const SkillList: FC<Props> = ({ character, onUpdate, theme }) => {
     if (!skill) return;
     const improvement = skill.rating - (character.baseStats[name] ?? 0) - bonus;
     const rating = base + bonus + improvement;
+    const skills = character.skills.map((s) =>
+      s.name === name ? { ...s, rating } : s,
+    );
     onUpdate({
       ...character,
       baseStats: { ...character.baseStats, [name]: base },
-      skills: character.skills.map((s) =>
-        s.name === name ? { ...s, rating } : s,
-      ),
+      skills,
+      hp: skills.some((s) => s.name === 'Grit')
+        ? calculateHp(skills)
+        : character.hp,
+      dodge: skills.some((s) => s.name === 'Agility')
+        ? calculateDodge(skills)
+        : character.dodge,
+      guard: skills.some((s) => s.name === 'Brawling')
+        ? calculateGuard(skills)
+        : character.guard,
     });
   };
   return (

@@ -32,7 +32,7 @@ describe('generateCharacter', () => {
     expect(char?.inventory).toContain('Bow');
     expect(char?.id).toBe('00000000-0000-0000-0000-000000000000');
     expect(char?.sessions).toBe(0);
-    expect(char?.hp).toBe(8);
+    expect(char?.hp).toBe(10);
     expect(char?.wounds).toBe(0);
     expect(char?.damage).toBe(0);
   });

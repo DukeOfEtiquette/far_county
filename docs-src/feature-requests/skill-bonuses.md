@@ -1,4 +1,5 @@
 ## Feature Request: Skill Bonuses
+Status: Completed
 
 **Background:**
 Current skills are stored as percentages, but there is no concept of a "bonus" value derived from those percentages. Derived stats such as HP, Dodge, and Guard would benefit from a standardized bonus based on the tens digit of each skill.
