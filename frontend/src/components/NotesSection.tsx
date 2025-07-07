@@ -15,7 +15,7 @@ interface Props {
 const NotesSection: FC<Props> = ({ notes, onChange, theme }) => {
   const state = useNotesState(notes, onChange);
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 border rounded p-2">
       <h3 className={`font-bold ${textClasses[theme]}`}>Notes</h3>
       <input
         className={`w-full p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}

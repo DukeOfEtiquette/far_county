@@ -18,7 +18,7 @@ const LoreSelector: FC<Props> = ({ lore, onChange, theme }) => {
   );
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 border rounded p-2">
       <LoreHeading theme={theme} />
       <LoreInput
         value={loreInput}
