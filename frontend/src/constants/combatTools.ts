@@ -6,4 +6,9 @@ export const COMBAT_TOOLS = [
   'Shotgun',
   'Cannon',
   'Armor',
+  'Bow ammo',
+  'Pistol ammo',
+  'Rifle ammo',
+  'Shotgun ammo',
+  'Cannon ammo',
 ];
