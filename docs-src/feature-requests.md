@@ -6,7 +6,6 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 - [Experienced Adventurer Class](feature-requests/experienced-adventurer-class.md)
 - [Skulk Class](feature-requests/skulk-class.md)
-- [Weapon Profiles](feature-requests/weapon-profiles.md)
 - [Skill Bonuses](feature-requests/skill-bonuses.md)
 
 ## Completed
@@ -36,6 +35,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 - [Right-Justified Navbar Logo](feature-requests/navbar-logo-right-align.md)
 - [Mobile Hamburger Menu Slide from Left](feature-requests/hamburger-menu-left-slide.md)
 - [Wound and Damage Widgets](feature-requests/wound-damage-widget.md)
+- [Weapon Profiles](feature-requests/weapon-profiles.md)
 
 ## Canceled
 

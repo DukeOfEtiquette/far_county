@@ -40,7 +40,7 @@ test('increments sessions count and hp', () => {
   render(
     <CharacterSheet character={character} onUpdate={onUpdate} theme="dark" />,
   );
-  fireEvent.click(screen.getByText('+1'));
+  fireEvent.click(screen.getAllByText('+1')[0]);
   expect(onUpdate).toHaveBeenCalledWith({ ...character, sessions: 1, hp: 9 });
 });
 
@@ -176,4 +176,11 @@ test('applies theme classes', () => {
   );
   const heading = container.querySelector('h2') as HTMLElement;
   expect(heading.className).toContain(textClasses.western);
+});
+
+test('renders weapon bonuses section', () => {
+  render(
+    <CharacterSheet character={character} onUpdate={() => {}} theme="dark" />,
+  );
+  expect(screen.getByText('Weapon Bonuses')).toBeInTheDocument();
 });
