@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import AbilitiesTable from './AbilitiesTable';
+import ImprovementsTable from './ImprovementsTable';
 import { Theme } from '@src/hooks/useTheme';
 import { textClasses } from '@src/theme/styles';
 
@@ -7,13 +7,13 @@ interface Props {
   theme: Theme;
 }
 
-const AbilitiesPage: FC<Props> = ({ theme }) => (
+const ImprovementsPage: FC<Props> = ({ theme }) => (
   <div className="space-y-2">
     <h2 className={`text-xl font-bold mb-2 ${textClasses[theme]}`}>
-      Abilities
+      Improvements
     </h2>
-    <AbilitiesTable theme={theme} />
+    <ImprovementsTable theme={theme} />
   </div>
 );
 
-export default AbilitiesPage;
+export default ImprovementsPage;

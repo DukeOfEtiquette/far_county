@@ -42,12 +42,12 @@ describe('storage utilities', () => {
     expect(result[0].class).toEqual({
       name: 'Adventurer',
       skillBonuses: {},
-      abilities: [],
+      improvements: [],
       inventory: [],
       spells: [],
       lore: [],
     });
-    expect(result[0].abilities).toEqual([]);
+    expect(result[0].improvements).toEqual([]);
     expect(result[0].inventory).toEqual([]);
     expect(result[0].spells).toEqual([]);
     expect(result[0].lore).toEqual([]);
@@ -75,12 +75,12 @@ describe('storage utilities', () => {
     expect(result.class).toEqual({
       name: 'Adventurer',
       skillBonuses: {},
-      abilities: [],
+      improvements: [],
       inventory: [],
       spells: [],
       lore: [],
     });
-    expect(result.abilities).toEqual([]);
+    expect(result.improvements).toEqual([]);
     expect(result.inventory).toEqual([]);
     expect(result.spells).toEqual([]);
     expect(result.lore).toEqual([]);

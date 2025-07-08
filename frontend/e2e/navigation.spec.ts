@@ -6,7 +6,7 @@ const character = {
   class: {
     name: 'Adventurer',
     skillBonuses: {},
-    abilities: [],
+    improvements: [],
     inventory: [],
     spells: [],
     lore: [],
@@ -14,7 +14,7 @@ const character = {
   level: 1,
   sessions: 0,
   skills: [],
-  abilities: [],
+  improvements: [],
   inventory: [],
   spells: [],
   lore: [],

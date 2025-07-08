@@ -1,15 +1,17 @@
-import { Character, Skill, InventoryItem } from '@src/types';
+import { Character, Skill, InventoryItem, ImprovementState } from '@src/types';
 import { classes } from '@src/constants/defaultData';
-import { ABILITIES } from '@src/constants/abilities';
+import { IMPROVEMENTS } from '@src/constants/improvements';
 import { SKILLS } from '@src/constants/skills';
 import { roll } from './random';
 import { uuid } from './uuid';
+import { MAX_HP } from '@src/constants/limits';
 import {
   calculateHp,
   calculateDodge,
   calculateGuard,
   calculateSpellPower,
 } from './derivedStats';
+
 
 export const generateCharacter = (
   name: string,
@@ -18,7 +20,7 @@ export const generateCharacter = (
   lore: string[],
   spells: string[],
   inventory: InventoryItem[],
-  abilities: string[],
+  improvements: string[],
 ): Character | null => {
   if (!name) return null;
   const baseStats: Record<string, number> = {};
@@ -52,6 +54,26 @@ export const generateCharacter = (
       });
     }
   });
+  const allImprovements = [
+    ...cls.improvements.map((a) => ({ ...a })),
+    ...improvements.map((name) => {
+      const info = IMPROVEMENTS.find((a) => a.name === name);
+      return {
+        name,
+        description: info ? info.description : '',
+        state: (info?.type === 'permanent'
+          ? 'permanent'
+          : 'active') as ImprovementState,
+      };
+    }),
+  ];
+
+  const resilienceCount = allImprovements.filter(
+    (i) => i.name === 'Resilience',
+  ).length;
+  const baseHp = calculateHp(skills, 0);
+  const hp = Math.min(baseHp + resilienceCount, MAX_HP);
+
   return {
     id: uuid(),
     name,
@@ -60,18 +82,12 @@ export const generateCharacter = (
     sessions: 0,
     baseStats,
     skills,
-    abilities: [
-      ...cls.abilities.map((a) => ({ ...a })),
-      ...abilities.map((name) => {
-        const info = ABILITIES.find((a) => a.name === name);
-        return { name, description: info ? info.description : '' };
-      }),
-    ],
+    improvements: allImprovements,
     inventory: [...cls.inventory, ...inventory],
     spells: [...cls.spells, ...spells],
     lore: [...cls.lore, ...lore],
     notes: [],
-    hp: calculateHp(skills, 0),
+    hp,
     wounds: 0,
     damage: 0,
     guard: calculateGuard(skills),

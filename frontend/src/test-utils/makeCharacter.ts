@@ -8,7 +8,7 @@ export const makeCharacter = (
   class: {
     name: 'Adventurer',
     skillBonuses: {},
-    abilities: [],
+    improvements: [],
     inventory: [],
     spells: [],
     lore: [],
@@ -17,7 +17,7 @@ export const makeCharacter = (
   sessions: 0,
   baseStats: {},
   skills: [],
-  abilities: [],
+  improvements: [],
   inventory: [],
   spells: [],
   lore: [],

@@ -1,17 +1,17 @@
 import type { FC } from 'react';
-import type { AbilityInfo } from '@src/types/abilityInfo';
+import type { ImprovementInfo } from '@src/types/improvementInfo';
 import { Theme } from '@src/hooks/useTheme';
 import { bgClasses, textClasses } from '@src/theme/styles';
 
 interface Props {
-  options: AbilityInfo[];
+  options: ImprovementInfo[];
   choice: string;
   setChoice: (c: string) => void;
   add: () => void;
   theme: Theme;
 }
 
-const AbilityPicker: FC<Props> = ({
+const ImprovementPicker: FC<Props> = ({
   options,
   choice,
   setChoice,
@@ -20,7 +20,7 @@ const AbilityPicker: FC<Props> = ({
 }) => (
   <div className="flex flex-wrap gap-2">
     <select
-      data-testid="ability-select"
+      data-testid="improvement-select"
       className={`flex-1 p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
       value={choice}
       onChange={(e) => setChoice(e.target.value)}
@@ -40,4 +40,4 @@ const AbilityPicker: FC<Props> = ({
   </div>
 );
 
-export default AbilityPicker;
+export default ImprovementPicker;

@@ -3,8 +3,8 @@
 - **/** – create and manage characters.
 - **/rules** – quick reference viewer for game PDFs stored in `frontend/public/pdfs`.
 - **/spells** – shows all spells in a sortable and filterable table.
-- **/classes** – lists all classes with their abilities and spell lists.
-- **/abilities** – sortable table of special abilities and which classes start with them.
+- **/classes** – lists all classes with their improvements and spell lists.
+- **/improvements** – sortable table of special improvements and which classes start with them.
 
 Character sheets let you update inventory items, spells, and lore after creation using simple Add and delete controls.
 The Spells section header displays **Power N**, where N equals 2 plus your Discipline bonus. Hover or tap on "Power" to see this calculation.

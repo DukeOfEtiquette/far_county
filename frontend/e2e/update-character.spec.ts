@@ -6,7 +6,7 @@ const character = {
   class: {
     name: 'Adventurer',
     skillBonuses: {},
-    abilities: [],
+    improvements: [],
     inventory: [],
     spells: [],
     lore: [],
@@ -14,7 +14,7 @@ const character = {
   level: 1,
   sessions: 0,
   skills: [],
-  abilities: [],
+  improvements: [],
   inventory: [],
   spells: [],
   lore: [],
@@ -34,13 +34,13 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
-test('update abilities and inventory', async ({ page }) => {
+test('update improvements and inventory', async ({ page }) => {
   await page.goto('/');
-  await page.locator('[data-testid="ability-select"] + button').click();
+  await page.locator('[data-testid="improvement-select"] + button').click();
   const charsAfterAbility = await page.evaluate(() =>
     JSON.parse(localStorage.getItem('farcounty-characters') || '[]'),
   );
-  expect(charsAfterAbility[0].abilities[0].name).toBe('Cheat Death');
+  expect(charsAfterAbility[0].improvements[0].name).toBe('Cheat Death');
   await page.getByTestId('add-button').click();
   await expect(
     page.locator('ul li').filter({ hasText: 'Hand Weapon' }),

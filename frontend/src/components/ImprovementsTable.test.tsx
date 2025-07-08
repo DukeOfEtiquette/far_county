@@ -1,19 +1,19 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
-import AbilitiesTable from './AbilitiesTable';
+import ImprovementsTable from './ImprovementsTable';
 import { bgClasses, textClasses } from '@src/theme/styles';
 
 afterEach(() => cleanup());
 
-describe('AbilitiesTable', () => {
-  it('filters abilities by search', () => {
-    render(<AbilitiesTable theme="dark" />);
-    const input = screen.getByPlaceholderText('Filter abilities');
+describe('ImprovementsTable', () => {
+  it('filters improvements by search', () => {
+    render(<ImprovementsTable theme="dark" />);
+    const input = screen.getByPlaceholderText('Filter improvements');
     fireEvent.change(input, { target: { value: 'cheat' } });
     expect(screen.getByText('Cheat Death')).toBeInTheDocument();
   });
 
   it('sort button toggles order', () => {
-    render(<AbilitiesTable theme="dark" />);
+    render(<ImprovementsTable theme="dark" />);
     const btn = screen.getByRole('button');
     const getFirst = () =>
       screen.getAllByRole('row')[1].querySelector('td')?.textContent;
@@ -30,8 +30,8 @@ describe('AbilitiesTable', () => {
   });
 
   it('applies theme classes', () => {
-    render(<AbilitiesTable theme="western" />);
-    const input = screen.getByPlaceholderText('Filter abilities');
+    render(<ImprovementsTable theme="western" />);
+    const input = screen.getByPlaceholderText('Filter improvements');
     expect(input.className).toContain(bgClasses.western);
     expect(input.className).toContain(textClasses.western);
     const table = screen.getByRole('table');

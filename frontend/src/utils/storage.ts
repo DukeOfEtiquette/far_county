@@ -9,7 +9,7 @@ export const normalizeCharacter = (c: Partial<Character>): Character => {
       ? {
           name: c.class,
           skillBonuses: {},
-          abilities: [],
+          improvements: [],
           inventory: [],
           spells: [],
           lore: [],
@@ -17,7 +17,7 @@ export const normalizeCharacter = (c: Partial<Character>): Character => {
       : (c.class ?? {
           name: '',
           skillBonuses: {},
-          abilities: [],
+          improvements: [],
           inventory: [],
           spells: [],
           lore: [],
@@ -44,8 +44,15 @@ export const normalizeCharacter = (c: Partial<Character>): Character => {
         v,
       ]),
     ),
-    skills,
-    abilities: c.abilities ?? [...(cls.abilities || [])],
+    skills: (c.skills || []).map((s) => {
+      const name = s.name === 'Marksmanship' ? 'Shooting' : s.name;
+      return {
+        ...s,
+        name,
+        type: s.type ?? SKILLS.find((d) => d.name === name)?.type ?? 'Saves',
+      };
+    }),
+    improvements: c.improvements ?? [...(cls.improvements || [])],
     inventory: c.inventory ?? [...(cls.inventory || [])],
     spells: c.spells ?? [...(cls.spells || [])],
     lore: c.lore ?? [...(cls.lore || [])],
