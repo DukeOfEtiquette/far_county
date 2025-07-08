@@ -11,6 +11,8 @@ describe('CreateCharacterBasics', () => {
     setName: jest.fn(),
     clsName: classes[0].name,
     setClsName: jest.fn(),
+    favoredSkill: 'Brawling',
+    setFavoredSkill: jest.fn(),
     chosen: {},
     toggle: jest.fn(),
     improvements: [],

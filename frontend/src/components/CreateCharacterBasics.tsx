@@ -1,6 +1,7 @@
 import type { FC } from 'react';
 import NameInput from './NameInput';
 import ClassPicker from './ClassPicker';
+import FavoredSkillSection from './FavoredSkillSection';
 import { classes } from '@src/constants/defaultData';
 import useCreateCharacter from '@src/hooks/useCreateCharacter';
 import { Theme } from '@src/hooks/useTheme';
@@ -21,6 +22,17 @@ const CreateCharacterBasics: FC<Props> = ({ state, theme }) => (
         theme={theme}
       />
     </div>
+    {(() => {
+      const cls = classes.find((c) => c.name === state.clsName);
+      return cls && cls.chooseFavoredSkill ? (
+        <FavoredSkillSection
+          cls={cls}
+          value={state.favoredSkill}
+          onChange={state.setFavoredSkill}
+          theme={theme}
+        />
+      ) : null;
+    })()}
   </>
 );
 

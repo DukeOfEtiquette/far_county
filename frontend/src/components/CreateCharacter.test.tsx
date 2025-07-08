@@ -71,6 +71,6 @@ test('local storage cleared after create', () => {
   unmount();
   expect(onCreate).toHaveBeenCalled();
   expect(localStorage.getItem(CREATE_FORM_KEY)).toBe(
-    '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[],"improvements":[]}',
+    '{"name":"","clsName":"Adventurer","chosen":{},"favoredSkill":"Brawling","loreInput":"","lore":[],"spells":[],"inventory":[],"improvements":[]}',
   );
 });

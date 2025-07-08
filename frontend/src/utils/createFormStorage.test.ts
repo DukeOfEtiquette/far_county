@@ -6,6 +6,7 @@ import {
 import type { CreateFormState } from './createFormStorage';
 import { classes } from '@src/constants/defaultData';
 import { IMPROVEMENTS } from '@src/constants/improvements';
+import { SKILLS } from '@src/constants/skills';
 import { CREATE_FORM_KEY } from '@src/constants/storageKeys';
 
 beforeEach(() => {
@@ -23,6 +24,7 @@ describe('createFormStorage', () => {
       name: '',
       clsName: classes[0].name,
       chosen: {},
+      favoredSkill: SKILLS[0].name,
       loreInput: '',
       lore: [],
       spells: [],
@@ -36,6 +38,7 @@ describe('createFormStorage', () => {
       name: 'Hero',
       clsName: classes[0].name,
       chosen: { Agility: 30 },
+      favoredSkill: SKILLS[0].name,
       loreInput: 'foo',
       lore: ['bar'],
       spells: ['zap'],
@@ -66,6 +69,7 @@ describe('createFormStorage', () => {
       name: '',
       clsName: classes[0].name,
       chosen: {},
+      favoredSkill: SKILLS[0].name,
       loreInput: '',
       lore: [],
       spells: [],

@@ -7,6 +7,8 @@ const state: ReturnType<typeof useCreateCharacter> = {
   setName: jest.fn(),
   clsName: 'Adventurer',
   setClsName: jest.fn(),
+  favoredSkill: 'Brawling',
+  setFavoredSkill: jest.fn(),
   chosen: {},
   toggle: jest.fn(),
   improvements: [],

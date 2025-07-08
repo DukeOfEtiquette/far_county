@@ -3,6 +3,7 @@ import { Character, InventoryItem, Improvement } from '@src/types';
 import { classes } from '@src/constants/defaultData';
 import { IMPROVEMENTS } from '@src/constants/improvements';
 import { generateCharacter } from '@src/utils/generateCharacter';
+import { SKILLS } from '@src/constants/skills';
 import {
   loadCreateFormState,
   saveCreateFormState,
@@ -15,6 +16,7 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
   const [name, setName] = useState(i.name);
   const [clsName, setClsName] = useState(i.clsName);
   const [chosen, setChosen] = useState<Record<string, number>>(i.chosen);
+  const [favoredSkill, setFavoredSkill] = useState(i.favoredSkill);
   const [loreInput, setLoreInput] = useState(i.loreInput);
   const [lore, setLore] = useState<string[]>(i.lore);
   const [spells, setSpells] = useState<string[]>(i.spells);
@@ -28,13 +30,24 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
       name,
       clsName,
       chosen,
+      favoredSkill,
       loreInput,
       lore,
       spells,
       inventory,
       improvements,
     });
-  }, [name, clsName, chosen, loreInput, lore, spells, inventory, improvements]);
+  }, [
+    name,
+    clsName,
+    chosen,
+    favoredSkill,
+    loreInput,
+    lore,
+    spells,
+    inventory,
+    improvements,
+  ]);
 
   const { randomizeStats, randomizeOptions } = useCharacterRandom(
     name,
@@ -82,6 +95,7 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
       spells,
       inventory,
       improvements,
+      favoredSkill,
     );
     if (!char) return;
     onCreate(char);
@@ -94,6 +108,7 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
     setSpells([]);
     setInventory([]);
     setImprovements([]);
+    setFavoredSkill(SKILLS[0].name);
   };
 
   const clearOptions = () => {
@@ -102,6 +117,7 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
     setSpells([]);
     setInventory([]);
     setImprovements([]);
+    setFavoredSkill(SKILLS[0].name);
   };
 
   const clearForm = () => {
@@ -109,6 +125,7 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
     setName('');
     setClsName(classes[0].name);
     setChosen({});
+    setFavoredSkill(SKILLS[0].name);
     clearOptions();
   };
   return {
@@ -118,6 +135,8 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
     setClsName,
     chosen,
     toggle,
+    favoredSkill,
+    setFavoredSkill,
     improvements,
     setImprovements,
     addImprovement,

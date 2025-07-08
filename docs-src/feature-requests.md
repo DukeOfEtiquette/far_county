@@ -4,10 +4,11 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 
 ## Pending
 
-- [Experienced Adventurer Class](feature-requests/experienced-adventurer-class.md)
 - [Skulk Class](feature-requests/skulk-class.md)
 
 ## Completed
+
+- [Experienced Adventurer Class](feature-requests/experienced-adventurer-class.md)
 
 - [Character List Border and Create Shortcut](feature-requests/character-list-border-create-button.md)
 - [Character Sheet Improvement Management](feature-requests/character-sheet-add-delete-abilities.md)

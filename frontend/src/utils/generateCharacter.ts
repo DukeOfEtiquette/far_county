@@ -4,6 +4,7 @@ import {
   InventoryItem,
   ImprovementState,
   Improvement,
+  CharacterClass,
 } from '@src/types';
 import { classes } from '@src/constants/defaultData';
 import { IMPROVEMENTS } from '@src/constants/improvements';
@@ -26,6 +27,7 @@ export const generateCharacter = (
   spells: string[],
   inventory: InventoryItem[],
   improvements: Improvement[],
+  favoredSkill?: string,
 ): Character | null => {
   if (!name) return null;
   const baseStats: Record<string, number> = {};
@@ -42,10 +44,19 @@ export const generateCharacter = (
   });
   const cls = classes.find((c) => c.name === clsName);
   if (!cls) return null;
-  Object.entries(cls.skillBonuses).forEach(([skill, bonus]) => {
+  const clsData: CharacterClass = {
+    ...cls,
+    skillBonuses: { ...cls.skillBonuses },
+  };
+  if (favoredSkill && cls.chooseFavoredSkill) {
+    clsData.skillBonuses[favoredSkill] =
+      (clsData.skillBonuses[favoredSkill] ?? 0) + cls.chooseFavoredSkill;
+  }
+  Object.entries(clsData.skillBonuses).forEach(([skill, bonus]) => {
+    const b = Number(bonus);
     const existing = skills.find((s) => s.name === skill);
     if (existing) {
-      existing.rating += bonus;
+      existing.rating += b;
     } else {
       const type = SKILLS.find((s) => s.name === skill)?.type || 'Saves';
       const base = 20 + roll(10);
@@ -53,7 +64,7 @@ export const generateCharacter = (
       skills.push({
         name: skill,
         type,
-        rating: base + bonus,
+        rating: base + b,
         success: false,
         failure: false,
       });
@@ -84,15 +95,15 @@ export const generateCharacter = (
   return {
     id: uuid(),
     name,
-    class: cls,
+    class: clsData,
     level: 1,
     sessions: 0,
     baseStats,
     skills,
     improvements: allImprovements,
-    inventory: [...cls.inventory, ...inventory],
-    spells: [...cls.spells, ...spells],
-    lore: [...cls.lore, ...lore],
+    inventory: [...clsData.inventory, ...inventory],
+    spells: [...clsData.spells, ...spells],
+    lore: [...clsData.lore, ...lore],
     notes: [],
     hp,
     wounds: 0,

@@ -27,6 +27,7 @@ describe('generateCharacter', () => {
       [],
       ['Bow'],
       [],
+      'Brawling',
     );
     expect(char?.lore).toContain('secret past');
     expect(char?.inventory).toContain('Bow');
@@ -37,7 +38,16 @@ describe('generateCharacter', () => {
     expect(char?.damage).toBe(0);
   });
   it('applies class skill bonuses', () => {
-    const char = generateCharacter('Hero', classes[0].name, {}, [], [], [], []);
+    const char = generateCharacter(
+      'Hero',
+      classes[0].name,
+      {},
+      [],
+      [],
+      [],
+      [],
+      'Brawling',
+    );
     const luck = char?.skills.find((s) => s.name === 'Luck');
     expect(luck?.rating).toBe(36);
   });
@@ -57,6 +67,7 @@ describe('generateCharacter', () => {
           state: 'active',
         },
       ],
+      'Brawling',
     );
     expect(
       char?.improvements.filter((a) => a.name === 'Cheat Death').length,
@@ -64,7 +75,16 @@ describe('generateCharacter', () => {
   });
 
   it('returns null when name is empty', () => {
-    const result = generateCharacter('', classes[0].name, {}, [], [], [], []);
+    const result = generateCharacter(
+      '',
+      classes[0].name,
+      {},
+      [],
+      [],
+      [],
+      [],
+      'Brawling',
+    );
     expect(result).toBeNull();
   });
 
@@ -77,7 +97,29 @@ describe('generateCharacter', () => {
       [],
       [],
       [],
+      'Brawling',
     );
     expect(result).toBeNull();
+  });
+
+  it('applies favored skill bonus for Experienced Adventurer', () => {
+    const cls = classes.find((c) => c.name === 'Experienced Adventurer');
+    if (!cls) throw new Error('class missing');
+    const char = generateCharacter(
+      'Hero',
+      cls.name,
+      {},
+      [],
+      [],
+      [],
+      [],
+      'Stealth',
+    );
+    const luck = char?.skills.find((s) => s.name === 'Luck');
+    const stealth = char?.skills.find((s) => s.name === 'Stealth');
+    const stealthBase = char?.baseStats['Stealth'] ?? 0;
+    const luckBase = char?.baseStats['Luck'] ?? 0;
+    expect(luck?.rating).toBe(luckBase + 15);
+    expect(stealth?.rating).toBe(stealthBase + 5);
   });
 });
