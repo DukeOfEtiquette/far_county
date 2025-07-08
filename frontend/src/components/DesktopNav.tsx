@@ -28,7 +28,7 @@ const DesktopNav: FC<Props> = ({ theme, onClick, onExport, onImport }) => (
     <NavItem to="/" label="Far County" theme={theme} end />
     <NavItem to="/create" label="Create" theme={theme} />
     <NavItem to="/classes" label="Classes" theme={theme} />
-    <NavItem to="/abilities" label="Abilities" theme={theme} />
+    <NavItem to="/improvements" label="Improvements" theme={theme} />
     <NavItem to="/spells" label="Spells" theme={theme} />
     <NavItem to="/rules" label="Rules" theme={theme} />
     <button

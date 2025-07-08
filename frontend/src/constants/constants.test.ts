@@ -1,4 +1,4 @@
-import { ABILITIES } from '@src/constants/abilities';
+import { IMPROVEMENTS } from '@src/constants/improvements';
 import { COMBAT_TOOLS } from '@src/constants/combatTools';
 import { baseSkills, classes } from '@src/constants/defaultData';
 import { RANDOM_NAMES, SUNDRY_OPTIONS } from '@src/constants/randomData';
@@ -6,7 +6,7 @@ import { SKILLS, BASE_SKILL_NAMES } from '@src/constants/skills';
 import { SPELLS } from '@src/constants/spells';
 import { RULES_TOKENS } from '@src/constants/rulesTokens';
 import { WEAPON_PROFILES } from '@src/constants/weaponProfiles';
-import type { AbilityInfo, CharacterClass, Spell } from '@src/types';
+import type { ImprovementInfo, CharacterClass, Spell } from '@src/types';
 import type { SkillInfo } from '@src/constants/skills';
 import type { WeaponProfile } from '@src/types';
 
@@ -20,10 +20,10 @@ describe('constants integrity', () => {
     expect(new Set(names).size).toBe(names.length);
   };
 
-  it('ABILITIES conforms to AbilityInfo[]', () => {
-    expect(Array.isArray(ABILITIES)).toBe(true);
-    expect(ABILITIES.length).toBeGreaterThan(0);
-    const ability: AbilityInfo = ABILITIES[0];
+  it('IMPROVEMENTS conforms to ImprovementInfo[]', () => {
+    expect(Array.isArray(IMPROVEMENTS)).toBe(true);
+    expect(IMPROVEMENTS.length).toBeGreaterThan(0);
+    const ability: ImprovementInfo = IMPROVEMENTS[0];
     expect(ability).toEqual(
       expect.objectContaining({
         name: expect.any(String),
@@ -31,7 +31,7 @@ describe('constants integrity', () => {
         classes: expect.any(Array),
       }),
     );
-    hasUniqueNames(ABILITIES);
+    hasUniqueNames(IMPROVEMENTS);
   });
 
   it('COMBAT_TOOLS is a unique string array', () => {
@@ -52,7 +52,7 @@ describe('constants integrity', () => {
       expect.objectContaining({
         name: expect.any(String),
         skillBonuses: expect.any(Object),
-        abilities: expect.any(Array),
+        improvements: expect.any(Array),
         inventory: expect.any(Array),
         spells: expect.any(Array),
         lore: expect.any(Array),

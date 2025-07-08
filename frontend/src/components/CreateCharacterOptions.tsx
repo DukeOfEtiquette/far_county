@@ -5,7 +5,7 @@ import { Theme } from '@src/hooks/useTheme';
 import OptionsControls from './OptionsControls';
 import InventorySection from './InventorySection';
 import SpellsSection from './SpellsSection';
-import AbilitiesSection from './AbilitiesSection';
+import ImprovementsSection from './ImprovementsSection';
 import LoreSection from './LoreSection';
 
 interface Props {
@@ -28,9 +28,9 @@ const CreateCharacterOptions: FC<Props> = ({ state, theme }) => {
         theme={theme}
       />
       <SpellsSection spells={state.spells} remove={removeSpell} theme={theme} />
-      <AbilitiesSection
-        abilities={state.abilities}
-        remove={state.removeAbility}
+      <ImprovementsSection
+        improvements={state.improvements}
+        remove={state.removeImprovement}
         theme={theme}
       />
       <LoreSection lore={state.lore} theme={theme} />

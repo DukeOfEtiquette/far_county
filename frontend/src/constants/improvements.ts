@@ -1,10 +1,9 @@
 import { classes } from './defaultData';
-import type { AbilityInfo } from '@src/types';
-
-export const ABILITIES: AbilityInfo[] = (() => {
-  const map = new Map<string, AbilityInfo>();
+import type { ImprovementInfo } from '@src/types';
+export const IMPROVEMENTS: ImprovementInfo[] = (() => {
+  const map = new Map<string, ImprovementInfo>();
   classes.forEach((cls) => {
-    cls.abilities.forEach((ab) => {
+    cls.improvements.forEach((ab) => {
       const existing = map.get(ab.name);
       if (existing) {
         existing.classes.push(cls.name);
@@ -16,6 +15,11 @@ export const ABILITIES: AbilityInfo[] = (() => {
         });
       }
     });
+  });
+  map.set('Resilience', {
+    name: 'Resilience',
+    description: '+1 HP (max 30)',
+    classes: [],
   });
   return Array.from(map.values());
 })();

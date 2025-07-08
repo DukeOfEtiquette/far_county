@@ -2,9 +2,17 @@ import { Skill } from '../types';
 
 export const skillBonus = (rating: number): number => Math.floor(rating / 10);
 
-export const calculateHp = (skills: Skill[], sessions = 0): number => {
+import type { Improvement } from '../types';
+
+export const calculateHp = (
+  skills: Skill[],
+  sessions = 0,
+  improvements: Improvement[] = [],
+): number => {
   const grit = skills.find((s) => s.name === 'Grit')?.rating ?? 0;
-  return 8 + skillBonus(grit) + sessions;
+  const base = 8 + skillBonus(grit) + sessions;
+  const bonus = improvements.filter((i) => i.name === 'Resilience').length;
+  return Math.min(30, base + bonus);
 };
 
 export const calculateDodge = (skills: Skill[]): number => {

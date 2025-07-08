@@ -2,7 +2,7 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import CharacterSheet from './CharacterSheet';
 import { textClasses } from '@src/theme/styles';
 import type { Character } from '@src/types';
-import { ABILITIES } from '@src/constants/abilities';
+import { IMPROVEMENTS } from '@src/constants/improvements';
 
 afterEach(() => {
   cleanup();
@@ -14,7 +14,7 @@ const character: Character = {
   class: {
     name: 'Adventurer',
     skillBonuses: {},
-    abilities: [],
+    improvements: [],
     inventory: [],
     spells: [],
     lore: [],
@@ -23,7 +23,7 @@ const character: Character = {
   sessions: 0,
   baseStats: {},
   skills: [],
-  abilities: [],
+  improvements: [],
   inventory: [],
   spells: [],
   lore: [],
@@ -70,8 +70,8 @@ test('adds an ability', () => {
   fireEvent.click(screen.getAllByText('Add')[0]);
   expect(onUpdate).toHaveBeenCalledWith({
     ...character,
-    abilities: [
-      { name: ABILITIES[0].name, description: ABILITIES[0].description },
+    improvements: [
+      { name: IMPROVEMENTS[0].name, description: IMPROVEMENTS[0].description },
     ],
   });
 });
@@ -79,14 +79,14 @@ test('adds an ability', () => {
 test('removes an ability', () => {
   const char: Character = {
     ...character,
-    abilities: [
-      { name: ABILITIES[0].name, description: ABILITIES[0].description },
+    improvements: [
+      { name: IMPROVEMENTS[0].name, description: IMPROVEMENTS[0].description },
     ],
   };
   const onUpdate = jest.fn();
   render(<CharacterSheet character={char} onUpdate={onUpdate} theme="dark" />);
   fireEvent.click(screen.getByText('x'));
-  expect(onUpdate).toHaveBeenCalledWith({ ...char, abilities: [] });
+  expect(onUpdate).toHaveBeenCalledWith({ ...char, improvements: [] });
 });
 
 test('adds inventory item', () => {
