@@ -20,8 +20,8 @@ export default function useImprovementState(
     const info = options.find((o) => o.name === choice);
     if (!info) return;
     if (
-      info.name === 'Cheat Death' &&
-      improvements.some((i) => i.name === 'Cheat Death' && i.state === 'active')
+      ['Cheat Death', 'Cheat Danger'].includes(info.name) &&
+      improvements.some((i) => i.name === info.name && i.state === 'active')
     ) {
       return;
     }
@@ -68,10 +68,10 @@ export default function useImprovementState(
     if (!imp || imp.state === 'permanent') return;
     const newState = imp.state === 'active' ? 'used' : 'active';
     if (
-      imp.name === 'Cheat Death' &&
+      ['Cheat Death', 'Cheat Danger'].includes(imp.name) &&
       newState === 'active' &&
       improvements.some(
-        (i, n) => i.name === 'Cheat Death' && i.state === 'active' && n !== idx,
+        (i, n) => i.name === imp.name && i.state === 'active' && n !== idx,
       )
     ) {
       return;

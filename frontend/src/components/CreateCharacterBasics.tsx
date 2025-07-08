@@ -27,6 +27,7 @@ const CreateCharacterBasics: FC<Props> = ({ state, theme }) => (
       <div className="mt-2">
         <h4 className={`font-bold ${textClasses[theme]}`}>Favored Skill</h4>
         <p className={`${textClasses[theme]}`}>Luck +15%</p>
+        <p className={`${textClasses[theme]}`}>+5% to selected skill</p>
         <select
           className={`w-full p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
           value={state.favoredSkill}
@@ -36,7 +37,6 @@ const CreateCharacterBasics: FC<Props> = ({ state, theme }) => (
             <option key={s}>{s}</option>
           ))}
         </select>
-        <p className={`${textClasses[theme]}`}>+5% to selected skill</p>
       </div>
     )}
   </>

@@ -66,7 +66,7 @@ export const generateCharacter = (
     }
   });
   const allImprovements = [
-    ...cls.improvements.map((a) => ({ ...a })),
+    ...(cls.startingImprovements ?? []).map((a) => ({ ...a })),
     ...improvements.map((imp) => {
       const info = IMPROVEMENTS.find((a) => a.name === imp.name);
       return {

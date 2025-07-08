@@ -45,4 +45,10 @@ describe('CreateCharacterBasics', () => {
     fireEvent.change(select, { target: { value: classes[0].name } });
     expect(state.setClsName).toHaveBeenCalledWith(classes[0].name);
   });
+
+  it('shows favored skill helper text', () => {
+    const expState = { ...state, clsName: 'Experienced Adventurer' };
+    render(<CreateCharacterBasics state={expState} theme="dark" />);
+    expect(screen.getByText('+5% to selected skill')).toBeInTheDocument();
+  });
 });

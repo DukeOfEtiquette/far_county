@@ -16,6 +16,14 @@ export const classes: CharacterClass[] = [
         state: 'active',
       },
     ],
+    startingImprovements: [
+      {
+        name: 'Cheat Death',
+        description:
+          'The next time you would die, toss a coin. On success, you must cross out this Improvement, but you survive. On failure, you perish.',
+        state: 'active',
+      },
+    ],
     inventory: [],
     spells: [],
     lore: [],
@@ -48,6 +56,7 @@ export const classes: CharacterClass[] = [
         state: 'permanent',
       },
     ],
+    startingImprovements: [],
     inventory: [],
     spells: [],
     lore: [],

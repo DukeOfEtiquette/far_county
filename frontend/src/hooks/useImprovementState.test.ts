@@ -92,6 +92,23 @@ describe('useImprovementState', () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
+  it('enforces single active Cheat Danger', () => {
+    const imps: Improvement[] = [
+      { name: 'Cheat Danger', description: 'desc', state: 'active' },
+    ];
+    const onChange = jest.fn();
+    const { result } = renderHook(() =>
+      useImprovementState(imps, onChange, IMPROVEMENTS, BASE_SKILL_NAMES),
+    );
+    act(() => {
+      result.current.setChoice('Cheat Danger');
+    });
+    act(() => {
+      result.current.add();
+    });
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it('ignores blank input', () => {
     const onChange = jest.fn();
     const { result } = renderHook(() =>

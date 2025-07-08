@@ -22,6 +22,8 @@ export interface CharacterClass {
   /** bonus applied to a player-chosen Favored Skill at creation */
   favoredSkillBonus?: number;
   improvements: Improvement[];
+  /** improvements granted automatically when the class is chosen */
+  startingImprovements?: Improvement[];
   inventory: InventoryItem[];
   spells: string[];
   lore: string[];
