@@ -29,9 +29,10 @@ const state: ReturnType<typeof useCreateCharacter> = {
   clearForm: jest.fn(),
 };
 
-it('adds spell', () => {
+it('adds spell and improvement', () => {
   render(<SpellImprovementPickers state={state} theme="dark" />);
   fireEvent.click(screen.getAllByText('Add')[0]);
   expect(state.setSpells).toHaveBeenCalledWith(['Acid Spray']);
-  expect(state.addImprovement).not.toHaveBeenCalled();
+  fireEvent.click(screen.getAllByText('Add')[1]);
+  expect(state.addImprovement).toHaveBeenCalled();
 });

@@ -5,8 +5,9 @@ import { Theme } from '@src/hooks/useTheme';
 import OptionsControls from './OptionsControls';
 import InventorySection from './InventorySection';
 import SpellsSection from './SpellsSection';
-import ImprovementSelector from './ImprovementSelector';
+import ImprovementsSection from './ImprovementsSection';
 import { IMPROVEMENTS } from '@src/constants/improvements';
+import useImprovementState from '@src/hooks/useImprovementState';
 import LoreSection from './LoreSection';
 
 interface Props {
@@ -21,6 +22,11 @@ const CreateCharacterOptions: FC<Props> = ({ state, theme }) => {
   const abilityOptions = IMPROVEMENTS.filter((a) =>
     a.classes.includes(state.clsName),
   );
+  const { remove, toggleUsed } = useImprovementState(
+    state.improvements,
+    state.setImprovements,
+    abilityOptions,
+  );
   return (
     <>
       <OptionsControls state={state} inv={inv} theme={theme} />
@@ -32,10 +38,10 @@ const CreateCharacterOptions: FC<Props> = ({ state, theme }) => {
         theme={theme}
       />
       <SpellsSection spells={state.spells} remove={removeSpell} theme={theme} />
-      <ImprovementSelector
+      <ImprovementsSection
         improvements={state.improvements}
-        options={abilityOptions}
-        onChange={state.setImprovements}
+        remove={remove}
+        toggleUsed={toggleUsed}
         theme={theme}
       />
       <LoreSection lore={state.lore} theme={theme} />
