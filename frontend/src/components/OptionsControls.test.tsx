@@ -6,11 +6,12 @@ import useInventoryState from '@src/hooks/useInventoryState';
 const state: ReturnType<typeof useCreateCharacter> = {
   name: '',
   setName: jest.fn(),
-  clsName: '',
+  clsName: 'Adventurer',
   setClsName: jest.fn(),
   chosen: {},
   toggle: jest.fn(),
   improvements: [],
+  setImprovements: jest.fn(),
   addImprovement: jest.fn(),
   removeImprovement: jest.fn(),
   loreInput: '',
