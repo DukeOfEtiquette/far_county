@@ -38,7 +38,7 @@ test('navigate between pages', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /Tester/i })).toBeVisible();
 
-  await page.getByRole('link', { name: 'Create' }).click();
+  await page.getByRole('link', { name: 'Create', exact: true }).click();
   await expect(page.getByPlaceholder('Name')).toBeVisible();
 
   await page.getByRole('link', { name: 'Rules' }).click();

@@ -43,6 +43,6 @@ test('update improvements and inventory', async ({ page }) => {
   expect(charsAfterAbility[0].improvements[0].name).toBe('Cheat Death');
   await page.getByTestId('add-button').click();
   await expect(
-    page.locator('ul li').filter({ hasText: 'Hand Weapon' }),
+    page.locator('ol li').filter({ hasText: 'Hand Weapon' }),
   ).toBeVisible();
 });
