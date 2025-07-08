@@ -3,7 +3,9 @@ import {
   saveCreateFormState,
   clearCreateFormState,
 } from './createFormStorage';
+import type { CreateFormState } from './createFormStorage';
 import { classes } from '@src/constants/defaultData';
+import { IMPROVEMENTS } from '@src/constants/improvements';
 import { CREATE_FORM_KEY } from '@src/constants/storageKeys';
 
 beforeEach(() => {
@@ -30,7 +32,7 @@ describe('createFormStorage', () => {
   });
 
   it('saves and loads state', () => {
-    const state = {
+    const state: CreateFormState = {
       name: 'Hero',
       clsName: classes[0].name,
       chosen: { Agility: 30 },
@@ -38,7 +40,13 @@ describe('createFormStorage', () => {
       lore: ['bar'],
       spells: ['zap'],
       inventory: [{ name: 'Torch', low: false }],
-      improvements: [],
+      improvements: [
+        {
+          name: IMPROVEMENTS[0].name,
+          description: IMPROVEMENTS[0].description,
+          state: 'active',
+        },
+      ],
     };
     const spy = jest.spyOn(localStorage.__proto__, 'setItem');
     saveCreateFormState(state);

@@ -1,6 +1,7 @@
 import { renderHook, act } from '@testing-library/react';
 import useCreateCharacter from './useCreateCharacter';
 import { baseSkills, classes } from '@src/constants/defaultData';
+import { IMPROVEMENTS } from '@src/constants/improvements';
 import { COMBAT_TOOLS } from '@src/constants/combatTools';
 import { RANDOM_NAMES, SUNDRY_OPTIONS } from '@src/constants/randomData';
 import { SPELLS } from '@src/constants/spells';
@@ -95,11 +96,31 @@ describe('useCreateCharacter', () => {
       result.current.addImprovement('Cheat Death');
       result.current.addImprovement('Cheat Death');
     });
-    expect(result.current.improvements).toEqual(['Cheat Death', 'Cheat Death']);
+    expect(result.current.improvements).toEqual([
+      {
+        name: 'Cheat Death',
+        description:
+          IMPROVEMENTS.find((a) => a.name === 'Cheat Death')?.description ?? '',
+        state: 'active',
+      },
+      {
+        name: 'Cheat Death',
+        description:
+          IMPROVEMENTS.find((a) => a.name === 'Cheat Death')?.description ?? '',
+        state: 'active',
+      },
+    ]);
     act(() => {
       result.current.removeImprovement(0);
     });
-    expect(result.current.improvements).toEqual(['Cheat Death']);
+    expect(result.current.improvements).toEqual([
+      {
+        name: 'Cheat Death',
+        description:
+          IMPROVEMENTS.find((a) => a.name === 'Cheat Death')?.description ?? '',
+        state: 'active',
+      },
+    ]);
   });
 
   it('prepends improvements when adding', () => {
@@ -108,7 +129,10 @@ describe('useCreateCharacter', () => {
       result.current.addImprovement('First');
       result.current.addImprovement('Second');
     });
-    expect(result.current.improvements).toEqual(['Second', 'First']);
+    expect(result.current.improvements.map((i) => i.name)).toEqual([
+      'Second',
+      'First',
+    ]);
   });
 
   it('creates character and resets state', () => {

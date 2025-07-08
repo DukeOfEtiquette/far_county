@@ -1,4 +1,10 @@
-import { Character, Skill, InventoryItem, ImprovementState } from '@src/types';
+import {
+  Character,
+  Skill,
+  InventoryItem,
+  ImprovementState,
+  Improvement,
+} from '@src/types';
 import { classes } from '@src/constants/defaultData';
 import { IMPROVEMENTS } from '@src/constants/improvements';
 import { SKILLS } from '@src/constants/skills';
@@ -19,7 +25,7 @@ export const generateCharacter = (
   lore: string[],
   spells: string[],
   inventory: InventoryItem[],
-  improvements: string[],
+  improvements: Improvement[],
 ): Character | null => {
   if (!name) return null;
   const baseStats: Record<string, number> = {};
@@ -55,14 +61,16 @@ export const generateCharacter = (
   });
   const allImprovements = [
     ...cls.improvements.map((a) => ({ ...a })),
-    ...improvements.map((name) => {
-      const info = IMPROVEMENTS.find((a) => a.name === name);
+    ...improvements.map((imp) => {
+      const info = IMPROVEMENTS.find((a) => a.name === imp.name);
       return {
-        name,
-        description: info ? info.description : '',
-        state: (info?.type === 'permanent'
-          ? 'permanent'
-          : 'active') as ImprovementState,
+        name: imp.name,
+        description: imp.description || info?.description || '',
+        state:
+          imp.state ??
+          ((info?.type === 'permanent'
+            ? 'permanent'
+            : 'active') as ImprovementState),
       };
     }),
   ];
