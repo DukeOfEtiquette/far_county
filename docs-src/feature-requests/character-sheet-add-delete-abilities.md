@@ -1,4 +1,4 @@
-## Feature Request: Character Sheet Ability Management
+## Feature Request: Character Sheet Improvement Management
 
 **Background:**
 After a character has been created, players may gain new abilities or lose existing ones during play. The current Character Sheet only displays starting abilities with no way to modify them afterward.
@@ -16,17 +16,17 @@ None, assuming abilities are stored alongside other character fields.
 
 **Implementation Details:**
 
-- Create an `AbilitySelector` component similar to `InventorySelector` that manages an array of abilities in state.
+- Create an `ImprovementSelector` component similar to `InventorySelector` that manages an array of abilities in state.
 - Update the Character Sheet to render this component and persist ability changes to local storage or the backend.
 
 **Assumptions:**
 
-- Abilities are simple string entries without additional metadata.
+- Improvements are simple string entries without additional metadata.
 - Existing storage utilities can persist the updated ability list.
 
 **Evaluation Criteria:**
 
 - Players can add new abilities and delete existing ones on the Character Sheet.
-- Ability changes persist when reloading the Character Sheet.
+- Improvement changes persist when reloading the Character Sheet.
 
 Status: Completed

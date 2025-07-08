@@ -12,9 +12,9 @@ describe('CreateCharacterOptions', () => {
     setClsName: jest.fn(),
     chosen: {},
     toggle: jest.fn(),
-    abilities: [],
-    addAbility: jest.fn(),
-    removeAbility: jest.fn(),
+    improvements: [],
+    addImprovement: jest.fn(),
+    removeImprovement: jest.fn(),
     loreInput: '',
     setLoreInput: jest.fn(),
     lore: [],
@@ -37,7 +37,7 @@ describe('CreateCharacterOptions', () => {
       target: { value: 'note' },
     });
     fireEvent.click(screen.getAllByText('Add')[2]);
-    expect(state.addAbility).toHaveBeenCalled();
+    expect(state.addImprovement).toHaveBeenCalled();
     fireEvent.click(screen.getAllByText('Add')[3]);
     expect(state.setLoreInput).toHaveBeenCalledWith('note');
     expect(state.addLore).toHaveBeenCalled();

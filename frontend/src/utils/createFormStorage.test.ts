@@ -25,7 +25,7 @@ describe('createFormStorage', () => {
       lore: [],
       spells: [],
       inventory: [],
-      abilities: [],
+      improvements: [],
     });
   });
 
@@ -38,7 +38,7 @@ describe('createFormStorage', () => {
       lore: ['bar'],
       spells: ['zap'],
       inventory: [{ name: 'Torch', low: false }],
-      abilities: [],
+      improvements: [],
     };
     const spy = jest.spyOn(localStorage.__proto__, 'setItem');
     saveCreateFormState(state);
@@ -62,7 +62,7 @@ describe('createFormStorage', () => {
       lore: [],
       spells: [],
       inventory: [],
-      abilities: [],
+      improvements: [],
     });
   });
 

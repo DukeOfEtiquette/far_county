@@ -1,28 +1,28 @@
 import { render, screen, cleanup } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import AbilitiesPage from './AbilitiesPage';
+import ImprovementsPage from './ImprovementsPage';
 import { textClasses } from '@src/theme/styles';
 
 afterEach(() => cleanup());
 
-describe('AbilitiesPage', () => {
+describe('ImprovementsPage', () => {
   it('renders table and heading', () => {
     render(
       <MemoryRouter>
-        <AbilitiesPage theme="dark" />
+        <ImprovementsPage theme="dark" />
       </MemoryRouter>,
     );
-    expect(screen.getByText('Abilities')).toBeInTheDocument();
+    expect(screen.getByText('Improvements')).toBeInTheDocument();
     expect(screen.getByText('Cheat Death')).toBeInTheDocument();
   });
 
   it('applies theme classes', () => {
     render(
       <MemoryRouter>
-        <AbilitiesPage theme="western" />
+        <ImprovementsPage theme="western" />
       </MemoryRouter>,
     );
-    expect(screen.getByText('Abilities').className).toContain(
+    expect(screen.getByText('Improvements').className).toContain(
       textClasses.western,
     );
   });

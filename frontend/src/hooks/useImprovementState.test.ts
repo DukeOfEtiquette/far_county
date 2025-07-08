@@ -1,0 +1,78 @@
+import { renderHook, act } from '@testing-library/react';
+import useImprovementState from './useImprovementState';
+import type { Improvement } from '@src/types';
+import { IMPROVEMENTS } from '@src/constants/improvements';
+
+afterEach(() => {
+  jest.restoreAllMocks();
+});
+
+describe('useImprovementState', () => {
+  it('adds ability from options', () => {
+    const onChange = jest.fn();
+    const opts = IMPROVEMENTS.slice(0, 1);
+    const { result } = renderHook(() =>
+      useImprovementState([], onChange, opts),
+    );
+    act(() => result.current.add());
+    expect(onChange).toHaveBeenCalledWith([
+      {
+        name: opts[0].name,
+        description: opts[0].description,
+        state: opts[0].type === 'permanent' ? 'permanent' : 'active',
+      },
+    ]);
+  });
+
+  it('removes ability by index', () => {
+    const improvementsList: Improvement[] = [
+      {
+        name: IMPROVEMENTS[0].name,
+        description: IMPROVEMENTS[0].description,
+        state: 'active',
+      },
+    ];
+    const onChange = jest.fn();
+    const { result } = renderHook(() =>
+      useImprovementState(improvementsList, onChange, IMPROVEMENTS),
+    );
+    act(() => result.current.remove(0));
+    expect(onChange).toHaveBeenCalledWith([]);
+  });
+
+  it('toggles used state', () => {
+    const imps: Improvement[] = [
+      { name: 'Cheat Death', description: 'desc', state: 'active' },
+    ];
+    const onChange = jest.fn();
+    const { result } = renderHook(() =>
+      useImprovementState(imps, onChange, IMPROVEMENTS),
+    );
+    act(() => result.current.toggleUsed(0));
+    expect(onChange).toHaveBeenCalledWith([
+      { name: 'Cheat Death', description: 'desc', state: 'used' },
+    ]);
+  });
+
+  it('enforces single active Cheat Death', () => {
+    const imps: Improvement[] = [
+      { name: 'Cheat Death', description: 'desc', state: 'active' },
+    ];
+    const onChange = jest.fn();
+    const { result } = renderHook(() =>
+      useImprovementState(imps, onChange, IMPROVEMENTS),
+    );
+    act(() => result.current.add());
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('ignores blank input', () => {
+    const onChange = jest.fn();
+    const { result } = renderHook(() =>
+      useImprovementState([], onChange, IMPROVEMENTS),
+    );
+    act(() => result.current.setChoice(''));
+    act(() => result.current.add());
+    expect(onChange).not.toHaveBeenCalled();
+  });
+});

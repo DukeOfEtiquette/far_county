@@ -1,14 +1,14 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import AbilityPicker from './AbilityPicker';
+import ImprovementPicker from './ImprovementPicker';
 import { bgClasses } from '@src/theme/styles';
-import { ABILITIES } from '@src/constants/abilities';
+import { IMPROVEMENTS } from '@src/constants/improvements';
 
-const options = ABILITIES.slice(0, 1);
+const options = IMPROVEMENTS.slice(0, 1);
 
 test('calls add when button clicked', () => {
   const add = jest.fn();
   render(
-    <AbilityPicker
+    <ImprovementPicker
       options={options}
       choice={options[0].name}
       setChoice={() => {}}
@@ -22,7 +22,7 @@ test('calls add when button clicked', () => {
 
 test('applies theme classes', () => {
   render(
-    <AbilityPicker
+    <ImprovementPicker
       options={options}
       choice={options[0].name}
       setChoice={() => {}}
@@ -30,7 +30,7 @@ test('applies theme classes', () => {
       theme="western"
     />,
   );
-  expect(screen.getByTestId('ability-select').className).toContain(
+  expect(screen.getByTestId('improvement-select').className).toContain(
     bgClasses.western,
   );
 });

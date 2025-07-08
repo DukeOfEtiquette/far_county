@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import AddItemControls from './AddItemControls';
 import LoreInput from './LoreInput';
-import SpellAbilityPickers from './SpellAbilityPickers';
+import SpellImprovementPickers from './SpellImprovementPickers';
 import OptionsButtons from './OptionsButtons';
 import useInventoryState from '@src/hooks/useInventoryState';
 import useCreateCharacter from '@src/hooks/useCreateCharacter';
@@ -31,7 +31,7 @@ const OptionsControls: FC<Props> = ({ state, inv, theme }) => (
       add={inv.add}
       theme={theme}
     />
-    <SpellAbilityPickers state={state} theme={theme} />
+    <SpellImprovementPickers state={state} theme={theme} />
     <LoreInput
       value={state.loreInput}
       onChange={state.setLoreInput}
