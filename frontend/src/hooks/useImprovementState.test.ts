@@ -24,6 +24,26 @@ describe('useImprovementState', () => {
     ]);
   });
 
+  it('prepends ability to existing list', () => {
+    const existing: Improvement[] = [
+      { name: 'Old', description: 'desc', state: 'active' },
+    ];
+    const onChange = jest.fn();
+    const opts = IMPROVEMENTS.slice(0, 1);
+    const { result } = renderHook(() =>
+      useImprovementState(existing, onChange, opts),
+    );
+    act(() => result.current.add());
+    expect(onChange).toHaveBeenCalledWith([
+      {
+        name: opts[0].name,
+        description: opts[0].description,
+        state: opts[0].type === 'permanent' ? 'permanent' : 'active',
+      },
+      ...existing,
+    ]);
+  });
+
   it('removes ability by index', () => {
     const improvementsList: Improvement[] = [
       {

@@ -24,12 +24,12 @@ export default function useImprovementState(
       return;
     }
     onChange([
-      ...improvements,
       {
         name: info.name,
         description: info.description,
         state: info.type === 'permanent' ? 'permanent' : 'active',
       },
+      ...improvements,
     ]);
   };
 

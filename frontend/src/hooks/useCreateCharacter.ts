@@ -58,7 +58,7 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
 
   const addImprovement = (name: string) => {
     if (!name) return;
-    setImprovements((a) => [...a, name]);
+    setImprovements((a) => [name, ...a]);
   };
 
   const removeImprovement = (idx: number) => {

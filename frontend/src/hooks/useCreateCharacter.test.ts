@@ -102,6 +102,15 @@ describe('useCreateCharacter', () => {
     expect(result.current.improvements).toEqual(['Cheat Death']);
   });
 
+  it('prepends improvements when adding', () => {
+    const { result } = renderHook(() => useCreateCharacter(jest.fn()));
+    act(() => {
+      result.current.addImprovement('First');
+      result.current.addImprovement('Second');
+    });
+    expect(result.current.improvements).toEqual(['Second', 'First']);
+  });
+
   it('creates character and resets state', () => {
     const onCreate = jest.fn();
     const char = {
