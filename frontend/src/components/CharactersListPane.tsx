@@ -18,18 +18,9 @@ const CharactersListPane: FC<Props> = ({
   onDelete,
   theme,
 }) => {
-  const borderColor =
-    theme === 'dark'
-      ? 'border-gray-700'
-      : theme === 'western'
-        ? 'border-bronze'
-        : theme === 'eldritch'
-          ? 'border-green-500'
-          : 'border-gray-300';
-
   return (
     <div className="md:col-span-1">
-      <div className={`space-y-4 border rounded p-2 ${borderColor}`}>
+      <div className="space-y-4 border rounded p-2">
         <CharacterList
           characters={characters}
           activeId={activeId}
