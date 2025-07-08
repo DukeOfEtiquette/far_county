@@ -38,3 +38,5 @@ Provides an advanced class option for players seeking greater survivability and 
 - The class correctly applies +15% Luck and +5% to the chosen skill on creation.
 - Cheat Death and Cheat Danger may be marked off and function as coin flips when triggered.
 - Resilience and Expertise apply their bonuses only within the specified limits.
+
+Status: Completed

@@ -27,6 +27,8 @@ const state: ReturnType<typeof useCreateCharacter> = {
   clearOptions: jest.fn(),
   clearStats: jest.fn(),
   clearForm: jest.fn(),
+  favoredSkill: 'Luck',
+  setFavoredSkill: jest.fn(),
 };
 
 it('adds spell', () => {

@@ -19,6 +19,8 @@ export type InventoryItem = string | SundryItem;
 export interface CharacterClass {
   name: string;
   skillBonuses: Record<string, number>;
+  /** bonus applied to a player-chosen Favored Skill at creation */
+  favoredSkillBonus?: number;
   improvements: Improvement[];
   inventory: InventoryItem[];
   spells: string[];
@@ -56,4 +58,8 @@ export interface Improvement {
   name: string;
   description: string;
   state: ImprovementState;
+  /** skill affected by this improvement, if applicable */
+  skill?: string;
+  /** numeric bonus provided by this improvement */
+  bonus?: number;
 }

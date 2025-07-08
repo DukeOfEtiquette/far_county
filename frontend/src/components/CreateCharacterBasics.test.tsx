@@ -1,6 +1,6 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import CreateCharacterBasics from './CreateCharacterBasics';
-import { classes } from '@src/constants/defaultData';
+import { classes, baseSkills } from '@src/constants/defaultData';
 import useCreateCharacter from '@src/hooks/useCreateCharacter';
 
 afterEach(() => cleanup());
@@ -30,6 +30,8 @@ describe('CreateCharacterBasics', () => {
     clearOptions: jest.fn(),
     clearStats: jest.fn(),
     clearForm: jest.fn(),
+    favoredSkill: baseSkills[0],
+    setFavoredSkill: jest.fn(),
   } as unknown as ReturnType<typeof useCreateCharacter>;
 
   it('renders values and calls change handlers', () => {

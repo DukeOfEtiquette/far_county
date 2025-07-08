@@ -6,8 +6,10 @@ export default function useImprovementState(
   improvements: Improvement[],
   onChange: (improvements: Improvement[]) => void,
   options: ImprovementInfo[],
+  skills: string[],
 ) {
   const [choice, setChoice] = useState(options[0]?.name ?? '');
+  const [skillChoice, setSkillChoice] = useState(skills[0] ?? '');
 
   useEffect(() => {
     setChoice(options[0]?.name ?? '');
@@ -23,14 +25,38 @@ export default function useImprovementState(
     ) {
       return;
     }
-    onChange([
-      {
-        name: info.name,
-        description: info.description,
-        state: info.type === 'permanent' ? 'permanent' : 'active',
-      },
-      ...improvements,
-    ]);
+    if (choice === 'Expertise') {
+      const idx = improvements.findIndex(
+        (i) => i.name === 'Expertise' && i.skill === skillChoice,
+      );
+      if (idx >= 0) {
+        const updated = [...improvements];
+        const current = updated[idx];
+        const bonus = Math.min(30, (current.bonus ?? 0) + 10);
+        updated[idx] = { ...current, bonus };
+        onChange(updated);
+      } else {
+        onChange([
+          {
+            name: 'Expertise',
+            description: info.description,
+            state: 'permanent',
+            skill: skillChoice,
+            bonus: 10,
+          },
+          ...improvements,
+        ]);
+      }
+    } else {
+      onChange([
+        {
+          name: info.name,
+          description: info.description,
+          state: info.type === 'permanent' ? 'permanent' : 'active',
+        },
+        ...improvements,
+      ]);
+    }
   };
 
   const remove = (idx: number) => {
@@ -55,5 +81,13 @@ export default function useImprovementState(
     onChange(updated);
   };
 
-  return { choice, setChoice, add, remove, toggleUsed };
+  return {
+    choice,
+    setChoice,
+    skillChoice,
+    setSkillChoice,
+    add,
+    remove,
+    toggleUsed,
+  };
 }

@@ -22,6 +22,7 @@ export const generateCharacter = (
   name: string,
   clsName: string,
   chosen: Record<string, number>,
+  favoredSkill: string,
   lore: string[],
   spells: string[],
   inventory: InventoryItem[],
@@ -42,7 +43,12 @@ export const generateCharacter = (
   });
   const cls = classes.find((c) => c.name === clsName);
   if (!cls) return null;
-  Object.entries(cls.skillBonuses).forEach(([skill, bonus]) => {
+  const bonuses = { ...cls.skillBonuses };
+  if (favoredSkill && cls.favoredSkillBonus) {
+    bonuses[favoredSkill] =
+      (bonuses[favoredSkill] ?? 0) + cls.favoredSkillBonus;
+  }
+  Object.entries(bonuses).forEach(([skill, bonus]) => {
     const existing = skills.find((s) => s.name === skill);
     if (existing) {
       existing.rating += bonus;
@@ -71,9 +77,22 @@ export const generateCharacter = (
           ((info?.type === 'permanent'
             ? 'permanent'
             : 'active') as ImprovementState),
+        skill: imp.skill,
+        bonus: imp.bonus,
       };
     }),
   ];
+
+  allImprovements.forEach((imp) => {
+    if (imp.name === 'Expertise' && imp.skill) {
+      const skill = skills.find((s) => s.name === imp.skill);
+      if (skill) {
+        const add = Math.min(10, Math.max(0, imp.bonus ?? 10));
+        skill.rating += add;
+        imp.bonus = imp.bonus ?? add;
+      }
+    }
+  });
 
   const resilienceCount = allImprovements.filter(
     (i) => i.name === 'Resilience',
@@ -84,7 +103,7 @@ export const generateCharacter = (
   return {
     id: uuid(),
     name,
-    class: cls,
+    class: { ...cls, skillBonuses: bonuses },
     level: 1,
     sessions: 0,
     baseStats,
