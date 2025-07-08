@@ -27,6 +27,7 @@ describe('generateCharacter', () => {
       [],
       ['Bow'],
       [],
+      undefined,
     );
     expect(char?.lore).toContain('secret past');
     expect(char?.inventory).toContain('Bow');
@@ -37,7 +38,16 @@ describe('generateCharacter', () => {
     expect(char?.damage).toBe(0);
   });
   it('applies class skill bonuses', () => {
-    const char = generateCharacter('Hero', classes[0].name, {}, [], [], [], []);
+    const char = generateCharacter(
+      'Hero',
+      classes[0].name,
+      {},
+      [],
+      [],
+      [],
+      [],
+      undefined,
+    );
     const luck = char?.skills.find((s) => s.name === 'Luck');
     expect(luck?.rating).toBe(36);
   });
@@ -57,14 +67,41 @@ describe('generateCharacter', () => {
           state: 'active',
         },
       ],
+      undefined,
     );
     expect(
       char?.improvements.filter((a) => a.name === 'Cheat Death').length,
     ).toBe(2);
   });
 
+  it('applies favored skill and expertise bonuses', () => {
+    const char = generateCharacter(
+      'Hero',
+      'Experienced Adventurer',
+      {},
+      [],
+      [],
+      [],
+      [{ name: 'Expertise (Agility)', description: '10', state: 'permanent' }],
+      'Agility',
+    );
+    const luck = char?.skills.find((s) => s.name === 'Luck');
+    const agi = char?.skills.find((s) => s.name === 'Agility');
+    expect(luck?.rating).toBe(41);
+    expect(agi?.rating).toBe(41);
+  });
+
   it('returns null when name is empty', () => {
-    const result = generateCharacter('', classes[0].name, {}, [], [], [], []);
+    const result = generateCharacter(
+      '',
+      classes[0].name,
+      {},
+      [],
+      [],
+      [],
+      [],
+      undefined,
+    );
     expect(result).toBeNull();
   });
 
@@ -77,6 +114,7 @@ describe('generateCharacter', () => {
       [],
       [],
       [],
+      undefined,
     );
     expect(result).toBeNull();
   });

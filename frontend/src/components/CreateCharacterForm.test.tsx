@@ -13,6 +13,8 @@ function makeState() {
     setName: jest.fn(),
     clsName: 'Adventurer',
     setClsName: jest.fn(),
+    favoredSkill: 'Luck',
+    setFavoredSkill: jest.fn(),
     chosen: {},
     toggle: jest.fn(),
     improvements: [],

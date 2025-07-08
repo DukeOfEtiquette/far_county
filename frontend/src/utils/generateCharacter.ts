@@ -26,6 +26,7 @@ export const generateCharacter = (
   spells: string[],
   inventory: InventoryItem[],
   improvements: Improvement[],
+  favoredSkill?: string,
 ): Character | null => {
   if (!name) return null;
   const baseStats: Record<string, number> = {};
@@ -42,7 +43,12 @@ export const generateCharacter = (
   });
   const cls = classes.find((c) => c.name === clsName);
   if (!cls) return null;
-  Object.entries(cls.skillBonuses).forEach(([skill, bonus]) => {
+  const clsCopy = { ...cls, skillBonuses: { ...cls.skillBonuses } };
+  if (favoredSkill) {
+    clsCopy.skillBonuses[favoredSkill] =
+      (clsCopy.skillBonuses[favoredSkill] ?? 0) + 5;
+  }
+  Object.entries(clsCopy.skillBonuses).forEach(([skill, bonus]) => {
     const existing = skills.find((s) => s.name === skill);
     if (existing) {
       existing.rating += bonus;
@@ -75,6 +81,29 @@ export const generateCharacter = (
     }),
   ];
 
+  allImprovements.forEach((imp) => {
+    const match = imp.name.match(/^Expertise \((.+)\)$/);
+    if (match) {
+      const skill = match[1];
+      const bonus = parseInt(imp.description) || 10;
+      const existing = skills.find((s) => s.name === skill);
+      if (existing) {
+        existing.rating += bonus;
+      } else {
+        const type = SKILLS.find((s) => s.name === skill)?.type || 'Saves';
+        const base = 20 + roll(10);
+        baseStats[skill] = base;
+        skills.push({
+          name: skill,
+          type,
+          rating: base + bonus,
+          success: false,
+          failure: false,
+        });
+      }
+    }
+  });
+
   const resilienceCount = allImprovements.filter(
     (i) => i.name === 'Resilience',
   ).length;
@@ -84,15 +113,15 @@ export const generateCharacter = (
   return {
     id: uuid(),
     name,
-    class: cls,
+    class: clsCopy,
     level: 1,
     sessions: 0,
     baseStats,
     skills,
     improvements: allImprovements,
-    inventory: [...cls.inventory, ...inventory],
-    spells: [...cls.spells, ...spells],
-    lore: [...cls.lore, ...lore],
+    inventory: [...clsCopy.inventory, ...inventory],
+    spells: [...clsCopy.spells, ...spells],
+    lore: [...clsCopy.lore, ...lore],
     notes: [],
     hp,
     wounds: 0,

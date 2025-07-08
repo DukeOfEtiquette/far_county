@@ -73,6 +73,21 @@ export const RULES_TOKENS: Token[] = [
   },
   {
     type: 'p',
+    text: '**Experienced Adventurer**',
+  },
+  {
+    type: 'ul',
+    items: [
+      'Favored Skill: Luck +5%',
+      'Favored Skill: +5% to one chosen skill',
+      'Cheat Death: The next time you would die, toss a coin. On success, you must cross out this Improvement, but you survive. On failure, you perish.',
+      'Cheat Danger: When you fail a save, you may cross out this Improvement then toss a coin. On success, you succeed instead.',
+      'Resilience: Gain +1 HP (maximum 30).',
+      'Expertise: Choose a Skill. Gain +10% to that skill (maximum +30%).',
+    ],
+  },
+  {
+    type: 'p',
     text: 'When you die (or at any other time you wish), you may create a new character of any class that the party has unlocked through play. In the course of play, characters may also gain "templates" that stack with their class and provide additional options for Advances (and sometimes other additional rules).',
   },
   {
