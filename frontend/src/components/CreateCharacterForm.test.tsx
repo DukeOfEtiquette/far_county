@@ -73,15 +73,15 @@ test('calls callbacks on user actions', () => {
   fireEvent.click(screen.getAllByText('Add')[1]);
   expect(state.setSpells).toHaveBeenCalledWith([SPELLS[0].name]);
 
-  fireEvent.click(screen.getAllByText('Add')[3]);
-  expect(state.setImprovements).toHaveBeenCalled();
+  fireEvent.click(screen.getAllByText('Add')[2]);
+  expect(state.addImprovement).toHaveBeenCalled();
 
   fireEvent.change(screen.getByPlaceholderText('Add lore'), {
     target: { value: 'History' },
   });
   expect(state.setLoreInput).toHaveBeenCalledWith('History');
 
-  fireEvent.click(screen.getAllByText('Add')[2]);
+  fireEvent.click(screen.getAllByText('Add')[3]);
   expect(state.addLore).toHaveBeenCalled();
 
   fireEvent.click(screen.getAllByText('Random')[0]);

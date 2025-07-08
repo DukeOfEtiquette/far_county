@@ -1,20 +1,28 @@
 import type { FC } from 'react';
-import SelectedImprovements from './SelectedImprovements';
+import ImprovementItems from './ImprovementItems';
 import { Theme } from '@src/hooks/useTheme';
+import type { Improvement } from '@src/types';
 import { textClasses } from '@src/theme/styles';
 
 interface Props {
-  improvements: string[];
+  improvements: Improvement[];
   remove: (idx: number) => void;
+  toggleUsed: (idx: number) => void;
   theme: Theme;
 }
 
-const ImprovementsSection: FC<Props> = ({ improvements, remove, theme }) => (
+const ImprovementsSection: FC<Props> = ({
+  improvements,
+  remove,
+  toggleUsed,
+  theme,
+}) => (
   <div className="space-y-2 border rounded p-2">
     <h3 className={`font-bold ${textClasses[theme]}`}>Improvements</h3>
-    <SelectedImprovements
+    <ImprovementItems
       improvements={improvements}
       remove={remove}
+      toggleUsed={toggleUsed}
       theme={theme}
     />
   </div>

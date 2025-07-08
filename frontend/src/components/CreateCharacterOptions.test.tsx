@@ -37,9 +37,9 @@ describe('CreateCharacterOptions', () => {
     fireEvent.change(screen.getByPlaceholderText('Add lore'), {
       target: { value: 'note' },
     });
-    fireEvent.click(screen.getAllByText('Add')[3]);
-    expect(state.setImprovements).toHaveBeenCalled();
     fireEvent.click(screen.getAllByText('Add')[2]);
+    expect(state.addImprovement).toHaveBeenCalled();
+    fireEvent.click(screen.getAllByText('Add')[3]);
     expect(state.setLoreInput).toHaveBeenCalledWith('note');
     expect(state.addLore).toHaveBeenCalled();
 
