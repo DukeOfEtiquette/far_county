@@ -15,7 +15,11 @@ interface Props {
 const CreateCharacterBasics: FC<Props> = ({ state, theme }) => (
   <>
     <NameInput value={state.name} onChange={state.setName} theme={theme} />
-    <div>
+    <div
+      className={
+        state.clsName === 'Experienced Adventurer' ? 'border rounded p-2' : ''
+      }
+    >
       <ClassPicker
         value={state.clsName}
         classes={classes}
@@ -29,7 +33,7 @@ const CreateCharacterBasics: FC<Props> = ({ state, theme }) => (
         <p className={`${textClasses[theme]}`}>Luck +15%</p>
         <p className={`${textClasses[theme]}`}>+5% to selected skill</p>
         <select
-          className={`w-full p-2 rounded border ${bgClasses[theme]} ${textClasses[theme]}`}
+          className={`w-full p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
           value={state.favoredSkill}
           onChange={(e) => state.setFavoredSkill(e.target.value)}
         >

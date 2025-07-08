@@ -51,4 +51,11 @@ describe('CreateCharacterBasics', () => {
     render(<CreateCharacterBasics state={expState} theme="dark" />);
     expect(screen.getByText('+5% to selected skill')).toBeInTheDocument();
   });
+
+  it('adds borders when favored skill available', () => {
+    const expState = { ...state, clsName: 'Experienced Adventurer' };
+    render(<CreateCharacterBasics state={expState} theme="dark" />);
+    const bordered = document.querySelectorAll('div.border.rounded');
+    expect(bordered.length).toBe(2);
+  });
 });
