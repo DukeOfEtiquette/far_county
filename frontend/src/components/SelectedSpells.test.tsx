@@ -16,3 +16,16 @@ test('applies theme classes', () => {
   const list = screen.getByText('Acid Spray').closest('ul') as HTMLElement;
   expect(list.className).toContain(textClasses.western);
 });
+
+test('sorts spells alphabetically', () => {
+  render(
+    <SelectedSpells
+      spells={['Babel', 'Acid Spray']}
+      remove={() => {}}
+      theme="dark"
+    />,
+  );
+  const items = screen.getAllByRole('listitem');
+  expect(items[0].textContent).toMatch('Acid Spray');
+  expect(items[1].textContent).toMatch('Babel');
+});
