@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 import { classes } from '@src/constants/defaultData';
-import AbilityList from './AbilityList';
+import ImprovementList from './ImprovementList';
 import SpellList from './SpellList';
 import { Theme } from '@src/hooks/useTheme';
 import { classCardClasses } from '@src/theme/components';
@@ -17,7 +17,7 @@ const ClassesPage: FC<Props> = ({ theme }) => (
         className={`space-y-2 p-4 border rounded-lg ${classCardClasses[theme]}`}
       >
         <h2 className="text-xl font-bold">{cls.name}</h2>
-        <AbilityList abilities={cls.abilities} theme={theme} />
+        <ImprovementList improvements={cls.improvements} theme={theme} />
         <SpellList spells={cls.spells} theme={theme} />
       </section>
     ))}

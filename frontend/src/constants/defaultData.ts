@@ -8,11 +8,12 @@ export const classes: CharacterClass[] = [
   {
     name: 'Adventurer',
     skillBonuses: { Luck: 10 },
-    abilities: [
+    improvements: [
       {
         name: 'Cheat Death',
         description:
-          'The next time you would die, toss a coin. On success, you must cross out this Advance, but you survive. On failure, you perish.',
+          'The next time you would die, toss a coin. On success, you must cross out this Improvement, but you survive. On failure, you perish.',
+        state: 'active',
       },
     ],
     inventory: [],

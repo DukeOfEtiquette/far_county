@@ -19,7 +19,7 @@ export type InventoryItem = string | SundryItem;
 export interface CharacterClass {
   name: string;
   skillBonuses: Record<string, number>;
-  abilities: Ability[];
+  improvements: Improvement[];
   inventory: InventoryItem[];
   spells: string[];
   lore: string[];
@@ -35,7 +35,7 @@ export interface Character {
   /** stats before class bonuses are applied */
   baseStats: Record<string, number>;
   skills: Skill[];
-  abilities: Ability[];
+  improvements: Improvement[];
   inventory: InventoryItem[];
   spells: string[];
   lore: string[];
@@ -49,7 +49,10 @@ export interface Character {
   guard: number;
 }
 
-export interface Ability {
+export type ImprovementState = 'active' | 'used' | 'permanent';
+
+export interface Improvement {
   name: string;
   description: string;
+  state: ImprovementState;
 }

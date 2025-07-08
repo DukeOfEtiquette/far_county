@@ -3,7 +3,7 @@ import CharactersPage from './CharactersPage';
 import CreatePage from './CreatePage';
 import RulesPage from './RulesPage';
 import SpellsPage from './SpellsPage';
-import AbilitiesPage from './AbilitiesPage';
+import ImprovementsPage from './ImprovementsPage';
 import ItemsPage from './ItemsPage';
 import ClassesPage from './ClassesPage';
 import NotFoundPage from './NotFoundPage';
@@ -24,7 +24,7 @@ describe('getRoutes', () => {
       '/create',
       '/rules',
       '/spells',
-      '/abilities',
+      '/improvements',
       '/items',
       '/classes',
       '*',
@@ -54,7 +54,7 @@ describe('getRoutes', () => {
   it('uses correct components for remaining routes', () => {
     expect(routes[2].props.element.type).toBe(RulesPage);
     expect(routes[3].props.element.type).toBe(SpellsPage);
-    expect(routes[4].props.element.type).toBe(AbilitiesPage);
+    expect(routes[4].props.element.type).toBe(ImprovementsPage);
     expect(routes[5].props.element.type).toBe(ItemsPage);
     expect(routes[6].props.element.type).toBe(ClassesPage);
     expect(routes[7].props.element.type).toBe(NotFoundPage);

@@ -1,20 +1,20 @@
 import type { FC } from 'react';
-import { ABILITIES } from '@src/constants/abilities';
+import { IMPROVEMENTS } from '@src/constants/improvements';
 import { Theme } from '@src/hooks/useTheme';
 import { textClasses } from '@src/theme/styles';
 
 interface Props {
-  abilities: string[];
+  improvements: string[];
   remove: (idx: number) => void;
   theme: Theme;
 }
 
-const SelectedAbilities: FC<Props> = ({ abilities, remove, theme }) => (
+const SelectedImprovements: FC<Props> = ({ improvements, remove, theme }) => (
   <>
-    {abilities.length > 0 && (
+    {improvements.length > 0 && (
       <ul className={`list-disc list-inside ${textClasses[theme]}`}>
-        {abilities.map((name, i) => {
-          const ab = ABILITIES.find((a) => a.name === name);
+        {improvements.map((name, i) => {
+          const ab = IMPROVEMENTS.find((a) => a.name === name);
           return (
             <li key={i} className="mb-1">
               <span className="font-semibold">{name}</span>
@@ -30,4 +30,4 @@ const SelectedAbilities: FC<Props> = ({ abilities, remove, theme }) => (
   </>
 );
 
-export default SelectedAbilities;
+export default SelectedImprovements;

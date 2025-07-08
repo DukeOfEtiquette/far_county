@@ -1,35 +1,43 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
-import AbilitySelector from './AbilitySelector';
+import ImprovementSelector from './ImprovementSelector';
 import { textClasses } from '@src/theme/styles';
-import { ABILITIES } from '@src/constants/abilities';
+import { IMPROVEMENTS } from '@src/constants/improvements';
 
 afterEach(() => cleanup());
 
-describe('AbilitySelector', () => {
+describe('ImprovementSelector', () => {
   it('adds an ability', () => {
     const onChange = jest.fn();
     render(
-      <AbilitySelector
-        abilities={[]}
-        options={ABILITIES}
+      <ImprovementSelector
+        improvements={[]}
+        options={IMPROVEMENTS}
         onChange={onChange}
         theme="dark"
       />,
     );
     fireEvent.click(screen.getByText('Add'));
     expect(onChange).toHaveBeenCalledWith([
-      { name: ABILITIES[0].name, description: ABILITIES[0].description },
+      {
+        name: IMPROVEMENTS[0].name,
+        description: IMPROVEMENTS[0].description,
+        state: IMPROVEMENTS[0].type === 'permanent' ? 'permanent' : 'active',
+      },
     ]);
   });
 
   it('removes an ability', () => {
     const onChange = jest.fn();
     render(
-      <AbilitySelector
-        abilities={[
-          { name: ABILITIES[0].name, description: ABILITIES[0].description },
+      <ImprovementSelector
+        improvements={[
+          {
+            name: IMPROVEMENTS[0].name,
+            description: IMPROVEMENTS[0].description,
+            state: 'active',
+          },
         ]}
-        options={ABILITIES}
+        options={IMPROVEMENTS}
         onChange={onChange}
         theme="dark"
       />,
@@ -40,29 +48,29 @@ describe('AbilitySelector', () => {
 
   it('applies theme classes', () => {
     render(
-      <AbilitySelector
-        abilities={[]}
-        options={ABILITIES}
+      <ImprovementSelector
+        improvements={[]}
+        options={IMPROVEMENTS}
         onChange={() => {}}
         theme="western"
       />,
     );
-    expect(screen.getByText('Abilities').className).toContain(
+    expect(screen.getByText('Improvements').className).toContain(
       textClasses.western,
     );
   });
 
   it('renders input before list', () => {
     render(
-      <AbilitySelector
-        abilities={[]}
-        options={ABILITIES}
+      <ImprovementSelector
+        improvements={[]}
+        options={IMPROVEMENTS}
         onChange={() => {}}
         theme="dark"
       />,
     );
-    const input = screen.getByTestId('ability-select');
-    const heading = screen.getByText('Abilities');
+    const input = screen.getByTestId('improvement-select');
+    const heading = screen.getByText('Improvements');
     expect(
       heading.compareDocumentPosition(input) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();

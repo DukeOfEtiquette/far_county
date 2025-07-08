@@ -5,8 +5,8 @@ The game currently lacks a stealth-focused class that expands available spells a
 
 **Design Changes:**
 
-- Add "Skulk" to the list of playable classes with Favored Abilities of **Stealth +10%** and **Agility +5%**.
-- Define the following Improvements and Abilities for the class:
+- Add "Skulk" to the list of playable classes with Favored Improvements of **Stealth +10%** and **Agility +5%**.
+- Define the following Improvements and Improvements for the class:
   - **Shadowstep** – Grants the `shadowstep` spell. Repeating this Improvement allows an additional daily use.
   - **Disappear** – Allows hiding while observed and adds +10 to Stealth when hiding in cover or concealment.
   - **Agile** – Grants +10% Agility once.
@@ -32,7 +32,7 @@ Adds a stealth class with unique spells and improvements, expanding character di
 
 - Create entries in the class, ability, and spell tables for Skulk.
 - Update the logic that calculates skill totals to show Favored bonuses and Improvement bonuses separately in tooltips.
-- Implement the Spellcraft ability so it randomly selects one spell from its list and displays it in both the Abilities and Spells sections.
+- Implement the Spellcraft ability so it randomly selects one spell from its list and displays it in both the Improvements and Spells sections.
 - Add tests covering the new stacking rules and Spellcraft functionality.
 
 **Assumptions:**
@@ -44,5 +44,5 @@ Adds a stealth class with unique spells and improvements, expanding character di
 
 - Players can create a Skulk and see the correct Favored bonuses.
 - Selecting Stealthy or Agile updates skill totals and shows stacked bonuses in tooltips.
-- Spellcraft chooses a spell at random, lists it under Abilities as "Spellcraft (Spell Name)", and adds the spell to the character's spells.
+- Spellcraft chooses a spell at random, lists it under Improvements as "Spellcraft (Spell Name)", and adds the spell to the character's spells.
 - The two new spells appear only for characters that gain them via the Skulk class.
