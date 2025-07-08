@@ -2,6 +2,7 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import CreateCharacter from './CreateCharacter';
 import { CREATE_FORM_KEY } from '@src/constants/storageKeys';
 import { MAX_INVENTORY_ITEMS } from '@src/constants/limits';
+import { baseSkills } from '@src/constants/defaultData';
 
 afterEach(() => {
   cleanup();
@@ -71,6 +72,6 @@ test('local storage cleared after create', () => {
   unmount();
   expect(onCreate).toHaveBeenCalled();
   expect(localStorage.getItem(CREATE_FORM_KEY)).toBe(
-    '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[],"improvements":[]}',
+    `{"name":"","clsName":"Adventurer","chosen":{},"favoredSkill":"${baseSkills[0]}","loreInput":"","lore":[],"spells":[],"inventory":[],"improvements":[]}`,
   );
 });

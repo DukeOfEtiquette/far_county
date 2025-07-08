@@ -27,8 +27,11 @@ const ImprovementItem: FC<Props> = ({
         {improvement.state === 'active' ? 'Active' : 'Used'}
       </button>
     )}
-    <span className="font-semibold">{improvement.name}</span>:{' '}
-    {improvement.description}{' '}
+    <span className="font-semibold">
+      {improvement.name}
+      {improvement.skill ? ` (${improvement.skill})` : ''}
+    </span>
+    : {improvement.bonus ? `${improvement.bonus}%` : improvement.description}{' '}
     <button onClick={() => remove(index)} className="ml-1 text-red-500">
       x
     </button>

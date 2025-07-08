@@ -24,6 +24,11 @@ export const IMPROVEMENTS: ImprovementInfo[] = (() => {
       }
     });
   });
-  map.set(RESILIENCE.name, RESILIENCE);
+  if (map.has(RESILIENCE.name)) {
+    const existing = map.get(RESILIENCE.name)!;
+    map.set(RESILIENCE.name, { ...RESILIENCE, classes: existing.classes });
+  } else {
+    map.set(RESILIENCE.name, RESILIENCE);
+  }
   return Array.from(map.values());
 })();

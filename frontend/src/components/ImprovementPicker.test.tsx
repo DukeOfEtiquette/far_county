@@ -12,6 +12,9 @@ test('calls add when button clicked', () => {
       options={options}
       choice={options[0].name}
       setChoice={() => {}}
+      skillChoice="Luck"
+      setSkillChoice={() => {}}
+      skills={['Luck']}
       add={add}
       theme="dark"
     />,
@@ -26,6 +29,9 @@ test('applies theme classes', () => {
       options={options}
       choice={options[0].name}
       setChoice={() => {}}
+      skillChoice="Luck"
+      setSkillChoice={() => {}}
+      skills={['Luck']}
       add={() => {}}
       theme="western"
     />,

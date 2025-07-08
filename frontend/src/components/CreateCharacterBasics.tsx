@@ -2,8 +2,10 @@ import type { FC } from 'react';
 import NameInput from './NameInput';
 import ClassPicker from './ClassPicker';
 import { classes } from '@src/constants/defaultData';
+import { BASE_SKILL_NAMES } from '@src/constants/skills';
 import useCreateCharacter from '@src/hooks/useCreateCharacter';
 import { Theme } from '@src/hooks/useTheme';
+import { bgClasses, textClasses } from '@src/theme/styles';
 
 interface Props {
   state: ReturnType<typeof useCreateCharacter>;
@@ -21,6 +23,22 @@ const CreateCharacterBasics: FC<Props> = ({ state, theme }) => (
         theme={theme}
       />
     </div>
+    {state.clsName === 'Experienced Adventurer' && (
+      <div className="mt-2 border rounded p-2">
+        <h4 className={`font-bold ${textClasses[theme]}`}>Favored Skill</h4>
+        <p className={`${textClasses[theme]}`}>Luck +15%</p>
+        <p className={`${textClasses[theme]}`}>+5% to selected skill</p>
+        <select
+          className={`w-full p-2 rounded border ${bgClasses[theme]} ${textClasses[theme]}`}
+          value={state.favoredSkill}
+          onChange={(e) => state.setFavoredSkill(e.target.value)}
+        >
+          {BASE_SKILL_NAMES.map((s) => (
+            <option key={s}>{s}</option>
+          ))}
+        </select>
+      </div>
+    )}
   </>
 );
 

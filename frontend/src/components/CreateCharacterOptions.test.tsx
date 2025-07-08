@@ -30,6 +30,8 @@ describe('CreateCharacterOptions', () => {
     clearOptions: jest.fn(),
     clearStats: jest.fn(),
     clearForm: jest.fn(),
+    favoredSkill: 'Luck',
+    setFavoredSkill: jest.fn(),
   };
 
   it('renders and triggers callbacks', () => {
