@@ -15,6 +15,7 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
   const [name, setName] = useState(i.name);
   const [clsName, setClsName] = useState(i.clsName);
   const [chosen, setChosen] = useState<Record<string, number>>(i.chosen);
+  const [favoredSkill, setFavoredSkill] = useState(i.favoredSkill);
   const [loreInput, setLoreInput] = useState(i.loreInput);
   const [lore, setLore] = useState<string[]>(i.lore);
   const [spells, setSpells] = useState<string[]>(i.spells);
@@ -28,13 +29,24 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
       name,
       clsName,
       chosen,
+      favoredSkill,
       loreInput,
       lore,
       spells,
       inventory,
       improvements,
     });
-  }, [name, clsName, chosen, loreInput, lore, spells, inventory, improvements]);
+  }, [
+    name,
+    clsName,
+    chosen,
+    favoredSkill,
+    loreInput,
+    lore,
+    spells,
+    inventory,
+    improvements,
+  ]);
 
   const { randomizeStats, randomizeOptions } = useCharacterRandom(
     name,
@@ -78,6 +90,7 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
       name,
       clsName,
       chosen,
+      favoredSkill,
       lore,
       spells,
       inventory,
@@ -89,6 +102,7 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
     setName('');
     setClsName(classes[0].name);
     setChosen({});
+    setFavoredSkill('');
     setLoreInput('');
     setLore([]);
     setSpells([]);
@@ -118,6 +132,8 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
     setClsName,
     chosen,
     toggle,
+    favoredSkill,
+    setFavoredSkill,
     improvements,
     setImprovements,
     addImprovement,

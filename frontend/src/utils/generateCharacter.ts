@@ -22,6 +22,7 @@ export const generateCharacter = (
   name: string,
   clsName: string,
   chosen: Record<string, number>,
+  favoredSkill: string,
   lore: string[],
   spells: string[],
   inventory: InventoryItem[],
@@ -42,7 +43,11 @@ export const generateCharacter = (
   });
   const cls = classes.find((c) => c.name === clsName);
   if (!cls) return null;
-  Object.entries(cls.skillBonuses).forEach(([skill, bonus]) => {
+  const skillBonuses = { ...cls.skillBonuses };
+  if (cls.name === 'Experienced Adventurer' && favoredSkill) {
+    skillBonuses[favoredSkill] = (skillBonuses[favoredSkill] ?? 0) + 5;
+  }
+  Object.entries(skillBonuses).forEach(([skill, bonus]) => {
     const existing = skills.find((s) => s.name === skill);
     if (existing) {
       existing.rating += bonus;

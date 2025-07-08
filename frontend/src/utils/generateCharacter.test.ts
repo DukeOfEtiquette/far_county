@@ -23,6 +23,7 @@ describe('generateCharacter', () => {
       'Hero',
       classes[0].name,
       {},
+      '',
       lore,
       [],
       ['Bow'],
@@ -37,7 +38,16 @@ describe('generateCharacter', () => {
     expect(char?.damage).toBe(0);
   });
   it('applies class skill bonuses', () => {
-    const char = generateCharacter('Hero', classes[0].name, {}, [], [], [], []);
+    const char = generateCharacter(
+      'Hero',
+      classes[0].name,
+      {},
+      '',
+      [],
+      [],
+      [],
+      [],
+    );
     const luck = char?.skills.find((s) => s.name === 'Luck');
     expect(luck?.rating).toBe(36);
   });
@@ -47,6 +57,7 @@ describe('generateCharacter', () => {
       'Hero',
       classes[0].name,
       {},
+      '',
       [],
       [],
       [],
@@ -64,7 +75,16 @@ describe('generateCharacter', () => {
   });
 
   it('returns null when name is empty', () => {
-    const result = generateCharacter('', classes[0].name, {}, [], [], [], []);
+    const result = generateCharacter(
+      '',
+      classes[0].name,
+      {},
+      '',
+      [],
+      [],
+      [],
+      [],
+    );
     expect(result).toBeNull();
   });
 
@@ -73,6 +93,7 @@ describe('generateCharacter', () => {
       'Hero',
       'MissingClass',
       {},
+      '',
       [],
       [],
       [],

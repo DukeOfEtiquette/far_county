@@ -7,6 +7,7 @@ export interface CreateFormState {
   name: string;
   clsName: string;
   chosen: Record<string, number>;
+  favoredSkill: string;
   loreInput: string;
   lore: string[];
   spells: string[];
@@ -18,6 +19,7 @@ const emptyState = (): CreateFormState => ({
   name: '',
   clsName: classes[0].name,
   chosen: {},
+  favoredSkill: '',
   loreInput: '',
   lore: [],
   spells: [],
@@ -62,6 +64,7 @@ export const loadCreateFormState = (): CreateFormState => {
       name: parsed.name ?? '',
       clsName: parsed.clsName ?? classes[0].name,
       chosen: parsed.chosen ?? {},
+      favoredSkill: parsed.favoredSkill ?? '',
       loreInput: parsed.loreInput ?? '',
       lore: parsed.lore ?? [],
       spells: parsed.spells ?? [],

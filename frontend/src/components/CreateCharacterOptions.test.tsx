@@ -10,6 +10,8 @@ describe('CreateCharacterOptions', () => {
     setName: jest.fn(),
     clsName: 'Adventurer',
     setClsName: jest.fn(),
+    favoredSkill: '',
+    setFavoredSkill: jest.fn(),
     chosen: {},
     toggle: jest.fn(),
     improvements: [],

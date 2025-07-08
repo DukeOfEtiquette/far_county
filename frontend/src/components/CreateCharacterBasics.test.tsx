@@ -11,6 +11,8 @@ describe('CreateCharacterBasics', () => {
     setName: jest.fn(),
     clsName: classes[0].name,
     setClsName: jest.fn(),
+    favoredSkill: '',
+    setFavoredSkill: jest.fn(),
     chosen: {},
     toggle: jest.fn(),
     improvements: [],
@@ -42,5 +44,11 @@ describe('CreateCharacterBasics', () => {
     const select = screen.getByDisplayValue(state.clsName) as HTMLSelectElement;
     fireEvent.change(select, { target: { value: classes[0].name } });
     expect(state.setClsName).toHaveBeenCalledWith(classes[0].name);
+  });
+
+  it('shows favored skill selector for Experienced Adventurer', () => {
+    const expState = { ...state, clsName: 'Experienced Adventurer' };
+    render(<CreateCharacterBasics state={expState} theme="dark" />);
+    expect(screen.getByText('Favored Skill')).toBeInTheDocument();
   });
 });

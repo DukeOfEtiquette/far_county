@@ -166,7 +166,7 @@ describe('useCreateCharacter', () => {
     expect(onCreate).toHaveBeenCalledWith(char);
     expect(result.current.name).toBe('');
     expect(localStorage.getItem(CREATE_FORM_KEY)).toBe(
-      '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[],"improvements":[]}',
+      '{"name":"","clsName":"Adventurer","chosen":{},"favoredSkill":"","loreInput":"","lore":[],"spells":[],"inventory":[],"improvements":[]}',
     );
   });
 
@@ -185,7 +185,7 @@ describe('useCreateCharacter', () => {
     expect(result.current.name).toBe('');
     expect(result.current.lore).toEqual([]);
     expect(localStorage.getItem(CREATE_FORM_KEY)).toBe(
-      '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[],"improvements":[]}',
+      '{"name":"","clsName":"Adventurer","chosen":{},"favoredSkill":"","loreInput":"","lore":[],"spells":[],"inventory":[],"improvements":[]}',
     );
   });
 });
