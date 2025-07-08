@@ -60,26 +60,28 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
   return (
     <div className="space-y-4">
       <CharacterHeading character={character} theme={theme} />
-      <WoundDamageControls
-        hp={character.hp}
-        wounds={character.wounds}
-        damage={character.damage}
-        dodge={character.dodge}
-        guard={character.guard}
-        hpTip={hpTip}
-        dodgeTip={dodgeTip}
-        guardTip={guardTip}
-        onAddWound={actions.addWound}
-        onHealWound={actions.healWound}
-        onAddDamage={actions.addDamage}
-        onHealDamage={actions.healDamage}
-        theme={theme}
-      />
-      <SessionCounter
-        sessions={character.sessions}
-        onIncrement={actions.increment}
-        theme={theme}
-      />
+      <div className="space-y-2 border rounded p-2">
+        <SessionCounter
+          sessions={character.sessions}
+          onIncrement={actions.increment}
+          theme={theme}
+        />
+        <WoundDamageControls
+          hp={character.hp}
+          wounds={character.wounds}
+          damage={character.damage}
+          dodge={character.dodge}
+          guard={character.guard}
+          hpTip={hpTip}
+          dodgeTip={dodgeTip}
+          guardTip={guardTip}
+          onAddWound={actions.addWound}
+          onHealWound={actions.healWound}
+          onAddDamage={actions.addDamage}
+          onHealDamage={actions.healDamage}
+          theme={theme}
+        />
+      </div>
       <SkillList character={character} onUpdate={onUpdate} theme={theme} />
       <AbilitySelector
         abilities={character.abilities}
