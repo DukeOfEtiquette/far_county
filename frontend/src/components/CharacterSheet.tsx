@@ -35,6 +35,8 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
     character.skills.find((s) => s.name === 'Agility')?.rating ?? 0;
   const brawling =
     character.skills.find((s) => s.name === 'Brawling')?.rating ?? 0;
+  const discipline =
+    character.skills.find((s) => s.name === 'Discipline')?.rating ?? 0;
   const hpTip = getSkillTooltip(
     8,
     skillBonus(grit),
@@ -50,29 +52,36 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
     skillBonus(brawling),
     calculateGuard(character.skills),
   );
+  const spellPowerTip = getSkillTooltip(
+    2,
+    skillBonus(discipline),
+    character.spellPower,
+  );
   return (
     <div className="space-y-4">
       <CharacterHeading character={character} theme={theme} />
-      <WoundDamageControls
-        hp={character.hp}
-        wounds={character.wounds}
-        damage={character.damage}
-        dodge={character.dodge}
-        guard={character.guard}
-        hpTip={hpTip}
-        dodgeTip={dodgeTip}
-        guardTip={guardTip}
-        onAddWound={actions.addWound}
-        onHealWound={actions.healWound}
-        onAddDamage={actions.addDamage}
-        onHealDamage={actions.healDamage}
-        theme={theme}
-      />
-      <SessionCounter
-        sessions={character.sessions}
-        onIncrement={actions.increment}
-        theme={theme}
-      />
+      <div className="space-y-2 border rounded p-2">
+        <SessionCounter
+          sessions={character.sessions}
+          onIncrement={actions.increment}
+          theme={theme}
+        />
+        <WoundDamageControls
+          hp={character.hp}
+          wounds={character.wounds}
+          damage={character.damage}
+          dodge={character.dodge}
+          guard={character.guard}
+          hpTip={hpTip}
+          dodgeTip={dodgeTip}
+          guardTip={guardTip}
+          onAddWound={actions.addWound}
+          onHealWound={actions.healWound}
+          onAddDamage={actions.addDamage}
+          onHealDamage={actions.healDamage}
+          theme={theme}
+        />
+      </div>
       <SkillList character={character} onUpdate={onUpdate} theme={theme} />
       <ImprovementSelector
         improvements={character.improvements}
@@ -83,6 +92,7 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
       <CharacterAssets
         character={character}
         onUpdate={onUpdate}
+        spellPowerTip={spellPowerTip}
         theme={theme}
       />
       <WeaponBonuses theme={theme} />

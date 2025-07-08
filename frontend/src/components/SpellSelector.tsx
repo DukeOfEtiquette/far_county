@@ -8,10 +8,18 @@ import SpellPicker from './SpellPicker';
 interface Props {
   spells: string[];
   onChange: (spells: string[]) => void;
+  spellPower: number;
+  spellPowerTip?: string;
   theme: Theme;
 }
 
-const SpellSelector: FC<Props> = ({ spells, onChange, theme }) => {
+const SpellSelector: FC<Props> = ({
+  spells,
+  onChange,
+  spellPower,
+  spellPowerTip,
+  theme,
+}) => {
   const [choice, setChoice] = useState(SPELLS[0].name);
   const add = () => {
     if (!spells.includes(choice)) onChange([...spells, choice]);
@@ -19,7 +27,20 @@ const SpellSelector: FC<Props> = ({ spells, onChange, theme }) => {
   const remove = (name: string) => onChange(spells.filter((s) => s !== name));
   return (
     <div className="space-y-2 border rounded p-2">
-      <h3 className={`font-bold ${textClasses[theme]}`}>Spells</h3>
+      <h3 className={`font-bold ${textClasses[theme]}`}>
+        Spells -{' '}
+        <span className="relative group cursor-pointer">
+          Power {spellPower}
+          {spellPowerTip && (
+            <span
+              role="tooltip"
+              className="absolute left-0 bottom-full mb-1 hidden group-hover:block bg-gray-800 text-white text-sm rounded p-1 z-10 whitespace-nowrap"
+            >
+              {spellPowerTip}
+            </span>
+          )}
+        </span>
+      </h3>
       <SpellPicker
         choice={choice}
         setChoice={setChoice}

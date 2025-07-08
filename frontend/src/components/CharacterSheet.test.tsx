@@ -33,6 +33,7 @@ const character: Character = {
   damage: 0,
   dodge: 2,
   guard: 1,
+  spellPower: 2,
 };
 
 test('increments sessions count and hp', () => {

@@ -48,8 +48,10 @@ test('applies theme', () => {
       theme="western"
     />,
   );
-  const p = container.querySelector('p') as HTMLElement;
-  expect(p.className).toContain(textClasses.western);
+  const ps = container.querySelectorAll('p');
+  ps.forEach((p) => {
+    expect(p.className).toContain(textClasses.western);
+  });
   const divs = container.querySelectorAll('div.flex.items-center');
   divs.forEach((div) => {
     expect(div.className).toContain(lightBgClasses.western);

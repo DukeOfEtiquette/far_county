@@ -8,10 +8,16 @@ import { Theme } from '@src/hooks/useTheme';
 interface Props {
   character: Character;
   onUpdate: (c: Character) => void;
+  spellPowerTip?: string;
   theme: Theme;
 }
 
-const CharacterAssets: FC<Props> = ({ character, onUpdate, theme }) => (
+const CharacterAssets: FC<Props> = ({
+  character,
+  onUpdate,
+  spellPowerTip,
+  theme,
+}) => (
   <>
     <InventorySelector
       items={character.inventory}
@@ -21,6 +27,8 @@ const CharacterAssets: FC<Props> = ({ character, onUpdate, theme }) => (
     <SpellSelector
       spells={character.spells}
       onChange={(sp) => onUpdate({ ...character, spells: sp })}
+      spellPower={character.spellPower}
+      spellPowerTip={spellPowerTip}
       theme={theme}
     />
     <LoreSelector

@@ -40,4 +40,5 @@ export const baseCharacter: Character = {
   damage: 0,
   dodge: 2,
   guard: 1,
+  spellPower: 2,
 };

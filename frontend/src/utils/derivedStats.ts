@@ -16,3 +16,8 @@ export const calculateGuard = (skills: Skill[]): number => {
   const brawling = skills.find((s) => s.name === 'Brawling')?.rating ?? 0;
   return skillBonus(brawling);
 };
+
+export const calculateSpellPower = (skills: Skill[]): number => {
+  const discipline = skills.find((s) => s.name === 'Discipline')?.rating ?? 0;
+  return 2 + skillBonus(discipline);
+};

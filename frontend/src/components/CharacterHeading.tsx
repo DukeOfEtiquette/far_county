@@ -10,7 +10,7 @@ interface Props {
 
 const CharacterHeading: FC<Props> = ({ character, theme }) => (
   <h2 className={`text-2xl font-bold ${textClasses[theme]}`}>
-    {character.name} – Level {character.level} {character.class.name}
+    {character.name} – {character.class.name}
   </h2>
 );
 
