@@ -33,10 +33,10 @@ const WoundDamageControls: FC<Props> = ({
   onHealDamage,
   theme,
 }) => (
-  <>
-    <p className={textClasses[theme]}>
+  <div className="space-y-2">
+    <p className={`text-lg ${textClasses[theme]}`}>
       <span className="relative group cursor-pointer">
-        HP: {hp - wounds - damage}/{hp}
+        Health Points: {hp - wounds - damage}/{hp}
         {hpTip && (
           <span
             role="tooltip"
@@ -45,8 +45,12 @@ const WoundDamageControls: FC<Props> = ({
             {hpTip}
           </span>
         )}
-      </span>{' '}
-      | Wounds: {wounds} | Damage: {damage} |{' '}
+      </span>
+    </p>
+    <p className={textClasses[theme]}>
+      Wounds: {wounds} | Damage: {damage}
+    </p>
+    <p className={textClasses[theme]}>
       <span className="relative group cursor-pointer">
         Dodge: {dodge}
         {dodgeTip && (
@@ -107,7 +111,7 @@ const WoundDamageControls: FC<Props> = ({
         </button>
       </div>
     </div>
-  </>
+  </div>
 );
 
 export default WoundDamageControls;
