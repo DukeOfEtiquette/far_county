@@ -2,6 +2,8 @@ import type { FC } from 'react';
 import AddItemControls from './AddItemControls';
 import LoreInput from './LoreInput';
 import SpellImprovementPickers from './SpellImprovementPickers';
+import ImprovementSelector from './ImprovementSelector';
+import { IMPROVEMENTS } from '@src/constants/improvements';
 import OptionsButtons from './OptionsButtons';
 import useInventoryState from '@src/hooks/useInventoryState';
 import useCreateCharacter from '@src/hooks/useCreateCharacter';
@@ -36,6 +38,12 @@ const OptionsControls: FC<Props> = ({ state, inv, theme }) => (
       value={state.loreInput}
       onChange={state.setLoreInput}
       addLore={state.addLore}
+      theme={theme}
+    />
+    <ImprovementSelector
+      improvements={state.improvements}
+      options={IMPROVEMENTS.filter((a) => a.classes.includes(state.clsName))}
+      onChange={state.setImprovements}
       theme={theme}
     />
   </div>
