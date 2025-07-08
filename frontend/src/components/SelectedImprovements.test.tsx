@@ -1,8 +1,11 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import SelectedImprovements from './SelectedImprovements';
 import { textClasses } from '@src/theme/styles';
+import type { Improvement } from '@src/types';
 
-const improvements = ['Cheat Death'];
+const improvements: Improvement[] = [
+  { name: 'Cheat Death', description: 'desc', state: 'active' },
+];
 
 test('calls remove when x clicked', () => {
   const remove = jest.fn();

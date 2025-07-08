@@ -8,6 +8,8 @@ import * as gen from '@src/utils/generateCharacter';
 import * as random from '@src/utils/random';
 import type { Character } from '@src/types';
 import { CREATE_FORM_KEY } from '@src/constants/storageKeys';
+import { IMPROVEMENTS } from '@src/constants/improvements';
+import type { ImprovementInfo } from '@src/types/improvementInfo';
 
 beforeEach(() => {
   localStorage.clear();
@@ -95,11 +97,37 @@ describe('useCreateCharacter', () => {
       result.current.addImprovement('Cheat Death');
       result.current.addImprovement('Cheat Death');
     });
-    expect(result.current.improvements).toEqual(['Cheat Death', 'Cheat Death']);
+    expect(result.current.improvements).toEqual([
+      {
+        name: 'Cheat Death',
+        description:
+          IMPROVEMENTS.find(
+            (imp: ImprovementInfo) => imp.name === 'Cheat Death',
+          )?.description || '',
+        state: 'active',
+      },
+      {
+        name: 'Cheat Death',
+        description:
+          IMPROVEMENTS.find(
+            (imp: ImprovementInfo) => imp.name === 'Cheat Death',
+          )?.description || '',
+        state: 'active',
+      },
+    ]);
     act(() => {
       result.current.removeImprovement(0);
     });
-    expect(result.current.improvements).toEqual(['Cheat Death']);
+    expect(result.current.improvements).toEqual([
+      {
+        name: 'Cheat Death',
+        description:
+          IMPROVEMENTS.find(
+            (imp: ImprovementInfo) => imp.name === 'Cheat Death',
+          )?.description || '',
+        state: 'active',
+      },
+    ]);
   });
 
   it('prepends improvements when adding', () => {
@@ -108,7 +136,10 @@ describe('useCreateCharacter', () => {
       result.current.addImprovement('First');
       result.current.addImprovement('Second');
     });
-    expect(result.current.improvements).toEqual(['Second', 'First']);
+    expect(result.current.improvements.map((i) => i.name)).toEqual([
+      'Second',
+      'First',
+    ]);
   });
 
   it('creates character and resets state', () => {

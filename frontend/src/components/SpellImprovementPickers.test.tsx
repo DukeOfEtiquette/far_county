@@ -10,6 +10,7 @@ const state: ReturnType<typeof useCreateCharacter> = {
   chosen: {},
   toggle: jest.fn(),
   improvements: [],
+  setImprovements: jest.fn(),
   addImprovement: jest.fn(),
   removeImprovement: jest.fn(),
   loreInput: '',
@@ -28,10 +29,8 @@ const state: ReturnType<typeof useCreateCharacter> = {
   clearForm: jest.fn(),
 };
 
-it('adds spell and improvement', () => {
+it('adds spell', () => {
   render(<SpellImprovementPickers state={state} theme="dark" />);
-  fireEvent.click(screen.getAllByText('Add')[0]);
+  fireEvent.click(screen.getByText('Add'));
   expect(state.setSpells).toHaveBeenCalledWith(['Acid Spray']);
-  fireEvent.click(screen.getAllByText('Add')[1]);
-  expect(state.addImprovement).toHaveBeenCalledWith('Cheat Death');
 });

@@ -1,5 +1,6 @@
 import { classes } from '@src/constants/defaultData';
-import type { InventoryItem } from '@src/types';
+import { IMPROVEMENTS } from '@src/constants/improvements';
+import type { InventoryItem, Improvement } from '@src/types';
 import { CREATE_FORM_KEY } from '@src/constants/storageKeys';
 
 export interface CreateFormState {
@@ -10,7 +11,7 @@ export interface CreateFormState {
   lore: string[];
   spells: string[];
   inventory: InventoryItem[];
-  improvements: string[];
+  improvements: Improvement[];
 }
 
 const emptyState = (): CreateFormState => ({
@@ -28,7 +29,23 @@ export const loadCreateFormState = (): CreateFormState => {
   const raw = localStorage.getItem(CREATE_FORM_KEY);
   if (!raw) return emptyState();
   try {
-    const parsed = JSON.parse(raw) as Partial<CreateFormState>;
+    const parsed = JSON.parse(raw) as Partial<CreateFormState> & {
+      improvements?: unknown;
+    };
+    const impsRaw = parsed.improvements ?? [];
+    const improvements: Improvement[] = Array.isArray(impsRaw)
+      ? impsRaw.map((imp: unknown) => {
+          if (typeof imp === 'string') {
+            const info = IMPROVEMENTS.find((a) => a.name === imp);
+            return {
+              name: imp,
+              description: info?.description ?? '',
+              state: info?.type === 'permanent' ? 'permanent' : 'active',
+            } as Improvement;
+          }
+          return imp as Improvement;
+        })
+      : [];
     return {
       name: parsed.name ?? '',
       clsName: parsed.clsName ?? classes[0].name,
@@ -37,7 +54,7 @@ export const loadCreateFormState = (): CreateFormState => {
       lore: parsed.lore ?? [],
       spells: parsed.spells ?? [],
       inventory: parsed.inventory ?? [],
-      improvements: parsed.improvements ?? [],
+      improvements,
     };
   } catch (err) {
     console.error('Failed to parse create form from localStorage:', err);

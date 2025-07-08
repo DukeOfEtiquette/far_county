@@ -50,7 +50,13 @@ describe('generateCharacter', () => {
       [],
       [],
       [],
-      ['Cheat Death'],
+      [
+        {
+          name: 'Cheat Death',
+          description: 'desc',
+          state: 'active',
+        },
+      ],
     );
     expect(
       char?.improvements.filter((a) => a.name === 'Cheat Death').length,

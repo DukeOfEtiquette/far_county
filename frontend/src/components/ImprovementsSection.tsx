@@ -3,8 +3,10 @@ import SelectedImprovements from './SelectedImprovements';
 import { Theme } from '@src/hooks/useTheme';
 import { textClasses } from '@src/theme/styles';
 
+import type { Improvement } from '@src/types';
+
 interface Props {
-  improvements: string[];
+  improvements: Improvement[];
   remove: (idx: number) => void;
   theme: Theme;
 }

@@ -1,8 +1,11 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import ImprovementsSection from './ImprovementsSection';
 import { textClasses } from '@src/theme/styles';
+import type { Improvement } from '@src/types';
 
-const improvements = ['Cheat Death'];
+const improvements: Improvement[] = [
+  { name: 'Cheat Death', description: 'desc', state: 'active' },
+];
 
 it('renders heading and handles remove', () => {
   const remove = jest.fn();

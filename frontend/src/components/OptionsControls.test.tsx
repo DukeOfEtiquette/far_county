@@ -11,6 +11,7 @@ const state: ReturnType<typeof useCreateCharacter> = {
   chosen: {},
   toggle: jest.fn(),
   improvements: [],
+  setImprovements: jest.fn(),
   addImprovement: jest.fn(),
   removeImprovement: jest.fn(),
   loreInput: '',

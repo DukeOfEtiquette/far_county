@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
-import { Character, InventoryItem } from '@src/types';
+import { Character, InventoryItem, Improvement } from '@src/types';
 import { classes } from '@src/constants/defaultData';
 import { generateCharacter } from '@src/utils/generateCharacter';
+import { IMPROVEMENTS } from '@src/constants/improvements';
 import {
   loadCreateFormState,
   saveCreateFormState,
@@ -18,7 +19,7 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
   const [lore, setLore] = useState<string[]>(i.lore);
   const [spells, setSpells] = useState<string[]>(i.spells);
   const [inventory, setInventory] = useState<InventoryItem[]>(i.inventory);
-  const [improvements, setImprovements] = useState<string[]>(
+  const [improvements, setImprovements] = useState<Improvement[]>(
     i.improvements ?? [],
   );
 
@@ -58,7 +59,15 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
 
   const addImprovement = (name: string) => {
     if (!name) return;
-    setImprovements((a) => [name, ...a]);
+    const info = IMPROVEMENTS.find((i) => i.name === name);
+    setImprovements((a) => [
+      {
+        name,
+        description: info?.description ?? '',
+        state: info?.type === 'permanent' ? 'permanent' : 'active',
+      },
+      ...a,
+    ]);
   };
 
   const removeImprovement = (idx: number) => {
@@ -110,6 +119,7 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
     chosen,
     toggle,
     improvements,
+    setImprovements,
     addImprovement,
     removeImprovement,
     loreInput,
