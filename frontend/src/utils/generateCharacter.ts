@@ -12,7 +12,6 @@ import {
   calculateSpellPower,
 } from './derivedStats';
 
-
 export const generateCharacter = (
   name: string,
   clsName: string,
