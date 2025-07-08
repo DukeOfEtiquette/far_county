@@ -1,8 +1,8 @@
 import type { FC } from 'react';
 import { useState, useEffect } from 'react';
 import SpellPicker from './SpellPicker';
-import AbilityPicker from './AbilityPicker';
-import { ABILITIES } from '@src/constants/abilities';
+import ImprovementPicker from './ImprovementPicker';
+import { IMPROVEMENTS } from '@src/constants/improvements';
 import { SPELLS } from '@src/constants/spells';
 import useCreateCharacter from '@src/hooks/useCreateCharacter';
 import { Theme } from '@src/hooks/useTheme';
@@ -12,16 +12,16 @@ interface Props {
   theme: Theme;
 }
 
-const SpellAbilityPickers: FC<Props> = ({ state, theme }) => {
+const SpellImprovementPickers: FC<Props> = ({ state, theme }) => {
   const [spellChoice, setSpellChoice] = useState(SPELLS[0].name);
-  const abilityOptions = ABILITIES.filter((a) =>
+  const abilityOptions = IMPROVEMENTS.filter((a) =>
     a.classes.includes(state.clsName),
   );
-  const [abilityChoice, setAbilityChoice] = useState(
+  const [abilityChoice, setImprovementChoice] = useState(
     abilityOptions[0]?.name ?? '',
   );
   useEffect(
-    () => setAbilityChoice(abilityOptions[0]?.name ?? ''),
+    () => setImprovementChoice(abilityOptions[0]?.name ?? ''),
     [state.clsName, abilityOptions],
   );
   const addSpell = () =>
@@ -35,15 +35,15 @@ const SpellAbilityPickers: FC<Props> = ({ state, theme }) => {
         add={addSpell}
         theme={theme}
       />
-      <AbilityPicker
+      <ImprovementPicker
         options={abilityOptions}
         choice={abilityChoice}
-        setChoice={setAbilityChoice}
-        add={() => state.addAbility(abilityChoice)}
+        setChoice={setImprovementChoice}
+        add={() => state.addImprovement(abilityChoice)}
         theme={theme}
       />
     </>
   );
 };
 
-export default SpellAbilityPickers;
+export default SpellImprovementPickers;

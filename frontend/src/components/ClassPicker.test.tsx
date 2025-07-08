@@ -9,7 +9,7 @@ const classes: CharacterClass[] = [
   {
     name: 'Fighter',
     skillBonuses: {},
-    abilities: [],
+    improvements: [],
     inventory: [],
     spells: [],
     lore: [],
@@ -17,7 +17,7 @@ const classes: CharacterClass[] = [
   {
     name: 'Adventurer',
     skillBonuses: {},
-    abilities: [],
+    improvements: [],
     inventory: [],
     spells: [],
     lore: [],

@@ -1,10 +1,15 @@
-import { Skill } from '../types';
+import { Skill, Improvement } from '../types';
 
 export const skillBonus = (rating: number): number => Math.floor(rating / 10);
 
-export const calculateHp = (skills: Skill[], sessions = 0): number => {
+export const calculateHp = (
+  skills: Skill[],
+  improvements: Improvement[] = [],
+  sessions = 0,
+): number => {
   const grit = skills.find((s) => s.name === 'Grit')?.rating ?? 0;
-  return 8 + skillBonus(grit) + sessions;
+  const resilience = improvements.filter((i) => i.name === 'Resilience').length;
+  return Math.min(30, 8 + skillBonus(grit) + sessions + resilience);
 };
 
 export const calculateDodge = (skills: Skill[]): number => {

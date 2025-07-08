@@ -9,7 +9,7 @@ The current layout displays a separate header containing the logo and title abov
 - Rename the first navigation item from **"Characters"** to **"Far County"** without changing its route.
 - Add the existing logo button from the Header component as a final item after **Rules** in the navigation bar.
 - Remove the standalone Header component and any containers used solely for layout.
-- The resulting top bar should display: `Far County`, `Create`, `Classes`, `Abilities`, `Spells`, `Rules`, and the logo button.
+- The resulting top bar should display: `Far County`, `Create`, `Classes`, `Improvements`, `Spells`, `Rules`, and the logo button.
 
 **Impact:**
 Simplifies the top-level layout, giving more room for page content and improving clarity on mobile and desktop.

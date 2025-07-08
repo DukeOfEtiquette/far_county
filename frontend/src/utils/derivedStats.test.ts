@@ -28,7 +28,16 @@ describe('skill bonus utilities', () => {
 
   it('calculates hp using grit bonus and sessions', () => {
     const skills = makeSkills({ Grit: 43 });
-    expect(calculateHp(skills, 3)).toBe(8 + 4 + 3);
+    expect(calculateHp(skills, [], 3)).toBe(8 + 4 + 3);
+  });
+
+  it('applies Resilience improvements', () => {
+    const skills = makeSkills({ Grit: 20 });
+    const imps = [
+      { name: 'Resilience', description: '', category: 'permanent' as const },
+      { name: 'Resilience', description: '', category: 'permanent' as const },
+    ];
+    expect(calculateHp(skills, imps, 0)).toBe(8 + 2 + 2);
   });
 
   it('calculates dodge using agility bonus', () => {

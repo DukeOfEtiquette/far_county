@@ -1,6 +1,6 @@
 import { Character, Skill, InventoryItem } from '@src/types';
 import { classes } from '@src/constants/defaultData';
-import { ABILITIES } from '@src/constants/abilities';
+import { IMPROVEMENTS } from '@src/constants/improvements';
 import { SKILLS } from '@src/constants/skills';
 import { roll } from './random';
 import { uuid } from './uuid';
@@ -13,7 +13,7 @@ export const generateCharacter = (
   lore: string[],
   spells: string[],
   inventory: InventoryItem[],
-  abilities: string[],
+  improvements: string[],
 ): Character | null => {
   if (!name) return null;
   const baseStats: Record<string, number> = {};
@@ -55,18 +55,22 @@ export const generateCharacter = (
     sessions: 0,
     baseStats,
     skills,
-    abilities: [
-      ...cls.abilities.map((a) => ({ ...a })),
-      ...abilities.map((name) => {
-        const info = ABILITIES.find((a) => a.name === name);
-        return { name, description: info ? info.description : '' };
+    improvements: [
+      ...cls.improvements.map((a) => ({ ...a })),
+      ...improvements.map((name) => {
+        const info = IMPROVEMENTS.find((a) => a.name === name);
+        return {
+          name,
+          description: info ? info.description : '',
+          category: info ? info.category : 'permanent',
+        };
       }),
     ],
     inventory: [...cls.inventory, ...inventory],
     spells: [...cls.spells, ...spells],
     lore: [...cls.lore, ...lore],
     notes: [],
-    hp: calculateHp(skills, 0),
+    hp: calculateHp(skills, cls.improvements, 0),
     wounds: 0,
     damage: 0,
     guard: calculateGuard(skills),

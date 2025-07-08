@@ -10,7 +10,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 ## Completed
 
 - [Character List Border and Create Shortcut](feature-requests/character-list-border-create-button.md)
-- [Character Sheet Ability Management](feature-requests/character-sheet-add-delete-abilities.md)
+- [Character Sheet Improvement Management](feature-requests/character-sheet-add-delete-improvements.md)
 - [Export and Import Characters via JSON](feature-requests/characters-json-export-import.md)
 - [Clear Button on Create Form](feature-requests/create-form-clear-button.md)
 - [Inventory, Spell, and Lore Section Borders](feature-requests/inventory-spell-lore-section-borders.md)
@@ -20,7 +20,7 @@ Below you'll find feature requests for the Far County Character Manager, organiz
 - [Character Notes](feature-requests/character-notes.md)
 - [Eldritch Theme](feature-requests/eldritch-theme.md)
 - [Skill Row Background Groups](feature-requests/skill-row-background-groups.md)
-- [Base Stats and Abilities System](feature-requests/base-stats-abilities.md)
+- [Base Stats and Improvements System](feature-requests/base-stats-improvements.md)
 - [First-Time Create Redirect](feature-requests/first-time-create-redirect.md)
 - [Hover Stat Breakdown](feature-requests/stat-hover-popups.md)
 - [Spell Search Prefix Matching](feature-requests/spell-search-prefix.md)

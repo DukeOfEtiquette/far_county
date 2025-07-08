@@ -42,7 +42,7 @@ describe('generateCharacter', () => {
     expect(luck?.rating).toBe(36);
   });
 
-  it('adds extra abilities', () => {
+  it('adds extra improvements', () => {
     const char = generateCharacter(
       'Hero',
       classes[0].name,
@@ -52,9 +52,9 @@ describe('generateCharacter', () => {
       [],
       ['Cheat Death'],
     );
-    expect(char?.abilities.filter((a) => a.name === 'Cheat Death').length).toBe(
-      2,
-    );
+    expect(
+      char?.improvements.filter((a) => a.name === 'Cheat Death').length,
+    ).toBe(2);
   });
 
   it('returns null when name is empty', () => {

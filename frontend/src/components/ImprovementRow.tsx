@@ -1,11 +1,11 @@
 import type { FC } from 'react';
-import type { AbilityInfo } from '@src/types';
+import type { ImprovementInfo } from '@src/types';
 
 interface Props {
-  ability: AbilityInfo;
+  ability: ImprovementInfo;
 }
 
-const AbilityRow: FC<Props> = ({ ability }) => (
+const ImprovementRow: FC<Props> = ({ ability }) => (
   <tr key={ability.name} className="border-b">
     <td className="p-2 font-semibold">{ability.name}</td>
     <td className="p-2">{ability.description}</td>
@@ -13,4 +13,4 @@ const AbilityRow: FC<Props> = ({ ability }) => (
   </tr>
 );
 
-export default AbilityRow;
+export default ImprovementRow;

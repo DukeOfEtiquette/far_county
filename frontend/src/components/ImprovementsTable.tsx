@@ -2,17 +2,17 @@ import { type FC, useState } from 'react';
 import { Theme } from '@src/hooks/useTheme';
 import { textClasses } from '@src/theme/styles';
 import TableControls from './TableControls';
-import AbilityRow from './AbilityRow';
-import { useAbilitySearch } from '../hooks/useAbilitySearch';
+import ImprovementRow from './ImprovementRow';
+import { useImprovementSearch } from '../hooks/useImprovementSearch';
 
 interface Props {
   theme: Theme;
 }
 
-const AbilitiesTable: FC<Props> = ({ theme }) => {
+const ImprovementsTable: FC<Props> = ({ theme }) => {
   const [search, setSearch] = useState('');
   const [asc, setAsc] = useState(true);
-  const abilities = useAbilitySearch(search, asc);
+  const improvements = useImprovementSearch(search, asc);
   return (
     <div className="space-y-2">
       <TableControls
@@ -20,7 +20,7 @@ const AbilitiesTable: FC<Props> = ({ theme }) => {
         onSearch={setSearch}
         asc={asc}
         toggleAsc={() => setAsc(!asc)}
-        placeholder="Filter abilities"
+        placeholder="Filter improvements"
         theme={theme}
       />
       <table className={`w-full border ${textClasses[theme]}`}>
@@ -34,8 +34,8 @@ const AbilitiesTable: FC<Props> = ({ theme }) => {
           </tr>
         </thead>
         <tbody>
-          {abilities.map((a) => (
-            <AbilityRow key={a.name} ability={a} />
+          {improvements.map((a) => (
+            <ImprovementRow key={a.name} ability={a} />
           ))}
         </tbody>
       </table>
@@ -43,4 +43,4 @@ const AbilitiesTable: FC<Props> = ({ theme }) => {
   );
 };
 
-export default AbilitiesTable;
+export default ImprovementsTable;

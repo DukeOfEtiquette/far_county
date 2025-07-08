@@ -1,21 +1,21 @@
 import type { FC } from 'react';
-import type { Ability } from '@src/types';
+import type { Improvement } from '@src/types';
 import { Theme } from '@src/hooks/useTheme';
 import { textClasses } from '@src/theme/styles';
 
 interface Props {
-  abilities: Ability[];
+  improvements: Improvement[];
   theme: Theme;
 }
 
-const AbilityList: FC<Props> = ({ abilities, theme }) => (
+const ImprovementList: FC<Props> = ({ improvements, theme }) => (
   <div>
     <h3 className={`text-lg font-bold mt-4 ${textClasses[theme]}`}>
-      Abilities
+      Improvements
     </h3>
-    {abilities.length > 0 ? (
+    {improvements.length > 0 ? (
       <ul className={`list-disc list-inside ${textClasses[theme]}`}>
-        {abilities.map((a) => (
+        {improvements.map((a) => (
           <li key={a.name} className="mb-1">
             <span className="font-semibold">{a.name}</span>: {a.description}
           </li>
@@ -27,4 +27,4 @@ const AbilityList: FC<Props> = ({ abilities, theme }) => (
   </div>
 );
 
-export default AbilityList;
+export default ImprovementList;

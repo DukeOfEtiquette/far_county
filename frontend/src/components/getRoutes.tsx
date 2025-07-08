@@ -3,7 +3,7 @@ import CharactersPage from './CharactersPage';
 import CreatePage from './CreatePage';
 import RulesPage from './RulesPage';
 import ClassesPage from './ClassesPage';
-import AbilitiesPage from './AbilitiesPage';
+import ImprovementsPage from './ImprovementsPage';
 import ItemsPage from './ItemsPage';
 import SpellsPage from './SpellsPage';
 import NotFoundPage from './NotFoundPage';
@@ -46,9 +46,9 @@ export default function getRoutes(
       element={<SpellsPage theme={theme} />}
     />,
     <Route
-      key="abilities"
-      path="/abilities"
-      element={<AbilitiesPage theme={theme} />}
+      key="improvements"
+      path="/improvements"
+      element={<ImprovementsPage theme={theme} />}
     />,
     <Route key="items" path="/items" element={<ItemsPage theme={theme} />} />,
     <Route
