@@ -18,11 +18,13 @@ const SpellPicker: FC<Props> = ({ choice, setChoice, add, theme }) => (
       value={choice}
       onChange={(e) => setChoice(e.target.value)}
     >
-      {SPELLS.map((sp) => (
-        <option key={sp.name} value={sp.name}>
-          {sp.name}
-        </option>
-      ))}
+      {[...SPELLS]
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .map((sp) => (
+          <option key={sp.name} value={sp.name}>
+            {sp.name}
+          </option>
+        ))}
     </select>
     <button
       onClick={add}
