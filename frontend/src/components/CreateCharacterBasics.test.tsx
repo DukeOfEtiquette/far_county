@@ -13,7 +13,7 @@ describe('CreateCharacterBasics', () => {
     setClsName: jest.fn(),
     chosen: {},
     toggle: jest.fn(),
-    abilities: [],
+    improvements: [],
     addAbility: jest.fn(),
     removeAbility: jest.fn(),
     loreInput: '',

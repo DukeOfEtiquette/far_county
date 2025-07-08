@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import SpellAbilityPickers from './SpellAbilityPickers';
+import SpellImprovementPickers from './SpellImprovementPickers';
 import useCreateCharacter from '@src/hooks/useCreateCharacter';
 
 const state: ReturnType<typeof useCreateCharacter> = {
@@ -9,7 +9,7 @@ const state: ReturnType<typeof useCreateCharacter> = {
   setClsName: jest.fn(),
   chosen: {},
   toggle: jest.fn(),
-  abilities: [],
+  improvements: [],
   addAbility: jest.fn(),
   removeAbility: jest.fn(),
   loreInput: '',
@@ -28,8 +28,8 @@ const state: ReturnType<typeof useCreateCharacter> = {
   clearForm: jest.fn(),
 };
 
-it('adds spell and ability', () => {
-  render(<SpellAbilityPickers state={state} theme="dark" />);
+it('adds spell and improvement', () => {
+  render(<SpellImprovementPickers state={state} theme="dark" />);
   fireEvent.click(screen.getAllByText('Add')[0]);
   expect(state.setSpells).toHaveBeenCalledWith(['Acid Spray']);
   fireEvent.click(screen.getAllByText('Add')[1]);

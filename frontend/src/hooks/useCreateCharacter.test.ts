@@ -95,11 +95,11 @@ describe('useCreateCharacter', () => {
       result.current.addAbility('Cheat Death');
       result.current.addAbility('Cheat Death');
     });
-    expect(result.current.abilities).toEqual(['Cheat Death', 'Cheat Death']);
+    expect(result.current.improvements).toEqual(['Cheat Death', 'Cheat Death']);
     act(() => {
       result.current.removeAbility(0);
     });
-    expect(result.current.abilities).toEqual(['Cheat Death']);
+    expect(result.current.improvements).toEqual(['Cheat Death']);
   });
 
   it('creates character and resets state', () => {
@@ -112,7 +112,7 @@ describe('useCreateCharacter', () => {
       sessions: 0,
       baseStats: {},
       skills: [],
-      abilities: [],
+      improvements: [],
       inventory: [],
       spells: [],
       lore: [],
@@ -132,7 +132,7 @@ describe('useCreateCharacter', () => {
     expect(onCreate).toHaveBeenCalledWith(char);
     expect(result.current.name).toBe('');
     expect(localStorage.getItem(CREATE_FORM_KEY)).toBe(
-      '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[],"abilities":[]}',
+      '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[],"improvements":[]}',
     );
   });
 
@@ -151,7 +151,7 @@ describe('useCreateCharacter', () => {
     expect(result.current.name).toBe('');
     expect(result.current.lore).toEqual([]);
     expect(localStorage.getItem(CREATE_FORM_KEY)).toBe(
-      '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[],"abilities":[]}',
+      '{"name":"","clsName":"Adventurer","chosen":{},"loreInput":"","lore":[],"spells":[],"inventory":[],"improvements":[]}',
     );
   });
 });

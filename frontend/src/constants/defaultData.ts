@@ -8,7 +8,7 @@ export const classes: CharacterClass[] = [
   {
     name: 'Adventurer',
     skillBonuses: { Luck: 10 },
-    abilities: [
+    improvements: [
       {
         name: 'Cheat Death',
         description:

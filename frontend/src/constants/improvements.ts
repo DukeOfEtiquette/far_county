@@ -1,10 +1,10 @@
 import { classes } from './defaultData';
-import type { AbilityInfo } from '@src/types';
+import type { ImprovementInfo } from '@src/types';
 
-export const ABILITIES: AbilityInfo[] = (() => {
-  const map = new Map<string, AbilityInfo>();
+export const IMPROVEMENTS: ImprovementInfo[] = (() => {
+  const map = new Map<string, ImprovementInfo>();
   classes.forEach((cls) => {
-    cls.abilities.forEach((ab) => {
+    cls.improvements.forEach((ab) => {
       const existing = map.get(ab.name);
       if (existing) {
         existing.classes.push(cls.name);

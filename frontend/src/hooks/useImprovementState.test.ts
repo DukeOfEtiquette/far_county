@@ -1,30 +1,32 @@
 import { renderHook, act } from '@testing-library/react';
-import useAbilityState from './useAbilityState';
-import type { Ability } from '@src/types';
-import { ABILITIES } from '@src/constants/abilities';
+import useImprovementState from './useImprovementState';
+import type { Improvement } from '@src/types';
+import { IMPROVEMENTS } from '@src/constants/improvements';
 
 afterEach(() => {
   jest.restoreAllMocks();
 });
 
-describe('useAbilityState', () => {
-  it('adds ability from options', () => {
+describe('useImprovementState', () => {
+  it('adds improvement from options', () => {
     const onChange = jest.fn();
-    const opts = ABILITIES.slice(0, 1);
-    const { result } = renderHook(() => useAbilityState([], onChange, opts));
+    const opts = IMPROVEMENTS.slice(0, 1);
+    const { result } = renderHook(() =>
+      useImprovementState([], onChange, opts),
+    );
     act(() => result.current.add());
     expect(onChange).toHaveBeenCalledWith([
       { name: opts[0].name, description: opts[0].description },
     ]);
   });
 
-  it('removes ability by index', () => {
-    const abilities: Ability[] = [
-      { name: ABILITIES[0].name, description: ABILITIES[0].description },
+  it('removes improvement by index', () => {
+    const improvements: Improvement[] = [
+      { name: IMPROVEMENTS[0].name, description: IMPROVEMENTS[0].description },
     ];
     const onChange = jest.fn();
     const { result } = renderHook(() =>
-      useAbilityState(abilities, onChange, ABILITIES),
+      useImprovementState(improvements, onChange, IMPROVEMENTS),
     );
     act(() => result.current.remove(0));
     expect(onChange).toHaveBeenCalledWith([]);
@@ -33,7 +35,7 @@ describe('useAbilityState', () => {
   it('ignores blank input', () => {
     const onChange = jest.fn();
     const { result } = renderHook(() =>
-      useAbilityState([], onChange, ABILITIES),
+      useImprovementState([], onChange, IMPROVEMENTS),
     );
     act(() => result.current.setChoice(''));
     act(() => result.current.add());

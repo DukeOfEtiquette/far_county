@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
-import type { Ability } from '@src/types';
-import type { AbilityInfo } from '@src/types/abilityInfo';
+import type { Improvement } from '@src/types';
+import type { ImprovementInfo } from '@src/types/improvementInfo';
 
-export default function useAbilityState(
-  abilities: Ability[],
-  onChange: (abilities: Ability[]) => void,
-  options: AbilityInfo[],
+export default function useImprovementState(
+  improvements: Improvement[],
+  onChange: (improvements: Improvement[]) => void,
+  options: ImprovementInfo[],
 ) {
   const [choice, setChoice] = useState(options[0]?.name ?? '');
 
@@ -18,13 +18,13 @@ export default function useAbilityState(
     const info = options.find((o) => o.name === choice);
     if (!info) return;
     onChange([
-      ...abilities,
+      ...improvements,
       { name: info.name, description: info.description },
     ]);
   };
 
   const remove = (idx: number) => {
-    onChange(abilities.filter((_, i) => i !== idx));
+    onChange(improvements.filter((_, i) => i !== idx));
   };
 
   return { choice, setChoice, add, remove };

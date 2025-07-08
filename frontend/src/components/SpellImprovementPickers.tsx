@@ -1,8 +1,8 @@
 import type { FC } from 'react';
 import { useState, useEffect } from 'react';
 import SpellPicker from './SpellPicker';
-import AbilityPicker from './AbilityPicker';
-import { ABILITIES } from '@src/constants/abilities';
+import ImprovementPicker from './ImprovementPicker';
+import { IMPROVEMENTS } from '@src/constants/improvements';
 import { SPELLS } from '@src/constants/spells';
 import useCreateCharacter from '@src/hooks/useCreateCharacter';
 import { Theme } from '@src/hooks/useTheme';
@@ -12,9 +12,9 @@ interface Props {
   theme: Theme;
 }
 
-const SpellAbilityPickers: FC<Props> = ({ state, theme }) => {
+const SpellImprovementPickers: FC<Props> = ({ state, theme }) => {
   const [spellChoice, setSpellChoice] = useState(SPELLS[0].name);
-  const abilityOptions = ABILITIES.filter((a) =>
+  const abilityOptions = IMPROVEMENTS.filter((a) =>
     a.classes.includes(state.clsName),
   );
   const [abilityChoice, setAbilityChoice] = useState(
@@ -35,7 +35,7 @@ const SpellAbilityPickers: FC<Props> = ({ state, theme }) => {
         add={addSpell}
         theme={theme}
       />
-      <AbilityPicker
+      <ImprovementPicker
         options={abilityOptions}
         choice={abilityChoice}
         setChoice={setAbilityChoice}
@@ -46,4 +46,4 @@ const SpellAbilityPickers: FC<Props> = ({ state, theme }) => {
   );
 };
 
-export default SpellAbilityPickers;
+export default SpellImprovementPickers;

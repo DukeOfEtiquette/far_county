@@ -1,8 +1,8 @@
 import type { FC } from 'react';
 import { Character } from '@src/types';
 import SkillList from './SkillList';
-import AbilitySelector from './AbilitySelector';
-import { ABILITIES } from '@src/constants/abilities';
+import ImprovementSelector from './ImprovementSelector';
+import { IMPROVEMENTS } from '@src/constants/improvements';
 import WoundDamageControls from './WoundDamageControls';
 import SessionCounter from './SessionCounter';
 import { Theme } from '@src/hooks/useTheme';
@@ -27,7 +27,7 @@ interface Props {
 
 const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
   const actions = useCharacterActions(character, onUpdate);
-  const abilityOptions = ABILITIES.filter((a) =>
+  const abilityOptions = IMPROVEMENTS.filter((a) =>
     a.classes.includes(character.class.name),
   );
   const grit = character.skills.find((s) => s.name === 'Grit')?.rating ?? 0;
@@ -74,10 +74,10 @@ const CharacterSheet: FC<Props> = ({ character, onUpdate, theme }) => {
         theme={theme}
       />
       <SkillList character={character} onUpdate={onUpdate} theme={theme} />
-      <AbilitySelector
-        abilities={character.abilities}
+      <ImprovementSelector
+        improvements={character.improvements}
         options={abilityOptions}
-        onChange={(abs) => onUpdate({ ...character, abilities: abs })}
+        onChange={(abs) => onUpdate({ ...character, improvements: abs })}
         theme={theme}
       />
       <CharacterAssets

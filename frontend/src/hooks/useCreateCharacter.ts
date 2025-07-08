@@ -18,7 +18,9 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
   const [lore, setLore] = useState<string[]>(i.lore);
   const [spells, setSpells] = useState<string[]>(i.spells);
   const [inventory, setInventory] = useState<InventoryItem[]>(i.inventory);
-  const [abilities, setAbilities] = useState<string[]>(i.abilities ?? []);
+  const [improvements, setImprovements] = useState<string[]>(
+    i.improvements ?? [],
+  );
 
   useEffect(() => {
     saveCreateFormState({
@@ -29,9 +31,9 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
       lore,
       spells,
       inventory,
-      abilities,
+      improvements,
     });
-  }, [name, clsName, chosen, loreInput, lore, spells, inventory, abilities]);
+  }, [name, clsName, chosen, loreInput, lore, spells, inventory, improvements]);
 
   const { randomizeStats, randomizeOptions } = useCharacterRandom(
     name,
@@ -56,11 +58,11 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
 
   const addAbility = (name: string) => {
     if (!name) return;
-    setAbilities((a) => [...a, name]);
+    setImprovements((a) => [...a, name]);
   };
 
   const removeAbility = (idx: number) => {
-    setAbilities((a) => a.filter((_, i) => i !== idx));
+    setImprovements((a) => a.filter((_, i) => i !== idx));
   };
   const handleCreate = () => {
     const char = generateCharacter(
@@ -70,7 +72,7 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
       lore,
       spells,
       inventory,
-      abilities,
+      improvements,
     );
     if (!char) return;
     onCreate(char);
@@ -82,7 +84,7 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
     setLore([]);
     setSpells([]);
     setInventory([]);
-    setAbilities([]);
+    setImprovements([]);
   };
 
   const clearOptions = () => {
@@ -90,7 +92,7 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
     setLore([]);
     setSpells([]);
     setInventory([]);
-    setAbilities([]);
+    setImprovements([]);
   };
 
   const clearForm = () => {
@@ -107,7 +109,7 @@ export default function useCreateCharacter(onCreate: (c: Character) => void) {
     setClsName,
     chosen,
     toggle,
-    abilities,
+    improvements,
     addAbility,
     removeAbility,
     loreInput,
