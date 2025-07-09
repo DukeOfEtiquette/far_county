@@ -17,7 +17,9 @@ const CreateCharacterBasics: FC<Props> = ({ state, theme }) => (
     <NameInput value={state.name} onChange={state.setName} theme={theme} />
     <div
       className={
-        state.clsName === 'Experienced Adventurer' ? 'border rounded p-2' : ''
+        state.clsName === 'Experienced Adventurer'
+          ? 'border rounded p-2 space-y-2'
+          : ''
       }
     >
       <ClassPicker
@@ -26,23 +28,23 @@ const CreateCharacterBasics: FC<Props> = ({ state, theme }) => (
         onChange={state.setClsName}
         theme={theme}
       />
+      {state.clsName === 'Experienced Adventurer' && (
+        <>
+          <h4 className={`font-bold ${textClasses[theme]}`}>Favored Skill</h4>
+          <p className={`${textClasses[theme]}`}>Luck +15%</p>
+          <p className={`${textClasses[theme]}`}>+5% to selected skill</p>
+          <select
+            className={`w-full p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
+            value={state.favoredSkill}
+            onChange={(e) => state.setFavoredSkill(e.target.value)}
+          >
+            {BASE_SKILL_NAMES.map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
+        </>
+      )}
     </div>
-    {state.clsName === 'Experienced Adventurer' && (
-      <div className="mt-2 border rounded p-2">
-        <h4 className={`font-bold ${textClasses[theme]}`}>Favored Skill</h4>
-        <p className={`${textClasses[theme]}`}>Luck +15%</p>
-        <p className={`${textClasses[theme]}`}>+5% to selected skill</p>
-        <select
-          className={`w-full p-2 rounded ${bgClasses[theme]} ${textClasses[theme]}`}
-          value={state.favoredSkill}
-          onChange={(e) => state.setFavoredSkill(e.target.value)}
-        >
-          {BASE_SKILL_NAMES.map((s) => (
-            <option key={s}>{s}</option>
-          ))}
-        </select>
-      </div>
-    )}
   </>
 );
 
