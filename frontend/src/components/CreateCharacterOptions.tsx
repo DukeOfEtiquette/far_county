@@ -18,8 +18,11 @@ const CreateCharacterOptions: FC<Props> = ({ state, theme }) => {
   const inv = useInventoryState(state.inventory, state.setInventory);
   const removeSpell = (name: string) =>
     state.setSpells(state.spells.filter((s) => s !== name));
-  const abilityOptions = IMPROVEMENTS.filter((a) =>
-    a.classes.includes(state.clsName),
+  const abilityOptions = IMPROVEMENTS.filter(
+    (a) =>
+      Array.isArray(a.classes) &&
+      state.clsName &&
+      a.classes.includes(state.clsName),
   );
   return (
     <>
