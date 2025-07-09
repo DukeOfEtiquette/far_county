@@ -6,6 +6,7 @@ import { IMPROVEMENTS } from '@src/constants/improvements';
 import { SPELLS } from '@src/constants/spells';
 import useCreateCharacter from '@src/hooks/useCreateCharacter';
 import { Theme } from '@src/hooks/useTheme';
+import { BASE_SKILL_NAMES } from '@src/constants/skills';
 
 interface Props {
   state: ReturnType<typeof useCreateCharacter>;
@@ -20,6 +21,7 @@ const SpellImprovementPickers: FC<Props> = ({ state, theme }) => {
   const [improvementChoice, setImprovementChoice] = useState(
     abilityOptions[0]?.name ?? '',
   );
+  const [skillChoice, setSkillChoice] = useState(BASE_SKILL_NAMES[0]);
   useEffect(
     () => setImprovementChoice(abilityOptions[0]?.name ?? ''),
     [state.clsName, abilityOptions],
@@ -41,6 +43,9 @@ const SpellImprovementPickers: FC<Props> = ({ state, theme }) => {
         options={abilityOptions}
         choice={improvementChoice}
         setChoice={setImprovementChoice}
+        skillChoice={skillChoice}
+        setSkillChoice={setSkillChoice}
+        skills={BASE_SKILL_NAMES}
         add={addImprovement}
         theme={theme}
       />
