@@ -6,7 +6,7 @@ interface Props {
 }
 
 const SpellRow: FC<Props> = ({ spell }) => (
-  <tr key={spell.name} className="border-b">
+  <tr className="border-b">
     <td className="p-2 font-semibold">{spell.name}</td>
     <td className="p-2">{spell.description}</td>
   </tr>
