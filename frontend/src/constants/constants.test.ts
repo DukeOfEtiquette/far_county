@@ -54,6 +54,7 @@ describe('constants integrity', () => {
         name: expect.any(String),
         skillBonuses: expect.any(Object),
         improvements: expect.any(Array),
+        startingImprovements: expect.any(Array),
         inventory: expect.any(Array),
         spells: expect.any(Array),
         lore: expect.any(Array),

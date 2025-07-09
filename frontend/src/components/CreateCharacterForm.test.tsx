@@ -33,6 +33,8 @@ function makeState() {
     clearOptions: jest.fn(),
     clearStats: jest.fn(),
     clearForm: jest.fn(),
+    favoredSkill: baseSkills[0],
+    setFavoredSkill: jest.fn(),
   };
 }
 

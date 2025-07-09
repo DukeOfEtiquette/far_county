@@ -1,6 +1,6 @@
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import CreateCharacterBasics from './CreateCharacterBasics';
-import { classes } from '@src/constants/defaultData';
+import { classes, baseSkills } from '@src/constants/defaultData';
 import useCreateCharacter from '@src/hooks/useCreateCharacter';
 
 afterEach(() => cleanup());
@@ -30,6 +30,8 @@ describe('CreateCharacterBasics', () => {
     clearOptions: jest.fn(),
     clearStats: jest.fn(),
     clearForm: jest.fn(),
+    favoredSkill: baseSkills[0],
+    setFavoredSkill: jest.fn(),
   } as unknown as ReturnType<typeof useCreateCharacter>;
 
   it('renders values and calls change handlers', () => {
@@ -42,5 +44,18 @@ describe('CreateCharacterBasics', () => {
     const select = screen.getByDisplayValue(state.clsName) as HTMLSelectElement;
     fireEvent.change(select, { target: { value: classes[0].name } });
     expect(state.setClsName).toHaveBeenCalledWith(classes[0].name);
+  });
+
+  it('shows favored skill helper text', () => {
+    const expState = { ...state, clsName: 'Experienced Adventurer' };
+    render(<CreateCharacterBasics state={expState} theme="dark" />);
+    expect(screen.getByText('+5% to selected skill')).toBeInTheDocument();
+  });
+
+  it('adds a single bordered section when favored skill available', () => {
+    const expState = { ...state, clsName: 'Experienced Adventurer' };
+    render(<CreateCharacterBasics state={expState} theme="dark" />);
+    const bordered = document.querySelectorAll('div.border.rounded');
+    expect(bordered.length).toBe(1);
   });
 });

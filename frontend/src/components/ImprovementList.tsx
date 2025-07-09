@@ -15,9 +15,13 @@ const ImprovementList: FC<Props> = ({ improvements, theme }) => (
     </h3>
     {improvements.length > 0 ? (
       <ul className={`list-disc list-inside ${textClasses[theme]}`}>
-        {improvements.map((a) => (
-          <li key={a.name} className="mb-1">
-            <span className="font-semibold">{a.name}</span>: {a.description}
+        {improvements.map((a, i) => (
+          <li key={`${a.name}-${i}`} className="mb-1">
+            <span className="font-semibold">
+              {a.name}
+              {a.skill ? ` (${a.skill})` : ''}
+            </span>
+            : {a.bonus ? `${a.bonus}%` : a.description}
           </li>
         ))}
       </ul>

@@ -52,7 +52,7 @@ export const normalizeCharacter = (c: Partial<Character>): Character => {
         type: s.type ?? SKILLS.find((d) => d.name === name)?.type ?? 'Saves',
       };
     }),
-    improvements: c.improvements ?? [...(cls.improvements || [])],
+    improvements: c.improvements ?? [...(cls.startingImprovements || [])],
     inventory: c.inventory ?? [...(cls.inventory || [])],
     spells: c.spells ?? [...(cls.spells || [])],
     lore: c.lore ?? [...(cls.lore || [])],
