@@ -8,6 +8,7 @@ import SpellsSection from './SpellsSection';
 import ImprovementsSection from './ImprovementsSection';
 import { IMPROVEMENTS } from '@src/constants/improvements';
 import useImprovementState from '@src/hooks/useImprovementState';
+import { BASE_SKILL_NAMES } from '@src/constants/skills';
 import LoreSection from './LoreSection';
 
 interface Props {
@@ -29,6 +30,7 @@ const CreateCharacterOptions: FC<Props> = ({ state, theme }) => {
     state.improvements,
     state.setImprovements,
     abilityOptions,
+    BASE_SKILL_NAMES,
   );
   return (
     <>

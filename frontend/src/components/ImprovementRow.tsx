@@ -6,7 +6,7 @@ interface Props {
 }
 
 const ImprovementRow: FC<Props> = ({ improvement }) => (
-  <tr key={improvement.name} className="border-b">
+  <tr className="border-b">
     <td className="p-2 font-semibold">{improvement.name}</td>
     <td className="p-2">{improvement.description}</td>
     <td className="p-2">{improvement.classes.join(', ')}</td>
